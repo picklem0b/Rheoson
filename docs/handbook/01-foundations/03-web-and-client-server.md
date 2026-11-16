@@ -29,7 +29,7 @@ The trust asymmetry drives real decisions here: the backend re-verifies every id
 
 ```
 POST /api/playlists HTTP/1.1
-Host: rheoson-api-9e4c.onrender.com
+Host: rheoson-api.onrender.com
 Content-Type: application/json
 Authorization: Bearer eyJhbGciOi…
 
@@ -72,7 +72,7 @@ Every arrow in the Chapter 1 trace that crosses the boundary carries JSON. The f
 A **URL** locates a resource:
 
 ```
-https://rheoson-api-9e4c.onrender.com/api/tracks/liked?hydrate=true
+https://rheoson-api.onrender.com/api/tracks/liked?hydrate=true
 └─┬──┘ └────────────┬─────────────────────┘└───────┬────────┘└───┬───┘
 scheme            host                            path         query
 ```

@@ -93,7 +93,7 @@ With those pieces in place, the app's central transaction can be traced in full.
 9. Separately, the audio itself arrives via GET /api/stream/{id}/audio
 ```
 
-Every numbered step is a chapter of this handbook: steps 1–3 are Chapters 3, 4, and 7; steps 4–6 are Chapter 9; step 8 is Chapter 7. The URL in step 2 is worth pausing on — it names a *scheme* (`https`), a *host* (`rheoson-api-9e4c.onrender.com` in production, `127.0.0.1:8000` in development), a *path* (`/api/tracks/`), and an *identifier* (`dQw4w9WgXcQ`, a YouTube video ID). Most debugging questions reduce to "which step in that chain is wrong?" before anything else.
+Every numbered step is a chapter of this handbook: steps 1–3 are Chapters 3, 4, and 7; steps 4–6 are Chapter 9; step 8 is Chapter 7. The URL in step 2 is worth pausing on — it names a *scheme* (`https`), a *host* (`rheoson-api.onrender.com` in production, `127.0.0.1:8000` in development), a *path* (`/api/tracks/`), and an *identifier* (`dQw4w9WgXcQ`, a YouTube video ID). Most debugging questions reduce to "which step in that chain is wrong?" before anything else.
 
 ## 1.7 How to read code
 
@@ -109,7 +109,7 @@ Exercises built on this method run through the whole handbook, and Chapter 19 tu
 ## Exercises
 
 1. Classify each as compiled, transpiled, or interpreted at runtime: the `api/` backend; the code a browser executes from `web/dist/`; the `.tsx` files in the editor.
-2. Name the four parts of `https://rheoson-api-9e4c.onrender.com/api/health`.
+2. Name the four parts of `https://rheoson-api.onrender.com/api/health`.
 3. Explain, in process terms, why a finished download list survives a server restart but an in-flight one does not.
 4. Open `api/app/main.py` and find the object `socket_app`. What type is it, and what does the name suggest it wraps?
 5. Trace, without running anything: what file handles the request `GET /api/lyrics/{id}`, and what service does it call?

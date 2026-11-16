@@ -1,5 +1,5 @@
 import { useNavigate } from 'react-router-dom'
-import { CaretLeft, CaretRight } from '@phosphor-icons/react'
+import { CaretLeft, CaretRight, GearSix, MagnifyingGlass } from '@phosphor-icons/react'
 import { IconButton } from '@/components/ui/IconButton'
 import { cn } from '@/lib/utils'
 import NotificationBell from '@/components/New-Components/Icons-and-Buttons/notification-bell'
@@ -65,8 +65,28 @@ export default function TopBar({
           )}
         </>
       )}
+      {/* Search and settings are chrome, not destinations: reachable from
+          whichever page is open, so neither spends a seat in the nav. The
+          search affordance is a field-shaped pill on a wide screen and an
+          icon on a narrow one — the same grammar the rest of the app uses. */}
       <div className="flex items-center gap-2 ml-auto">
         {actions}
+        <button
+          onClick={() => navigate('/search')}
+          aria-label="Search Rheoson"
+          className="hidden sm:flex h-9 items-center gap-2 rounded-full border border-[var(--border)] bg-[var(--bg-surface)] pl-3 pr-4 text-sm text-[var(--text-muted)] transition-colors hover:border-[var(--accent)]/50 hover:text-[var(--text-primary)]"
+        >
+          <MagnifyingGlass className="h-4 w-4" aria-hidden />
+          Search
+        </button>
+        <span className="sm:hidden">
+          <IconButton size="sm" variant="glass" onClick={() => navigate('/search')} aria-label="Search">
+            <MagnifyingGlass aria-hidden />
+          </IconButton>
+        </span>
+        <IconButton size="sm" variant="glass" onClick={() => navigate('/settings')} aria-label="Settings">
+          <GearSix aria-hidden />
+        </IconButton>
         <NotificationBell
           enabled={notificationsEnabled}
           onChange={setNotificationsEnabled}

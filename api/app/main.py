@@ -58,13 +58,12 @@ VERSION = "2.23.3"
 # ── CORS ──────────────────────────────────────────────────────
 
 _BUILTIN_ORIGINS = [
-    "https://rheoson-web.onrender.com",
-    "https://rheoson-l4nh.onrender.com",
-    "https://rheoson-9e4c.onrender.com",
-    "https://rheoson-api.onrender.com",
-    "https://rheoson-api-vnny.onrender.com",
-    "https://rheoson-api-9e4c.onrender.com",
+    # The two live hosts. Older Render service names (rheoson-9e4c,
+    # rheoson-l4nh, rheoson-web, rheoson-api-vnny) are deliberately gone: an
+    # origin that no longer serves anything is not a safety net, it is an
+    # allowlist that lies about what this instance trusts.
     "https://rheoson.onrender.com",
+    "https://rheoson-api.onrender.com",
     "http://localhost:3000",
     "http://localhost:5173",
     "http://127.0.0.1:3000",
@@ -127,7 +126,7 @@ async def _cron_keep_alive() -> None:
     # keeps itself warm with no configuration; RENDER_API_URL overrides it
     # for custom domains. The default must be an absolute origin — a relative
     # or dead host would make the pings fail silently and the instance sleep.
-    url = settings.RENDER_API_URL or "https://rheoson-api-9e4c.onrender.com"
+    url = settings.RENDER_API_URL or "https://rheoson-api.onrender.com"
     health_url = f"{url}/api/health"
     t0 = time.monotonic()
     try:
@@ -508,8 +507,68 @@ app.include_router(clerk_webhook_router.router, prefix="/api", tags=["webhooks"]
 
 # ── Root ──────────────────────────────────────────────────────
 
+# The order the API card lists its own surface in. The things the player
+# calls on every screen come first; admin and webhook plumbing comes last.
+# Alphabetical would open with analytics and blends and bury search five
+# screens down, which is backwards for the only reader this page has: a human
+# who typed the API's address and wants to know what is answering.
+_SURFACE_ORDER = (
+    "search", "stream", "tracks", "downloads", "playlists", "auth",
+    "library", "artists", "recommendations", "lyrics", "analytics",
+    "smart-playlists", "share", "messages", "blends", "settings",
+    "equalizer", "health", "version", "webhooks",
+)
+
+_HTTP_METHODS = ("get", "post", "put", "patch", "delete", "head")
+
+_openapi_paths: dict | None = None
+
+
+def _api_surface() -> dict[str, list[dict]]:
+    """Every route this process actually serves, grouped and ordered.
+
+    Generated from the same OpenAPI schema `/api/openapi.json` serves rather
+    than hand-maintained, so a route can never be added and left out of this
+    page. The schema is built once and cached: it is pure introspection, but
+    not free.
+    """
+    global _openapi_paths
+    if _openapi_paths is None:
+        try:
+            _openapi_paths = app.openapi().get("paths", {})
+        except Exception:  # noqa: BLE001 — a broken schema must not kill /
+            _openapi_paths = {}
+
+    grouped: dict[str, list[dict]] = {}
+    for path, operations in _openapi_paths.items():
+        for method, op in operations.items():
+            if method not in _HTTP_METHODS:
+                continue
+            tag = (op.get("tags") or ["other"])[0]
+            # A docstring says what the route is for; the auto-generated
+            # summary is just the function name ("List Categories"). Prefer
+            # the sentence, and fall back to the name when there is none.
+            description = (op.get("description") or "").strip().splitlines()
+            sentence = description[0].strip() if description else ""
+            summary = (sentence or op.get("summary") or op.get("operationId") or "").strip()
+            grouped.setdefault(tag, []).append({
+                "method":  method.upper(),
+                "path":    path,
+                "summary": summary[:160],
+            })
+
+    ordered: dict[str, list[dict]] = {}
+    for tag in _SURFACE_ORDER:
+        if tag in grouped:
+            ordered[tag] = sorted(grouped.pop(tag), key=lambda e: (e["path"], e["method"]))
+    for tag in sorted(grouped):
+        ordered[tag] = sorted(grouped[tag], key=lambda e: (e["path"], e["method"]))
+    return ordered
+
+
 @app.get("/", include_in_schema=False)
 @app.get("/api", include_in_schema=False)
+@app.get("/api/", include_in_schema=False)
 async def root():
     """What this host is, as JSON.
 
@@ -519,28 +578,123 @@ async def root():
     working page returning the wrong thing. A JSON card says exactly which
     service answered, which build it is, and where the rest lives; a browser
     still finds the docs from `docs` below.
+
+    The card is ordered by what a person checking a deployment needs first:
+    identity, then liveness, then the handful of calls worth trying by hand,
+    then the complete route list the app reads. Secrets and filesystem paths
+    never appear here — this route is anonymous, and `/api/health/diag` is the
+    authenticated place for anything deeper.
     """
+    from app.core import toolchain
+
+    snapshot = await healthmod.snapshot("")
+    uptime_s = int(snapshot.get("uptimeS") or 0)
+
+    tools = {
+        "ytdlp":        toolchain.ytdlp().available,
+        "ffmpeg":      toolchain.ffmpeg().available,
+    }
+    tools["canDownload"] = tools["ytdlp"]
+    tools["canTranscode"] = tools["ytdlp"] and tools["ffmpeg"]
+
     return JSONResponse(
         {
-            "service": "rheoson-api",
-            "name": "Rheoson",
-            "version": VERSION,
-            "status": "ok",
-            "env": settings.ENV,
-            "docs": "/api/docs",
-            "openapi": "/api/openapi.json",
-            "health": "/api/health",
+            # ── Identity ─────────────────────────────────────
+            "service":   "rheoson-api",
+            "name":      "Rheoson",
+            "version":   VERSION,
+            "status":    "ok",
+            "message":   "Rheoson API. Every path below is live at this origin.",
+            "api":       "https://rheoson-api.onrender.com",
+            "frontend":  "https://rheoson.onrender.com",
+            "docs":      "/api/docs",
+            "openapi":   "/api/openapi.json",
+            "health":    "/api/health",
             "websocket": "/socket.io",
-            "frontend": "https://rheoson.onrender.com",
-            "endpoints": {
-                "search": "/api/search?q=",
-                "resolve": "/api/search/resolve",
-                "tracks": "/api/tracks",
-                "playlists": "/api/playlists",
-                "downloads": "/api/downloads",
-                "spotify_import": "/api/downloads/spotify",
-                "stream": "/api/stream/{id}/audio",
+
+            # ── Is it actually working? ──────────────────────
+            "runtime": {
+                "env":    settings.ENV,
+                "python": __import__("sys").version.split()[0],
+                "uptime": _uptime_hhmmss(uptime_s),
+                "uptimeSeconds": uptime_s,
+                "memory": _memory_info(),
             },
+            "services": {
+                "database": db_available(),
+                "accounts": settings.has_clerk,
+                "spotify":  settings.has_spotify,
+                "cache": {
+                    "configured": settings.has_redis,
+                    "reachable":  snapshot.get("checks", {}).get("redis", {}).get("status") == "passing",
+                },
+                "tools": tools,
+            },
+            "activity": {
+                "downloads":  await _active_downloads(),
+                "keepAlive":  _keep_alive_stats,
+                "cronJobs": [
+                    {
+                        "id":      job.id,
+                        "nextRun": job.next_run_time.isoformat() if job.next_run_time else None,
+                    }
+                    for job in scheduler.get_jobs()
+                ],
+            },
+
+            # ── Try these first ──────────────────────────────
+            "startHere": [
+                {"method": "GET",  "path": "/api/search?q=daft+punk", "what": "Search music"},
+                {"method": "GET",  "path": "/api/stream/{videoId}/audio", "what": "Stream a track (range-supporting audio)"},
+                {"method": "GET",  "path": "/api/stream/{videoId}/artwork", "what": "Track artwork"},
+                {"method": "GET",  "path": "/api/tracks/liked", "what": "The signed-in user's liked tracks"},
+                {"method": "GET",  "path": "/api/playlists/", "what": "The signed-in user's playlists"},
+                {"method": "POST", "path": "/api/downloads", "what": "Queue a download job"},
+                {"method": "GET",  "path": "/api/lyrics/{trackId}?title=&artist=", "what": "Lyrics lookup"},
+                {"method": "GET",  "path": "/api/health", "what": "Dependency snapshot (no auth)"},
+            ],
+
+            # ── Flat lookup: what name maps to which path ────
+            "endpoints": {
+                "search":         "/api/search?q=",
+                "suggest":        "/api/search/suggest",
+                "resolve":        "/api/search/resolve",
+                "categories":     "/api/search/categories",
+                "tracks":         "/api/tracks",
+                "liked":          "/api/tracks/liked",
+                "recentlyPlayed": "/api/tracks/recently-played",
+                "trending":       "/api/tracks/trending",
+                "playlists":      "/api/playlists",
+                "downloads":      "/api/downloads",
+                "spotify_import": "/api/downloads/spotify",
+                "stream":         "/api/stream/{id}/audio",
+                "artwork":        "/api/stream/{id}/artwork",
+                "lyrics":         "/api/lyrics/{id}",
+                "auth":           "/api/auth/me",
+                "preferences":    "/api/auth/me/preferences",
+                "recommendations": "/api/recommendations/home",
+                "artists":        "/api/artists/{id}",
+                "messages":       "/api/messages/conversations",
+                "blends":         "/api/blends",
+                "analytics":      "/api/analytics/stats",
+                "smartPlaylists": "/api/smart-playlists/discover",
+                "share":          "/api/share/{id}/link",
+                "settings":       "/api/settings/directories",
+                "doctor":         "/api/settings/doctor/scan",
+                "health":         "/api/health",
+                "selftest":       "/api/health/selftest",
+                "version":        "/api/version",
+            },
+
+            # ── Everything, grouped by area, player-first ────
+            "routes": _api_surface(),
+
+            # ── Footnotes ────────────────────────────────────
+            "notes": [
+                "Every /api data route needs a Clerk session (Authorization: Bearer <token>); / and /api/health do not.",
+                "Socket.IO lives at /socket.io — it is the ASGI wrapper, not a path under /api.",
+                "Deeper diagnostics: /api/health/diag (auth) and /api/health/selftest (auth).",
+            ],
         }
     )
 

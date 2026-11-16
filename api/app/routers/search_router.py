@@ -34,6 +34,7 @@ async def search_endpoint(
     filter: str | None = Query(None, pattern="^(tracks|songs|albums|artists|playlists)$"),
     _user:  dict | None = Depends(get_optional_user),
 ):
+    """Search YouTube Music — tracks, albums, artists and playlists."""
     q = _sanitize_query(q)
     if not q:
         raise error_codes.fail(error_codes.SEARCH.QUERY_EMPTY, 400)
@@ -87,6 +88,7 @@ async def resolve_endpoint(
     body: ResolveRequest,
     _user: dict | None = Depends(get_optional_user),
 ):
+    """Turn a pasted track / album / playlist URL into playable tracks."""
     url = body.url.strip()
     if not url:
         raise error_codes.fail(error_codes.SEARCH.TARGET_REQUIRED, 400, append=" (url)")

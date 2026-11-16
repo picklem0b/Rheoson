@@ -1,102 +1,103 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 
-const SPLASH_KEY   = 'rheoson-splash-last'
-const COOLDOWN_MS  = 1000 * 60 * 30   // 30 min cooldown — shows on fresh load or after 30 min
+import AppLogo from './AppLogo'
+
+/**
+ * The boot frame.
+ *
+ * It used to autoplay a five-second logo animation. A video is the wrong
+ * primitive for this: it has to download before it can start (so the first
+ * frame is a black rectangle on a cold cache), it cannot be paused by a
+ * reduced-motion preference, and five seconds is a long time to hold someone
+ * who just tapped the icon. The mark itself, large and still, says the same
+ * thing and is on screen immediately — it is already precached for the
+ * welcome screen.
+ */
+
+const SPLASH_KEY = 'rheoson-splash-last'
+const COOLDOWN_MS = 1000 * 60 * 30 // shows on a fresh load, or after 30 min
+const HOLD_MS = 1900
 
 export function useSplash() {
-  const [show, setShow] = useState(false)
+   const [show, setShow] = useState(false)
 
-  useEffect(() => {
-    const last = parseInt(localStorage.getItem(SPLASH_KEY) || '0', 10)
-    const now  = Date.now()
-    if (now - last > COOLDOWN_MS) {
-      setShow(true)
-      localStorage.setItem(SPLASH_KEY, String(now))
-    }
-  }, [])
+   useEffect(() => {
+      const last = parseInt(localStorage.getItem(SPLASH_KEY) || '0', 10)
+      const now = Date.now()
+      if (now - last > COOLDOWN_MS) {
+         setShow(true)
+         localStorage.setItem(SPLASH_KEY, String(now))
+      }
+   }, [])
 
-  const dismiss = () => setShow(false)
-  return { show, dismiss }
+   const dismiss = () => setShow(false)
+   return { show, dismiss }
 }
 
 interface SplashScreenProps {
-  onDone: () => void
+   onDone: () => void
 }
 
 export default function SplashScreen({ onDone }: SplashScreenProps) {
-  const videoRef      = useRef<HTMLVideoElement>(null)
-  const [fading, setFading] = useState(false)
+   const [fading, setFading] = useState(false)
 
-  // Auto-dismiss after 5s (video length) + 0.3s buffer, or on video end
-  useEffect(() => {
-    const fadeTimer   = setTimeout(() => setFading(true), 5000)
-    const dismissTimer= setTimeout(() => onDone(),         5600)
-    return () => {
-      clearTimeout(fadeTimer)
-      clearTimeout(dismissTimer)
-    }
-  }, [onDone])
+   useEffect(() => {
+      const timer = setTimeout(() => {
+         setFading(true)
+         window.setTimeout(onDone, 500)
+      }, HOLD_MS)
+      return () => clearTimeout(timer)
+   }, [onDone])
 
-  const handleVideoEnd = () => {
-    setFading(true)
-    setTimeout(onDone, 600)
-  }
+   const skip = () => {
+      setFading(true)
+      window.setTimeout(onDone, 300)
+   }
 
-  return (
-    <AnimatePresence>
-      {!fading && (
-        <motion.div
-          key="splash"
-          initial={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.6, ease: 'easeInOut' }}
-          className="fixed inset-0 z-[999] flex flex-col items-center justify-center bg-black"
-          onClick={() => { setFading(true); setTimeout(onDone, 600) }}
-        >
-          {/* Animated logo video — full screen, centred */}
-          <video
-            ref={videoRef}
-            src="/assets/anim-logo.mp4"
-            autoPlay
-            muted
-            playsInline
-            onEnded={handleVideoEnd}
-            className="w-64 h-64 object-contain select-none pointer-events-none"
-          />
+   return (
+      <AnimatePresence>
+         {!fading && (
+            <motion.div
+               key='splash'
+               initial={{ opacity: 1 }}
+               exit={{ opacity: 0 }}
+               transition={{ duration: 0.5, ease: 'easeInOut' }}
+               onClick={skip}
+               className='fixed inset-0 z-[999] flex flex-col items-center justify-center bg-black'
+            >
+               <motion.div
+                  initial={{ opacity: 0, scale: 0.92 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1] }}
+                  className='flex flex-col items-center'
+               >
+                  <AppLogo
+                     size='3xl'
+                     glow
+                     className='h-36 w-36 rounded-[34px] sm:h-40 sm:w-40'
+                  />
+                  <p className='mt-7 text-[26px] font-black tracking-tight text-white'>
+                     Rheoson
+                  </p>
+                  <p className='mt-2 text-[10px] font-semibold uppercase tracking-[0.32em] text-white/35'>
+                     Music. Downloaded. Played.
+                  </p>
+               </motion.div>
 
-          {/* Tagline fades in after video settles */}
-          <motion.p
-            initial={{ opacity: 0, y: 8 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 1.0, duration: 0.5 }}
-            className="mt-6 text-xs tracking-[0.25em] font-semibold uppercase"
-            style={{ color: 'rgba(255,255,255,0.35)' }}
-          >
-            Music. Downloaded. Played.
-          </motion.p>
+               <motion.div
+                  className='absolute bottom-0 left-0 h-[2px] rounded-full'
+                  style={{ background: 'linear-gradient(90deg, #E5193A, #FF3B5C)' }}
+                  initial={{ width: '0%' }}
+                  animate={{ width: '100%' }}
+                  transition={{ duration: HOLD_MS / 1000, ease: 'linear' }}
+               />
 
-          {/* Red progress bar sweeps across bottom in sync with video */}
-          <motion.div
-            className="absolute bottom-0 left-0 h-[2px] rounded-full"
-            style={{ background: 'linear-gradient(90deg, #E5193A, #FF3B5C)' }}
-            initial={{ width: '0%' }}
-            animate={{ width: '100%' }}
-            transition={{ duration: 5.0, ease: 'linear' }}
-          />
-
-          {/* Tap to skip hint */}
-          <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 2.0, duration: 0.4 }}
-            className="absolute bottom-6 right-6 text-[10px] tracking-widest uppercase"
-            style={{ color: 'rgba(255,255,255,0.2)' }}
-          >
-            tap to skip
-          </motion.p>
-        </motion.div>
-      )}
-    </AnimatePresence>
-  )
+               <p className='absolute bottom-6 right-6 text-[10px] uppercase tracking-widest text-white/20'>
+                  tap to skip
+               </p>
+            </motion.div>
+         )}
+      </AnimatePresence>
+   )
 }

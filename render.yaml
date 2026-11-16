@@ -76,6 +76,12 @@ services:
       # `/api/health`, which is indistinguishable from a working page and was
       # exactly how "the API works" got misread once already. The app itself
       # calls the API origin directly; this is for humans with a URL bar.
+      # Exact /api as well as /api/* — a URL bar with no trailing path is the
+      # most likely thing someone types, and it must land on the JSON card.
+      - type: redirect
+        source: /api
+        destination: https://rheoson-api.onrender.com/api
+        permanent: false
       - type: redirect
         source: /api/*
         destination: https://rheoson-api.onrender.com/api/:splat

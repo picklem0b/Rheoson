@@ -90,9 +90,8 @@ class Settings(BaseSettings):
     # CORS_ORIGINS is an ADDITIVE override — extra origins beyond the
     # hardcoded builtins in main.py.
     CORS_ORIGINS: list[str] = [
-        "https://rheoson-web.onrender.com",
-        "https://rheoson-api-vnny.onrender.com",
         "https://rheoson.onrender.com",
+        "https://rheoson-api.onrender.com",
     ]
 
     # ── Render deployment URL (for keep-alive ping) ────────────
