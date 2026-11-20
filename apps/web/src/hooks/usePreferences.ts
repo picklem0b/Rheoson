@@ -1,35 +1,89 @@
 "use client";
 
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useSyncExternalStore } from "react";
 
 import {
+  defaultPreferences,
   type Preferences,
   readPreferences,
   resetPreferences,
   writePreferences,
 } from "@/lib/preferences";
 
+/**
+ * One store for the whole app.
+ *
+ * Preferences used to live in each hook's own `useState`, so a page could write
+ * a value while the shell (nav, accent, font, motion) kept its own stale copy
+ * and nothing changed until a reload. A single snapshot plus a listener set
+ * means every subscriber re-renders on the same write.
+ */
+let snapshot: Preferences | null = null;
+const listeners = new Set<() => void>();
+
+function getSnapshot(): Preferences {
+  if (!snapshot) {
+    snapshot = readPreferences();
+  }
+
+  return snapshot;
+}
+
+function getServerSnapshot(): Preferences {
+  return defaultPreferences;
+}
+
+function emit(next: Preferences): void {
+  snapshot = next;
+  writePreferences(next);
+
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
+function subscribe(listener: () => void): () => void {
+  listeners.add(listener);
+
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+/** Another tab wrote to the same key: adopt it instead of serving stale state. */
+function handleStorage(event: StorageEvent): void {
+  if (event.key !== "rheoson-preferences") {
+    return;
+  }
+
+  snapshot = readPreferences();
+
+  for (const listener of listeners) {
+    listener();
+  }
+}
+
 export function usePreferences() {
-  const [preferences, setPreferences] = useState<Preferences>(() => readPreferences());
-  const [loaded, setLoaded] = useState(false);
+  const preferences = useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 
   useEffect(() => {
-    setPreferences(readPreferences());
-    setLoaded(true);
+    window.addEventListener("storage", handleStorage);
+
+    return () => window.removeEventListener("storage", handleStorage);
   }, []);
 
   const update = useCallback(<Key extends keyof Preferences>(key: Key, value: Preferences[Key]) => {
-    setPreferences((current) => {
-      const next = { ...current, [key]: value };
-      writePreferences(next);
-      return next;
-    });
+    emit({ ...getSnapshot(), [key]: value });
   }, []);
 
   const reset = useCallback(() => {
     resetPreferences();
-    setPreferences(readPreferences());
+    snapshot = readPreferences();
+
+    for (const listener of listeners) {
+      listener();
+    }
   }, []);
 
-  return { preferences, update, reset, loaded };
+  return { preferences, update, reset, loaded: true };
 }

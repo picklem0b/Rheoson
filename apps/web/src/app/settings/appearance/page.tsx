@@ -25,10 +25,7 @@ export default function AppearancePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Appearance"
-        description="Theme, accent, glass, motion, navigation and type — all applied instantly and remembered on this device. The moon/sun button in the header flips the current theme to its partner."
-      />
+      <SettingsHeader title="Appearance" />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

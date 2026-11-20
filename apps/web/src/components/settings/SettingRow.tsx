@@ -9,7 +9,8 @@ import type { TablerIcon } from "@/lib/icons";
 type SettingRowProps = {
   icon: TablerIcon;
   title: string;
-  hint: string;
+  /** Only for rows whose purpose is not obvious from the title. */
+  hint?: string;
   value?: string;
   href?: string;
 };
@@ -45,7 +46,7 @@ export function SettingRow({ icon: Icon, title, hint, value, href }: SettingRowP
             Soon
           </span>
         )}
-        <InfoHint title={title} hint={hint} />
+        {hint ? <InfoHint title={title} hint={hint} /> : null}
         {href ? (
           <IconChevronRight
             aria-hidden

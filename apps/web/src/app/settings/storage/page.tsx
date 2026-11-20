@@ -51,10 +51,7 @@ export default function StoragePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Storage"
-        description="Everything Rheoson keeps on this device. Audio is streamed from the catalogue, so there is no media cache to clear."
-      />
+      <SettingsHeader title="Storage" />
 
       <div className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/40 px-3 py-2.5 text-xs text-muted-foreground">
         <span>

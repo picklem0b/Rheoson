@@ -12,10 +12,7 @@ export default function PlaybackPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Playback"
-        description="How audio is fetched and what the queue does when a track ends. Saved on this device."
-      />
+      <SettingsHeader title="Playback" />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

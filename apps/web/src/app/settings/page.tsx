@@ -36,10 +36,6 @@ export default function SettingsPage() {
     <div className="flex flex-col gap-6">
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-        <p className="max-w-prose text-sm text-muted-foreground">
-          Everything here applies to this device and needs no account. Tap the{" "}
-          <span aria-hidden>?</span> on a row to see what it controls.
-        </p>
       </header>
 
       <Link

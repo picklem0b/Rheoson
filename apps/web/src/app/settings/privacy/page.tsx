@@ -60,10 +60,7 @@ export default function PrivacyPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Privacy"
-        description="What Rheoson remembers, where it is kept, and how to take it with you or wipe it."
-      />
+      <SettingsHeader title="Privacy" />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

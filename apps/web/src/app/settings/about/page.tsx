@@ -1,4 +1,4 @@
-import { APP_NAME, APP_VERSION } from "@music/shared";
+import { APP_VERSION } from "@music/shared";
 
 import { SettingsHeader } from "@/components/settings/SettingsHeader";
 
@@ -16,10 +16,7 @@ const facts = [
 export default function AboutPage() {
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="About"
-        description={`${APP_NAME} plays open catalogues with nothing behind a paywall.`}
-      />
+      <SettingsHeader title="About" />
 
       <dl className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/60">
         {facts.map((fact) => (

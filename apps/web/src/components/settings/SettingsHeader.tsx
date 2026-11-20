@@ -3,7 +3,8 @@ import Link from "next/link";
 
 type SettingsHeaderProps = {
   title: string;
-  description: string;
+  /** Optional: most sections explain themselves through their controls. */
+  description?: string;
   backHref?: string;
   backLabel?: string;
 };
@@ -25,7 +26,9 @@ export function SettingsHeader({
       </Link>
       <div className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        <p className="max-w-prose text-sm text-muted-foreground">{description}</p>
+        {description ? (
+          <p className="max-w-prose text-sm text-muted-foreground">{description}</p>
+        ) : null}
       </div>
     </header>
   );

@@ -26,10 +26,7 @@ export default function NotificationsPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Notifications"
-        description="Sound feedback on this device, plus what you want to hear about. Nothing is delivered until sign-in is wired."
-      />
+      <SettingsHeader title="Notifications" />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

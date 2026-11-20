@@ -6,10 +6,7 @@ export const metadata = { title: "Shortcuts" };
 export default function ShortcutsPage() {
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Shortcuts"
-        description="Every key binding listed here is live right now. Playback shortcuts arrive with the player."
-      />
+      <SettingsHeader title="Shortcuts" />
 
       {shortcutGroups.map((group) => (
         <section key={group.label} className="flex flex-col gap-2">

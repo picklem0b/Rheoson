@@ -38,10 +38,7 @@ const connections = [
 export default function ConnectionsPage() {
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Connections"
-        description="Where the music and the imagery come from. One catalogue runs at a time while free tiers are being measured."
-      />
+      <SettingsHeader title="Connections" />
 
       <ul className="flex flex-col gap-2">
         {connections.map((connection) => (

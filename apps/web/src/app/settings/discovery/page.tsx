@@ -12,10 +12,7 @@ export default function DiscoveryPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Discovery"
-        description="How the Discover reels behave once that tab ships. Saved on this device."
-      />
+      <SettingsHeader title="Discovery" />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

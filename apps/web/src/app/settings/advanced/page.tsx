@@ -16,10 +16,7 @@ const facts = [
 export default function AdvancedPage() {
   return (
     <div className="flex flex-col gap-6">
-      <SettingsHeader
-        title="Advanced"
-        description="Read-only diagnostics. Anything that could break the free-tier limits is changed in code, not on this screen."
-      />
+      <SettingsHeader title="Advanced" />
 
       <dl className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/60">
         {facts.map((fact) => (
