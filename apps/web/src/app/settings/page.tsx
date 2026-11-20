@@ -26,6 +26,8 @@ export default function SettingsPage() {
     playback: qualityLabel(preferences.quality),
     discovery: `${preferences.previewLength}s previews`,
     notifications: `${notificationCount} on`,
+    privacy: preferences.saveSearchHistory ? "History on" : "History off",
+    shortcuts: "⌘K, Alt 1–5",
     connections: "Audius",
     about: `v${APP_VERSION}`,
   };

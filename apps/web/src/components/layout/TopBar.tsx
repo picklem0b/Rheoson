@@ -23,7 +23,13 @@ export function TopBar() {
 
   return (
     <header className="sticky top-0 z-30 px-3 pt-3">
-      <div className="mx-auto flex h-14 w-full max-w-5xl items-center gap-1 rounded-2xl border border-border/60 bg-background/80 px-2.5 shadow-sm backdrop-blur-xl">
+      <div
+        style={{
+          backgroundColor:
+            "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.8) * 100%), transparent)",
+        }}
+        className="mx-auto flex h-14 w-full max-w-5xl items-center gap-1 rounded-2xl border border-border/60 px-2.5 shadow-sm backdrop-blur-xl"
+      >
         <Link
           href="/"
           className="mr-auto flex items-center gap-2 rounded-lg px-1.5 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"

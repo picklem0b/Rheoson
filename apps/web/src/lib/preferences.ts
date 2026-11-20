@@ -22,6 +22,58 @@ export const previewLengths = [15, 30, 45] as const;
 
 export type PreviewLength = (typeof previewLengths)[number];
 
+/** Accents rotate the hue of the active theme's primary colour. */
+export const accentPresets = [
+  { id: "theme", label: "Theme default", hue: null },
+  { id: "ocean", label: "Ocean", hue: 235 },
+  { id: "violet", label: "Violet", hue: 290 },
+  { id: "mint", label: "Mint", hue: 165 },
+  { id: "amber", label: "Amber", hue: 70 },
+  { id: "rose", label: "Rose", hue: 350 },
+] as const;
+
+export type AccentPreset = (typeof accentPresets)[number]["id"];
+
+export const navStyles = [
+  { id: "pill", label: "Pill", note: "Floating rounded bar — the default." },
+  { id: "flat", label: "Flat", note: "Solid edge-to-edge bar, no rounding." },
+  { id: "minimal", label: "Minimal", note: "Icons only, no labels." },
+] as const;
+
+export type NavStyle = (typeof navStyles)[number]["id"];
+
+export const navPositions = [
+  { id: "bottom", label: "Bottom", note: "Standard mobile navigation." },
+  { id: "top", label: "Top", note: "Tabs sit under the header instead." },
+] as const;
+
+export type NavPosition = (typeof navPositions)[number]["id"];
+
+export const fontChoices = [
+  { id: "outfit", label: "Outfit", note: "The Rheoson default." },
+  { id: "system", label: "System", note: "Your device's native interface font." },
+  { id: "serif", label: "Serif", note: "A book-like reading font." },
+  { id: "mono", label: "Monospace", note: "Fixed width, technical feel." },
+] as const;
+
+export type FontChoice = (typeof fontChoices)[number]["id"];
+
+export const textSizes = [
+  { id: "small", label: "Small", note: "Fits more on screen — 14 px base.", scale: 87.5 },
+  { id: "default", label: "Default", note: "Balanced readability — 16 px.", scale: 100 },
+  { id: "large", label: "Large", note: "Easier to read — 18 px base.", scale: 112.5 },
+] as const;
+
+export type TextSize = (typeof textSizes)[number]["id"];
+
+export const chimeVolumes = [
+  { id: "quiet", label: "Quiet", note: "A subtle tap — 30%.", value: 0.3 },
+  { id: "medium", label: "Medium", note: "The default — 60%.", value: 0.6 },
+  { id: "loud", label: "Loud", note: "Full volume — hard to miss.", value: 1 },
+] as const;
+
+export type ChimeVolume = (typeof chimeVolumes)[number]["id"];
+
 export type Preferences = {
   quality: AudioQuality;
   autoplay: boolean;
@@ -34,6 +86,16 @@ export type Preferences = {
   notifyFollowers: boolean;
   saveHistory: boolean;
   personalisedPicks: boolean;
+  accent: AccentPreset;
+  glassOpacity: number;
+  reduceMotion: boolean;
+  navStyle: NavStyle;
+  navPosition: NavPosition;
+  fontFamily: FontChoice;
+  textSize: TextSize;
+  soundEffects: boolean;
+  chimeVolume: ChimeVolume;
+  saveSearchHistory: boolean;
 };
 
 export const defaultPreferences: Preferences = {
@@ -48,6 +110,16 @@ export const defaultPreferences: Preferences = {
   notifyFollowers: false,
   saveHistory: true,
   personalisedPicks: true,
+  accent: "theme",
+  glassOpacity: 0.85,
+  reduceMotion: false,
+  navStyle: "pill",
+  navPosition: "bottom",
+  fontFamily: "outfit",
+  textSize: "default",
+  soundEffects: true,
+  chimeVolume: "medium",
+  saveSearchHistory: true,
 };
 
 const STORAGE_KEY = "rheoson-preferences";
@@ -58,6 +130,34 @@ function isAudioQuality(value: unknown): value is AudioQuality {
 
 function isPreviewLength(value: unknown): value is PreviewLength {
   return previewLengths.some((length) => length === value);
+}
+
+function isAccent(value: unknown): value is AccentPreset {
+  return accentPresets.some((preset) => preset.id === value);
+}
+
+function isNavStyle(value: unknown): value is NavStyle {
+  return navStyles.some((style) => style.id === value);
+}
+
+function isNavPosition(value: unknown): value is NavPosition {
+  return navPositions.some((position) => position.id === value);
+}
+
+function isFontChoice(value: unknown): value is FontChoice {
+  return fontChoices.some((font) => font.id === value);
+}
+
+function isTextSize(value: unknown): value is TextSize {
+  return textSizes.some((size) => size.id === value);
+}
+
+function isChimeVolume(value: unknown): value is ChimeVolume {
+  return chimeVolumes.some((volume) => volume.id === value);
+}
+
+function isGlassOpacity(value: unknown): value is number {
+  return typeof value === "number" && Number.isFinite(value) && value >= 0.4 && value <= 1;
 }
 
 function readBoolean(value: unknown, fallback: boolean): boolean {
@@ -95,6 +195,27 @@ export function readPreferences(): Preferences {
         parsed.personalisedPicks,
         defaultPreferences.personalisedPicks,
       ),
+      accent: isAccent(parsed.accent) ? parsed.accent : defaultPreferences.accent,
+      glassOpacity: isGlassOpacity(parsed.glassOpacity)
+        ? parsed.glassOpacity
+        : defaultPreferences.glassOpacity,
+      reduceMotion: readBoolean(parsed.reduceMotion, defaultPreferences.reduceMotion),
+      navStyle: isNavStyle(parsed.navStyle) ? parsed.navStyle : defaultPreferences.navStyle,
+      navPosition: isNavPosition(parsed.navPosition)
+        ? parsed.navPosition
+        : defaultPreferences.navPosition,
+      fontFamily: isFontChoice(parsed.fontFamily)
+        ? parsed.fontFamily
+        : defaultPreferences.fontFamily,
+      textSize: isTextSize(parsed.textSize) ? parsed.textSize : defaultPreferences.textSize,
+      soundEffects: readBoolean(parsed.soundEffects, defaultPreferences.soundEffects),
+      chimeVolume: isChimeVolume(parsed.chimeVolume)
+        ? parsed.chimeVolume
+        : defaultPreferences.chimeVolume,
+      saveSearchHistory: readBoolean(
+        parsed.saveSearchHistory,
+        defaultPreferences.saveSearchHistory,
+      ),
     };
   } catch {
     return defaultPreferences;
@@ -127,4 +248,8 @@ export function resetPreferences(): void {
 
 export function qualityLabel(id: AudioQuality): string {
   return audioQualities.find((quality) => quality.id === id)?.label ?? "Balanced";
+}
+
+export function chimeVolumeValue(id: ChimeVolume): number {
+  return chimeVolumes.find((volume) => volume.id === id)?.value ?? 0.6;
 }

@@ -5,6 +5,7 @@ import { useTheme } from "next-themes";
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
+import { usePreferences } from "@/hooks/usePreferences";
 import {
   defaultTheme,
   isDarkTheme,
@@ -19,6 +20,7 @@ const END_MS = 840;
 
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
+  const { preferences } = usePreferences();
   const [portalReady, setPortalReady] = useState(false);
   const [sweep, setSweep] = useState<{ key: number; color: string } | null>(null);
   const timers = useRef<number[]>([]);
@@ -48,7 +50,7 @@ export function ModeToggle() {
 
     const target = modePartner(current);
 
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    if (preferences.reduceMotion || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setTheme(target);
       return;
     }

@@ -5,6 +5,7 @@ import {
   IconCompass,
   IconDatabase,
   IconInfoCircle,
+  IconKeyboard,
   IconPlug,
   IconShield,
   IconVolume,
@@ -28,7 +29,7 @@ export const appSettings: SettingsItem[] = [
   {
     id: "appearance",
     title: "Appearance",
-    hint: "Four themes and the header's moon/sun button, applied instantly and remembered here.",
+    hint: "Theme, accent colour, glass, motion, navigation style and position, font and text size.",
     icon: IconBrush,
     href: "/settings/appearance",
   },
@@ -49,16 +50,23 @@ export const appSettings: SettingsItem[] = [
   {
     id: "notifications",
     title: "Notifications",
-    hint: "What Rheoson may ping you about. Nothing is sent until sign-in is wired.",
+    hint: "The on-device chime and its volume, plus what you want to hear about.",
     icon: IconBell,
     href: "/settings/notifications",
   },
   {
     id: "privacy",
     title: "Privacy",
-    hint: "Whether listening history is saved and whether it shapes your picks.",
+    hint: "Search history, backup and restore, and the legal documents.",
     icon: IconShield,
     href: "/settings/privacy",
+  },
+  {
+    id: "shortcuts",
+    title: "Shortcuts",
+    hint: "Every keyboard shortcut the app actually listens for.",
+    icon: IconKeyboard,
+    href: "/settings/shortcuts",
   },
   {
     id: "connections",
@@ -70,7 +78,7 @@ export const appSettings: SettingsItem[] = [
   {
     id: "storage",
     title: "Storage",
-    hint: "Search history and saved preferences, with a clear button for each.",
+    hint: "What this browser stores, with a clear or reset button for each store.",
     icon: IconDatabase,
     href: "/settings/storage",
   },

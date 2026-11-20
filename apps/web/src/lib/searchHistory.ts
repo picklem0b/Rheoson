@@ -1,3 +1,5 @@
+import { readPreferences } from "./preferences";
+
 const STORAGE_KEY = "rheoson-search-history";
 const LIMIT = 6;
 
@@ -42,7 +44,7 @@ function save(entries: string[]): void {
 export function rememberSearch(query: string): string[] {
   const trimmed = query.trim();
 
-  if (!trimmed) {
+  if (!trimmed || !readPreferences().saveSearchHistory) {
     return readSearchHistory();
   }
 

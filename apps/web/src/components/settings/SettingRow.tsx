@@ -45,7 +45,7 @@ export function SettingRow({ icon: Icon, title, hint, value, href }: SettingRowP
             Soon
           </span>
         )}
-        <InfoHint hint={hint} />
+        <InfoHint title={title} hint={hint} />
         {href ? (
           <IconChevronRight
             aria-hidden
