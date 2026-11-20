@@ -23,11 +23,13 @@ export function ModeToggle() {
   const { theme, setTheme } = useTheme();
   const { preferences } = usePreferences();
   const [portalReady, setPortalReady] = useState(false);
+  const [mounted, setMounted] = useState(false);
   const [sweep, setSweep] = useState<{ key: number; color: string } | null>(null);
   const timers = useRef<number[]>([]);
 
   useEffect(() => {
     setPortalReady(true);
+    setMounted(true);
   }, []);
 
   useEffect(() => {
@@ -40,7 +42,10 @@ export function ModeToggle() {
     };
   }, []);
 
-  const current = (theme ?? defaultTheme) as ThemeName;
+  // next-themes only knows the stored theme on the client, so the first render
+  // (and therefore hydration) must use the default. Rendering the stored value
+  // straight away swapped the icon and aria-label under the server's HTML.
+  const current = (mounted ? (theme ?? defaultTheme) : defaultTheme) as ThemeName;
   const dark = isDarkTheme(current);
   const label = dark ? "Switch to light mode" : "Switch to dark mode";
 
