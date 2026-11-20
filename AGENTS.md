@@ -47,7 +47,11 @@ pnpm --filter @music/db generate
   The header's moon/sun button is not a light/dark toggle: it swaps the current
   theme for its partner (`midnight`↔`frost`, `ember`↔`clay`) and sweeps the new
   background out of the top-right corner via the `modeSweep` keyframes.
-- Settings are split by ownership: `Account` rows need Clerk and sync, `App` rows
-  only touch localStorage on this device (`preferences.ts`, `searchHistory.ts`).
+- Settings are split by ownership: account settings live in the Profile tab and
+  need Clerk + sync; `/settings` holds app settings that only touch localStorage
+  on this device (`preferences.ts`, `searchHistory.ts`).
+- A theme maps to exactly one class token. next-themes feeds that value straight
+  to `classList.add()`, so a value with a space (`"dark theme-midnight"`) throws
+  and silently breaks every switch.
 - Secrets stay in `.env.local` / Vercel. Never commit them.
 - Build one tab at a time and verify it before starting the next.

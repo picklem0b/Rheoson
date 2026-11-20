@@ -18,22 +18,50 @@ export const audioQualities = [
 
 export type AudioQuality = (typeof audioQualities)[number]["id"];
 
+export const previewLengths = [15, 30, 45] as const;
+
+export type PreviewLength = (typeof previewLengths)[number];
+
 export type Preferences = {
   quality: AudioQuality;
   autoplay: boolean;
   normalizeVolume: boolean;
+  reelAutoplay: boolean;
+  moodBackdrop: boolean;
+  previewLength: PreviewLength;
+  notifyReleases: boolean;
+  notifyPlaylists: boolean;
+  notifyFollowers: boolean;
+  saveHistory: boolean;
+  personalisedPicks: boolean;
 };
 
 export const defaultPreferences: Preferences = {
   quality: "balanced",
   autoplay: true,
   normalizeVolume: true,
+  reelAutoplay: true,
+  moodBackdrop: true,
+  previewLength: 30,
+  notifyReleases: false,
+  notifyPlaylists: false,
+  notifyFollowers: false,
+  saveHistory: true,
+  personalisedPicks: true,
 };
 
 const STORAGE_KEY = "rheoson-preferences";
 
 function isAudioQuality(value: unknown): value is AudioQuality {
   return audioQualities.some((quality) => quality.id === value);
+}
+
+function isPreviewLength(value: unknown): value is PreviewLength {
+  return previewLengths.some((length) => length === value);
+}
+
+function readBoolean(value: unknown, fallback: boolean): boolean {
+  return typeof value === "boolean" ? value : fallback;
 }
 
 export function readPreferences(): Preferences {
@@ -52,12 +80,21 @@ export function readPreferences(): Preferences {
 
     return {
       quality: isAudioQuality(parsed.quality) ? parsed.quality : defaultPreferences.quality,
-      autoplay:
-        typeof parsed.autoplay === "boolean" ? parsed.autoplay : defaultPreferences.autoplay,
-      normalizeVolume:
-        typeof parsed.normalizeVolume === "boolean"
-          ? parsed.normalizeVolume
-          : defaultPreferences.normalizeVolume,
+      autoplay: readBoolean(parsed.autoplay, defaultPreferences.autoplay),
+      normalizeVolume: readBoolean(parsed.normalizeVolume, defaultPreferences.normalizeVolume),
+      reelAutoplay: readBoolean(parsed.reelAutoplay, defaultPreferences.reelAutoplay),
+      moodBackdrop: readBoolean(parsed.moodBackdrop, defaultPreferences.moodBackdrop),
+      previewLength: isPreviewLength(parsed.previewLength)
+        ? parsed.previewLength
+        : defaultPreferences.previewLength,
+      notifyReleases: readBoolean(parsed.notifyReleases, defaultPreferences.notifyReleases),
+      notifyPlaylists: readBoolean(parsed.notifyPlaylists, defaultPreferences.notifyPlaylists),
+      notifyFollowers: readBoolean(parsed.notifyFollowers, defaultPreferences.notifyFollowers),
+      saveHistory: readBoolean(parsed.saveHistory, defaultPreferences.saveHistory),
+      personalisedPicks: readBoolean(
+        parsed.personalisedPicks,
+        defaultPreferences.personalisedPicks,
+      ),
     };
   } catch {
     return defaultPreferences;

@@ -2,7 +2,9 @@
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
-@custom-variant dark (&:is(.dark *));
+/* Dark styling keys off the dark themes themselves: next-themes can only apply
+   one class token per theme. */
+@custom-variant dark (&:where(.theme-midnight, .theme-ember) *);
 
 @theme inline {
     --font-heading: var(--font-sans);

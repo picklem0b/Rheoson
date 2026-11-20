@@ -31,10 +31,17 @@ export const defaultTheme: ThemeName = "midnight";
 
 export const themeNames: string[] = themes.map((theme) => theme.name);
 
-/** The class list next-themes writes onto <html> for each theme. */
+/**
+ * The class next-themes writes onto <html> for each theme.
+ *
+ * Exactly one token per theme: next-themes passes this straight to
+ * `classList.add()`, and a token containing a space throws InvalidCharacterError,
+ * which silently kills every theme switch. Dark mode is expressed by the theme
+ * class itself, not by a separate `dark` class.
+ */
 export const themeClassNames: Record<ThemeName, string> = {
-  midnight: "dark theme-midnight",
-  ember: "dark theme-ember",
+  midnight: "theme-midnight",
+  ember: "theme-ember",
   frost: "theme-frost",
   clay: "theme-clay",
 };

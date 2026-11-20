@@ -1,57 +1,71 @@
 "use client";
 
 import { APP_VERSION } from "@music/shared";
+import { IconArrowRight, IconUserCircle } from "@tabler/icons-react";
+import Link from "next/link";
 import { useTheme } from "next-themes";
 
 import { SettingRow } from "@/components/settings/SettingRow";
 import { usePreferences } from "@/hooks/usePreferences";
+import { appSettings } from "@/lib/appSettings";
 import { qualityLabel } from "@/lib/preferences";
-import { settingsGroups } from "@/lib/settingsGroups";
 import { themeLabel } from "@/lib/themes";
 
 export default function SettingsPage() {
   const { theme } = useTheme();
   const { preferences } = usePreferences();
 
+  const notificationCount = [
+    preferences.notifyReleases,
+    preferences.notifyPlaylists,
+    preferences.notifyFollowers,
+  ].filter(Boolean).length;
+
   const values: Record<string, string> = {
     appearance: themeLabel(theme),
     playback: qualityLabel(preferences.quality),
+    discovery: `${preferences.previewLength}s previews`,
+    notifications: `${notificationCount} on`,
+    connections: "Audius",
     about: `v${APP_VERSION}`,
   };
 
   return (
-    <div className="flex flex-col gap-7">
+    <div className="flex flex-col gap-6">
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
         <p className="max-w-prose text-sm text-muted-foreground">
-          Account settings live with your sign-in and follow you around. App settings stay on this
-          device. Tap the <span aria-hidden>?</span> on any row to see what it controls.
+          Everything here applies to this device and needs no account. Tap the{" "}
+          <span aria-hidden>?</span> on a row to see what it controls.
         </p>
       </header>
 
-      {settingsGroups.map((group) => (
-        <section key={group.id} className="flex flex-col gap-2">
-          <div className="space-y-0.5 px-1">
-            <h2 className="text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-              {group.title}
-            </h2>
-            <p className="text-xs text-muted-foreground/80">{group.note}</p>
-          </div>
+      <Link
+        href="/profile"
+        className="flex items-center gap-2 rounded-xl border border-border/60 bg-card/40 px-3 py-2.5 text-sm outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
+      >
+        <IconUserCircle aria-hidden stroke={1.7} className="size-[18px] text-muted-foreground" />
+        <span className="min-w-0 flex-1">
+          <span className="block font-medium">Account settings</span>
+          <span className="block text-xs text-muted-foreground">
+            Profile, security, subscription and devices live in the Profile tab.
+          </span>
+        </span>
+        <IconArrowRight aria-hidden stroke={1.8} className="size-4 text-muted-foreground" />
+      </Link>
 
-          <ul className="flex flex-col gap-2">
-            {group.items.map((item) => (
-              <SettingRow
-                key={item.id}
-                icon={item.icon}
-                title={item.title}
-                hint={item.hint}
-                href={item.href}
-                value={item.href ? values[item.id] : undefined}
-              />
-            ))}
-          </ul>
-        </section>
-      ))}
+      <ul className="flex flex-col gap-2">
+        {appSettings.map((item) => (
+          <SettingRow
+            key={item.id}
+            icon={item.icon}
+            title={item.title}
+            hint={item.hint}
+            href={item.href}
+            value={values[item.id]}
+          />
+        ))}
+      </ul>
     </div>
   );
 }
