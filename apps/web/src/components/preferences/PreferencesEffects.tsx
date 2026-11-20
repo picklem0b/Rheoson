@@ -33,6 +33,9 @@ export function PreferencesEffects() {
       root.setAttribute("data-accent", preferences.accent);
     }
 
+    root.setAttribute("data-corners", preferences.cornerStyle);
+    root.setAttribute("data-density", preferences.density);
+    root.setAttribute("data-contrast", preferences.contrast);
     root.style.setProperty("--glass-alpha", `${preferences.glassOpacity}`);
     root.style.setProperty("--app-font-sans", fontStacks[preferences.fontFamily]);
 

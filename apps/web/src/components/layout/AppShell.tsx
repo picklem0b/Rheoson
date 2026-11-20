@@ -11,13 +11,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   useGlobalShortcuts();
 
   const navOnTop = preferences.navPosition === "top";
+  const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
 
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <PreferencesEffects />
       <TopBar />
       {navOnTop ? <BottomNav placement="top" /> : null}
-      <main className="mx-auto w-full max-w-5xl flex-1 px-3 pt-4 pb-32">{children}</main>
+      <main className={`mx-auto w-full flex-1 px-3 pt-4 pb-32 ${width}`}>{children}</main>
       {navOnTop ? null : <BottomNav placement="bottom" />}
     </div>
   );

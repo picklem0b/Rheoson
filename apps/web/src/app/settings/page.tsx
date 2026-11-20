@@ -4,6 +4,7 @@ import { APP_VERSION } from "@music/shared";
 import { IconArrowRight, IconUserCircle } from "@tabler/icons-react";
 import Link from "next/link";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 import { SettingRow } from "@/components/settings/SettingRow";
 import { usePreferences } from "@/hooks/usePreferences";
@@ -14,6 +15,13 @@ import { themeLabel } from "@/lib/themes";
 export default function SettingsPage() {
   const { theme } = useTheme();
   const { preferences } = usePreferences();
+  const [mounted, setMounted] = useState(false);
+
+  /* next-themes has no theme during SSR: rendering the stored name straight
+     away made the server and client disagree on this row's value. */
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const notificationCount = [
     preferences.notifyReleases,
@@ -22,7 +30,7 @@ export default function SettingsPage() {
   ].filter(Boolean).length;
 
   const values: Record<string, string> = {
-    appearance: themeLabel(theme),
+    appearance: themeLabel(mounted ? theme : undefined),
     playback: qualityLabel(preferences.quality),
     discovery: `${preferences.previewLength}s previews`,
     notifications: `${notificationCount} on`,
@@ -33,7 +41,7 @@ export default function SettingsPage() {
   };
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <header className="space-y-1">
         <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
       </header>

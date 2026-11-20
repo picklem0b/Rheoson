@@ -1,7 +1,10 @@
 import { readPreferences } from "./preferences";
 
 const STORAGE_KEY = "rheoson-search-history";
-const LIMIT = 6;
+
+function limit(): number {
+  return readPreferences().recentSearchLimit;
+}
 
 export function readSearchHistory(): string[] {
   if (typeof window === "undefined") {
@@ -23,7 +26,7 @@ export function readSearchHistory(): string[] {
 
     return parsed
       .filter((entry): entry is string => typeof entry === "string" && entry.trim().length > 0)
-      .slice(0, LIMIT);
+      .slice(0, limit());
   } catch {
     return [];
   }
@@ -51,7 +54,7 @@ export function rememberSearch(query: string): string[] {
   const next = [
     trimmed,
     ...readSearchHistory().filter((entry) => entry.toLowerCase() !== trimmed.toLowerCase()),
-  ].slice(0, LIMIT);
+  ].slice(0, limit());
 
   save(next);
 

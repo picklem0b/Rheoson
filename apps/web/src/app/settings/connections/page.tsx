@@ -37,7 +37,7 @@ const connections = [
 
 export default function ConnectionsPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="Connections" />
 
       <ul className="flex flex-col gap-2">

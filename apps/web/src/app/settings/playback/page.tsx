@@ -11,7 +11,7 @@ export default function PlaybackPage() {
   const { preferences, update } = usePreferences();
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="Playback" />
 
       <section className="flex flex-col gap-2">

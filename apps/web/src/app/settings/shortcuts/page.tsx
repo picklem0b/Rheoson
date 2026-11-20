@@ -5,7 +5,7 @@ export const metadata = { title: "Shortcuts" };
 
 export default function ShortcutsPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="Shortcuts" />
 
       {shortcutGroups.map((group) => (

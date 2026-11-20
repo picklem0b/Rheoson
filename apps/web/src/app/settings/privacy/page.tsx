@@ -3,10 +3,12 @@
 import { IconArrowUpRight, IconDownload, IconTrash, IconUpload } from "@tabler/icons-react";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 
+import { OptionGroup } from "@/components/settings/OptionGroup";
 import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { ToggleRow } from "@/components/settings/ToggleRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { backupFileName, downloadBackup, restoreBackup } from "@/lib/backup";
+import { recentSearchLimits } from "@/lib/preferences";
 import { clearSearchHistory, readSearchHistory } from "@/lib/searchHistory";
 
 const DOCS = "https://github.com/picklem0b/Rheoson/blob/main/docs";
@@ -59,7 +61,7 @@ export default function PrivacyPage() {
   }
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="Privacy" />
 
       <section className="flex flex-col gap-2">
@@ -70,7 +72,7 @@ export default function PrivacyPage() {
         <ul className="flex flex-col gap-2">
           <ToggleRow
             title="Save search history"
-            note="Keeps your last six searches for one-tap recall. Off stops saving new ones immediately."
+            note={`Keeps your last ${preferences.recentSearchLimit} searches for one-tap recall. Off stops saving new ones immediately.`}
             checked={preferences.saveSearchHistory}
             onChange={(value) => update("saveSearchHistory", value)}
           />
@@ -112,6 +114,26 @@ export default function PrivacyPage() {
           </li>
         </ul>
       </section>
+
+      <OptionGroup
+        title="Recent searches kept"
+        options={recentSearchLimits.map((count) => ({
+          value: String(count),
+          label: `${count} searches`,
+          note:
+            count === 3
+              ? "Short list, the tightest row of chips."
+              : count === 5
+                ? "The default balance."
+                : "Longest list before the search screen starts to scroll.",
+        }))}
+        value={String(preferences.recentSearchLimit)}
+        onChange={(value) =>
+          update("recentSearchLimit", Number(value) as (typeof recentSearchLimits)[number])
+        }
+        layout="grid"
+        note="Applies on the search screen the moment you search again."
+      />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

@@ -49,6 +49,45 @@ export const navPositions = [
 
 export type NavPosition = (typeof navPositions)[number]["id"];
 
+export const cornerStyles = [
+  { id: "default", label: "Default", note: "The soft corners the app ships with." },
+  { id: "compact", label: "Compact", note: "Tighter corners on cards, rows and buttons." },
+] as const;
+
+export type CornerStyle = (typeof cornerStyles)[number]["id"];
+
+export const densities = [
+  { id: "comfortable", label: "Comfortable", note: "Roomier rows with more air between them." },
+  { id: "compact", label: "Compact", note: "Fits more rows on screen without shrinking text." },
+] as const;
+
+export type Density = (typeof densities)[number]["id"];
+
+export const contrastModes = [
+  { id: "normal", label: "Normal", note: "The palette as designed." },
+  { id: "high", label: "High", note: "Stronger borders and brighter secondary text." },
+] as const;
+
+export type ContrastMode = (typeof contrastModes)[number]["id"];
+
+export const contentWidths = [
+  { id: "comfortable", label: "Comfortable", note: "Narrower column, easier to scan." },
+  { id: "wide", label: "Wide", note: "Uses more of a desktop window." },
+] as const;
+
+export type ContentWidth = (typeof contentWidths)[number]["id"];
+
+export const navLabelModes = [
+  { id: "always", label: "Always", note: "Every tab keeps its label." },
+  { id: "active", label: "Active only", note: "Labels appear only on the current tab." },
+] as const;
+
+export type NavLabelMode = (typeof navLabelModes)[number]["id"];
+
+export const recentSearchLimits = [3, 5, 8] as const;
+
+export type RecentSearchLimit = (typeof recentSearchLimits)[number];
+
 export const fontChoices = [
   { id: "outfit", label: "Outfit", note: "The Rheoson default." },
   { id: "system", label: "System", note: "Your device's native interface font." },
@@ -96,6 +135,13 @@ export type Preferences = {
   soundEffects: boolean;
   chimeVolume: ChimeVolume;
   saveSearchHistory: boolean;
+  recentSearchLimit: RecentSearchLimit;
+  cornerStyle: CornerStyle;
+  density: Density;
+  contrast: ContrastMode;
+  contentWidth: ContentWidth;
+  navLabelMode: NavLabelMode;
+  autoHideHeader: boolean;
 };
 
 export const defaultPreferences: Preferences = {
@@ -120,6 +166,13 @@ export const defaultPreferences: Preferences = {
   soundEffects: true,
   chimeVolume: "medium",
   saveSearchHistory: true,
+  recentSearchLimit: 5,
+  cornerStyle: "default",
+  density: "comfortable",
+  contrast: "normal",
+  contentWidth: "comfortable",
+  navLabelMode: "always",
+  autoHideHeader: true,
 };
 
 const STORAGE_KEY = "rheoson-preferences";
@@ -154,6 +207,30 @@ function isTextSize(value: unknown): value is TextSize {
 
 function isChimeVolume(value: unknown): value is ChimeVolume {
   return chimeVolumes.some((volume) => volume.id === value);
+}
+
+function isCornerStyle(value: unknown): value is CornerStyle {
+  return cornerStyles.some((style) => style.id === value);
+}
+
+function isDensity(value: unknown): value is Density {
+  return densities.some((density) => density.id === value);
+}
+
+function isContrast(value: unknown): value is ContrastMode {
+  return contrastModes.some((mode) => mode.id === value);
+}
+
+function isContentWidth(value: unknown): value is ContentWidth {
+  return contentWidths.some((width) => width.id === value);
+}
+
+function isNavLabelMode(value: unknown): value is NavLabelMode {
+  return navLabelModes.some((mode) => mode.id === value);
+}
+
+function isRecentSearchLimit(value: unknown): value is RecentSearchLimit {
+  return recentSearchLimits.some((limit) => limit === value);
 }
 
 function isGlassOpacity(value: unknown): value is number {
@@ -216,6 +293,21 @@ export function readPreferences(): Preferences {
         parsed.saveSearchHistory,
         defaultPreferences.saveSearchHistory,
       ),
+      recentSearchLimit: isRecentSearchLimit(parsed.recentSearchLimit)
+        ? parsed.recentSearchLimit
+        : defaultPreferences.recentSearchLimit,
+      cornerStyle: isCornerStyle(parsed.cornerStyle)
+        ? parsed.cornerStyle
+        : defaultPreferences.cornerStyle,
+      density: isDensity(parsed.density) ? parsed.density : defaultPreferences.density,
+      contrast: isContrast(parsed.contrast) ? parsed.contrast : defaultPreferences.contrast,
+      contentWidth: isContentWidth(parsed.contentWidth)
+        ? parsed.contentWidth
+        : defaultPreferences.contentWidth,
+      navLabelMode: isNavLabelMode(parsed.navLabelMode)
+        ? parsed.navLabelMode
+        : defaultPreferences.navLabelMode,
+      autoHideHeader: readBoolean(parsed.autoHideHeader, defaultPreferences.autoHideHeader),
     };
   } catch {
     return defaultPreferences;

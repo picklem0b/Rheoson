@@ -25,7 +25,7 @@ export default function NotificationsPage() {
   }, [played]);
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="Notifications" />
 
       <section className="flex flex-col gap-2">

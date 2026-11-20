@@ -16,8 +16,8 @@ export function BottomNav({ placement }: BottomNavProps) {
   const pathname = usePathname();
   const { preferences } = usePreferences();
   const style = preferences.navStyle;
-  const compact = style === "minimal";
-  const alwaysLabelled = !compact;
+  const alwaysLabelled = preferences.navLabelMode === "always";
+  const compact = style === "minimal" || !alwaysLabelled;
 
   const shell =
     style === "flat"

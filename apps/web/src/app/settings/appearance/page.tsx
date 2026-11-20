@@ -2,13 +2,25 @@
 
 import { IconCheck } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
+import { useEffect, useState } from "react";
 
 import { OptionGroup } from "@/components/settings/OptionGroup";
 import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { SliderRow } from "@/components/settings/SliderRow";
 import { ToggleRow } from "@/components/settings/ToggleRow";
 import { usePreferences } from "@/hooks/usePreferences";
-import { accentPresets, fontChoices, navPositions, navStyles, textSizes } from "@/lib/preferences";
+import {
+  accentPresets,
+  contentWidths,
+  contrastModes,
+  cornerStyles,
+  densities,
+  fontChoices,
+  navLabelModes,
+  navPositions,
+  navStyles,
+  textSizes,
+} from "@/lib/preferences";
 import {
   defaultTheme,
   modePartners,
@@ -21,10 +33,18 @@ import {
 export default function AppearancePage() {
   const { theme, setTheme } = useTheme();
   const { preferences, update } = usePreferences();
-  const activeTheme = theme ?? defaultTheme;
+  const [mounted, setMounted] = useState(false);
+
+  /* The stored theme only exists on the client; using it during hydration
+     flipped the selected card and broke hydration. */
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+
+  const activeTheme = mounted ? (theme ?? defaultTheme) : defaultTheme;
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="Appearance" />
 
       <section className="flex flex-col gap-2">
@@ -170,6 +190,62 @@ export default function AppearancePage() {
         layout="grid"
         note="Scales the whole interface, because every size in the app is relative to the root font size."
       />
+
+      <OptionGroup
+        title="Layout width"
+        options={contentWidths.map(({ id, label, note }) => ({ value: id, label, note }))}
+        value={preferences.contentWidth}
+        onChange={(value) => update("contentWidth", value)}
+        note="Applies to the header and the page column together, so nothing drifts out of line."
+      />
+
+      <OptionGroup
+        title="Corners"
+        options={cornerStyles.map(({ id, label, note }) => ({ value: id, label, note }))}
+        value={preferences.cornerStyle}
+        onChange={(value) => update("cornerStyle", value)}
+        note="Every card, row, input and button follows this one radius."
+      />
+
+      <OptionGroup
+        title="Density"
+        options={densities.map(({ id, label, note }) => ({ value: id, label, note }))}
+        value={preferences.density}
+        onChange={(value) => update("density", value)}
+        note="Tightens the spacing on settings screens; the text stays the size you picked."
+        layout="grid"
+      />
+
+      <OptionGroup
+        title="Contrast"
+        options={contrastModes.map(({ id, label, note }) => ({ value: id, label, note }))}
+        value={preferences.contrast}
+        onChange={(value) => update("contrast", value)}
+        note="High contrast strengthens borders and secondary text using the theme's own foreground."
+        layout="grid"
+      />
+
+      <OptionGroup
+        title="Navigation labels"
+        options={navLabelModes.map(({ id, label, note }) => ({ value: id, label, note }))}
+        value={preferences.navLabelMode}
+        onChange={(value) => update("navLabelMode", value)}
+        note="With Active only, the dock keeps icons and expands the tab you are on."
+      />
+
+      <section className="flex flex-col gap-2">
+        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          Header
+        </h2>
+        <ul className="flex flex-col gap-2">
+          <ToggleRow
+            title="Hide header while scrolling"
+            note="Scrolling down tucks the bar away and centres the screen name; scrolling back up restores it."
+            checked={preferences.autoHideHeader}
+            onChange={(value) => update("autoHideHeader", value)}
+          />
+        </ul>
+      </section>
     </div>
   );
 }

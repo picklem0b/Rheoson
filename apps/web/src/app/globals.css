@@ -238,6 +238,34 @@
     --accent-hue: 350;
 }
 
+/* Compact corners shrink the one radius token every rounded-* utility reads,
+   so cards, rows and buttons tighten together. `rounded-full` stays round. */
+html[data-corners="compact"] {
+    --radius: 0.25rem;
+}
+
+/* High contrast is derived from the active theme's own foreground, so it reads
+   correctly on the dark palettes and the light ones. */
+html[data-contrast="high"] {
+    --border: color-mix(in oklab, var(--foreground) 32%, transparent);
+    --input: color-mix(in oklab, var(--foreground) 38%, transparent);
+    --muted-foreground: color-mix(in oklab, var(--foreground) 82%, var(--background));
+}
+
+/* Density only tightens spacing on the settings screens — text stays the size
+   the reader chose. */
+html[data-density="compact"] .settings-page {
+    gap: 1.15rem;
+}
+
+html[data-density="compact"] .settings-page ul {
+    gap: 0.35rem;
+}
+
+html[data-density="compact"] .settings-page li {
+    padding-block: 0.4rem;
+}
+
 @layer base {
     * {
         @apply border-border outline-ring/50;

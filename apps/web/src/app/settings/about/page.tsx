@@ -15,7 +15,7 @@ const facts = [
 
 export default function AboutPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="settings-page flex flex-col gap-6">
       <SettingsHeader title="About" />
 
       <dl className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/60">
