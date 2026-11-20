@@ -3,9 +3,10 @@
 import type { Album, Track } from "@music/providers";
 import { IconArrowRight, IconDisc } from "@tabler/icons-react";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 
 import { usePreviewPlayer, useRecentTracks } from "@/hooks/usePreviewPlayer";
+import { readRecentTracks } from "@/lib/recentTracks";
 
 import { AlbumCard } from "./AlbumCard";
 import { HomeRow } from "./HomeRow";
@@ -22,6 +23,20 @@ type HomePayload = {
 type Status = "loading" | "ready" | "error";
 
 const skeletonIds = ["one", "two", "three", "four", "five"] as const;
+
+function uniqueValues<T>(values: T[]): T[] {
+  const seen = new Set<T>();
+
+  return values.filter((value) => {
+    if (seen.has(value)) {
+      return false;
+    }
+
+    seen.add(value);
+
+    return true;
+  });
+}
 
 function RailSkeleton({ count }: { count: number }) {
   return (
@@ -44,44 +59,16 @@ export function HomeView() {
   const [payload, setPayload] = useState<HomePayload>({});
   const [attempt, setAttempt] = useState(0);
 
-  /* Artists to follow up on, newest play first. The server answers with the
-     first one who actually has albums. */
-  const artistIds = useMemo(() => {
-    const seen = new Set<string>();
-
-    return recents
-      .map((track) => track.artistId)
-      .filter((id): id is string => {
-        if (!id || seen.has(id)) {
-          return false;
-        }
-
-        seen.add(id);
-
-        return true;
-      })
-      .slice(0, 3);
-  }, [recents]);
-
-  const artistNames = useMemo(() => {
-    const seen = new Set<string>();
-
-    return recents
-      .map((track) => track.artist)
-      .filter((name) => {
-        if (seen.has(name)) {
-          return false;
-        }
-
-        seen.add(name);
-
-        return true;
-      })
-      .slice(0, 3);
-  }, [recents]);
-
-  const namesKey = artistNames.join("|");
-  const idsKey = artistIds.join("|");
+  /* Seed the catalogue request once, from the history that existed when the tab
+     opened. Playing a track updates the recents rail in place but must not
+     refetch and reshuffle the other rows underneath the reader. */
+  const [seed] = useState(() => readRecentTracks());
+  const seedArtists = uniqueValues(seed.map((track) => track.artist));
+  const seedArtistIds = uniqueValues(
+    seed.map((track) => track.artistId).filter((id): id is string => Boolean(id)),
+  );
+  const namesKey = seedArtists.join("|");
+  const idsKey = seedArtistIds.join("|");
 
   useEffect(() => {
     const controller = new AbortController();

@@ -11,7 +11,7 @@ export function TrackCard({ track }: { track: Track }) {
   const loading = loadingId === track.id;
 
   return (
-    <div className="w-[9.5rem] shrink-0">
+    <div className="group w-[9.5rem] shrink-0">
       <div className="relative aspect-square overflow-hidden rounded-xl border border-border/50 bg-secondary">
         {track.artworkUrl ? (
           // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
