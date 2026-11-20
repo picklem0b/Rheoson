@@ -29,6 +29,10 @@ export function TopBar() {
 
   const searchActive = pathname.startsWith("/search");
   const settingsActive = pathname.startsWith("/settings");
+  /* Settings sections carry their own sticky bar with the back chevron and the
+     section name, so this header stays expanded there: collapsing it printed a
+     second identical title directly above the first. */
+  const deferToSectionBar = pathname.startsWith("/settings/");
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
 
   /* A new screen always starts with the full bar. */
@@ -44,7 +48,7 @@ export function TopBar() {
   /* Swiping up (scrolling down) tucks the bar away; any upward flick brings it
      back, and the very top of the page always shows it. */
   useEffect(() => {
-    if (!preferences.autoHideHeader) {
+    if (!preferences.autoHideHeader || deferToSectionBar) {
       setCollapsed(false);
       return;
     }
@@ -81,7 +85,7 @@ export function TopBar() {
       window.cancelAnimationFrame(frame.current);
       frame.current = 0;
     };
-  }, [preferences.autoHideHeader]);
+  }, [preferences.autoHideHeader, deferToSectionBar]);
 
   return (
     <header
@@ -130,7 +134,7 @@ export function TopBar() {
 
         {/* The bar leaves; the screen name takes the middle of the same strip. */}
         <p
-          aria-hidden={!collapsed}
+          aria-hidden={!collapsed || deferToSectionBar}
           className={`pointer-events-none absolute inset-x-0 flex justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             collapsed ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}
