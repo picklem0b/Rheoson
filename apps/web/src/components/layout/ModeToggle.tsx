@@ -14,9 +14,10 @@ import {
   type ThemeName,
 } from "@/lib/themes";
 
-/** The sweep covers the viewport at 46% of its 840ms run. */
-const SWAP_MS = 400;
-const END_MS = 840;
+/** The sweep covers the viewport at ~58% of its run, which is when the palette swaps. */
+const SWEEP_MS = 1150;
+const SWAP_MS = 640;
+const END_MS = 1180;
 
 export function ModeToggle() {
   const { theme, setTheme } = useTheme();
@@ -91,17 +92,34 @@ export function ModeToggle() {
 
       {portalReady && sweep
         ? createPortal(
-            <span
-              key={sweep.key}
-              aria-hidden
-              className="pointer-events-none fixed top-0 right-0 z-[80] size-[300vmax] rounded-full"
-              style={{
-                backgroundColor: sweep.color,
-                translate: "50% -50%",
-                animation: "modeSweep 840ms cubic-bezier(0.22, 1, 0.36, 1) forwards",
-                willChange: "transform, opacity",
-              }}
-            />,
+            <>
+              {/* Bloom: a soft radial halo that softens the expanding edge. */}
+              <span
+                key={`glow-${sweep.key}`}
+                aria-hidden
+                className="pointer-events-none fixed top-0 right-0 z-[79] size-[300vmax] rounded-full"
+                style={{
+                  background: `radial-gradient(circle, ${sweep.color} 0%, ${sweep.color} 62%, transparent 78%)`,
+                  filter: "blur(48px)",
+                  translate: "50% -50%",
+                  animation: `modeSweepGlow ${SWEEP_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`,
+                  willChange: "transform, opacity",
+                }}
+              />
+
+              {/* Wipe: the solid cover that swaps the theme underneath itself. */}
+              <span
+                key={sweep.key}
+                aria-hidden
+                className="pointer-events-none fixed top-0 right-0 z-[80] size-[300vmax] rounded-full"
+                style={{
+                  backgroundColor: sweep.color,
+                  translate: "50% -50%",
+                  animation: `modeSweep ${SWEEP_MS}ms cubic-bezier(0.22, 1, 0.36, 1) forwards`,
+                  willChange: "transform, opacity",
+                }}
+              />
+            </>,
             document.body,
           )
         : null}

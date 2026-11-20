@@ -249,25 +249,49 @@
     body {
         @apply bg-background text-foreground;
         text-rendering: optimizeLegibility;
+        transition:
+            background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
+            color 520ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    html {
+        transition: background-color 520ms cubic-bezier(0.22, 1, 0.36, 1);
     }
 }
 
-/* The header's moon/sun button sweeps the incoming theme out of the top-right corner. */
+/* The header's moon/sun button sweeps the incoming theme out of the top-right
+   corner. The circle grows with an ease-out curve, holds while the theme swaps
+   underneath, then dissolves — the drop in opacity happens once the new
+   palette is already painting, so the two never fight each other. */
 @keyframes modeSweep {
     0% {
         transform: scale(0);
         opacity: 1;
     }
-    46% {
-        transform: scale(1);
+    54% {
+        transform: scale(1.02);
         opacity: 1;
     }
-    76% {
-        transform: scale(1);
+    62% {
+        transform: scale(1.04);
         opacity: 1;
     }
     100% {
-        transform: scale(1);
+        transform: scale(1.08);
+        opacity: 0;
+    }
+}
+
+/* A softer, additive bloom that trails the wipe so the edge never looks cut. */
+@keyframes modeSweepGlow {
+    0% {
+        transform: scale(0);
+        opacity: 0;
+    }
+    40% {
+        opacity: 0.55;
+    }
+    100% {
+        transform: scale(1.25);
         opacity: 0;
     }
 }

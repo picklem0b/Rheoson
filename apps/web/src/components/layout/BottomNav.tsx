@@ -10,6 +10,8 @@ type BottomNavProps = {
   placement: "top" | "bottom";
 };
 
+const spring = "duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]";
+
 export function BottomNav({ placement }: BottomNavProps) {
   const pathname = usePathname();
   const { preferences } = usePreferences();
@@ -18,10 +20,10 @@ export function BottomNav({ placement }: BottomNavProps) {
 
   const shell =
     style === "flat"
-      ? "w-full border-b border-border/60 bg-background/[0.92] px-1 py-1 shadow-sm backdrop-blur-xl"
+      ? "rounded-none border-x-0 border-t-0 border-b border-border/60 px-1 py-1 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]"
       : style === "minimal"
-        ? "w-auto rounded-full border border-border/60 bg-background/[0.85] p-1.5 shadow-lg shadow-black/20 backdrop-blur-xl"
-        : "w-full max-w-sm rounded-[1.75rem] border border-border/60 bg-background/[0.85] p-1.5 shadow-lg shadow-black/25 backdrop-blur-xl";
+        ? "rounded-full px-1.5 py-1.5"
+        : "rounded-[1.9rem] px-2 py-1.5";
 
   return (
     <nav
@@ -32,58 +34,81 @@ export function BottomNav({ placement }: BottomNavProps) {
           : "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       }
     >
-      <ul
-        className={`${placement === "bottom" ? "pointer-events-auto" : ""} flex items-center gap-0.5 ${shell}`}
+      <div
+        className={`${placement === "bottom" ? "pointer-events-auto" : ""} relative flex w-full max-w-sm flex-col overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${shell}`}
+        style={{
+          backgroundColor:
+            "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
+        }}
       >
-        {primaryNav.map((item) => {
-          const active = isActivePath(pathname, item.href);
+        {/* iOS-style hairline: a single bright edge along the top of the glass. */}
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
+        />
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-foreground/[0.04] to-transparent"
+        />
 
-          return (
-            <li key={item.href} className={style === "minimal" ? "" : "flex-1"}>
-              <Link
-                href={item.href}
-                aria-current={active ? "page" : undefined}
-                aria-label={labels ? undefined : item.label}
-                title={labels ? undefined : item.label}
-                className={`group relative flex flex-col items-center outline-none transition-all duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                  labels
-                    ? "w-full gap-0.5 rounded-2xl px-1 py-1.5"
-                    : "size-10 justify-center rounded-full"
-                }`}
-              >
-                <span
-                  aria-hidden
-                  className={`absolute inset-x-2 inset-y-0 rounded-2xl bg-primary/25 blur-md transition-opacity duration-300 ${
-                    active ? "opacity-100" : "opacity-0"
+        <ul className={`relative flex items-center ${style === "minimal" ? "gap-1" : "gap-0.5"}`}>
+          {primaryNav.map((item) => {
+            const active = isActivePath(pathname, item.href);
+
+            return (
+              <li key={item.href} className={style === "minimal" ? "" : "flex-1"}>
+                <Link
+                  href={item.href}
+                  aria-current={active ? "page" : undefined}
+                  aria-label={labels ? undefined : item.label}
+                  title={labels ? undefined : item.label}
+                  className={`group relative flex flex-col items-center justify-center outline-none transition-transform ${spring} active:scale-[0.88] focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                    labels ? "w-full gap-1 rounded-2xl px-1 pt-1.5 pb-1" : "size-10 rounded-full"
                   }`}
-                />
-                <item.icon
-                  aria-hidden
-                  stroke={active ? 2 : 1.6}
-                  className={`relative size-[22px] transition-all duration-200 ${
-                    active
-                      ? "text-primary drop-shadow-[0_0_10px_var(--primary)]"
-                      : "text-muted-foreground group-hover:text-foreground"
-                  }`}
-                />
-                {labels ? (
+                >
+                  {/* The active pill slides its tint in rather than popping. */}
                   <span
-                    className={`relative max-w-full truncate text-[10px] leading-none font-medium tracking-tight transition-all duration-200 ${
+                    aria-hidden
+                    className={`absolute inset-x-1 inset-y-0.5 rounded-2xl bg-primary/15 ring-1 ring-primary/25 transition-all ${spring} ${
+                      active ? "scale-100 opacity-100" : "scale-90 opacity-0"
+                    }`}
+                  />
+                  <span
+                    aria-hidden
+                    className={`absolute inset-x-2 bottom-0 h-px rounded-full bg-primary transition-all ${spring} ${
+                      active ? "opacity-70" : "opacity-0"
+                    }`}
+                  />
+
+                  <item.icon
+                    aria-hidden
+                    stroke={active ? 2.1 : 1.6}
+                    className={`relative size-[21px] transition-all ${spring} ${
                       active
-                        ? "text-primary drop-shadow-[0_0_8px_var(--primary)]"
+                        ? "-translate-y-px text-primary drop-shadow-[0_0_12px_var(--primary)]"
                         : "text-muted-foreground group-hover:text-foreground"
                     }`}
-                  >
-                    {item.label}
-                  </span>
-                ) : (
-                  <span className="sr-only">{item.label}</span>
-                )}
-              </Link>
-            </li>
-          );
-        })}
-      </ul>
+                  />
+
+                  {labels ? (
+                    <span
+                      className={`relative max-w-full truncate text-[10px] leading-none tracking-tight transition-all ${spring} ${
+                        active
+                          ? "font-semibold text-primary"
+                          : "font-medium text-muted-foreground group-hover:text-foreground"
+                      }`}
+                    >
+                      {item.label}
+                    </span>
+                  ) : (
+                    <span className="sr-only">{item.label}</span>
+                  )}
+                </Link>
+              </li>
+            );
+          })}
+        </ul>
+      </div>
     </nav>
   );
 }

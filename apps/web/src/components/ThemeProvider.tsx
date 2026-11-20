@@ -9,7 +9,6 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
     <NextThemesProvider
       attribute="class"
       defaultTheme={defaultTheme}
-      disableTransitionOnChange
       enableSystem={false}
       storageKey="rheoson-theme"
       themes={themeNames}
