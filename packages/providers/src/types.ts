@@ -26,6 +26,15 @@ export type Album = {
   permalinkUrl: string | null;
 };
 
+export type Artist = {
+  id: string;
+  provider: ProviderId;
+  name: string;
+  handle: string | null;
+  artworkUrl: string | null;
+  permalinkUrl: string | null;
+};
+
 export type SearchOptions = {
   limit?: number;
   offset?: number;
@@ -45,6 +54,10 @@ export interface MusicProvider {
   trendingTracks(options?: TrendingOptions): Promise<Track[]>;
   /** Albums (not singles) released by one artist. */
   getArtistAlbums(artistId: string, options?: SearchOptions): Promise<Album[]>;
+  /** Profile of one artist, for the artist screen's header. */
+  getArtist(artistId: string): Promise<Artist | null>;
+  /** The artist's most played tracks. */
+  getArtistTracks(artistId: string, options?: SearchOptions): Promise<Track[]>;
 }
 
 export class ProviderError extends Error {

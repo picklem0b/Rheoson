@@ -5,7 +5,7 @@ import { IconLoader2, IconMusic, IconPlayerPause, IconPlayerPlay } from "@tabler
 
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 
-export function TrackCard({ track }: { track: Track }) {
+export function TrackCard({ track, queue }: { track: Track; queue?: Track[] }) {
   const { playingId, loadingId, toggle } = usePreviewPlayer();
   const playing = playingId === track.id;
   const loading = loadingId === track.id;
@@ -29,7 +29,7 @@ export function TrackCard({ track }: { track: Track }) {
 
         <button
           type="button"
-          onClick={() => void toggle(track)}
+          onClick={() => void toggle(track, queue)}
           aria-label={`${playing ? "Pause" : "Play"} ${track.title} by ${track.artist}`}
           className="absolute right-2 bottom-2 grid size-9 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_20px_-6px_rgba(0,0,0,0.6)] outline-none transition-transform duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60"
         >

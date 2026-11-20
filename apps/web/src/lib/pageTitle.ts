@@ -18,6 +18,19 @@ const settingsSections: Record<string, string> = {
  * away, so every route needs one readable title.
  */
 export function pageTitle(pathname: string): string {
+  /* Screens that hang off a tab get their own name instead of the tab's. */
+  if (pathname.startsWith("/nowplaying")) {
+    return "Now playing";
+  }
+
+  if (pathname.startsWith("/artist")) {
+    return "Artist";
+  }
+
+  if (pathname.startsWith("/library/")) {
+    return "Playlist";
+  }
+
   const tab = primaryNav.find((item) => isActivePath(pathname, item.href));
 
   if (tab) {

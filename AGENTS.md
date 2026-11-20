@@ -45,8 +45,10 @@ pnpm --filter @music/db generate
 - Theming is four named themes (`midnight`, `ember`, `frost`, `clay`) driven by
   next-themes class names in `src/lib/themes.ts` and CSS blocks in `globals.css`.
   The header's moon/sun button is not a light/dark toggle: it swaps the current
-  theme for its partner (`midnight`↔`frost`, `ember`↔`clay`) and sweeps the new
-  background out of the top-right corner via the `modeSweep` keyframes.
+  theme for its partner (`midnight`↔`frost`, `ember`↔`clay`) and reveals the new
+  palette with a circular View Transition from the button (`modeViewSweep`),
+  falling back to the portal `modeSweep` keyframes where View Transitions are
+  unavailable.
 - Settings are split by ownership: account settings live in the Profile tab and
   need Clerk + sync; `/settings` holds app settings that only touch localStorage
   on this device (`preferences.ts`, `searchHistory.ts`).

@@ -1,5 +1,6 @@
 import {
   type Album,
+  type Artist,
   type MusicProvider,
   ProviderError,
   type SearchOptions,
@@ -16,6 +17,18 @@ type AudiusHostResponse = {
 };
 
 type AudiusUser = { id?: string; name?: string; handle?: string } | null;
+
+type AudiusArtist = {
+  id?: string;
+  name?: string;
+  handle?: string;
+  permalink?: string;
+  profile_picture?: Record<string, string | undefined> | null;
+} | null;
+
+type AudiusArtistResponse = {
+  data?: AudiusArtist;
+};
 
 type AudiusTrack = {
   id: string;
@@ -125,6 +138,19 @@ function toTrack(raw: AudiusTrack): Track {
   };
 }
 
+function toArtist(raw: NonNullable<AudiusArtist>): Artist {
+  const picture = raw.profile_picture ?? {};
+
+  return {
+    id: raw.id ?? "",
+    provider: "audius",
+    name: raw.name ?? raw.handle ?? "Unknown artist",
+    handle: raw.handle ?? null,
+    artworkUrl: picture["480x480"] ?? picture["150x150"] ?? null,
+    permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
+  };
+}
+
 function toAlbum(raw: AudiusPlaylist): Album {
   return {
     id: raw.id,
@@ -190,6 +216,36 @@ export const audiusProvider: MusicProvider = {
     const rows = Array.isArray(payload.data) ? payload.data : [];
 
     return rows.map(toAlbum).slice(0, options.limit ?? 20);
+  },
+
+  async getArtist(artistId: string): Promise<Artist | null> {
+    try {
+      const payload = await requestJson<AudiusArtistResponse>(`/v1/users/${artistId}`);
+
+      if (!payload.data?.id) {
+        return null;
+      }
+
+      return toArtist(payload.data);
+    } catch (error) {
+      if (error instanceof ProviderError && error.status === 404) {
+        return null;
+      }
+
+      throw error;
+    }
+  },
+
+  async getArtistTracks(artistId: string, options: SearchOptions = {}): Promise<Track[]> {
+    const payload = await requestJson<AudiusTrackResponse>(`/v1/users/${artistId}/tracks`, {
+      limit: Math.min(options.limit ?? 20, 100),
+      offset: options.offset ?? 0,
+      sort: "plays",
+    });
+
+    const rows = Array.isArray(payload.data) ? payload.data : [];
+
+    return rows.map(toTrack);
   },
 
   async getTrack(id: string): Promise<Track | null> {

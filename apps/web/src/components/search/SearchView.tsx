@@ -271,7 +271,7 @@ export function SearchView() {
 
             <ul className="flex flex-col gap-2">
               {tracks.map((track) => (
-                <TrackRow key={`${track.provider}-${track.id}`} track={track} />
+                <TrackRow key={`${track.provider}-${track.id}`} track={track} queue={tracks} />
               ))}
             </ul>
 

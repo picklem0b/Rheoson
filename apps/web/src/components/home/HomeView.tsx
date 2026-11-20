@@ -136,7 +136,9 @@ export function HomeView() {
 
       <HomeRow title="Recently listened">
         {recents.length > 0 ? (
-          recents.map((track) => <TrackCard key={`recent-${track.id}`} track={track} />)
+          recents.map((track) => (
+            <TrackCard key={`recent-${track.id}`} track={track} queue={recents} />
+          ))
         ) : (
           <div className="flex w-full items-center gap-3 rounded-xl border border-dashed border-border/60 px-3 py-4">
             <IconDisc aria-hidden stroke={1.6} className="size-6 shrink-0 text-muted-foreground" />
@@ -174,7 +176,7 @@ export function HomeView() {
         {loading && trending.length === 0 ? (
           <RailSkeleton count={5} />
         ) : (
-          trending.map((track) => <TrackCard key={track.id} track={track} />)
+          trending.map((track) => <TrackCard key={track.id} track={track} queue={trending} />)
         )}
       </HomeRow>
 
@@ -182,7 +184,9 @@ export function HomeView() {
         {loading && recommended.length === 0 ? (
           <RailSkeleton count={5} />
         ) : (
-          recommended.map((track) => <TrackCard key={`rec-${track.id}`} track={track} />)
+          recommended.map((track) => (
+            <TrackCard key={`rec-${track.id}`} track={track} queue={recommended} />
+          ))
         )}
       </HomeRow>
 

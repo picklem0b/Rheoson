@@ -2,11 +2,19 @@
 
 import type { Track } from "@music/providers";
 import { formatDuration } from "@music/shared";
-import { IconLoader2, IconPlayerPause, IconPlayerPlay } from "@tabler/icons-react";
+import { IconLoader2, IconPlayerPause, IconPlayerPlay, IconTrash } from "@tabler/icons-react";
 
+import { LikeButton } from "@/components/player/LikeButton";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 
-export function TrackRow({ track }: { track: Track }) {
+type TrackRowProps = {
+  track: Track;
+  /** The list this row belongs to: next/previous walk it after playback starts. */
+  queue?: Track[];
+  onRemove?: () => void;
+};
+
+export function TrackRow({ track, queue, onRemove }: TrackRowProps) {
   const { playingId, loadingId, toggle } = usePreviewPlayer();
   const playing = playingId === track.id;
   const loading = loadingId === track.id;
@@ -25,13 +33,15 @@ export function TrackRow({ track }: { track: Track }) {
         <span className="block truncate text-xs text-muted-foreground">{track.artist}</span>
       </span>
 
-      <span className="shrink-0 text-xs text-muted-foreground tabular-nums">
+      <LikeButton track={track} size="sm" />
+
+      <span className="hidden shrink-0 text-[11px] text-muted-foreground tabular-nums min-[380px]:inline">
         {formatDuration(track.durationSeconds)}
       </span>
 
       <button
         type="button"
-        onClick={() => void toggle(track)}
+        onClick={() => void toggle(track, queue)}
         aria-label={`${playing ? "Pause" : "Play"} ${track.title} by ${track.artist}`}
         className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60"
       >
@@ -43,6 +53,17 @@ export function TrackRow({ track }: { track: Track }) {
           <IconPlayerPlay aria-hidden stroke={1.8} className="size-4" />
         )}
       </button>
+
+      {onRemove ? (
+        <button
+          type="button"
+          onClick={onRemove}
+          aria-label={`Remove ${track.title} from this playlist`}
+          className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/60"
+        >
+          <IconTrash aria-hidden stroke={1.8} className="size-3.5" />
+        </button>
+      ) : null}
     </li>
   );
 }

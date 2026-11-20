@@ -11,12 +11,14 @@ import { pageTitle } from "@/lib/pageTitle";
 
 import { ModeToggle } from "./ModeToggle";
 
+const spring = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
+
 const iconButton =
-  "grid size-9 place-items-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60";
+  "relative grid size-9 place-items-center rounded-lg outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95";
 
 function iconTone(active: boolean) {
   return active
-    ? "bg-secondary text-foreground"
+    ? "bg-primary/15 text-primary ring-1 ring-primary/25"
     : "text-muted-foreground hover:bg-secondary hover:text-foreground";
 }
 
@@ -25,6 +27,7 @@ export function TopBar() {
   const router = useRouter();
   const { preferences } = usePreferences();
   const [collapsed, setCollapsed] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const lastY = useRef(0);
   const frame = useRef(0);
 
@@ -47,6 +50,19 @@ export function TopBar() {
     setCollapsed(false);
     lastY.current = window.scrollY;
   }, [pathname]);
+
+  /* Once the page has moved, the bar earns a hairline and a soft shadow, so it
+     reads as a layer above the content instead of a seam in it. */
+  useEffect(() => {
+    function handleScroll() {
+      setScrolled(window.scrollY > 4);
+    }
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
 
   /* Swiping up (scrolling down) tucks the tab bar away; any upward flick brings
      it back, and the very top of the page always shows it. */
@@ -108,10 +124,14 @@ export function TopBar() {
       "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
   };
 
+  const frameTone = scrolled
+    ? "border-border/70 shadow-[0_14px_30px_-26px_rgba(0,0,0,0.85)]"
+    : "border-transparent";
+
   if (sectionBar) {
     return (
       <header
-        className="sticky top-0 z-30 border-b border-border/60 backdrop-blur-xl"
+        className={`sticky top-0 z-30 border-b backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-500 ${frameTone}`}
         style={barStyle}
       >
         <div className={`relative mx-auto flex h-14 w-full items-center px-3 ${width}`}>
@@ -119,12 +139,12 @@ export function TopBar() {
             type="button"
             onClick={goBack}
             aria-label={`Back to ${pageTitle(backFallback)}`}
-            className="-ml-1.5 grid size-9 shrink-0 place-items-center rounded-md text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+            className="-ml-1.5 grid size-9 shrink-0 place-items-center rounded-full text-foreground outline-none transition-all duration-200 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-90"
           >
             <IconChevronLeft aria-hidden stroke={2.1} className="size-5" />
           </button>
 
-          <h1 className="pointer-events-none absolute inset-x-14 truncate text-center text-[17px] font-semibold tracking-tight">
+          <h1 className="pointer-events-none absolute inset-x-14 truncate text-center text-[16px] font-semibold tracking-tight">
             {pageTitle(pathname)}
           </h1>
         </div>
@@ -134,21 +154,33 @@ export function TopBar() {
 
   return (
     <header
-      className="sticky top-0 z-30 border-b border-border/60 backdrop-blur-xl"
+      className={`sticky top-0 z-30 border-b backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-500 ${frameTone}`}
       style={barStyle}
     >
-      <div className={`relative mx-auto flex h-14 w-full items-center gap-1 px-3 ${width}`}>
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent"
+      />
+
+      <div
+        className={`relative mx-auto flex w-full items-center px-3 ${width} ${
+          collapsed ? "h-12" : "h-14"
+        } transition-[height] ${spring}`}
+      >
         <div
-          className={`flex w-full items-center gap-1 transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            collapsed ? "pointer-events-none -translate-y-4 opacity-0" : "translate-y-0 opacity-100"
+          className={`flex w-full items-center gap-1 transition-all ${spring} ${
+            collapsed
+              ? "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"
+              : "translate-y-0 scale-100 opacity-100"
           }`}
         >
           <Link
             href="/"
-            className="mr-auto flex items-center gap-2 rounded-md px-1 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+            aria-label={`${APP_NAME} home`}
+            className="group mr-auto flex items-center gap-2 rounded-lg px-0.5 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
           >
-            <span className="grid size-6 place-items-center rounded-md bg-primary text-primary-foreground">
-              <IconWaveSine aria-hidden stroke={2} className="size-4" />
+            <span className="relative grid size-7 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-primary to-primary/55 text-primary-foreground shadow-[0_8px_20px_-10px_var(--primary)] ring-1 ring-primary/40 transition-transform duration-300 group-hover:scale-105">
+              <IconWaveSine aria-hidden stroke={2.1} className="size-[17px]" />
             </span>
             <span className="text-[15px] font-semibold tracking-tight">{APP_NAME}</span>
           </Link>
@@ -177,11 +209,13 @@ export function TopBar() {
         {/* The bar leaves; the screen name takes the middle of the same strip. */}
         <p
           aria-hidden={!collapsed}
-          className={`pointer-events-none absolute inset-x-0 flex justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-            collapsed ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
+          className={`pointer-events-none absolute inset-x-0 flex justify-center transition-all ${spring} ${
+            collapsed ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
           }`}
         >
-          <span className="text-[15px] font-semibold tracking-tight">{pageTitle(pathname)}</span>
+          <span className="rounded-full bg-secondary/70 px-3 py-1 text-[12px] font-semibold tracking-tight ring-1 ring-border/50 backdrop-blur">
+            {pageTitle(pathname)}
+          </span>
         </p>
       </div>
     </header>

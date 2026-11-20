@@ -1,15 +1,9 @@
-import { IconPlaylist } from "@tabler/icons-react";
+import type { Metadata } from "next";
 
-import { ComingSoon } from "@/components/ComingSoon";
+import { LibraryView } from "@/components/library/LibraryView";
 
-export const metadata = { title: "Library" };
+export const metadata: Metadata = { title: "Library" };
 
 export default function LibraryPage() {
-  return (
-    <ComingSoon
-      icon={IconPlaylist}
-      title="Library"
-      note="Liked tracks and your own playlists appear here once the player and database are wired."
-    />
-  );
+  return <LibraryView />;
 }

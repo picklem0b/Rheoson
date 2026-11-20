@@ -8,6 +8,7 @@ export {
 } from "./registry";
 export type {
   Album,
+  Artist,
   MusicProvider,
   ProviderId,
   SearchOptions,

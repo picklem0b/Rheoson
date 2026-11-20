@@ -1,5 +1,7 @@
 "use client";
 
+import { usePathname } from "next/navigation";
+
 import { PlayerBar } from "@/components/player/PlayerBar";
 import { PreferencesEffects } from "@/components/preferences/PreferencesEffects";
 import { useGlobalShortcuts } from "@/hooks/useGlobalShortcuts";
@@ -9,27 +11,43 @@ import { BottomNav } from "./BottomNav";
 import { TopBar } from "./TopBar";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
+  const pathname = usePathname();
   const { preferences } = usePreferences();
   const { track } = usePreviewPlayer();
   useGlobalShortcuts();
 
+  /* Now Playing owns the whole screen: no header, no dock, no mini player. */
+  const immersive = pathname.startsWith("/nowplaying");
+
+  /* Search and Settings are destinations, not tabs. The dock would offer a tab
+     bar and a player at once, so the player takes the dock's place. */
+  const dockHidden = pathname.startsWith("/search") || pathname.startsWith("/settings");
   const navOnTop = preferences.navPosition === "top";
+  const showDock = !dockHidden;
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
+  const padding = track ? (showDock ? "pb-44" : "pb-32") : showDock ? "pb-32" : "pb-16";
+
+  if (immersive) {
+    return (
+      <div className="min-h-svh bg-background text-foreground">
+        <PreferencesEffects />
+        {children}
+      </div>
+    );
+  }
 
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <PreferencesEffects />
       <TopBar />
-      {navOnTop ? <BottomNav placement="top" /> : null}
+      {navOnTop && showDock ? <BottomNav placement="top" /> : null}
       <main
-        className={`mx-auto w-full flex-1 px-3 pt-4 transition-[padding] duration-300 ${
-          track ? "pb-44" : "pb-32"
-        } ${width}`}
+        className={`mx-auto w-full flex-1 px-3 pt-4 transition-[padding] duration-300 ${padding} ${width}`}
       >
         {children}
       </main>
-      <PlayerBar aboveNav={!navOnTop} />
-      {navOnTop ? null : <BottomNav placement="bottom" />}
+      <PlayerBar aboveNav={!navOnTop && showDock} />
+      {navOnTop || !showDock ? null : <BottomNav placement="bottom" />}
     </div>
   );
 }
