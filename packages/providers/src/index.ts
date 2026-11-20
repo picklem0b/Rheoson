@@ -6,5 +6,12 @@ export {
   getProviderOrNull,
   listProviders,
 } from "./registry";
-export type { MusicProvider, ProviderId, SearchOptions, Track } from "./types";
+export type {
+  Album,
+  MusicProvider,
+  ProviderId,
+  SearchOptions,
+  Track,
+  TrendingOptions,
+} from "./types";
 export { ProviderError } from "./types";

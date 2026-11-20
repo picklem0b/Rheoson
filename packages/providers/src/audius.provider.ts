@@ -1,4 +1,11 @@
-import { type MusicProvider, ProviderError, type SearchOptions, type Track } from "./types";
+import {
+  type Album,
+  type MusicProvider,
+  ProviderError,
+  type SearchOptions,
+  type Track,
+  type TrendingOptions,
+} from "./types";
 
 const DISCOVERY_URL = "https://api.audius.co";
 const HOST_TTL_MS = 10 * 60 * 1000;
@@ -8,17 +15,33 @@ type AudiusHostResponse = {
   data?: string[];
 };
 
+type AudiusUser = { id?: string; name?: string; handle?: string } | null;
+
 type AudiusTrack = {
   id: string;
   title: string;
   duration: number;
   permalink?: string;
   artwork?: Record<string, string | undefined> | null;
-  user?: { name?: string; handle?: string } | null;
+  user?: AudiusUser;
 };
 
 type AudiusTrackResponse = {
   data?: AudiusTrack | AudiusTrack[];
+};
+
+type AudiusPlaylist = {
+  id: string;
+  playlist_name: string;
+  is_album?: boolean;
+  track_count?: number;
+  permalink?: string;
+  artwork?: Record<string, string | undefined> | null;
+  user?: AudiusUser;
+};
+
+type AudiusPlaylistResponse = {
+  data?: AudiusPlaylist[];
 };
 
 let hostCache: { host: string; expiresAt: number } | null = null;
@@ -82,17 +105,34 @@ async function requestJson<T>(path: string, params?: Record<string, string | num
   return (await response.json()) as T;
 }
 
-function toTrack(raw: AudiusTrack): Track {
+function artworkUrl(raw: { artwork?: Record<string, string | undefined> | null }): string | null {
   const artwork = raw.artwork ?? {};
 
+  return artwork["480x480"] ?? artwork["150x150"] ?? null;
+}
+
+function toTrack(raw: AudiusTrack): Track {
   return {
     id: raw.id,
     provider: "audius",
     title: raw.title,
     artist: raw.user?.name ?? raw.user?.handle ?? "Unknown artist",
-    artworkUrl: artwork["480x480"] ?? artwork["150x150"] ?? null,
+    artistId: raw.user?.id ?? null,
+    artworkUrl: artworkUrl(raw),
     durationSeconds: Math.max(0, Math.round(raw.duration ?? 0)),
     streamUrl: null,
+    permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
+  };
+}
+
+function toAlbum(raw: AudiusPlaylist): Album {
+  return {
+    id: raw.id,
+    provider: "audius",
+    title: raw.playlist_name,
+    artist: raw.user?.name ?? raw.user?.handle ?? "Unknown artist",
+    artworkUrl: artworkUrl(raw),
+    trackCount: Math.max(0, Math.round(raw.track_count ?? 0)),
     permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
   };
 }
@@ -126,6 +166,30 @@ export const audiusProvider: MusicProvider = {
     const rows = Array.isArray(payload.data) ? payload.data : [];
 
     return rows.map(toTrack);
+  },
+
+  async trendingTracks(options: TrendingOptions = {}): Promise<Track[]> {
+    const payload = await requestJson<AudiusTrackResponse>("/v1/tracks/trending", {
+      time: options.period ?? "week",
+      limit: Math.min(options.limit ?? 12, 100),
+    });
+
+    const rows = Array.isArray(payload.data) ? payload.data : [];
+
+    return rows.map(toTrack);
+  },
+
+  async getArtistAlbums(artistId: string, options: SearchOptions = {}): Promise<Album[]> {
+    /* The albums endpoint is the one that knows about releases; the generic
+       playlists endpoint reports is_album: false for every release it returns. */
+    const payload = await requestJson<AudiusPlaylistResponse>(`/v1/users/${artistId}/albums`, {
+      limit: Math.min(options.limit ?? 20, 100),
+      offset: options.offset ?? 0,
+    });
+
+    const rows = Array.isArray(payload.data) ? payload.data : [];
+
+    return rows.map(toAlbum).slice(0, options.limit ?? 20);
   },
 
   async getTrack(id: string): Promise<Track | null> {

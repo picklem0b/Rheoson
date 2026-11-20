@@ -1,13 +1,7 @@
-import { IconHome } from "@tabler/icons-react";
+import { HomeView } from "@/components/home/HomeView";
 
-import { ComingSoon } from "@/components/ComingSoon";
+export const metadata = { title: "Home" };
 
 export default function HomePage() {
-  return (
-    <ComingSoon
-      icon={IconHome}
-      title="Home"
-      note="Recent plays, made-for-you rows and quick picks land here next. This tab is not built yet."
-    />
-  );
+  return <HomeView />;
 }

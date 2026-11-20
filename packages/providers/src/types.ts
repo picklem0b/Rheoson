@@ -5,6 +5,8 @@ export type Track = {
   provider: ProviderId;
   title: string;
   artist: string;
+  /** Provider-side artist id, used to fetch the rest of their catalogue. */
+  artistId: string | null;
   artworkUrl: string | null;
   /** Full length in seconds. */
   durationSeconds: number;
@@ -14,9 +16,24 @@ export type Track = {
   permalinkUrl: string | null;
 };
 
+export type Album = {
+  id: string;
+  provider: ProviderId;
+  title: string;
+  artist: string;
+  artworkUrl: string | null;
+  trackCount: number;
+  permalinkUrl: string | null;
+};
+
 export type SearchOptions = {
   limit?: number;
   offset?: number;
+};
+
+export type TrendingOptions = {
+  limit?: number;
+  period?: "week" | "month" | "year";
 };
 
 export interface MusicProvider {
@@ -24,6 +41,10 @@ export interface MusicProvider {
   readonly label: string;
   searchTracks(query: string, options?: SearchOptions): Promise<Track[]>;
   getTrack(id: string): Promise<Track | null>;
+  /** What the catalogue itself is surfacing right now. */
+  trendingTracks(options?: TrendingOptions): Promise<Track[]>;
+  /** Albums (not singles) released by one artist. */
+  getArtistAlbums(artistId: string, options?: SearchOptions): Promise<Album[]>;
 }
 
 export class ProviderError extends Error {
