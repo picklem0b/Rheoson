@@ -1,4 +1,4 @@
-import { IconArrowLeft } from "@tabler/icons-react";
+import { IconChevronLeft } from "@tabler/icons-react";
 import Link from "next/link";
 
 type SettingsHeaderProps = {
@@ -6,9 +6,15 @@ type SettingsHeaderProps = {
   /** Optional: most sections explain themselves through their controls. */
   description?: string;
   backHref?: string;
+  /** Only used for the back button's accessible name. */
   backLabel?: string;
 };
 
+/**
+ * The section bar every settings subpage uses: a back chevron on the left and
+ * the screen's own name centred, iOS style. No breadcrumb — "Settings /
+ * Appearance" made the reader parse two labels to learn one thing.
+ */
 export function SettingsHeader({
   title,
   description,
@@ -16,20 +22,30 @@ export function SettingsHeader({
   backLabel = "Settings",
 }: SettingsHeaderProps) {
   return (
-    <header className="space-y-3">
-      <Link
-        href={backHref}
-        className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-      >
-        <IconArrowLeft aria-hidden stroke={2} className="size-3.5" />
-        {backLabel}
-      </Link>
-      <div className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
-        {description ? (
-          <p className="max-w-prose text-sm text-muted-foreground">{description}</p>
-        ) : null}
+    <header
+      className="-mx-3 -mt-4 sticky top-14 z-20 border-b border-border/60 px-3 backdrop-blur-xl"
+      style={{
+        backgroundColor:
+          "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
+      }}
+    >
+      <div className="relative flex h-12 items-center">
+        <Link
+          href={backHref}
+          aria-label={`Back to ${backLabel}`}
+          className="-ml-1.5 grid size-9 shrink-0 place-items-center rounded-md text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+        >
+          <IconChevronLeft aria-hidden stroke={2.1} className="size-5" />
+        </Link>
+
+        <h1 className="pointer-events-none absolute inset-x-11 truncate text-center text-[17px] font-semibold tracking-tight">
+          {title}
+        </h1>
       </div>
+
+      {description ? (
+        <p className="pb-3 text-center text-xs text-muted-foreground">{description}</p>
+      ) : null}
     </header>
   );
 }
