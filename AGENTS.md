@@ -1,4 +1,4 @@
-# Cadence
+# Rheoson
 
 Free music app: Next.js web + Hono API, open catalogues, reels-style Discover.
 
@@ -44,6 +44,10 @@ pnpm --filter @music/db generate
   adapter directly from UI.
 - Theming is four named themes (`midnight`, `ember`, `frost`, `clay`) driven by
   next-themes class names in `src/lib/themes.ts` and CSS blocks in `globals.css`.
-  There is no light/dark toggle.
+  The header's moon/sun button is not a light/dark toggle: it swaps the current
+  theme for its partner (`midnight`↔`frost`, `ember`↔`clay`) and sweeps the new
+  background out of the top-right corner via the `modeSweep` keyframes.
+- Settings are split by ownership: `Account` rows need Clerk and sync, `App` rows
+  only touch localStorage on this device (`preferences.ts`, `searchHistory.ts`).
 - Secrets stay in `.env.local` / Vercel. Never commit them.
 - Build one tab at a time and verify it before starting the next.

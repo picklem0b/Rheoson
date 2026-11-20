@@ -1,10 +1,17 @@
 "use client";
 
-import { IconArrowLeft, IconCheck } from "@tabler/icons-react";
-import Link from "next/link";
+import { IconCheck } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 
-import { defaultTheme, themeClassNames, themes } from "@/lib/themes";
+import { SettingsHeader } from "@/components/settings/SettingsHeader";
+import {
+  defaultTheme,
+  modePartners,
+  themeClassNames,
+  themeLabel,
+  themeMode,
+  themes,
+} from "@/lib/themes";
 
 export default function AppearancePage() {
   const { theme, setTheme } = useTheme();
@@ -12,25 +19,16 @@ export default function AppearancePage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="space-y-3">
-        <Link
-          href="/settings"
-          className="inline-flex items-center gap-1.5 rounded-md text-xs font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-        >
-          <IconArrowLeft aria-hidden stroke={2} className="size-3.5" />
-          Settings
-        </Link>
-        <div className="space-y-1">
-          <h1 className="text-2xl font-semibold tracking-tight">Appearance</h1>
-          <p className="text-sm text-muted-foreground">
-            Four themes, applied instantly and remembered on this device.
-          </p>
-        </div>
-      </header>
+      <SettingsHeader
+        title="Appearance"
+        description="Four themes, applied instantly and remembered on this device. The moon/sun button in the header flips the current theme to its partner; the sweep colours the screen as it goes."
+      />
 
       <ul className="grid gap-3 sm:grid-cols-2">
         {themes.map((item) => {
           const selected = active === item.name;
+          const mode = themeMode(item.name);
+          const partner = themeLabel(modePartners[item.name]);
 
           return (
             <li key={item.name}>
@@ -54,13 +52,20 @@ export default function AppearancePage() {
 
                 <span className="flex items-center gap-2">
                   <span className="text-sm font-medium">{item.label}</span>
+                  <span className="rounded bg-secondary px-1.5 py-0.5 text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+                    {mode}
+                  </span>
                   {selected ? (
-                    <IconCheck aria-hidden stroke={2.4} className="size-4 text-primary" />
+                    <IconCheck aria-hidden stroke={2.4} className="ml-auto size-4 text-primary" />
                   ) : null}
                   {selected ? <span className="sr-only">Selected</span> : null}
                 </span>
+
                 <span className="text-xs leading-relaxed text-muted-foreground">
                   {item.description}
+                </span>
+                <span className="text-[11px] text-muted-foreground/70">
+                  Mode button pairs with {partner}.
                 </span>
               </button>
             </li>

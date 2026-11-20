@@ -1,14 +1,24 @@
 "use client";
 
 import { APP_NAME } from "@music/shared";
-import { IconSettings, IconWaveSine } from "@tabler/icons-react";
+import { IconSearch, IconSettings, IconWaveSine } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 
-import { ThemeSwitcher } from "./ThemeSwitcher";
+import { ModeToggle } from "./ModeToggle";
+
+const iconButton =
+  "grid size-9 place-items-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60";
+
+function iconTone(active: boolean) {
+  return active
+    ? "bg-secondary text-foreground"
+    : "text-muted-foreground hover:bg-secondary hover:text-foreground";
+}
 
 export function TopBar() {
   const pathname = usePathname();
+  const searchActive = pathname.startsWith("/search");
   const settingsActive = pathname.startsWith("/settings");
 
   return (
@@ -24,17 +34,22 @@ export function TopBar() {
           <span className="text-[15px] font-semibold tracking-tight">{APP_NAME}</span>
         </Link>
 
-        <ThemeSwitcher />
+        <ModeToggle />
+
+        <Link
+          href="/search"
+          aria-label="Search"
+          aria-current={searchActive ? "page" : undefined}
+          className={`${iconButton} ${iconTone(searchActive)}`}
+        >
+          <IconSearch aria-hidden stroke={1.7} className="size-[18px]" />
+        </Link>
 
         <Link
           href="/settings"
           aria-label="Settings"
           aria-current={settingsActive ? "page" : undefined}
-          className={`grid size-9 place-items-center rounded-lg outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-            settingsActive
-              ? "bg-secondary text-foreground"
-              : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-          }`}
+          className={`${iconButton} ${iconTone(settingsActive)}`}
         >
           <IconSettings aria-hidden stroke={1.7} className="size-[18px]" />
         </Link>

@@ -11,7 +11,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       defaultTheme={defaultTheme}
       disableTransitionOnChange
       enableSystem={false}
-      storageKey="cadence-theme"
+      storageKey="rheoson-theme"
       themes={themeNames}
       value={themeClassNames}
     >

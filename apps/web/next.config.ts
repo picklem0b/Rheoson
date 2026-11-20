@@ -1,7 +1,7 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  transpilePackages: ["@music/shared"],
+  transpilePackages: ["@music/providers", "@music/shared"],
   typedRoutes: false,
 };
 

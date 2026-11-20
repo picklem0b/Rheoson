@@ -206,6 +206,26 @@
     }
 }
 
+/* The header's moon/sun button sweeps the incoming theme out of the top-right corner. */
+@keyframes modeSweep {
+    0% {
+        transform: scale(0);
+        opacity: 1;
+    }
+    46% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    76% {
+        transform: scale(1);
+        opacity: 1;
+    }
+    100% {
+        transform: scale(1);
+        opacity: 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
     *,
     *::before,

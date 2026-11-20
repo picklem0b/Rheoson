@@ -2,7 +2,7 @@ import { type MusicProvider, ProviderError, type SearchOptions, type Track } fro
 
 const DISCOVERY_URL = "https://api.audius.co";
 const HOST_TTL_MS = 10 * 60 * 1000;
-const APP_NAME = "cadence";
+const APP_NAME = "rheoson";
 
 type AudiusHostResponse = {
   data?: string[];
@@ -67,6 +67,7 @@ function buildUrl(host: string, path: string, params: Record<string, string | nu
 async function requestJson<T>(path: string, params?: Record<string, string | number>): Promise<T> {
   const host = await resolveHost();
   const response = await fetch(buildUrl(host, path, params), {
+    cache: "no-store",
     headers: { accept: "application/json" },
   });
 
