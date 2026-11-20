@@ -5,7 +5,6 @@ import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
 import { OptionGroup } from "@/components/settings/OptionGroup";
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { SliderRow } from "@/components/settings/SliderRow";
 import { ToggleRow } from "@/components/settings/ToggleRow";
 import { usePreferences } from "@/hooks/usePreferences";
@@ -45,8 +44,6 @@ export default function AppearancePage() {
 
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Appearance" />
-
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Theme

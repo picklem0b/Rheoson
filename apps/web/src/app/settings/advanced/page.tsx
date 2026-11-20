@@ -1,7 +1,5 @@
 import { APP_NAME, APP_VERSION } from "@music/shared";
 
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
-
 export const metadata = { title: "Advanced" };
 
 const facts = [
@@ -16,8 +14,6 @@ const facts = [
 export default function AdvancedPage() {
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Advanced" />
-
       <dl className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/60">
         {facts.map((fact) => (
           <div key={fact.label} className="flex items-center justify-between gap-4 px-3 py-3">

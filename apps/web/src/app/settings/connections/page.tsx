@@ -1,7 +1,5 @@
 import { IconBrush, IconMusic, IconPhoto } from "@tabler/icons-react";
 
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
-
 export const metadata = { title: "Connections" };
 
 const connections = [
@@ -38,8 +36,6 @@ const connections = [
 export default function ConnectionsPage() {
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Connections" />
-
       <ul className="flex flex-col gap-2">
         {connections.map((connection) => (
           <li

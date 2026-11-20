@@ -4,7 +4,6 @@ import { IconRefresh, IconTrash } from "@tabler/icons-react";
 import { useTheme } from "next-themes";
 import { useEffect, useState } from "react";
 
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { usePreferences } from "@/hooks/usePreferences";
 import { readLocalUsage } from "@/lib/backup";
 import { clearSearchHistory, readSearchHistory } from "@/lib/searchHistory";
@@ -51,8 +50,6 @@ export default function StoragePage() {
 
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Storage" />
-
       <div className="flex items-center justify-between gap-3 rounded-xl border border-border/60 bg-card/40 px-3 py-2.5 text-xs text-muted-foreground">
         <span>
           <span className="font-medium text-foreground tabular-nums">

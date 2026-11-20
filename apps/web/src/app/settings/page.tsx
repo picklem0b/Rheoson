@@ -42,10 +42,6 @@ export default function SettingsPage() {
 
   return (
     <div className="settings-page flex flex-col gap-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Settings</h1>
-      </header>
-
       <Link
         href="/profile"
         className="flex items-center gap-2 rounded-xl border border-border/60 bg-card/40 px-3 py-2.5 text-sm outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"

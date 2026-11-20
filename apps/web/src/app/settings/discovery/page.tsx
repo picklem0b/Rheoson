@@ -2,7 +2,6 @@
 
 import { IconCheck } from "@tabler/icons-react";
 
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { ToggleRow } from "@/components/settings/ToggleRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { previewLengths } from "@/lib/preferences";
@@ -12,8 +11,6 @@ export default function DiscoveryPage() {
 
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Discovery" />
-
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Preview length

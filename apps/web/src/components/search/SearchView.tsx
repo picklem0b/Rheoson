@@ -1,7 +1,6 @@
 "use client";
 
 import type { Track } from "@music/providers";
-import { APP_NAME } from "@music/shared";
 import { IconClock, IconSearch, IconX } from "@tabler/icons-react";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
@@ -129,13 +128,6 @@ export function SearchView() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Search</h1>
-        <p className="text-sm text-muted-foreground">
-          Everything on {APP_NAME} comes from the Audius catalogue. No account needed.
-        </p>
-      </header>
-
       <search className="block">
         <form
           onSubmit={handleSubmit}

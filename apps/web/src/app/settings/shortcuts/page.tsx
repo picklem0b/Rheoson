@@ -1,4 +1,3 @@
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { shortcutGroups } from "@/lib/shortcuts";
 
 export const metadata = { title: "Shortcuts" };
@@ -6,8 +5,6 @@ export const metadata = { title: "Shortcuts" };
 export default function ShortcutsPage() {
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Shortcuts" />
-
       {shortcutGroups.map((group) => (
         <section key={group.label} className="flex flex-col gap-2">
           <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

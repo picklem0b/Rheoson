@@ -1,9 +1,9 @@
 "use client";
 
 import { APP_NAME } from "@music/shared";
-import { IconSearch, IconSettings, IconWaveSine } from "@tabler/icons-react";
+import { IconChevronLeft, IconSearch, IconSettings, IconWaveSine } from "@tabler/icons-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 
 import { usePreferences } from "@/hooks/usePreferences";
@@ -22,6 +22,7 @@ function iconTone(active: boolean) {
 
 export function TopBar() {
   const pathname = usePathname();
+  const router = useRouter();
   const { preferences } = usePreferences();
   const [collapsed, setCollapsed] = useState(false);
   const lastY = useRef(0);
@@ -29,10 +30,12 @@ export function TopBar() {
 
   const searchActive = pathname.startsWith("/search");
   const settingsActive = pathname.startsWith("/settings");
-  /* Settings sections carry their own sticky bar with the back chevron and the
-     section name, so this header stays expanded there: collapsing it printed a
-     second identical title directly above the first. */
-  const deferToSectionBar = pathname.startsWith("/settings/");
+
+  /* Search and Settings are not tabs: they get their own title bar, and the app
+     header leaves entirely instead of stacking a second title above it. */
+  const sectionBar = searchActive || settingsActive;
+  const backFallback = pathname.startsWith("/settings/") ? "/settings" : "/";
+
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
 
   /* A new screen always starts with the full bar. */
@@ -45,10 +48,10 @@ export function TopBar() {
     lastY.current = window.scrollY;
   }, [pathname]);
 
-  /* Swiping up (scrolling down) tucks the bar away; any upward flick brings it
-     back, and the very top of the page always shows it. */
+  /* Swiping up (scrolling down) tucks the tab bar away; any upward flick brings
+     it back, and the very top of the page always shows it. */
   useEffect(() => {
-    if (!preferences.autoHideHeader || deferToSectionBar) {
+    if (!preferences.autoHideHeader || sectionBar) {
       setCollapsed(false);
       return;
     }
@@ -85,15 +88,54 @@ export function TopBar() {
       window.cancelAnimationFrame(frame.current);
       frame.current = 0;
     };
-  }, [preferences.autoHideHeader, deferToSectionBar]);
+  }, [preferences.autoHideHeader, sectionBar]);
+
+  /* Back goes to whichever screen you actually came from; only a deep link has
+     no history, and that falls back to Settings or Home rather than leaving. */
+  function goBack() {
+    const state = window.history.state as { idx?: number } | null;
+
+    if ((state?.idx ?? 0) > 0) {
+      router.back();
+      return;
+    }
+
+    router.push(backFallback);
+  }
+
+  const barStyle = {
+    backgroundColor:
+      "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
+  };
+
+  if (sectionBar) {
+    return (
+      <header
+        className="sticky top-0 z-30 border-b border-border/60 backdrop-blur-xl"
+        style={barStyle}
+      >
+        <div className={`relative mx-auto flex h-14 w-full items-center px-3 ${width}`}>
+          <button
+            type="button"
+            onClick={goBack}
+            aria-label={`Back to ${pageTitle(backFallback)}`}
+            className="-ml-1.5 grid size-9 shrink-0 place-items-center rounded-md text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+          >
+            <IconChevronLeft aria-hidden stroke={2.1} className="size-5" />
+          </button>
+
+          <h1 className="pointer-events-none absolute inset-x-14 truncate text-center text-[17px] font-semibold tracking-tight">
+            {pageTitle(pathname)}
+          </h1>
+        </div>
+      </header>
+    );
+  }
 
   return (
     <header
       className="sticky top-0 z-30 border-b border-border/60 backdrop-blur-xl"
-      style={{
-        backgroundColor:
-          "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
-      }}
+      style={barStyle}
     >
       <div className={`relative mx-auto flex h-14 w-full items-center gap-1 px-3 ${width}`}>
         <div
@@ -134,7 +176,7 @@ export function TopBar() {
 
         {/* The bar leaves; the screen name takes the middle of the same strip. */}
         <p
-          aria-hidden={!collapsed || deferToSectionBar}
+          aria-hidden={!collapsed}
           className={`pointer-events-none absolute inset-x-0 flex justify-center transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             collapsed ? "translate-y-0 opacity-100" : "-translate-y-2 opacity-0"
           }`}

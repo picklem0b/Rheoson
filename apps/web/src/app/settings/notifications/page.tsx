@@ -4,7 +4,6 @@ import { IconPlayerPlay } from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
 import { OptionGroup } from "@/components/settings/OptionGroup";
-import { SettingsHeader } from "@/components/settings/SettingsHeader";
 import { ToggleRow } from "@/components/settings/ToggleRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { playChime } from "@/lib/chime";
@@ -26,8 +25,6 @@ export default function NotificationsPage() {
 
   return (
     <div className="settings-page flex flex-col gap-6">
-      <SettingsHeader title="Notifications" />
-
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Sounds
