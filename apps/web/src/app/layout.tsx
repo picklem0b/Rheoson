@@ -1,6 +1,12 @@
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@music/shared";
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Sans, Instrument_Serif, Outfit } from "next/font/google";
+import {
+  Archivo_Black,
+  Geist_Mono,
+  Instrument_Sans,
+  Instrument_Serif,
+  Outfit,
+} from "next/font/google";
 
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { AuthProvider } from "@/components/auth/AuthProvider";
@@ -8,6 +14,13 @@ import { AppShell } from "@/components/layout/AppShell";
 import { ThemeProvider } from "@/components/ThemeProvider";
 
 import "./globals.css";
+
+const archivoBlack = Archivo_Black({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-archivo-black",
+  display: "swap",
+});
 
 const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
@@ -71,7 +84,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${outfit.variable} ${geistMono.variable} antialiased`}
+      className={`${archivoBlack.variable} ${instrumentSans.variable} ${instrumentSerif.variable} ${outfit.variable} ${geistMono.variable} antialiased`}
     >
       <body>
         <ThemeProvider>

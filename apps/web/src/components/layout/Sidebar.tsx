@@ -18,14 +18,14 @@ export function Sidebar() {
   const pathname = usePathname();
 
   return (
-    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[15.5rem] flex-col border-r border-foreground/45 bg-background lg:flex">
-      <div className="border-b-2 border-foreground/70 px-5 py-4">
+    <aside className="fixed inset-y-0 left-0 z-40 hidden w-[15.5rem] flex-col border-r-2 border-foreground bg-background lg:flex">
+      <div className="border-b-2 border-foreground px-5 py-4">
         <Link
           href="/"
           aria-label={`${APP_NAME} home`}
           className="group flex items-baseline gap-2 rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
-          <span className="font-display text-[28px] leading-none tracking-[-0.015em]">
+          <span className="font-display text-[30px] leading-[0.9] tracking-[-0.02em]">
             {APP_NAME}
           </span>
         </Link>
@@ -128,7 +128,7 @@ export function Sidebar() {
         </div>
       </nav>
 
-      <div className="flex items-center justify-between gap-2 border-t border-foreground/25 px-3 py-2.5">
+      <div className="flex items-center justify-between gap-2 border-t-2 border-foreground px-3 py-2.5">
         <div className="min-w-0">
           <p className="eyebrow text-[8px]">v{APP_VERSION}</p>
           <p className="mt-1 truncate text-[10px] leading-none text-muted-foreground">

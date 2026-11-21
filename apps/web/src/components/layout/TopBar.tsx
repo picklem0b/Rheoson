@@ -112,7 +112,7 @@ export function TopBar() {
       {sectionBar ? (
         /* A ruled section masthead: the parent page above, the section name
            set in the display face, and the folio on the right. */
-        <header className="sticky top-0 z-30 border-b-2 border-foreground/70 bg-background lg:hidden">
+        <header className="sticky top-0 z-30 border-b-2 border-foreground bg-background lg:hidden">
           <div className={`relative mx-auto flex min-h-16 w-full items-center gap-3 px-3 ${width}`}>
             <button
               type="button"
@@ -136,7 +136,7 @@ export function TopBar() {
           </div>
         </header>
       ) : (
-        <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background lg:hidden">
+        <header className="sticky top-0 z-30 border-b-2 border-foreground bg-background lg:hidden">
           <div className={`relative mx-auto flex h-14 w-full items-center px-4 ${width}`}>
             <div
               className={`flex w-full items-center gap-1 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
@@ -195,7 +195,7 @@ export function TopBar() {
 
       {/* Desktop running head: the rail already names the app, so this strip
           carries the page name and the three house controls. */}
-      <header className="sticky top-0 z-30 hidden border-b border-foreground/55 bg-background/95 backdrop-blur lg:block">
+      <header className="sticky top-0 z-30 hidden border-b-2 border-foreground bg-background lg:block">
         <div className={`mx-auto flex h-16 w-full items-center gap-4 px-8 ${width}`}>
           <div className="min-w-0 flex-1">
             <p className="eyebrow truncate text-[8px] text-muted-foreground">
