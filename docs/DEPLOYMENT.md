@@ -13,17 +13,21 @@ Audio never goes through the host: `/stream/:provider/:id` returns a `307` to th
 2. Add a Postgres database (Neon works well with the serverless driver) and copy its URL.
 3. Set the environment variables for Production and Preview:
 
-   | Variable                            | Value                           |
-   | ----------------------------------- | ------------------------------- |
-   | `DATABASE_URL`                      | Postgres connection string      |
-   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key           |
-   | `CLERK_SECRET_KEY`                  | Clerk secret key                |
-   | `NEXT_PUBLIC_POSTHOG_KEY`           | PostHog project key (optional)  |
-   | `NEXT_PUBLIC_POSTHOG_HOST`          | e.g. `https://eu.i.posthog.com` |
-   | `AUDIUS_API_KEY`                    | optional, higher rate limits    |
+   | Variable                            | Value                                     |
+   | ----------------------------------- | ----------------------------------------- |
+   | `DATABASE_URL`                      | Postgres connection string                |
+   | `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` | Clerk publishable key                     |
+   | `CLERK_SECRET_KEY`                  | Clerk secret key                          |
+   | `CLERK_WEBHOOK_SIGNING_SECRET`      | the svix secret for `/api/webhooks/clerk` |
+   | `NEXT_PUBLIC_POSTHOG_KEY`           | PostHog project key (optional)            |
+   | `NEXT_PUBLIC_POSTHOG_HOST`          | e.g. `https://eu.i.posthog.com`           |
+   | `AUDIUS_API_KEY`                    | optional, higher rate limits              |
 
 4. Apply the schema: `DATABASE_URL=… pnpm --filter @music/db exec drizzle-kit migrate`.
-5. Add GitHub repository secrets:
+5. In Clerk, add the production origin, enable the sign-in methods (email code, Google, GitHub,
+   Apple) and point a webhook at `https://<domain>/api/webhooks/clerk` for `user.created`,
+   `user.updated` and `user.deleted`. Put its signing secret in `CLERK_WEBHOOK_SIGNING_SECRET`.
+6. Add GitHub repository secrets:
 
    | Secret                               | Used by            |
    | ------------------------------------ | ------------------ |
@@ -31,8 +35,11 @@ Audio never goes through the host: `/stream/:provider/:id` returns a `307` to th
    | `VERCEL_ORG_ID`, `VERCEL_PROJECT_ID` | from `vercel link` |
    | `DATABASE_URL`                       | the migration job  |
 
-6. Enable the `production` and `preview` GitHub environments so required reviewers and environment
+7. Enable the `production` and `preview` GitHub environments so required reviewers and environment
    secrets can be attached.
+
+Only the Next.js frontend deploys to Vercel (root directory `apps/web`). `apps/api` is optional and
+not part of the pipeline.
 
 ## Pipelines
 

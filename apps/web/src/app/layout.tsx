@@ -27,6 +27,22 @@ export const metadata: Metadata = {
   },
   description: APP_DESCRIPTION,
   applicationName: APP_NAME,
+  icons: {
+    icon: [{ url: "/assets/favicon.ico", type: "image/x-icon" }],
+    apple: [{ url: "/assets/logo.png" }],
+  },
+  openGraph: {
+    title: `${APP_NAME} — ${APP_TAGLINE}`,
+    description: APP_DESCRIPTION,
+    siteName: APP_NAME,
+    type: "website",
+    images: [{ url: "/assets/logo.png", width: 512, height: 512, alt: APP_NAME }],
+  },
+  appleWebApp: {
+    capable: true,
+    title: APP_NAME,
+    statusBarStyle: "black-translucent",
+  },
 };
 
 export const viewport: Viewport = {

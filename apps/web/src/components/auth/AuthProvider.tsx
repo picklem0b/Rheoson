@@ -40,6 +40,8 @@ export function AuthProvider({
   return (
     <ClerkProvider
       publishableKey={publishableKey}
+      signInUrl="/login"
+      signUpUrl="/join"
       signInFallbackRedirectUrl="/"
       signUpFallbackRedirectUrl="/"
     >

@@ -1,7 +1,7 @@
 "use client";
 
 import { APP_NAME } from "@music/shared";
-import { IconChevronLeft, IconSearch, IconSettings, IconWaveSine } from "@tabler/icons-react";
+import { IconChevronLeft, IconSearch, IconSettings } from "@tabler/icons-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
@@ -179,8 +179,9 @@ export function TopBar() {
             aria-label={`${APP_NAME} home`}
             className="group mr-auto flex items-center gap-2 rounded-lg px-0.5 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
           >
-            <span className="relative grid size-7 place-items-center overflow-hidden rounded-lg bg-gradient-to-br from-primary to-primary/55 text-primary-foreground shadow-[0_8px_20px_-10px_var(--primary)] ring-1 ring-primary/40 transition-transform duration-300 group-hover:scale-105">
-              <IconWaveSine aria-hidden stroke={2.1} className="size-[17px]" />
+            <span className="relative grid size-7 place-items-center overflow-hidden rounded-lg bg-card shadow-[0_8px_20px_-10px_var(--primary)] ring-1 ring-primary/40 transition-transform duration-300 group-hover:scale-105">
+              {/* biome-ignore lint/performance/noImgElement: the brand mark is a static asset */}
+              <img src="/assets/logo.png" alt="" className="size-full object-cover" />
             </span>
             <span className="text-[15px] font-semibold tracking-tight">{APP_NAME}</span>
           </Link>

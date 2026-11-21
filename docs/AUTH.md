@@ -18,15 +18,17 @@ Continue opens Clerk's sign-in modal.
 
 ## Pieces
 
-| File                                 | Job                                                                                             |
-| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
-| `lib/authGate.ts`                    | Plain store: `configured`, `signedIn`, the open prompt. `requireAuth(action)` returns a boolean |
-| `components/auth/AuthProvider.tsx`   | Renders `ClerkProvider` only when a publishable key exists                                      |
-| `components/auth/ClerkBridge.tsx`    | The only Clerk consumer: publishes session state, starts sync, identifies analytics             |
-| `components/auth/AuthDialog.tsx`     | The Continue/Cancel alert dialog                                                                |
-| `components/auth/AccountSection.tsx` | Profile tab block: sign in, identity, sign out                                                  |
-| `src/proxy.ts`                       | `clerkMiddleware()` when configured, a pass-through otherwise                                   |
-| `lib/cloudSync.ts`                   | Pull, merge, adopt, then push debounced writes                                                  |
+| File                                      | Job                                                                                             |
+| ----------------------------------------- | ----------------------------------------------------------------------------------------------- |
+| `lib/authGate.ts`                         | Plain store: `configured`, `signedIn`, the open prompt. `requireAuth(action)` returns a boolean |
+| `components/auth/AuthProvider.tsx`        | Renders `ClerkProvider` only when a publishable key exists                                      |
+| `components/auth/ClerkBridge.tsx`         | The only Clerk consumer: publishes session state, starts sync, identifies analytics             |
+| `components/auth/AuthDialog.tsx`          | The Continue/Cancel alert dialog                                                                |
+| `components/auth/AccountSection.tsx`      | Profile tab block: sign in, identity, sign out                                                  |
+| `app/login/page.tsx`, `app/join/page.tsx` | Hosted `<SignIn>` / `<SignUp>` pages for deep links and the redirect flow                       |
+| `app/api/webhooks/clerk/route.ts`         | Signed Clerk webhook that mirrors users into Postgres                                           |
+| `src/proxy.ts`                            | `clerkMiddleware()` when configured, a pass-through otherwise                                   |
+| `lib/cloudSync.ts`                        | Pull, merge, adopt, then push debounced writes                                                  |
 
 Without `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` the app is guest-only: middleware does nothing, the
 dialog says sign-in is not configured, and every gate is a no-op that keeps working locally.
@@ -71,11 +73,44 @@ Recently played, listening stats, streaks, the queue and hidden tracks stay in l
 are high-frequency writes with little cross-device value; syncing them would cost more than it
 gives.
 
+## Sign-in methods
+
+All of these are configured in the Clerk dashboard; the code just hosts the component.
+
+1. **Email + six-digit code** — in Clerk, _User & Authentication → Email, phone, username_: enable
+   email address, and under _Authentication strategies_ keep **Email verification code** on and
+   **Password** off if you want code-only. The `<SignIn />` component then shows "email me a code"
+   and a six-box code field automatically; no app code changes.
+2. **Google, GitHub, Apple** — _SSO connections_: enable each provider and paste its OAuth client
+   id/secret. Apple additionally needs the Services ID, team id, key id and `.p8` key. Enabled
+   providers appear as buttons in the same component.
+3. Add `https://<your-domain>` and `http://localhost:3000` to the instance's allowed origins and
+   redirect URLs.
+
+`app/login` and `app/join` exist for redirects and deep links (`ClerkProvider` is given
+`signInUrl="/login"` and `signUpUrl="/join"`). The guest gate still opens the modal, which is the
+same component.
+
+## Clerk webhook
+
+`POST /api/webhooks/clerk`, verified with svix using `CLERK_WEBHOOK_SIGNING_SECRET`:
+
+| Event                          | Effect                                                            |
+| ------------------------------ | ----------------------------------------------------------------- |
+| `user.created`, `user.updated` | Upsert `users.id`, primary email, display name and avatar         |
+| `user.deleted`                 | Delete the row; likes, playlists, follows and preferences cascade |
+
+Setup: Clerk dashboard → _Webhooks_ → add endpoint `https://<origin>/api/webhooks/clerk` with those
+three events, copy the signing secret into `CLERK_WEBHOOK_SIGNING_SECRET` on Vercel, then redeploy.
+Unsigned or mis-signed requests get `400`; a database failure returns `500` so svix retries.
+
+Without the webhook everything still works: a sync upserts the row by id with the default display
+name. The webhook is what keeps the profile current and what deletes rows when an account is
+deleted.
+
 ## Remaining work
 
-- **Clerk webhook** (`/api/webhooks/clerk`) to keep `users.email` and `display_name` current.
-  Today a sync upserts the user row by id with a default display name, which is enough for
-  ownership but not for showing an email in the account panel.
-- **Sign-in page** for the redirect flow; the modal is the primary path today.
 - **Friends and blends** still live in a JSON file store (`lib/friends/store.ts`) and remain
   unauthenticated. They are the next piece to move behind Clerk.
+- **Account deletion UI**; today the Clerk dashboard or the `user.deleted` webhook is the path.
+- **Organisations / teams** are deliberately out of scope.

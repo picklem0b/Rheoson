@@ -81,6 +81,9 @@ importers:
       shadcn:
         specifier: ^4.23.0
         version: 4.23.0
+      svix:
+        specifier: ^2.11.0
+        version: 2.11.0
       tailwind-merge:
         specifier: ^3.3.1
         version: 3.7.1
@@ -2285,6 +2288,10 @@ packages:
       babel-plugin-macros:
         optional: true
 
+  svix@2.11.0:
+    resolution: {integrity: sha512-+S+IUVUJ0rG4+2OdBSYlZBfTqM/HIVxHK8e8r7tIuqDCm6kOfRgSCPcVJKJH5ChBIk+h1flUMCS0R2IecfoKCA==}
+    engines: {node: '>=22'}
+
   systeminformation@5.33.23:
     resolution: {integrity: sha512-OBOvemo4WHf8bGMszwszn3JcFxkIMZt7adjhdgJh3eePo37EIBZovZbhJDQ2zfVYPEtXScHDJXGik8eYd3WMNw==}
     engines: {node: '>=10.0.0'}
@@ -4171,6 +4178,10 @@ snapshots:
       react: 19.3.1
     optionalDependencies:
       '@babel/core': 7.29.13
+
+  svix@2.11.0:
+    dependencies:
+      standardwebhooks: 1.3.0
 
   systeminformation@5.33.23: {}
 
