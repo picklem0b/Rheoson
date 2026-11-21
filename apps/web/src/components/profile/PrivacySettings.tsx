@@ -20,7 +20,12 @@ const links = [
   { label: "Open source licence", href: "https://github.com/picklem0b/Rheoson/blob/main/LICENSE" },
 ];
 
-export default function PrivacyPage() {
+/**
+ * Privacy and security controls belong to the account: they gate the friend
+ * identity, the backup that will sync, and the legal terms behind sign-in. They
+ * render inside the Profile tab rather than a device-settings page.
+ */
+export function PrivacySettings() {
   const { preferences, update } = usePreferences();
   const fileRef = useRef<HTMLInputElement>(null);
   const [historyCount, setHistoryCount] = useState(0);
@@ -64,7 +69,7 @@ export default function PrivacyPage() {
   }
 
   return (
-    <div className="settings-page flex flex-col gap-6">
+    <div className="flex flex-col gap-5 text-foreground">
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           History

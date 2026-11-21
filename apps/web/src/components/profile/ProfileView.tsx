@@ -2,6 +2,7 @@
 
 import { APP_NAME } from "@music/shared";
 import {
+  IconActivity,
   IconArchive,
   IconChartBar,
   IconCheck,
@@ -12,7 +13,6 @@ import {
   IconUserCircle,
   IconWand,
 } from "@tabler/icons-react";
-import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { AccountSection } from "@/components/auth/AccountSection";
@@ -34,8 +34,10 @@ import {
   profileInitials,
   updateProfile,
 } from "@/lib/profile";
+import { ActivitySettings } from "./ActivitySettings";
+import { PrivacySettings } from "./PrivacySettings";
 
-type Section = "security" | "subscription" | "devices" | "data";
+type Section = "security" | "activity" | "subscription" | "devices" | "data";
 
 const sections: {
   id: Section;
@@ -48,6 +50,12 @@ const sections: {
     title: "Privacy & security",
     hint: "Sign-in, session and what is shared",
     icon: IconLock,
+  },
+  {
+    id: "activity",
+    title: "Activity",
+    hint: "Who sees what you play, and what this device remembers",
+    icon: IconActivity,
   },
   {
     id: "subscription",
@@ -452,16 +460,13 @@ export function ProfileView() {
                 {expanded ? (
                   <div className="border-t border-border/50 bg-background/30 px-3 py-3 text-[12px] leading-relaxed text-muted-foreground motion-safe:animate-in motion-safe:fade-in">
                     {item.id === "security" ? (
-                      <div className="space-y-2">
+                      <div className="space-y-4">
                         <AccountSection />
-                        <Link
-                          href="/settings/privacy"
-                          className="inline-flex items-center gap-1 rounded-lg border border-border/60 px-2.5 py-1 text-[11px] font-medium text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
-                        >
-                          Privacy &amp; security settings
-                        </Link>
+                        <PrivacySettings />
                       </div>
                     ) : null}
+
+                    {item.id === "activity" ? <ActivitySettings /> : null}
 
                     {item.id === "subscription" ? (
                       <ul className="space-y-1.5">

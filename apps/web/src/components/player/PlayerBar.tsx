@@ -20,32 +20,31 @@ import { SaveButton } from "./SaveButton";
 
 type PlayerBarProps = {
   /**
-   * `docked` drops the floating card: the bar becomes the lower half of the nav
-   * dock, with the duration strip directly under the tabs.
+   * `stacked` drops the fixed positioning: AppShell places the card directly
+   * above the nav dock, and the seek strip moves into the dock instead.
    */
-  variant?: "floating" | "docked";
+  variant?: "floating" | "stacked";
 };
-
-const spring = "duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]";
 
 const transport =
   "grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-all duration-200 hover:bg-secondary hover:text-foreground active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60";
 
-export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
-  const { track, playingId, loadingId } = usePreviewPlayer();
+/**
+ * The seek strip on its own. Inside the dock it sits under the tabs as the
+ * card's last row; on its own it renders nothing until a track is loaded.
+ */
+export function PlayerProgress() {
+  const { track } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress(500);
 
   if (!track) {
     return null;
   }
 
-  const playing = playingId === track.id;
-  const loading = loadingId === track.id;
   const total = duration > 0 ? duration : track.durationSeconds;
-  const docked = variant === "docked";
 
-  const progress = (
-    <div className={`flex items-center gap-1.5 ${docked ? "px-3 pt-1 pb-1" : "px-2.5 pb-1.5"}`}>
+  return (
+    <div className="relative flex items-center gap-1.5 border-t border-border/60 px-3 pt-1 pb-1.5">
       <span className="w-7 shrink-0 text-right text-[9px] text-muted-foreground tabular-nums">
         {formatDuration(position)}
       </span>
@@ -61,14 +60,24 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
       </span>
     </div>
   );
+}
+
+export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
+  const { track, playingId, loadingId } = usePreviewPlayer();
+  const { position, duration } = usePlaybackProgress(500);
+
+  if (!track) {
+    return null;
+  }
+
+  const playing = playingId === track.id;
+  const loading = loadingId === track.id;
+  const total = duration > 0 ? duration : track.durationSeconds;
+  const stacked = variant === "stacked";
 
   const controls = (
     <div
-      className={`flex items-center gap-0.5 ${
-        docked
-          ? "dock-player border-t border-border/60 bg-foreground/[0.035] px-1.5 pt-1.5 pb-1"
-          : "px-1.5 pt-2 pb-0.5"
-      }`}
+      className={`flex items-center gap-0.5 ${stacked ? "px-1.5 py-1.5" : "px-1.5 pt-2 pb-0.5"}`}
     >
       <Link
         href="/nowplaying"
@@ -143,27 +152,52 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
     </div>
   );
 
-  if (docked) {
+  const progress = (
+    <div className="flex items-center gap-1.5 px-2.5 pb-1.5">
+      <span className="w-7 shrink-0 text-right text-[9px] text-muted-foreground tabular-nums">
+        {formatDuration(position)}
+      </span>
+      <ProgressSlider
+        position={position}
+        duration={total}
+        onSeek={seekTo}
+        variant="bar"
+        className="min-w-0 flex-1"
+      />
+      <span className="w-7 shrink-0 text-[9px] text-muted-foreground tabular-nums">
+        {formatDuration(total)}
+      </span>
+    </div>
+  );
+
+  const card = (
+    <div
+      className={`glass relative w-full max-w-sm overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${
+        stacked ? "rounded-[1.1rem]" : "rounded-[1.4rem]"
+      }`}
+    >
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
+      />
+
+      {controls}
+      {stacked ? null : progress}
+    </div>
+  );
+
+  if (stacked) {
     return (
-      <div className="flex flex-col">
-        {progress}
-        {controls}
+      <div className="pointer-events-auto mx-auto w-full max-w-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+        {card}
       </div>
     );
   }
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3">
-      <div
-        className={`glass pointer-events-auto relative mx-auto w-full max-w-sm overflow-hidden rounded-[1.4rem] border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${spring} motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2`}
-      >
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
-        />
-
-        {controls}
-        {progress}
+      <div className="pointer-events-auto mx-auto w-full max-w-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+        {card}
       </div>
     </div>
   );

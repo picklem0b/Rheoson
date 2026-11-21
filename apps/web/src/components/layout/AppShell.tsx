@@ -2,7 +2,7 @@
 
 import { usePathname } from "next/navigation";
 
-import { PlayerBar } from "@/components/player/PlayerBar";
+import { PlayerBar, PlayerProgress } from "@/components/player/PlayerBar";
 import { PlayerPanels } from "@/components/player/PlayerPanels";
 import { PreferencesEffects } from "@/components/preferences/PreferencesEffects";
 import { useGlobalShortcuts } from "@/hooks/useGlobalShortcuts";
@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navOnTop = preferences.navPosition === "top";
   const showDock = !dockHidden;
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
-  const padding = showPlayer ? (showDock ? "pb-44" : "pb-32") : showDock ? "pb-32" : "pb-16";
+  const padding = showPlayer ? (showDock ? "pb-48" : "pb-32") : showDock ? "pb-32" : "pb-16";
 
   if (immersive) {
     return (
@@ -61,13 +61,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
-      {/* Where the dock shows, the player rides inside it; everywhere else it
-          keeps the floating bar it has always had. */}
+      {/* Where the dock shows, the player floats directly above it and only
+          the seek strip moves into the dock; everywhere else it keeps the
+          floating bar it has always had. */}
       {showPlayer && (navOnTop || !showDock) ? <PlayerBar /> : null}
       <PlayerPanels />
       {navOnTop || !showDock ? null : (
-        <BottomNav placement="bottom">
-          {showPlayer ? <PlayerBar variant="docked" /> : null}
+        <BottomNav placement="bottom" above={showPlayer ? <PlayerBar variant="stacked" /> : null}>
+          {showPlayer ? <PlayerProgress /> : null}
         </BottomNav>
       )}
     </div>

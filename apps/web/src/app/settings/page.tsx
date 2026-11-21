@@ -26,12 +26,6 @@ export default function SettingsPage() {
     appearance: themeLabel(mounted ? theme : undefined),
     playback: preferences.autoplay ? "Autoplay on" : "Autoplay off",
     discovery: `${preferences.previewLength}s previews`,
-    activity: preferences.pauseActivity
-      ? "Paused"
-      : preferences.activityVisibility === "friends"
-        ? "Friends"
-        : "Just me",
-    privacy: preferences.saveSearchHistory ? "History on" : "History off",
     shortcuts: "⌘K, Alt 1–5",
     connections: "Audius",
     about: `v${APP_VERSION}`,
@@ -47,7 +41,8 @@ export default function SettingsPage() {
         <span className="min-w-0 flex-1">
           <span className="block font-medium">Account settings</span>
           <span className="block text-xs text-muted-foreground">
-            Profile, privacy &amp; security, subscription and devices live in the Profile tab.
+            Profile, privacy &amp; security, activity, subscription and devices live in the Profile
+            tab.
           </span>
         </span>
         <IconArrowRight aria-hidden stroke={1.8} className="size-4 text-muted-foreground" />

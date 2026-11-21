@@ -8,15 +8,17 @@ import { usePreferences } from "@/hooks/usePreferences";
 import { activityAudiences, activityWindows } from "@/lib/preferences";
 
 /**
- * Activity is about what the app records and what leaves this device. The
- * audience and the pause switch sit on top because they decide whether the
- * rows below reach anyone; the per-row switches still keep their own value.
+ * Activity is about what the app records and what leaves this device. It lives
+ * in the Profile tab because the audience it feeds is the account's friends,
+ * not a per-device look-and-feel choice. The audience and the pause switch sit
+ * on top because they decide whether the rows below reach anyone; the per-row
+ * switches still keep their own value.
  */
-export default function ActivityPage() {
+export function ActivitySettings() {
   const { preferences, update } = usePreferences();
 
   return (
-    <div className="settings-page flex flex-col gap-6">
+    <div className="flex flex-col gap-5 text-foreground">
       <OptionGroup
         title="Who can see my activity"
         options={activityAudiences.map((audience) => ({

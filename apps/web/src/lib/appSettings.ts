@@ -1,5 +1,4 @@
 import {
-  IconActivity,
   IconAdjustments,
   IconBell,
   IconBrush,
@@ -8,7 +7,6 @@ import {
   IconInfoCircle,
   IconKeyboard,
   IconPlug,
-  IconShield,
   IconVolume,
 } from "@tabler/icons-react";
 
@@ -55,19 +53,6 @@ export const appSettings: SettingsItem[] = [
     title: "Sounds",
     icon: IconBell,
     href: "/settings/sounds",
-  },
-  {
-    id: "activity",
-    title: "Activity",
-    hint: "Who sees what you play, and what this device remembers.",
-    icon: IconActivity,
-    href: "/settings/activity",
-  },
-  {
-    id: "privacy",
-    title: "Privacy & security",
-    icon: IconShield,
-    href: "/settings/privacy",
   },
   {
     id: "storage",

@@ -638,9 +638,3 @@ html[data-glass="liquid"] .glass::after {
     mix-blend-mode: plus-lighter;
 }
 
-/* The dock's player half keeps the same glass but a slightly denser tint, so a
-   glance separates "where I can go" from "what is playing" without a second
-   floating card. */
-html[data-glass="liquid"] .glass .dock-player {
-    background-color: color-mix(in oklab, var(--foreground) 4%, transparent);
-}
