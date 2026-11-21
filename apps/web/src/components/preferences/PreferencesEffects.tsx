@@ -8,7 +8,7 @@ import { getPlayerSnapshot, togglePlayback } from "@/lib/previewPlayer";
 import { clearSearchHistory } from "@/lib/searchHistory";
 
 const fontStacks: Record<FontChoice, string> = {
-  outfit: "var(--font-outfit), ui-sans-serif, system-ui, sans-serif",
+  outfit: "var(--font-instrument), ui-sans-serif, system-ui, sans-serif",
   system: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
   serif: "ui-serif, Georgia, Cambria, 'Times New Roman', serif",
   mono: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace",

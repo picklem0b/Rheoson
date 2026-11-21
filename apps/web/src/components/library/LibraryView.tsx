@@ -22,6 +22,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 
+import { SectionHeading } from "@/components/home/SectionHeading";
 import { AddSongs } from "@/components/library/AddSongs";
 import { TrackRow } from "@/components/search/TrackRow";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
@@ -123,7 +124,7 @@ function CollectionCover({ tracks, children }: CoverProps) {
   const artwork = firstArtwork(tracks);
 
   return (
-    <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[1.75rem] border border-border/50 bg-secondary shadow-[0_12px_28px_-24px_rgba(0,0,0,0.9)]">
+    <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary shadow-[3px_3px_0_0_var(--border)]">
       {artwork ? (
         // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
         <img
@@ -188,7 +189,7 @@ function PlaylistCard({
 
   if (view === "list") {
     return (
-      <div className="relative flex items-center gap-3 rounded-xl border border-border/50 bg-card/40 p-2 transition-colors hover:bg-card/70">
+      <div className="relative flex items-center gap-3 border-b border-border/70 py-2 pr-1 transition-colors hover:bg-foreground/[0.04]">
         <Link
           href={`/library/${playlist.id}`}
           className="flex min-w-0 flex-1 items-center gap-3 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
@@ -263,7 +264,7 @@ function PlaylistCard({
         onClick={onToggleMenu}
         aria-label={`Options for ${playlist.name}`}
         aria-expanded={menuOpen}
-        className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-background/70 text-foreground opacity-80 backdrop-blur outline-none transition-all hover:bg-background hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="absolute top-1.5 right-1.5 grid size-7 place-items-center rounded-full bg-background/70 text-foreground opacity-80 backdrop-blur outline-none transition-[background-color,border-color,color,box-shadow,opacity,transform] hover:bg-background hover:opacity-100 focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         <IconDots aria-hidden stroke={2} className="size-4" />
       </button>
@@ -309,7 +310,7 @@ function BlendCard({ blend, view }: BlendCardProps) {
     return (
       <Link
         href={`/library/${blend.id}`}
-        className="flex items-center gap-3 rounded-xl border border-border/50 bg-card/40 p-2 outline-none transition-colors hover:bg-card/70 focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="flex items-center gap-3 border-b border-border/70 py-2 pr-1 outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <span className="size-11 shrink-0 overflow-hidden rounded-lg border border-border/50 bg-secondary">
           {firstArtwork(blend.tracks) ? (
@@ -555,12 +556,12 @@ export function LibraryView() {
     <div className="flex flex-col gap-6">
       <header className="flex items-end justify-between gap-3 px-1">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+          <p className="eyebrow">
             {playlists.length + blends.length}{" "}
             {playlists.length + blends.length === 1 ? "collection" : "collections"} · {totalTracks}{" "}
             {totalTracks === 1 ? "track" : "tracks"}
           </p>
-          <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">Library</h1>
+          <h1 className="mt-1 font-display text-[34px] leading-none tracking-[-0.02em]">Library</h1>
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
@@ -570,7 +571,7 @@ export function LibraryView() {
               creating === "playlist" ? setCreating(null) : startCreating("playlist")
             }
             aria-expanded={creating === "playlist"}
-            className="inline-flex items-center gap-1 rounded-lg border border-border/60 bg-card/60 px-2.5 py-1.5 text-xs font-medium outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="inline-flex items-center gap-1 rounded-[2px] border border-foreground/30 px-2.5 py-1.5 text-[11px] font-medium outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <IconPlus
               aria-hidden
@@ -586,7 +587,7 @@ export function LibraryView() {
             type="button"
             onClick={() => (creating === "blend" ? setCreating(null) : startCreating("blend"))}
             aria-expanded={creating === "blend"}
-            className="inline-flex items-center gap-1 rounded-lg bg-primary px-2.5 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="inline-flex items-center gap-1 rounded-[2px] bg-primary px-2.5 py-1.5 text-[11px] font-semibold text-primary-foreground outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <IconUsersGroup aria-hidden stroke={2} className="size-3.5" />
             Blend
@@ -597,7 +598,7 @@ export function LibraryView() {
       {creating ? (
         <form
           onSubmit={handleCreate}
-          className="-mt-3 flex flex-col gap-3 rounded-2xl border border-primary/30 bg-card/60 p-3"
+          className="-mt-3 flex flex-col gap-3 border border-foreground/30 border-l-2 border-l-primary bg-card p-3"
         >
           <div className="flex items-center gap-2">
             <div className="flex flex-1 items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-2.5 py-1.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25">
@@ -756,21 +757,24 @@ export function LibraryView() {
       ) : null}
 
       <div className="flex flex-wrap items-center gap-2">
-        <label className="flex min-w-0 flex-1 items-center gap-2 rounded-lg border border-border/60 bg-card/50 px-2.5 py-1.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25">
+        <label className="flex min-w-0 flex-1 items-center gap-2 border-b border-foreground/35 px-0.5 py-1.5 transition-colors focus-within:border-primary">
           <IconSearch aria-hidden stroke={1.8} className="size-4 shrink-0 text-muted-foreground" />
           <input
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Search your library"
+            placeholder="Search your library…"
+            name="librarySearch"
+            autoComplete="off"
+            spellCheck={false}
             aria-label="Search your library"
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/70"
+            className="min-w-0 flex-1 bg-transparent font-display text-[17px] outline-none placeholder:text-muted-foreground/60"
           />
           {query.length > 0 ? (
             <button
               type="button"
               onClick={() => setQuery("")}
               aria-label="Clear search"
-              className="grid size-5 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="grid size-5 shrink-0 place-items-center text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               <IconX aria-hidden stroke={2.2} className="size-3.5" />
             </button>
@@ -781,7 +785,7 @@ export function LibraryView() {
           value={sort}
           onChange={(event) => setSort(event.target.value as Sort)}
           aria-label="Sort library"
-          className="h-[34px] rounded-lg border border-border/60 bg-card/50 px-2 text-[11px] font-medium text-muted-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="eyebrow h-9 rounded-[2px] border border-foreground/25 bg-background px-2 text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           {sorts.map((option) => (
             <option key={option.id} value={option.id}>
@@ -790,15 +794,15 @@ export function LibraryView() {
           ))}
         </select>
 
-        <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-card/50 p-0.5">
+        <div className="flex items-center gap-1 rounded-[2px] border border-foreground/25 p-0.5">
           <button
             type="button"
             onClick={() => setView("grid")}
             aria-label="Grid view"
             aria-pressed={view === "grid"}
-            className={`grid size-7 place-items-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
+            className={`grid size-7 place-items-center rounded-[2px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
               view === "grid"
-                ? "bg-secondary text-foreground"
+                ? "bg-foreground text-background"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -809,9 +813,9 @@ export function LibraryView() {
             onClick={() => setView("list")}
             aria-label="List view"
             aria-pressed={view === "list"}
-            className={`grid size-7 place-items-center rounded-md outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
+            className={`grid size-7 place-items-center rounded-[2px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
               view === "list"
-                ? "bg-secondary text-foreground"
+                ? "bg-foreground text-background"
                 : "text-muted-foreground hover:text-foreground"
             }`}
           >
@@ -857,18 +861,18 @@ export function LibraryView() {
       ) : null}
 
       {empty ? (
-        <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border/60 px-5 py-12 text-center">
-          <span className="grid size-12 place-items-center rounded-full bg-secondary text-muted-foreground">
+        <div className="flex flex-col items-center gap-3 border border-dashed border-foreground/30 px-5 py-12 text-center">
+          <span className="grid size-12 place-items-center border border-foreground/25 text-muted-foreground">
             <IconBookmarkFilled aria-hidden stroke={1.4} className="size-5" />
           </span>
-          <p className="text-sm font-medium">Your library is waiting</p>
-          <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
+          <p className="font-display text-[24px] leading-tight">Your library is waiting</p>
+          <p className="max-w-xs text-[11px] leading-relaxed text-muted-foreground">
             Save a track from any row menu and it lands here. Saves and playlists follow your
             account to every device; blends are shared with the friends you pick.
           </p>
           <Link
             href="/"
-            className="mt-1 inline-flex items-center gap-1 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="mt-1 inline-flex items-center gap-1 rounded-[2px] bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             Find music
             <IconChevronRight aria-hidden stroke={1.8} className="size-3.5" />
@@ -876,15 +880,15 @@ export function LibraryView() {
         </div>
       ) : null}
 
-      <section className="overflow-hidden rounded-2xl border border-border/50 bg-gradient-to-br from-primary/15 via-card/70 to-card/40 p-3.5">
+      <section className="border border-foreground/25 bg-card p-3.5">
         <div className="flex items-center gap-3">
-          <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/60 text-primary-foreground shadow-[0_12px_28px_-14px_var(--primary)]">
+          <span className="grid size-14 shrink-0 place-items-center rounded-[2px] border border-foreground/25 bg-secondary text-primary">
             <IconBookmarkFilled aria-hidden stroke={1.5} className="size-6" />
           </span>
 
           <div className="min-w-0 flex-1">
-            <p className="text-[15px] font-semibold tracking-tight">Saved songs</p>
-            <p className="text-[11px] text-muted-foreground">
+            <p className="font-display text-[22px] leading-none tracking-[-0.01em]">Saved songs</p>
+            <p className="eyebrow mt-1.5">
               {liked.length} {liked.length === 1 ? "track" : "tracks"} · {totalMinutes(liked)}
             </p>
           </div>
@@ -893,7 +897,7 @@ export function LibraryView() {
             type="button"
             onClick={() => playQueue(liked.filter((track) => !hidden.includes(track.id)))}
             disabled={liked.length === 0}
-            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="inline-flex shrink-0 items-center gap-1 rounded-[2px] bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />
             Play
@@ -902,15 +906,11 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <div className="flex items-baseline justify-between px-1">
-          <h2 className="flex items-center gap-1.5 text-sm font-medium">
-            <IconUsersGroup aria-hidden stroke={1.8} className="size-4 text-muted-foreground" />
-            Blends
-          </h2>
-          <span className="text-[11px] text-muted-foreground">
-            {blendStatus === "loading" ? "Syncing…" : `${visibleBlends.length}/${blends.length}`}
-          </span>
-        </div>
+        <SectionHeading
+          index="01"
+          title="Blends"
+          meta={blendStatus === "loading" ? "Syncing…" : `${visibleBlends.length}/${blends.length}`}
+        />
 
         {visibleBlends.length > 0 ? (
           view === "grid" ? (
@@ -931,7 +931,7 @@ export function LibraryView() {
             </ul>
           )
         ) : (
-          <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-xs text-muted-foreground">
+          <p className="border border-dashed border-foreground/25 px-3 py-5 text-center text-[11px] text-muted-foreground">
             {needle.length > 0
               ? `No blend matches “${query.trim()}”.`
               : "No blends yet. Pick friends and songs with the Blend button and everyone you chose can add more."}
@@ -947,12 +947,11 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-medium">Your playlists</h2>
-          <span className="text-[11px] text-muted-foreground">
-            {visiblePlaylists.length}/{playlists.length}
-          </span>
-        </div>
+        <SectionHeading
+          index="02"
+          title="Your playlists"
+          meta={`${visiblePlaylists.length}/${playlists.length}`}
+        />
 
         {visiblePlaylists.length > 0 ? (
           view === "grid" ? (
@@ -987,7 +986,7 @@ export function LibraryView() {
             </ul>
           )
         ) : (
-          <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-xs text-muted-foreground">
+          <p className="border border-dashed border-foreground/25 px-3 py-5 text-center text-[11px] text-muted-foreground">
             {needle.length > 0
               ? `No playlist matches “${query.trim()}”.`
               : "No playlists yet. Make one with the Playlist button and search for its first songs."}
@@ -1003,10 +1002,7 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-medium">Saved tracks</h2>
-          <span className="text-[11px] text-muted-foreground">{totalMinutes(visibleLiked)}</span>
-        </div>
+        <SectionHeading index="03" title="Saved tracks" meta={totalMinutes(visibleLiked)} />
 
         <ul className="flex flex-col gap-2">
           {shownLiked.map((track) => (
@@ -1024,10 +1020,7 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between px-1">
-          <h2 className="text-sm font-medium">Recently played</h2>
-          <span className="text-[11px] text-muted-foreground">{visibleRecents.length}</span>
-        </div>
+        <SectionHeading index="04" title="Recently played" meta={String(visibleRecents.length)} />
 
         <ul className="flex flex-col gap-2">
           {shownRecents.map((track) => (
@@ -1044,7 +1037,7 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <h2 className="px-1 text-sm font-medium">Artists you play</h2>
+        <SectionHeading index="05" title="Artists you play" />
 
         <ul className="flex gap-2 overflow-x-auto pb-1">
           {artists.map((track) => (
@@ -1053,7 +1046,7 @@ export function LibraryView() {
                 href={`/artist/${track.artistId}`}
                 className="group flex w-[5.5rem] flex-col items-center gap-1.5 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
               >
-                <span className="size-[4.25rem] overflow-hidden rounded-full border border-border/50 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">
+                <span className="size-[4.25rem] overflow-hidden rounded-full border border-foreground/25 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">
                   {track.artworkUrl ? (
                     // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                     <img

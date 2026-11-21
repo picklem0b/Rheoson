@@ -14,12 +14,10 @@ import { ModeToggle } from "./ModeToggle";
 const spring = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const iconButton =
-  "relative grid size-9 place-items-center rounded-lg outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95";
+  "relative grid size-10 place-items-center rounded-[3px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95";
 
 function iconTone(active: boolean) {
-  return active
-    ? "bg-primary/15 text-primary ring-1 ring-primary/25"
-    : "text-muted-foreground hover:bg-secondary hover:text-foreground";
+  return active ? "text-foreground" : "text-muted-foreground hover:text-foreground";
 }
 
 export function TopBar() {
@@ -33,7 +31,7 @@ export function TopBar() {
   const searchActive = pathname.startsWith("/search");
   const settingsActive = pathname.startsWith("/settings");
 
-  /* Search and Settings are not tabs: they get their own title bar, and the app
+  /* Search and Settings are not tabs: they get their own masthead, and the app
      header leaves entirely instead of stacking a second title above it. */
   const sectionBar = searchActive || settingsActive;
   const backFallback = pathname.startsWith("/settings/") ? "/settings" : "/";
@@ -50,8 +48,8 @@ export function TopBar() {
     lastY.current = window.scrollY;
   }, [pathname]);
 
-  /* Swiping up (scrolling down) tucks the tab bar away; any upward flick brings
-     it back, and the very top of the page always shows it. */
+  /* Swiping up (scrolling down) tucks the masthead away; any upward flick
+     brings it back, and the very top of the page always shows it. */
   useEffect(() => {
     if (!preferences.autoHideHeader || sectionBar) {
       setCollapsed(false);
@@ -107,54 +105,48 @@ export function TopBar() {
 
   if (sectionBar) {
     return (
-      <header className="glass sticky top-0 z-30 backdrop-blur-xl backdrop-saturate-150">
+      <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background">
         <div className={`relative mx-auto flex h-14 w-full items-center px-3 ${width}`}>
           <button
             type="button"
             onClick={goBack}
             aria-label={`Back to ${pageTitle(backFallback)}`}
-            className="-ml-1.5 grid size-9 shrink-0 place-items-center rounded-full text-foreground outline-none transition-all duration-200 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-90"
+            className="-ml-1 grid size-10 shrink-0 place-items-center rounded-[3px] text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90"
           >
-            <IconChevronLeft aria-hidden stroke={2.1} className="size-5" />
+            <IconChevronLeft aria-hidden stroke={2} className="size-5" />
           </button>
 
-          <h1 className="pointer-events-none absolute inset-x-14 truncate text-center text-[16px] font-semibold tracking-tight">
+          <h1 className="pointer-events-none absolute inset-x-16 truncate text-center font-display text-[20px] leading-none">
             {pageTitle(pathname)}
           </h1>
+
+          <span aria-hidden className="eyebrow ml-auto tracking-[0.22em]">
+            {APP_NAME}
+          </span>
         </div>
       </header>
     );
   }
 
   return (
-    <header className="glass sticky top-0 z-30 backdrop-blur-xl backdrop-saturate-150">
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent"
-      />
-
-      <div
-        className={`relative mx-auto flex w-full items-center px-3 ${width} ${
-          collapsed ? "h-12" : "h-14"
-        } transition-[height] ${spring}`}
-      >
+    <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background">
+      <div className={`relative mx-auto flex h-14 w-full items-center px-4 ${width}`}>
         <div
-          className={`flex w-full items-center gap-1 transition-all ${spring} ${
-            collapsed
-              ? "pointer-events-none -translate-y-1 scale-[0.98] opacity-0"
-              : "translate-y-0 scale-100 opacity-100"
+          className={`flex w-full items-center gap-1 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
+            collapsed ? "pointer-events-none -translate-y-1 opacity-0" : "translate-y-0 opacity-100"
           }`}
         >
           <Link
             href="/"
             aria-label={`${APP_NAME} home`}
-            className="group mr-auto flex items-center gap-2 rounded-lg px-0.5 py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="group mr-auto flex items-baseline gap-2 rounded-[3px] py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            <span className="relative grid size-7 place-items-center overflow-hidden rounded-lg bg-card shadow-[0_8px_20px_-10px_var(--primary)] ring-1 ring-primary/40 transition-transform duration-300 group-hover:scale-105">
-              {/* biome-ignore lint/performance/noImgElement: the brand mark is a static asset */}
-              <img src="/assets/logo.png" alt="" className="size-full object-cover" />
+            <span className="font-display text-[24px] leading-none tracking-[-0.015em]">
+              {APP_NAME}
             </span>
-            <span className="text-[15px] font-semibold tracking-tight">{APP_NAME}</span>
+            <span className="eyebrow hidden leading-none text-primary min-[380px]:inline">
+              open radio
+            </span>
           </Link>
 
           <ModeToggle />
@@ -178,16 +170,15 @@ export function TopBar() {
           </Link>
         </div>
 
-        {/* The bar leaves; the screen name takes the middle of the same strip. */}
+        {/* The masthead leaves; the section name sits in the same ruled strip. */}
         <p
           aria-hidden={!collapsed}
-          className={`pointer-events-none absolute inset-x-0 flex justify-center transition-all ${spring} ${
+          className={`pointer-events-none absolute inset-x-0 flex items-center justify-center gap-2 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
             collapsed ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
           }`}
         >
-          <span className="rounded-full bg-secondary/70 px-3 py-1 text-[12px] font-semibold tracking-tight ring-1 ring-border/50 backdrop-blur">
-            {pageTitle(pathname)}
-          </span>
+          <span className="size-1.5 rounded-full bg-primary" />
+          <span className="eyebrow tracking-[0.2em] text-foreground">{pageTitle(pathname)}</span>
         </p>
       </div>
     </header>

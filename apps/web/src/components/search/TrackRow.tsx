@@ -20,7 +20,7 @@ type TrackRowProps = {
   /** The list this row belongs to: next/previous walk it after playback starts. */
   queue?: Track[];
   onRemove?: () => void;
-  /** Two per row on Home: the same row, folded down to a card. */
+  /** Two per row on Home: the same row, folded down to a compact entry. */
   compact?: boolean;
   /** Lets the list animate a row in without wrapping it in a non-li element. */
   className?: string;
@@ -28,7 +28,7 @@ type TrackRowProps = {
 
 function HiddenBadge() {
   return (
-    <span className="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded bg-secondary px-1 py-0.5 align-middle text-[9px] font-semibold tracking-wide text-muted-foreground uppercase">
+    <span className="eyebrow ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-[1px] border border-foreground/25 px-1 py-0.5 align-middle text-[8px] tracking-[0.12em]">
       <IconEyeOff aria-hidden stroke={2} className="size-2.5" />
       Hidden
     </span>
@@ -66,13 +66,13 @@ export function TrackRow({
   }
 
   const disabled = isHidden
-    ? "cursor-not-allowed opacity-55 saturate-50"
-    : "hover:bg-card/70 transition-colors";
+    ? "cursor-not-allowed opacity-45 saturate-50"
+    : "transition-colors hover:bg-foreground/[0.04]";
 
   if (compact) {
     return (
       <li
-        className={`group flex min-w-0 items-center gap-0.5 rounded-xl border border-border/50 bg-card/40 pr-1 ${disabled} ${className}`}
+        className={`group flex min-w-0 items-center gap-0.5 border-b border-border/70 pr-1 ${disabled} ${className}`}
         aria-disabled={isHidden}
       >
         <button
@@ -85,9 +85,9 @@ export function TrackRow({
               ? `${track.title} is hidden and cannot play`
               : `${playing ? "Pause" : "Play"} ${track.title} by ${track.artist}`
           }
-          className="flex min-w-0 flex-1 items-center gap-2 rounded-xl p-1.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-not-allowed"
+          className="flex min-w-0 flex-1 items-center gap-2 py-2 pr-1 pl-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
         >
-          <span className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-secondary">
+          <span className="relative size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
             {track.artworkUrl ? (
               // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
               <img
@@ -103,7 +103,7 @@ export function TrackRow({
             )}
 
             {playing ? (
-              <span className="absolute inset-0 grid place-items-center bg-background/55">
+              <span className="absolute inset-0 grid place-items-center bg-background/60">
                 <IconPlayerPause aria-hidden stroke={2} className="size-3 text-primary" />
               </span>
             ) : null}
@@ -111,14 +111,14 @@ export function TrackRow({
 
           <span className="min-w-0 flex-1">
             <span
-              className={`flex items-center gap-0.5 text-[12px] leading-tight font-medium ${
+              className={`flex items-center gap-0.5 text-[12.5px] leading-tight font-medium ${
                 playing ? "text-primary" : ""
               }`}
             >
               <span className="truncate">{loading ? "Loading…" : track.title}</span>
               {isHidden ? <HiddenBadge /> : null}
             </span>
-            <span className="mt-0.5 block truncate text-[10px] text-muted-foreground">
+            <span className="eyebrow mt-1 block truncate text-[8px] tracking-[0.14em]">
               {track.artist}
             </span>
           </span>
@@ -131,7 +131,7 @@ export function TrackRow({
 
   return (
     <li
-      className={`group flex items-center gap-0.5 rounded-xl border border-border/50 bg-card/40 pr-1 ${disabled} ${className}`}
+      className={`group relative flex items-center gap-0.5 border-b border-border/70 pr-1 ${disabled} ${className}`}
       aria-disabled={isHidden}
     >
       <button
@@ -144,9 +144,9 @@ export function TrackRow({
             ? `${track.title} is hidden and cannot play`
             : `${playing ? "Pause" : "Play"} ${track.title} by ${track.artist}`
         }
-        className="flex min-w-0 flex-1 items-center gap-3 rounded-xl p-2 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/60 disabled:cursor-not-allowed"
+        className="flex min-w-0 flex-1 items-center gap-3 py-2.5 pr-1 pl-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
       >
-        <span className="relative size-12 shrink-0 overflow-hidden rounded-xl bg-secondary">
+        <span className="relative size-11 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
           {track.artworkUrl ? (
             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts, so next/image has no stable pattern to allowlist
             <img src={track.artworkUrl} alt="" loading="lazy" className="size-full object-cover" />
@@ -158,7 +158,7 @@ export function TrackRow({
 
           {isHidden ? null : (
             <>
-              <span className="absolute inset-0 grid place-items-center bg-background/45 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
+              <span className="absolute inset-0 grid place-items-center bg-background/55 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100">
                 {loading ? (
                   <IconLoader2 aria-hidden stroke={2} className="size-4 animate-spin" />
                 ) : playing ? (
@@ -169,18 +169,18 @@ export function TrackRow({
               </span>
 
               {playing ? (
-                <span className="absolute inset-0 grid place-items-center bg-background/55">
+                <span className="absolute inset-0 grid place-items-center bg-background/60">
                   <span aria-hidden className="flex h-3.5 items-end gap-0.5">
                     <span
-                      className="w-0.5 animate-[equalize_900ms_ease-in-out_infinite] rounded-full bg-primary"
+                      className="w-0.5 animate-[equalize_900ms_ease-in-out_infinite] bg-primary"
                       style={{ height: "60%" }}
                     />
                     <span
-                      className="w-0.5 animate-[equalize_700ms_ease-in-out_infinite_120ms] rounded-full bg-primary"
+                      className="w-0.5 animate-[equalize_700ms_ease-in-out_infinite_120ms] bg-primary"
                       style={{ height: "100%" }}
                     />
                     <span
-                      className="w-0.5 animate-[equalize_1100ms_ease-in-out_infinite_240ms] rounded-full bg-primary"
+                      className="w-0.5 animate-[equalize_1100ms_ease-in-out_infinite_240ms] bg-primary"
                       style={{ height: "75%" }}
                     />
                   </span>
@@ -192,18 +192,20 @@ export function TrackRow({
 
         <span className="min-w-0 flex-1">
           <span
-            className={`flex items-center gap-0.5 text-sm font-medium ${
+            className={`flex items-center gap-0.5 text-[13.5px] leading-snug font-medium tracking-[-0.005em] ${
               playing ? "text-primary" : ""
             }`}
           >
             <span className="truncate">{track.title}</span>
             {isHidden ? <HiddenBadge /> : null}
           </span>
-          <span className="block truncate text-xs text-muted-foreground">{track.artist}</span>
+          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+            {track.artist}
+          </span>
         </span>
       </button>
 
-      <span className="hidden shrink-0 text-[11px] text-muted-foreground tabular-nums min-[380px]:inline">
+      <span className="hidden shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums min-[380px]:inline">
         {formatDuration(track.durationSeconds)}
       </span>
 
@@ -214,7 +216,7 @@ export function TrackRow({
           type="button"
           onClick={onRemove}
           aria-label={`Remove ${track.title} from this playlist`}
-          className="grid size-7 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="grid size-7 shrink-0 place-items-center rounded-[2px] text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <IconTrash aria-hidden stroke={1.8} className="size-3.5" />
         </button>
@@ -224,7 +226,7 @@ export function TrackRow({
         <button
           type="button"
           onClick={() => unhide(track.id)}
-          className="shrink-0 rounded-lg px-2 py-1 text-[10px] font-semibold text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="eyebrow shrink-0 rounded-[2px] px-2 py-1 text-[8px] font-semibold text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           Enable
         </button>

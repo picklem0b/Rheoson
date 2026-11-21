@@ -58,7 +58,7 @@ const row =
   "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left outline-none transition-colors hover:bg-secondary/70 focus-visible:ring-2 focus-visible:ring-ring/60";
 
 const transport =
-  "grid size-10 shrink-0 place-items-center rounded-full text-foreground outline-none transition-all duration-200 hover:bg-secondary active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60";
+  "grid size-10 shrink-0 place-items-center rounded-full text-foreground outline-none transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-200 hover:bg-secondary active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60";
 
 type ItemProps = {
   icon: TablerIcon;

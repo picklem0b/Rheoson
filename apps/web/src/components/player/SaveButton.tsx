@@ -31,7 +31,7 @@ export function SaveButton({
       aria-pressed={saved}
       aria-label={saved ? `Remove ${track.title} from saved songs` : `Save ${track.title}`}
       title={saved ? "Remove from saved songs" : "Save to your library"}
-      className={`group/save inline-flex items-center justify-center gap-1.5 rounded-full outline-none transition-all duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60 ${
+      className={`group/save inline-flex items-center justify-center gap-1.5 rounded-full outline-none transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60 ${
         withLabel ? "px-2 py-1.5 text-[11px] font-medium" : size === "sm" ? "size-8" : "size-9"
       } ${saved ? "text-primary" : "text-muted-foreground hover:text-foreground"} ${className}`}
     >

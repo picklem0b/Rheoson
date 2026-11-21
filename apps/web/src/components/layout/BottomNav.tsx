@@ -10,7 +10,7 @@ import { defaultProfile, profileAccentGradient, profileInitials } from "@/lib/pr
 
 type BottomNavProps = {
   placement: "top" | "bottom";
-  /** The docked player rides in the same glass, under the tabs. */
+  /** The docked player rides in the same panel, under the tabs. */
   children?: React.ReactNode;
 };
 
@@ -25,82 +25,71 @@ export function BottomNav({ placement, children }: BottomNavProps) {
   const signedIn =
     profile.displayName !== defaultProfile.displayName || profile.handle !== defaultProfile.handle;
   const style = preferences.navStyle;
-  const alwaysLabelled = preferences.navLabelMode === "always";
-  const compact = style === "minimal" || !alwaysLabelled;
+  const labelled = preferences.navLabelMode === "always";
 
-  /* With the player inside, the dock becomes a panel rather than a pill: the
-     12px radius keeps the tabs, the seek strip and the transport reading as
-     one connected surface. */
+  /* With the player inside, the strip becomes a panel: a tighter corner keeps
+     the tabs, the seek rule and the transport reading as one printed block. */
   const combined = Boolean(children);
   const shell =
     style === "flat"
-      ? "rounded-none border-x-0 border-t-0 border-b border-border/60 px-1 pt-1 pb-0 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]"
+      ? "rounded-none border-x-0 border-b-0"
       : combined
-        ? "rounded-[12px] px-2 pt-1.5 pb-0"
+        ? "rounded-[10px]"
         : style === "minimal"
-          ? "rounded-full px-1.5 py-1.5"
-          : "rounded-[1.9rem] px-2 py-1.5";
+          ? "rounded-[6px]"
+          : "rounded-[12px]";
 
   return (
     <nav
       aria-label="Primary"
       className={
         placement === "top"
-          ? "z-30 flex justify-center px-3 pt-3 pb-1"
+          ? "z-30 flex justify-center px-4 pt-3 pb-1"
           : "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       }
     >
       <div
-        className={`glass ${placement === "bottom" ? "pointer-events-auto" : ""} relative flex w-full max-w-sm flex-col overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${shell}`}
+        className={`relative flex w-full max-w-sm flex-col overflow-hidden border border-foreground/30 bg-background shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)] ${shell} ${
+          placement === "bottom" ? "pointer-events-auto" : ""
+        }`}
       >
-        {/* iOS-style hairline: a single bright edge along the top of the glass. */}
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-foreground/[0.04] to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-foreground/15"
         />
 
-        <ul className={`relative flex items-center ${compact ? "gap-1" : "gap-0.5"}`}>
+        <ul className="relative flex items-stretch">
           {primaryNav.map((item) => {
             const active = isActivePath(pathname, item.href);
-            const showLabel = alwaysLabelled || active;
+            const showLabel = labelled || active;
 
             return (
-              <li key={item.href} className={compact ? "" : "flex-1"}>
+              <li key={item.href} className="min-w-0 flex-1">
                 <Link
                   href={item.href}
                   aria-current={active ? "page" : undefined}
-                  aria-label={alwaysLabelled ? undefined : item.label}
-                  title={alwaysLabelled ? undefined : item.label}
-                  className={`group relative flex items-center justify-center outline-none transition-all ${spring} active:scale-[0.88] focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                    alwaysLabelled
-                      ? "w-full flex-col gap-1 rounded-2xl px-1 pt-1.5 pb-1"
-                      : active
-                        ? "gap-1.5 rounded-full py-2 pr-3.5 pl-3"
-                        : "size-10 rounded-full"
-                  }`}
+                  aria-label={showLabel ? undefined : item.label}
+                  title={showLabel ? undefined : item.label}
+                  className={`group relative flex min-h-11 flex-col items-center justify-center outline-none transition-colors ${spring} focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                    showLabel ? "gap-1 pt-2.5 pb-2" : "py-3"
+                  } ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >
-                  {/* The active tint slides in rather than popping. */}
+                  {/* The active tab is marked the way a printed index is: a rule. */}
                   <span
                     aria-hidden
-                    className={`absolute bg-primary/15 ring-1 ring-primary/25 transition-all ${spring} ${
-                      compact ? "inset-0 rounded-full" : "inset-x-1 inset-y-0.5 rounded-2xl"
-                    } ${active ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
+                    className={`absolute inset-x-3 top-0 h-[2px] bg-primary transition-opacity duration-300 ${
+                      active ? "opacity-100" : "opacity-0"
+                    }`}
                   />
 
                   {item.href === "/profile" && signedIn ? (
                     /* Signed in: the tab wears your avatar instead of the icon. */
                     <span
                       aria-hidden
-                      className={`relative grid size-[21px] shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br ${profileAccentGradient(
+                      className={`grid size-[20px] shrink-0 place-items-center overflow-hidden rounded-[2px] bg-gradient-to-br ${profileAccentGradient(
                         profile.accent,
-                      )} text-[8px] font-bold text-white transition-all ${spring} ${
-                        active
-                          ? "-translate-y-px ring-2 ring-primary ring-offset-1 ring-offset-background"
-                          : "ring-1 ring-border/70 group-hover:ring-foreground/40"
+                      )} text-[8px] font-bold text-white ${
+                        active ? "ring-2 ring-primary" : "ring-1 ring-foreground/25"
                       }`}
                     >
                       {profileInitials(profile.displayName)}
@@ -109,31 +98,19 @@ export function BottomNav({ placement, children }: BottomNavProps) {
                     <item.icon
                       aria-hidden
                       stroke={active ? 2.1 : 1.6}
-                      className={`relative size-[21px] shrink-0 transition-all ${spring} ${
-                        active
-                          ? "-translate-y-px text-primary drop-shadow-[0_0_12px_var(--primary)]"
-                          : "text-muted-foreground group-hover:text-foreground"
-                      }`}
+                      className="size-[20px] shrink-0"
                     />
                   )}
 
                   {showLabel ? (
                     <span
-                      className={`relative whitespace-nowrap transition-all ${spring} ${
-                        alwaysLabelled
-                          ? "max-w-full truncate text-[10px] leading-none tracking-tight"
-                          : "text-xs"
-                      } ${
-                        active
-                          ? "font-semibold text-primary"
-                          : "font-medium text-muted-foreground group-hover:text-foreground"
+                      className={`eyebrow max-w-full truncate px-0.5 text-center text-[8.5px] tracking-[0.14em] ${
+                        active ? "text-primary" : "text-muted-foreground"
                       }`}
                     >
                       {item.label}
                     </span>
-                  ) : (
-                    <span className="sr-only">{item.label}</span>
-                  )}
+                  ) : null}
                 </Link>
               </li>
             );

@@ -232,17 +232,17 @@ export function ChatView() {
     <div className="flex flex-col gap-4">
       <header className="flex items-end justify-between gap-3 px-1">
         <div>
-          <p className="text-[10px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+          <p className="eyebrow">
             {online} online · {social.friends.length}{" "}
             {social.friends.length === 1 ? "friend" : "friends"}
           </p>
-          <h1 className="mt-0.5 text-2xl font-semibold tracking-tight">Chat</h1>
+          <h1 className="mt-1 font-display text-[34px] leading-none tracking-[-0.02em]">Chat</h1>
         </div>
 
         <button
           type="button"
           onClick={() => void openInvite()}
-          className="inline-flex shrink-0 items-center gap-1 rounded-lg border border-border/60 bg-card/60 px-2.5 py-1.5 text-xs font-medium outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="inline-flex shrink-0 items-center gap-1 rounded-[2px] border border-foreground/30 px-2.5 py-1.5 text-[11px] font-medium outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <IconLink aria-hidden stroke={1.9} className="size-3.5" />
           Invite
@@ -268,7 +268,7 @@ export function ChatView() {
       ) : null}
 
       {pendingInvite ? (
-        <section className="flex flex-col gap-3 rounded-2xl border border-primary/40 bg-primary/10 p-4">
+        <section className="flex flex-col gap-3 border border-foreground/25 border-l-2 border-l-primary bg-card p-4">
           <div className="flex items-center gap-2">
             <span className="grid size-9 place-items-center rounded-full bg-primary/20 text-primary">
               <IconUsers aria-hidden stroke={1.9} className="size-4" />
@@ -307,8 +307,8 @@ export function ChatView() {
       ) : null}
 
       {active ? (
-        <div className="flex h-[calc(100svh-14rem)] min-h-[22rem] flex-col overflow-hidden rounded-2xl border border-border/60 bg-card/40">
-          <div className="flex shrink-0 items-center gap-2 border-b border-border/50 px-2 py-2">
+        <div className="flex h-[calc(100svh-14rem)] min-h-[22rem] flex-col overflow-hidden border border-foreground/25 bg-card">
+          <div className="flex shrink-0 items-center gap-2 border-b border-border/70 px-2 py-2">
             <button
               type="button"
               onClick={() => {
@@ -381,10 +381,10 @@ export function ChatView() {
                   >
                     {message.text ? (
                       <p
-                        className={`max-w-[85%] rounded-2xl px-3 py-2 text-[13px] leading-snug break-words ${
+                        className={`max-w-[85%] rounded-[2px] px-3 py-2 text-[13px] leading-snug break-words ${
                           message.mine
-                            ? "rounded-br-md bg-primary text-primary-foreground"
-                            : "rounded-bl-md bg-secondary text-foreground"
+                            ? "bg-primary text-primary-foreground"
+                            : "border border-foreground/25 bg-card text-foreground"
                         }`}
                       >
                         {message.text}
@@ -399,13 +399,13 @@ export function ChatView() {
                             void toggleTrack(message.track, [message.track]);
                           }
                         }}
-                        className={`mt-1 flex w-[15rem] max-w-[85%] items-center gap-2 rounded-xl border p-1.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                        className={`mt-1 flex w-[15rem] max-w-[85%] items-center gap-2 rounded-[2px] border p-1.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
                           message.mine
-                            ? "border-primary/30 bg-primary/10"
-                            : "border-border/60 bg-card/70 hover:bg-card"
+                            ? "border-primary/40 bg-card"
+                            : "border-foreground/25 bg-card hover:bg-secondary"
                         }`}
                       >
-                        <span className="size-9 shrink-0 overflow-hidden rounded-md bg-secondary">
+                        <span className="size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/15 bg-secondary">
                           {message.track.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                             <img
@@ -430,7 +430,7 @@ export function ChatView() {
                           </span>
                         </span>
 
-                        <span className="grid size-7 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                        <span className="grid size-7 shrink-0 place-items-center rounded-[2px] bg-primary text-primary-foreground">
                           {playingId === message.track.id ? (
                             <IconPlayerPause aria-hidden stroke={2} className="size-3" />
                           ) : (
@@ -440,7 +440,7 @@ export function ChatView() {
                       </button>
                     ) : null}
 
-                    <span className="mt-0.5 text-[9px] text-muted-foreground tabular-nums">
+                    <span className="mt-0.5 font-mono text-[9px] text-muted-foreground tabular-nums">
                       {clockTime(message.at)}
                     </span>
                   </li>
@@ -473,7 +473,7 @@ export function ChatView() {
                 onClick={() => void send("", track)}
                 aria-label={`Share ${track.title} by ${track.artist}`}
                 title={`Share ${track.title}`}
-                className="grid size-9 shrink-0 place-items-center rounded-full bg-secondary text-foreground outline-none transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="grid size-9 shrink-0 place-items-center rounded-[2px] border border-foreground/25 text-foreground outline-none transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <IconMusic aria-hidden stroke={1.9} className="size-4" />
               </button>
@@ -484,16 +484,18 @@ export function ChatView() {
               onChange={(event) => updateDraft(event.target.value)}
               onBlur={clearTyping}
               placeholder={`Message ${active.name}`}
+              name="message"
+              autoComplete="off"
               aria-label={`Message ${active.name}`}
               maxLength={800}
-              className="min-w-0 flex-1 rounded-full border border-border/60 bg-background/60 px-3 py-2 text-[13px] outline-none placeholder:text-muted-foreground/70 focus:border-primary/40 focus:ring-1 focus:ring-primary/25"
+              className="min-w-0 flex-1 rounded-[2px] border border-foreground/30 bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground/60 transition-colors focus:border-primary"
             />
 
             <button
               type="submit"
               disabled={sending || draft.trim().length === 0}
               aria-label="Send message"
-              className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform active:scale-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="grid size-9 shrink-0 place-items-center rounded-[2px] bg-primary text-primary-foreground outline-none transition-transform active:scale-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               {sending ? (
                 <IconLoader2 aria-hidden stroke={2} className="size-4 animate-spin" />
@@ -506,19 +508,19 @@ export function ChatView() {
       ) : (
         <div className="flex flex-col gap-2">
           {social.friends.length === 0 ? (
-            <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed border-border/60 px-5 py-10 text-center">
-              <span className="grid size-12 place-items-center rounded-full bg-secondary text-muted-foreground">
+            <div className="flex flex-col items-center gap-3 border border-dashed border-foreground/30 px-5 py-10 text-center">
+              <span className="grid size-12 place-items-center border border-foreground/25 text-muted-foreground">
                 <IconUsers aria-hidden stroke={1.5} className="size-5" />
               </span>
-              <p className="text-sm font-medium">No friends on Rheoson yet</p>
-              <p className="max-w-[19rem] text-xs leading-relaxed text-muted-foreground">
+              <p className="font-display text-[22px] leading-tight">No friends on Rheoson yet</p>
+              <p className="max-w-[19rem] text-[11px] leading-relaxed text-muted-foreground">
                 Send a friends link over WhatsApp. When they accept, you are both on each
                 other&apos;s list — and you can see what each other is playing.
               </p>
               <button
                 type="button"
                 onClick={() => void openInvite()}
-                className="mt-1 inline-flex items-center gap-1.5 rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="mt-1 inline-flex items-center gap-1.5 rounded-[2px] bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <IconLink aria-hidden stroke={2} className="size-3.5" />
                 Send a friends link
@@ -533,7 +535,7 @@ export function ChatView() {
                   <button
                     type="button"
                     onClick={() => setActiveId(friend.id)}
-                    className="flex w-full items-center gap-3 rounded-xl border border-border/50 bg-card/40 p-2.5 text-left outline-none transition-colors hover:bg-card/70 focus-visible:ring-2 focus-visible:ring-ring/60"
+                    className="flex w-full items-center gap-3 border-b border-border/70 py-2.5 pr-1 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
                   >
                     <span className="relative shrink-0">
                       <span

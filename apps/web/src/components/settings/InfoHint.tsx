@@ -57,7 +57,7 @@ export function InfoHint({ title, hint }: { title: string; hint: string }) {
       <span
         id={cardId}
         role="tooltip"
-        className={`pointer-events-none absolute right-0 bottom-full z-50 mb-2.5 w-64 origin-bottom-right translate-y-1.5 scale-95 opacity-0 transition-all duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100 sm:w-72 ${
+        className={`pointer-events-none absolute right-0 bottom-full z-50 mb-2.5 w-64 origin-bottom-right translate-y-1.5 scale-95 opacity-0 transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-300 ease-out group-hover:pointer-events-auto group-hover:translate-y-0 group-hover:scale-100 group-hover:opacity-100 group-focus-within:pointer-events-auto group-focus-within:translate-y-0 group-focus-within:scale-100 group-focus-within:opacity-100 sm:w-72 ${
           open ? "pointer-events-auto translate-y-0 scale-100 opacity-100" : ""
         }`}
       >

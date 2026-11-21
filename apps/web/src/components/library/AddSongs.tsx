@@ -66,9 +66,12 @@ export function AddSongs({ existing, onAdd }: AddSongsProps) {
         <input
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search tracks to add"
+          placeholder="Search tracks to add…"
+          name="addSongsSearch"
+          autoComplete="off"
+          spellCheck={false}
           aria-label="Search tracks to add"
-          className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground/70"
+          className="min-w-0 flex-1 bg-transparent text-base outline-none placeholder:text-muted-foreground/70"
         />
         {status === "loading" ? (
           <IconLoader2

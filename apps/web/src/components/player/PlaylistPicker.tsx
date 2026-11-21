@@ -100,9 +100,11 @@ export function PlaylistPicker({ track, onAdded }: PlaylistPickerProps) {
           value={name}
           onChange={(event) => setName(event.target.value)}
           placeholder="New playlist name"
+          name="playlistName"
+          autoComplete="off"
           aria-label="New playlist name"
           maxLength={48}
-          className="min-w-0 flex-1 bg-transparent py-1 text-sm outline-none placeholder:text-muted-foreground/70"
+          className="min-w-0 flex-1 bg-transparent py-1 text-base outline-none placeholder:text-muted-foreground/70"
         />
         <button
           type="submit"

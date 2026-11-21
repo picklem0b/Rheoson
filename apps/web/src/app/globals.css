@@ -8,6 +8,7 @@
 
 @theme inline {
     --font-heading: var(--app-font-sans);
+    --font-display: var(--font-instrument-serif), ui-serif, Georgia, serif;
     --font-sans: var(--app-font-sans);
     --font-mono: var(--app-font-mono);
     --color-sidebar-ring: var(--sidebar-ring);
@@ -50,165 +51,192 @@
     --radius-4xl: calc(var(--radius) * 2.6);
 }
 
-/* 1 — Midnight (default): deep blue-black with a cold sky accent. */
+/* 1 — Ink: warm black stock, bone type and a vermilion rule. */
 :root,
 .theme-midnight {
-    --background: oklch(0.16 0.014 264);
-    --foreground: oklch(0.97 0.004 264);
-    --card: oklch(0.205 0.016 264);
-    --card-foreground: oklch(0.97 0.004 264);
-    --popover: oklch(0.225 0.017 264);
-    --popover-foreground: oklch(0.97 0.004 264);
-    --primary: oklch(0.75 0.13 235);
-    --primary-lightness: 0.75;
-    --primary-chroma: 0.13;
-    --primary-foreground: oklch(0.19 0.03 250);
-    --secondary: oklch(0.27 0.015 264);
-    --secondary-foreground: oklch(0.97 0.004 264);
-    --muted: oklch(0.25 0.012 264);
-    --muted-foreground: oklch(0.73 0.02 258);
-    --accent: oklch(0.33 0.05 250);
-    --accent-foreground: oklch(0.97 0.01 250);
+    color-scheme: dark;
+    --background: oklch(0.19 0.008 60);
+    --foreground: oklch(0.94 0.012 84);
+    --card: oklch(0.235 0.01 60);
+    --card-foreground: oklch(0.94 0.012 84);
+    --popover: oklch(0.25 0.012 60);
+    --popover-foreground: oklch(0.94 0.012 84);
+    --primary: oklch(0.71 0.17 38);
+    --primary-lightness: 0.71;
+    --primary-chroma: 0.17;
+    --primary-foreground: oklch(0.19 0.02 40);
+    --secondary: oklch(0.28 0.012 60);
+    --secondary-foreground: oklch(0.94 0.012 84);
+    --muted: oklch(0.27 0.01 60);
+    --muted-foreground: oklch(0.75 0.016 76);
+    --accent: oklch(0.33 0.03 50);
+    --accent-foreground: oklch(0.95 0.014 84);
     --destructive: oklch(0.66 0.19 25);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 14%);
-    --ring: oklch(0.62 0.09 240);
-    --chart-1: oklch(0.75 0.13 235);
-    --chart-2: oklch(0.68 0.14 280);
-    --chart-3: oklch(0.7 0.12 190);
-    --chart-4: oklch(0.78 0.12 100);
-    --chart-5: oklch(0.72 0.16 20);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.19 0.015 264);
-    --sidebar-foreground: oklch(0.97 0.004 264);
-    --sidebar-primary: oklch(0.75 0.13 235);
-    --sidebar-primary-foreground: oklch(0.19 0.03 250);
-    --sidebar-accent: oklch(0.27 0.015 264);
-    --sidebar-accent-foreground: oklch(0.97 0.004 264);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.62 0.09 240);
+    --border: oklch(0.94 0.012 84 / 14%);
+    --input: oklch(0.94 0.012 84 / 20%);
+    --ring: oklch(0.71 0.17 38 / 55%);
+    --chart-1: oklch(0.71 0.17 38);
+    --chart-2: oklch(0.78 0.12 82);
+    --chart-3: oklch(0.68 0.08 200);
+    --chart-4: oklch(0.75 0.1 130);
+    --chart-5: oklch(0.72 0.14 20);
+    --radius: 0.35rem;
+    --sidebar: oklch(0.21 0.01 60);
+    --sidebar-foreground: oklch(0.94 0.012 84);
+    --sidebar-primary: oklch(0.71 0.17 38);
+    --sidebar-primary-foreground: oklch(0.19 0.02 40);
+    --sidebar-accent: oklch(0.28 0.012 60);
+    --sidebar-accent-foreground: oklch(0.94 0.012 84);
+    --sidebar-border: oklch(0.94 0.012 84 / 14%);
+    --sidebar-ring: oklch(0.71 0.17 38 / 55%);
 }
 
-/* 2 — Ember: warm charcoal with an amber accent. */
+/* 2 — Ember: oxblood stock with a gold rule. */
 .theme-ember {
-    --background: oklch(0.17 0.014 45);
-    --foreground: oklch(0.97 0.008 70);
-    --card: oklch(0.215 0.016 45);
-    --card-foreground: oklch(0.97 0.008 70);
-    --popover: oklch(0.235 0.018 45);
-    --popover-foreground: oklch(0.97 0.008 70);
-    --primary: oklch(0.79 0.15 70);
-    --primary-lightness: 0.79;
-    --primary-chroma: 0.15;
-    --primary-foreground: oklch(0.2 0.03 50);
-    --secondary: oklch(0.28 0.016 45);
-    --secondary-foreground: oklch(0.97 0.008 70);
-    --muted: oklch(0.26 0.014 45);
-    --muted-foreground: oklch(0.75 0.02 60);
-    --accent: oklch(0.34 0.06 50);
-    --accent-foreground: oklch(0.97 0.01 70);
-    --destructive: oklch(0.64 0.2 25);
-    --border: oklch(1 0 0 / 10%);
-    --input: oklch(1 0 0 / 14%);
-    --ring: oklch(0.66 0.08 65);
-    --chart-1: oklch(0.79 0.15 70);
-    --chart-2: oklch(0.66 0.18 25);
-    --chart-3: oklch(0.7 0.1 190);
-    --chart-4: oklch(0.85 0.13 95);
-    --chart-5: oklch(0.7 0.14 0);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.2 0.015 45);
-    --sidebar-foreground: oklch(0.97 0.008 70);
-    --sidebar-primary: oklch(0.79 0.15 70);
-    --sidebar-primary-foreground: oklch(0.2 0.03 50);
-    --sidebar-accent: oklch(0.28 0.016 45);
-    --sidebar-accent-foreground: oklch(0.97 0.008 70);
-    --sidebar-border: oklch(1 0 0 / 10%);
-    --sidebar-ring: oklch(0.66 0.08 65);
+    color-scheme: dark;
+    --background: oklch(0.2 0.03 22);
+    --foreground: oklch(0.95 0.014 80);
+    --card: oklch(0.245 0.032 22);
+    --card-foreground: oklch(0.95 0.014 80);
+    --popover: oklch(0.26 0.034 22);
+    --popover-foreground: oklch(0.95 0.014 80);
+    --primary: oklch(0.8 0.12 82);
+    --primary-lightness: 0.8;
+    --primary-chroma: 0.12;
+    --primary-foreground: oklch(0.22 0.03 40);
+    --secondary: oklch(0.295 0.03 22);
+    --secondary-foreground: oklch(0.95 0.014 80);
+    --muted: oklch(0.285 0.028 22);
+    --muted-foreground: oklch(0.77 0.022 72);
+    --accent: oklch(0.35 0.05 30);
+    --accent-foreground: oklch(0.95 0.014 80);
+    --destructive: oklch(0.66 0.2 25);
+    --border: oklch(0.95 0.014 80 / 14%);
+    --input: oklch(0.95 0.014 80 / 20%);
+    --ring: oklch(0.8 0.12 82 / 55%);
+    --chart-1: oklch(0.8 0.12 82);
+    --chart-2: oklch(0.7 0.15 30);
+    --chart-3: oklch(0.72 0.08 200);
+    --chart-4: oklch(0.85 0.11 95);
+    --chart-5: oklch(0.68 0.14 350);
+    --radius: 0.35rem;
+    --sidebar: oklch(0.22 0.03 22);
+    --sidebar-foreground: oklch(0.95 0.014 80);
+    --sidebar-primary: oklch(0.8 0.12 82);
+    --sidebar-primary-foreground: oklch(0.22 0.03 40);
+    --sidebar-accent: oklch(0.295 0.03 22);
+    --sidebar-accent-foreground: oklch(0.95 0.014 80);
+    --sidebar-border: oklch(0.95 0.014 80 / 14%);
+    --sidebar-ring: oklch(0.8 0.12 82 / 55%);
 }
 
-/* 3 — Frost: cool white with a crisp sky accent. */
+/* 3 — Paper (default): warm newsprint, ink type and a vermilion rule. */
 .theme-frost {
-    --background: oklch(0.985 0.004 240);
-    --foreground: oklch(0.22 0.02 255);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.22 0.02 255);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.22 0.02 255);
-    --primary: oklch(0.52 0.14 245);
-    --primary-lightness: 0.52;
-    --primary-chroma: 0.14;
-    --primary-foreground: oklch(0.99 0.005 240);
-    --secondary: oklch(0.955 0.01 240);
-    --secondary-foreground: oklch(0.26 0.02 255);
-    --muted: oklch(0.955 0.008 240);
-    --muted-foreground: oklch(0.5 0.02 255);
-    --accent: oklch(0.93 0.035 235);
-    --accent-foreground: oklch(0.3 0.06 250);
-    --destructive: oklch(0.56 0.2 27);
-    --border: oklch(0.9 0.01 250);
-    --input: oklch(0.9 0.01 250);
-    --ring: oklch(0.65 0.05 250);
-    --chart-1: oklch(0.52 0.14 245);
-    --chart-2: oklch(0.58 0.15 285);
-    --chart-3: oklch(0.6 0.11 195);
-    --chart-4: oklch(0.72 0.13 90);
-    --chart-5: oklch(0.6 0.17 20);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.975 0.006 240);
-    --sidebar-foreground: oklch(0.22 0.02 255);
-    --sidebar-primary: oklch(0.52 0.14 245);
-    --sidebar-primary-foreground: oklch(0.99 0.005 240);
-    --sidebar-accent: oklch(0.955 0.01 240);
-    --sidebar-accent-foreground: oklch(0.26 0.02 255);
-    --sidebar-border: oklch(0.9 0.01 250);
-    --sidebar-ring: oklch(0.65 0.05 250);
+    color-scheme: light;
+    --background: oklch(0.955 0.014 84);
+    --foreground: oklch(0.21 0.016 60);
+    --card: oklch(0.982 0.009 84);
+    --card-foreground: oklch(0.21 0.016 60);
+    --popover: oklch(0.99 0.006 84);
+    --popover-foreground: oklch(0.21 0.016 60);
+    --primary: oklch(0.55 0.19 33);
+    --primary-lightness: 0.55;
+    --primary-chroma: 0.19;
+    --primary-foreground: oklch(0.985 0.01 80);
+    --secondary: oklch(0.925 0.016 82);
+    --secondary-foreground: oklch(0.24 0.016 60);
+    --muted: oklch(0.925 0.014 82);
+    --muted-foreground: oklch(0.47 0.02 62);
+    --accent: oklch(0.9 0.03 70);
+    --accent-foreground: oklch(0.32 0.05 40);
+    --destructive: oklch(0.52 0.2 27);
+    --border: oklch(0.21 0.016 60 / 18%);
+    --input: oklch(0.21 0.016 60 / 24%);
+    --ring: oklch(0.55 0.19 33 / 45%);
+    --chart-1: oklch(0.55 0.19 33);
+    --chart-2: oklch(0.62 0.13 60);
+    --chart-3: oklch(0.5 0.09 205);
+    --chart-4: oklch(0.66 0.11 120);
+    --chart-5: oklch(0.58 0.15 340);
+    --radius: 0.35rem;
+    --sidebar: oklch(0.94 0.014 84);
+    --sidebar-foreground: oklch(0.21 0.016 60);
+    --sidebar-primary: oklch(0.55 0.19 33);
+    --sidebar-primary-foreground: oklch(0.985 0.01 80);
+    --sidebar-accent: oklch(0.925 0.016 82);
+    --sidebar-accent-foreground: oklch(0.24 0.016 60);
+    --sidebar-border: oklch(0.21 0.016 60 / 18%);
+    --sidebar-ring: oklch(0.55 0.19 33 / 45%);
 }
 
-/* 4 — Clay: warm paper with a terracotta accent. */
+/* 4 — Archive: cool stock with prussian ink. */
 .theme-clay {
-    --background: oklch(0.98 0.008 72);
-    --foreground: oklch(0.24 0.018 45);
-    --card: oklch(1 0 0);
-    --card-foreground: oklch(0.24 0.018 45);
-    --popover: oklch(1 0 0);
-    --popover-foreground: oklch(0.24 0.018 45);
-    --primary: oklch(0.56 0.16 22);
-    --primary-lightness: 0.56;
-    --primary-chroma: 0.16;
-    --primary-foreground: oklch(0.99 0.006 60);
-    --secondary: oklch(0.955 0.012 68);
-    --secondary-foreground: oklch(0.28 0.02 45);
-    --muted: oklch(0.955 0.01 68);
-    --muted-foreground: oklch(0.51 0.02 48);
-    --accent: oklch(0.93 0.03 60);
-    --accent-foreground: oklch(0.33 0.05 40);
-    --destructive: oklch(0.55 0.2 25);
-    --border: oklch(0.9 0.012 62);
-    --input: oklch(0.9 0.012 62);
-    --ring: oklch(0.66 0.06 30);
-    --chart-1: oklch(0.56 0.16 22);
-    --chart-2: oklch(0.62 0.13 60);
-    --chart-3: oklch(0.55 0.1 190);
-    --chart-4: oklch(0.7 0.12 100);
-    --chart-5: oklch(0.6 0.15 340);
-    --radius: 0.625rem;
-    --sidebar: oklch(0.97 0.008 70);
-    --sidebar-foreground: oklch(0.24 0.018 45);
-    --sidebar-primary: oklch(0.56 0.16 22);
-    --sidebar-primary-foreground: oklch(0.99 0.006 60);
-    --sidebar-accent: oklch(0.955 0.012 68);
-    --sidebar-accent-foreground: oklch(0.28 0.02 45);
-    --sidebar-border: oklch(0.9 0.012 62);
-    --sidebar-ring: oklch(0.66 0.06 30);
+    color-scheme: light;
+    --background: oklch(0.945 0.008 240);
+    --foreground: oklch(0.22 0.02 255);
+    --card: oklch(0.985 0.004 240);
+    --card-foreground: oklch(0.22 0.02 255);
+    --popover: oklch(0.99 0.003 240);
+    --popover-foreground: oklch(0.22 0.02 255);
+    --primary: oklch(0.45 0.12 255);
+    --primary-lightness: 0.45;
+    --primary-chroma: 0.12;
+    --primary-foreground: oklch(0.985 0.004 240);
+    --secondary: oklch(0.915 0.01 240);
+    --secondary-foreground: oklch(0.26 0.02 255);
+    --muted: oklch(0.915 0.009 240);
+    --muted-foreground: oklch(0.46 0.02 255);
+    --accent: oklch(0.89 0.02 245);
+    --accent-foreground: oklch(0.3 0.06 250);
+    --destructive: oklch(0.54 0.2 27);
+    --border: oklch(0.22 0.02 255 / 18%);
+    --input: oklch(0.22 0.02 255 / 24%);
+    --ring: oklch(0.45 0.12 255 / 45%);
+    --chart-1: oklch(0.45 0.12 255);
+    --chart-2: oklch(0.56 0.13 285);
+    --chart-3: oklch(0.55 0.1 195);
+    --chart-4: oklch(0.68 0.11 90);
+    --chart-5: oklch(0.56 0.15 20);
+    --radius: 0.35rem;
+    --sidebar: oklch(0.93 0.008 240);
+    --sidebar-foreground: oklch(0.22 0.02 255);
+    --sidebar-primary: oklch(0.45 0.12 255);
+    --sidebar-primary-foreground: oklch(0.985 0.004 240);
+    --sidebar-accent: oklch(0.915 0.01 240);
+    --sidebar-accent-foreground: oklch(0.26 0.02 255);
+    --sidebar-border: oklch(0.22 0.02 255 / 18%);
+    --sidebar-ring: oklch(0.45 0.12 255 / 45%);
 }
 
 /* The base font stack. `PreferencesEffects` overrides --app-font-sans on <html>
    when the font setting changes, so this is only the default. */
 :root {
-    --app-font-sans: var(--font-outfit), ui-sans-serif, system-ui, sans-serif;
+    --app-font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
     --app-font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
     --glass-alpha: 0.85;
+}
+
+/* The house ornaments: a mono kicker for every section label, and a hairline
+   that reads as printed ink rather than a UI border. They live in the
+   components layer so a utility like text-primary-foreground still wins. */
+@layer components {
+    .eyebrow {
+        font-family: var(--app-font-mono);
+        font-size: 9px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        line-height: 1.4;
+        text-transform: uppercase;
+        color: var(--muted-foreground);
+    }
+
+    .eyebrow-accent {
+        color: var(--primary);
+    }
+
+    .rule-ink {
+        border-color: color-mix(in oklab, var(--foreground) 62%, transparent);
+    }
 }
 
 /* Accent overrides: each preset only changes the hue, so the active theme keeps
@@ -276,6 +304,12 @@ html[data-density="compact"] .settings-page li {
     }
     body {
         @apply bg-background text-foreground;
+        /* A whisper of newsprint: dots at 4px, barely visible on paper and on ink. */
+        background-image: radial-gradient(
+            color-mix(in oklab, var(--foreground) 9%, transparent) 0.5px,
+            transparent 0.6px
+        );
+        background-size: 4px 4px;
         text-rendering: optimizeLegibility;
         transition:
             background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -574,46 +608,31 @@ html[data-reduce-motion="true"] *::after {
     scroll-behavior: auto !important;
 }
 
-/* The shared glass surface: header, dock and mini player are one material, so
-   the opacity slider moves them together. --glass-alpha comes from preferences. */
+/* One translucent panel in an otherwise printed app: the floating player. Its
+   opacity comes from preferences, so the slider still has a surface to move. */
 .glass {
     background-color: color-mix(
         in oklab,
-        var(--background) calc(var(--glass-alpha, 0.85) * 100%),
+        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
         transparent
     );
+    backdrop-filter: blur(14px) saturate(115%);
+    -webkit-backdrop-filter: blur(14px) saturate(115%);
 }
 
 /* Liquid glass is a lens, not a fog: a tinted body, a specular rim along the
    lit edge, a cool pool of accent where light leaves the pane, and a deeper
    saturated blur behind all of it. The pseudo-element carries the reflection
    over the surface, which is what separates it from a flat backdrop blur. */
+/* The varnished variant: a thin ink rim and a sheet-light wash, like a
+   printed cover catching the light. No fog, no specular bloom. */
 html[data-glass="liquid"] .glass {
-    background-color: color-mix(
-        in oklab,
-        var(--background) calc(var(--glass-alpha, 0.85) * 78%),
-        transparent
+    background-image: linear-gradient(
+        168deg,
+        color-mix(in oklab, #ffffff 14%, transparent) 0%,
+        transparent 42%
     );
-    background-image:
-        radial-gradient(
-            130% 90% at 12% -30%,
-            color-mix(in oklab, #ffffff 26%, transparent),
-            transparent 58%
-        ),
-        radial-gradient(
-            120% 110% at 96% 140%,
-            color-mix(in oklab, var(--primary) 30%, transparent),
-            transparent 62%
-        );
-    border-color: color-mix(in oklab, #ffffff 26%, var(--border));
-    backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
-    -webkit-backdrop-filter: blur(28px) saturate(185%) brightness(1.06);
-    box-shadow:
-        inset 0 1px 0 color-mix(in oklab, #ffffff 42%, transparent),
-        inset 0 -1px 0 color-mix(in oklab, #ffffff 12%, transparent),
-        inset 1px 0 0 color-mix(in oklab, #ffffff 16%, transparent),
-        inset -1px 0 0 color-mix(in oklab, #ffffff 8%, transparent),
-        0 18px 45px -18px rgba(0, 0, 0, 0.65);
+    border-color: color-mix(in oklab, var(--foreground) 34%, transparent);
 }
 
 html[data-glass="liquid"] .glass::after {
@@ -623,18 +642,11 @@ html[data-glass="liquid"] .glass::after {
     z-index: 1;
     border-radius: inherit;
     pointer-events: none;
-    opacity: 0.4;
-    background:
-        linear-gradient(
-            128deg,
-            color-mix(in oklab, #ffffff 36%, transparent) 0%,
-            transparent 28%
-        ),
-        radial-gradient(
-            80% 60% at 88% 116%,
-            color-mix(in oklab, var(--primary) 42%, transparent),
-            transparent 62%
-        );
-    mix-blend-mode: plus-lighter;
+    opacity: 0.5;
+    background: repeating-linear-gradient(
+        168deg,
+        color-mix(in oklab, var(--foreground) 5%, transparent) 0 1px,
+        transparent 1px 7px
+    );
 }
 

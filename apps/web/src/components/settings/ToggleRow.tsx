@@ -27,7 +27,7 @@ export function ToggleRow({ title, note, checked, onChange }: ToggleRowProps) {
       >
         <span
           aria-hidden
-          className={`absolute top-1/2 size-4.5 -translate-y-1/2 rounded-full bg-background shadow-sm transition-all duration-200 ${
+          className={`absolute top-1/2 size-4.5 -translate-y-1/2 rounded-full bg-background shadow-sm transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-200 ${
             checked ? "left-[1.5rem]" : "left-0.5"
           }`}
         />

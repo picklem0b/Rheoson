@@ -281,8 +281,10 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
               value={draftName}
               onChange={(event) => setDraftName(event.target.value)}
               aria-label="Blend name"
+              name="blendName"
+              autoComplete="off"
               maxLength={48}
-              className="min-w-0 flex-1 bg-transparent py-1 text-sm outline-none"
+              className="min-w-0 flex-1 bg-transparent py-1 text-base outline-none"
             />
             <button
               type="submit"

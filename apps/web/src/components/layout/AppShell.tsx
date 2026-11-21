@@ -54,9 +54,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="flex min-h-svh flex-col bg-background text-foreground">
       <PreferencesEffects />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-[2px] focus:bg-background focus:px-3 focus:py-2 focus:text-sm focus:ring-2 focus:ring-ring"
+      >
+        Skip to content
+      </a>
       <TopBar />
       {navOnTop && showDock ? <BottomNav placement="top" /> : null}
       <main
+        id="main"
         className={`mx-auto w-full flex-1 px-3 pt-4 transition-[padding] duration-300 ${padding} ${width}`}
       >
         {children}

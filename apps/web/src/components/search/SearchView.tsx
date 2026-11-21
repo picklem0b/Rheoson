@@ -26,15 +26,16 @@ const filters: { id: Filter; label: string }[] = [
   { id: "playlists", label: "Playlists" },
 ];
 
+/* The index of the issue: eight entries, each with a folio number. */
 const categories = [
-  { label: "Lo-fi", query: "lofi", tint: "from-indigo-500/35 to-sky-400/10" },
-  { label: "Hip-Hop", query: "hip hop", tint: "from-orange-500/35 to-amber-300/10" },
-  { label: "Electronic", query: "electronic", tint: "from-cyan-500/35 to-emerald-400/10" },
-  { label: "Ambient", query: "ambient", tint: "from-slate-400/30 to-slate-200/10" },
-  { label: "Jazz", query: "jazz", tint: "from-amber-500/35 to-rose-300/10" },
-  { label: "Rock", query: "rock", tint: "from-rose-500/35 to-red-400/10" },
-  { label: "R&B", query: "rnb", tint: "from-fuchsia-500/35 to-violet-400/10" },
-  { label: "Classical", query: "classical", tint: "from-emerald-500/30 to-teal-300/10" },
+  { label: "Lo-fi", query: "lofi" },
+  { label: "Hip-Hop", query: "hip hop" },
+  { label: "Electronic", query: "electronic" },
+  { label: "Ambient", query: "ambient" },
+  { label: "Jazz", query: "jazz" },
+  { label: "Rock", query: "rock" },
+  { label: "R&B", query: "rnb" },
+  { label: "Classical", query: "classical" },
 ];
 
 type Status = "idle" | "loading" | "ready" | "error";
@@ -192,12 +193,12 @@ export function SearchView() {
       <search className="block">
         <form
           onSubmit={handleSubmit}
-          className="flex items-center gap-2 rounded-xl border border-border/60 bg-card/60 pr-1.5 pl-3 transition-colors focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25"
+          className="flex items-center gap-2 border-b border-foreground/40 pb-1 transition-colors focus-within:border-primary"
         >
           <IconSearch
             aria-hidden
             stroke={1.8}
-            className="size-[18px] shrink-0 text-muted-foreground"
+            className="size-[17px] shrink-0 text-muted-foreground"
           />
           <input
             ref={inputRef}
@@ -206,15 +207,17 @@ export function SearchView() {
             type="search"
             enterKeyHint="search"
             autoComplete="off"
+            name="search"
+            spellCheck={false}
             aria-label="Search tracks, artists, albums and playlists"
-            placeholder="Songs, artists, albums, playlists"
-            className="min-w-0 flex-1 bg-transparent py-2 text-sm outline-none placeholder:text-muted-foreground/70 [&::-webkit-search-cancel-button]:hidden"
+            placeholder="Songs, artists, albums…"
+            className="min-w-0 flex-1 bg-transparent py-1.5 font-display text-[20px] outline-none placeholder:text-muted-foreground/55 [&::-webkit-search-cancel-button]:hidden"
           />
           {searching || query.length > 0 ? (
             <button
               type="button"
               onClick={cancel}
-              className="shrink-0 rounded-lg px-2 py-1 text-[12px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+              className="eyebrow shrink-0 px-1 py-1 text-[9px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
             >
               Cancel
             </button>
@@ -226,26 +229,24 @@ export function SearchView() {
         <div className="flex flex-col gap-5">
           {history.length > 0 ? (
             <section className="space-y-2">
-              <div className="flex items-center justify-between px-1">
-                <h2 className="text-[12px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-                  Recent
-                </h2>
+              <div className="flex items-baseline justify-between gap-2 border-b border-foreground/55 pb-1.5">
+                <h2 className="font-display text-[19px] leading-none">Recent</h2>
                 <button
                   type="button"
                   onClick={clearHistory}
-                  className="rounded px-1 text-xs text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="eyebrow px-1 text-[9px] text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   Clear
                 </button>
               </div>
 
-              <ul className="flex flex-wrap gap-2">
+              <ul className="flex flex-wrap gap-1.5">
                 {history.map((entry) => (
                   <li key={entry}>
                     <button
                       type="button"
                       onClick={() => runSearch(entry, true)}
-                      className="rounded-full border border-border/60 bg-card/60 px-3 py-1.5 text-xs font-medium text-foreground/90 outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
+                      className="rounded-[2px] border border-foreground/25 px-2.5 py-1 text-[11px] font-medium text-foreground/90 outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
                     >
                       {entry}
                     </button>
@@ -255,27 +256,31 @@ export function SearchView() {
             </section>
           ) : null}
 
-          <section className="space-y-2">
-            <h2 className="px-1 text-[12px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-              Browse by mood
-            </h2>
-            <ul className="grid grid-cols-2 gap-2">
-              {categories.map((category) => (
+          <section className="space-y-2.5">
+            <div className="flex items-baseline justify-between gap-2 border-b border-foreground/55 pb-1.5">
+              <h2 className="font-display text-[19px] leading-none">Browse by mood</h2>
+              <span className="eyebrow">Index</span>
+            </div>
+            <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
+              {categories.map((category, index) => (
                 <li key={category.label}>
                   <button
                     type="button"
                     onClick={() => runSearch(category.query, true)}
-                    className={`group relative flex h-[4.75rem] w-full items-end justify-between overflow-hidden rounded-2xl border border-border/50 bg-gradient-to-br ${category.tint} px-3 pb-2.5 text-left outline-none transition-all duration-300 active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60`}
+                    className="group flex h-[4.75rem] w-full flex-col justify-between rounded-[2px] border border-foreground/25 bg-card px-3 py-2 text-left outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
                   >
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -top-4 -right-3 size-16 rounded-full bg-foreground/[0.06] blur-md transition-transform duration-500 group-hover:scale-125"
-                    />
-                    <span className="relative text-[15px] leading-tight font-semibold tracking-tight">
-                      {category.label}
+                    <span className="flex w-full items-center justify-between">
+                      <span className="font-mono text-[9px] tabular-nums text-primary">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <IconArrowUpRight
+                        aria-hidden
+                        stroke={1.8}
+                        className="size-3.5 text-muted-foreground transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:text-primary"
+                      />
                     </span>
-                    <span className="relative grid size-7 place-items-center rounded-full bg-background/45 text-foreground/80 backdrop-blur transition-transform duration-300 group-hover:-translate-y-0.5">
-                      <IconArrowUpRight aria-hidden stroke={2} className="size-3.5" />
+                    <span className="font-display text-[19px] leading-none tracking-[-0.01em]">
+                      {category.label}
                     </span>
                   </button>
                 </li>
@@ -296,17 +301,17 @@ export function SearchView() {
                 type="button"
                 onClick={() => setFilter(option.id)}
                 aria-pressed={active}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-semibold whitespace-nowrap outline-none transition-all duration-200 focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                className={`flex shrink-0 items-center gap-1.5 rounded-[2px] px-2.5 py-1.5 text-[11px] font-medium whitespace-nowrap outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   active
-                    ? "bg-primary text-primary-foreground shadow-[0_8px_18px_-12px_var(--primary)]"
-                    : "border border-border/60 bg-card/50 text-muted-foreground hover:text-foreground"
+                    ? "bg-foreground text-background"
+                    : "border border-foreground/25 text-muted-foreground hover:border-foreground/50 hover:text-foreground"
                 }`}
               >
                 {option.label}
                 {status === "ready" ? (
                   <span
                     className={`rounded-full px-1 text-[10px] tabular-nums ${
-                      active ? "bg-primary-foreground/20" : "bg-secondary"
+                      active ? "bg-background/25" : "border border-foreground/20"
                     }`}
                   >
                     {counts[option.id]}
@@ -377,7 +382,7 @@ export function SearchView() {
             {(filter === "all" || filter === "tracks") && visibleTracks.length > 0 ? (
               <section className="flex flex-col gap-2">
                 <div className="flex items-baseline justify-between gap-3 px-1">
-                  <h2 className="truncate text-sm font-medium">Tracks</h2>
+                  <h2 className="truncate font-display text-[19px] leading-none">Tracks</h2>
                   <span className="shrink-0 text-[11px] text-muted-foreground">
                     {visibleTracks.length}
                   </span>
@@ -408,7 +413,7 @@ export function SearchView() {
             {(filter === "all" || filter === "playlists") && results.playlists.length > 0 ? (
               <section className="flex flex-col gap-2.5">
                 <div className="flex items-baseline justify-between gap-3 px-1">
-                  <h2 className="flex items-center gap-1.5 text-sm font-medium">
+                  <h2 className="flex items-center gap-1.5 font-display text-[19px] leading-none">
                     <IconPlaylist
                       aria-hidden
                       stroke={1.8}
@@ -464,7 +469,7 @@ export function SearchView() {
             {(filter === "all" || filter === "albums") && results.albums.length > 0 ? (
               <section className="flex flex-col gap-2.5">
                 <div className="flex items-baseline justify-between gap-3 px-1">
-                  <h2 className="flex items-center gap-1.5 text-sm font-medium">
+                  <h2 className="flex items-center gap-1.5 font-display text-[19px] leading-none">
                     <IconDisc aria-hidden stroke={1.8} className="size-4 text-muted-foreground" />
                     Albums
                   </h2>
@@ -513,7 +518,7 @@ export function SearchView() {
             {(filter === "all" || filter === "artists") && results.artists.length > 0 ? (
               <section className="flex flex-col gap-2.5">
                 <div className="flex items-baseline justify-between gap-3 px-1">
-                  <h2 className="flex items-center gap-1.5 text-sm font-medium">
+                  <h2 className="flex items-center gap-1.5 font-display text-[19px] leading-none">
                     <IconMicrophone2
                       aria-hidden
                       stroke={1.8}

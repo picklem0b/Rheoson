@@ -159,30 +159,31 @@ export function ProfileView() {
 
   return (
     <div className="flex flex-col gap-6">
-      <header className="space-y-1">
-        <h1 className="text-2xl font-semibold tracking-tight">Profile</h1>
-        <p className="max-w-prose text-sm text-muted-foreground">
+      <header className="space-y-2 border-b-2 border-foreground/70 pb-4">
+        <p className="eyebrow">The listener</p>
+        <h1 className="font-display text-[34px] leading-none tracking-[-0.02em]">Profile</h1>
+        <p className="max-w-prose text-[12px] leading-relaxed text-muted-foreground">
           Your account and the details saved with it. App settings — themes, playback, storage — are
           in Settings.
         </p>
       </header>
 
-      <section className="overflow-hidden rounded-2xl border border-border/60 bg-card/60">
+      <section className="overflow-hidden border border-foreground/30 bg-card">
         <div className="flex items-center gap-3.5 p-3.5">
           <span
-            className={`grid size-16 shrink-0 place-items-center rounded-full bg-gradient-to-br ${profileAccentGradient(
+            className={`grid size-16 shrink-0 place-items-center rounded-[2px] bg-gradient-to-br ${profileAccentGradient(
               profile.accent,
-            )} text-lg font-semibold text-white shadow-[0_14px_30px_-16px_rgba(0,0,0,0.7)]`}
+            )} font-display text-2xl text-white ring-1 ring-foreground/25`}
           >
             {initial}
           </span>
 
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[17px] leading-tight font-semibold tracking-tight">
+            <p className="truncate font-display text-[22px] leading-tight tracking-[-0.01em]">
               {profile.displayName}
             </p>
-            <p className="truncate text-xs text-muted-foreground">@{profile.handle}</p>
-            <span className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
+            <p className="eyebrow mt-1 truncate">@{profile.handle}</p>
+            <span className="eyebrow mt-1.5 inline-flex items-center gap-1 border border-foreground/25 px-1.5 py-0.5">
               {signedIn ? "Signed in" : "Guest account"}
             </span>
           </div>
@@ -208,8 +209,10 @@ export function ProfileView() {
               <input
                 value={name}
                 onChange={(event) => setName(event.target.value)}
+                name="displayName"
+                autoComplete="off"
                 maxLength={40}
-                className="rounded-lg border border-border/60 bg-card/60 px-2.5 py-1.5 text-sm outline-none focus:border-primary/40 focus:ring-1 focus:ring-primary/25"
+                className="rounded-[2px] border border-border/60 bg-card px-2.5 py-1.5 text-base outline-none focus:border-primary"
               />
             </label>
 
@@ -222,8 +225,11 @@ export function ProfileView() {
                 <input
                   value={handle}
                   onChange={(event) => setHandle(event.target.value.replace(/^@+/, ""))}
+                  name="handle"
+                  autoComplete="off"
+                  spellCheck={false}
                   maxLength={24}
-                  className="min-w-0 flex-1 bg-transparent py-1.5 text-sm outline-none"
+                  className="min-w-0 flex-1 bg-transparent py-1.5 text-base outline-none"
                 />
               </div>
             </label>

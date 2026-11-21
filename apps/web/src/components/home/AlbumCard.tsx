@@ -1,11 +1,11 @@
 import type { Album } from "@music/providers";
 import { IconAlbum } from "@tabler/icons-react";
 
-/** One release: a plain square sleeve, with every word kept below the cover. */
+/** One release: a printed square sleeve, with every word kept below the cover. */
 export function AlbumCard({ album }: { album: Album }) {
   const body = (
     <>
-      <div className="relative aspect-square overflow-hidden rounded-2xl border border-border/50 bg-secondary shadow-[0_12px_30px_-24px_rgba(0,0,0,0.9)]">
+      <div className="relative aspect-square overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary shadow-[3px_3px_0_0_var(--border)]">
         {album.artworkUrl ? (
           // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
           <img
@@ -22,7 +22,7 @@ export function AlbumCard({ album }: { album: Album }) {
       </div>
 
       <p className="mt-2 line-clamp-2 text-[13px] leading-snug font-medium">{album.title}</p>
-      <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+      <p className="eyebrow mt-1 truncate text-[8px] tracking-[0.14em]">
         Album · {album.artist || "Unknown artist"} · {album.trackCount}{" "}
         {album.trackCount === 1 ? "track" : "tracks"}
       </p>
@@ -36,7 +36,7 @@ export function AlbumCard({ album }: { album: Album }) {
           href={album.permalinkUrl}
           target="_blank"
           rel="noreferrer"
-          className="block rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="block rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           {body}
         </a>

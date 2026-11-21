@@ -25,7 +25,7 @@ export function LoadMore({ total, limit, expanded, onToggle, noun }: Props) {
       type="button"
       onClick={onToggle}
       aria-expanded={expanded}
-      className="mt-0.5 inline-flex items-center justify-center gap-1 self-center rounded-full px-3 py-1.5 text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+      className="eyebrow mt-1 inline-flex items-center justify-center gap-1.5 self-start border-b border-foreground/40 pb-1 text-muted-foreground outline-none transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       {expanded ? (
         <>

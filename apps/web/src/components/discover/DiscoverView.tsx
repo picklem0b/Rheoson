@@ -41,9 +41,9 @@ function motionIsReduced(): boolean {
 
 function ReelSkeleton() {
   return (
-    <div className="flex h-full w-full snap-start flex-col gap-4 rounded-[1.8rem] border border-border/50 bg-card p-4">
+    <div className="flex h-full w-full snap-start flex-col gap-4 rounded-[3px] border border-border/50 bg-card p-4">
       <div className="h-7 w-40 animate-pulse rounded-full bg-secondary" />
-      <div className="mx-auto mt-6 aspect-square w-full max-w-[19rem] animate-pulse rounded-[1.6rem] bg-secondary" />
+      <div className="mx-auto mt-6 aspect-square w-full max-w-[19rem] animate-pulse rounded-[2px] bg-secondary" />
       <div className="mt-auto space-y-2">
         <div className="h-5 w-2/3 animate-pulse rounded bg-secondary" />
         <div className="h-3 w-1/3 animate-pulse rounded bg-secondary/70" />
@@ -278,7 +278,7 @@ export function DiscoverView() {
       {status === "loading" ? (
         <div
           aria-hidden
-          className="h-[calc(100svh-18.5rem)] min-h-[22rem] max-h-[44rem] overflow-hidden rounded-[1.8rem]"
+          className="h-[calc(100svh-18.5rem)] min-h-[22rem] max-h-[44rem] overflow-hidden rounded-[3px]"
         >
           <ReelSkeleton />
         </div>
@@ -287,7 +287,7 @@ export function DiscoverView() {
       {status === "error" ? (
         <div
           role="alert"
-          className="flex min-h-[50svh] flex-col items-center justify-center gap-2 rounded-[1.8rem] border border-border/60 bg-card/50 px-5 text-center"
+          className="flex min-h-[50svh] flex-col items-center justify-center gap-2 rounded-[3px] border border-border/60 bg-card/50 px-5 text-center"
         >
           <IconMusic aria-hidden stroke={1.5} className="size-8 text-muted-foreground" />
           <p className="text-sm font-medium">Discover needs the catalogue</p>
@@ -303,7 +303,7 @@ export function DiscoverView() {
       ) : null}
 
       {status === "ready" && reels.length === 0 ? (
-        <div className="flex min-h-[50svh] flex-col items-center justify-center gap-2 rounded-[1.8rem] border border-dashed border-border/60 px-5 text-center">
+        <div className="flex min-h-[50svh] flex-col items-center justify-center gap-2 rounded-[3px] border border-dashed border-border/60 px-5 text-center">
           <IconMusic aria-hidden stroke={1.5} className="size-8 text-muted-foreground" />
           <p className="text-sm font-medium">No reels right now</p>
           <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
@@ -318,7 +318,7 @@ export function DiscoverView() {
             ref={containerRef}
             onScroll={handleScroll}
             aria-label="Discover reels"
-            className="h-[calc(100svh-18.5rem)] max-h-[44rem] min-h-[22rem] touch-pan-y overflow-y-auto overscroll-contain rounded-[1.8rem] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="h-[calc(100svh-18.5rem)] max-h-[44rem] min-h-[22rem] touch-pan-y overflow-y-auto overscroll-contain rounded-[3px] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {reels.map((reel, index) => {
               const { track } = reel;
@@ -334,7 +334,7 @@ export function DiscoverView() {
                   key={`${track.provider}-${track.id}`}
                   aria-roledescription="reel"
                   aria-label={`${index + 1} of ${reels.length}: ${track.title} by ${track.artist}`}
-                  className="relative flex h-full w-full flex-col overflow-hidden rounded-[1.8rem] border border-border/50 bg-card"
+                  className="relative flex h-full w-full flex-col overflow-hidden rounded-[3px] border border-border/50 bg-card"
                 >
                   {track.artworkUrl ? (
                     // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
@@ -369,7 +369,7 @@ export function DiscoverView() {
                           playing ? "scale-[1.015]" : "scale-100"
                         }`}
                       >
-                        <div className="aspect-square h-full max-h-[19rem] overflow-hidden rounded-[1.6rem] border border-white/15 bg-secondary shadow-[0_28px_70px_-28px_rgba(0,0,0,0.95)]">
+                        <div className="aspect-square h-full max-h-[19rem] overflow-hidden rounded-[2px] border border-white/15 bg-secondary shadow-[0_28px_70px_-28px_rgba(0,0,0,0.95)]">
                           {track.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                             <img
@@ -443,7 +443,7 @@ export function DiscoverView() {
                         aria-label={
                           saved ? `Remove ${track.title} from saved songs` : `Save ${track.title}`
                         }
-                        className={`inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-[12px] font-semibold outline-none transition-all duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/40 ${
+                        className={`inline-flex min-h-11 min-w-0 items-center gap-1.5 rounded-full px-4 py-2.5 text-[12px] font-semibold outline-none transition-[background-color,border-color,color,box-shadow,opacity,transform] duration-200 active:scale-95 focus-visible:ring-2 focus-visible:ring-white/40 ${
                           saved
                             ? "bg-primary text-primary-foreground shadow-[0_10px_24px_-12px_var(--primary)]"
                             : "border border-white/20 bg-white/10 text-white backdrop-blur hover:bg-white/20"

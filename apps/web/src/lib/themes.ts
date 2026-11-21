@@ -3,23 +3,23 @@ export type ThemeMode = "dark" | "light";
 export const themes = [
   {
     name: "midnight",
-    label: "Midnight",
-    description: "Deep blue-black with a cold sky accent.",
+    label: "Ink",
+    description: "Warm black paper with vermilion ink.",
   },
   {
     name: "ember",
     label: "Ember",
-    description: "Warm charcoal with an amber accent.",
+    description: "Oxblood stock with a gold rule.",
   },
   {
     name: "frost",
-    label: "Frost",
-    description: "Cool white with a crisp sky accent.",
+    label: "Paper",
+    description: "Warm newsprint with vermilion ink.",
   },
   {
     name: "clay",
-    label: "Clay",
-    description: "Warm paper with a terracotta accent.",
+    label: "Archive",
+    description: "Cool stock with prussian ink.",
   },
 ] as const;
 
@@ -27,7 +27,7 @@ export type ThemeName = (typeof themes)[number]["name"];
 
 export type ThemeDefinition = (typeof themes)[number];
 
-export const defaultTheme: ThemeName = "midnight";
+export const defaultTheme: ThemeName = "frost";
 
 export const themeNames: string[] = themes.map((theme) => theme.name);
 
@@ -62,11 +62,11 @@ export const modePartners: Record<ThemeName, ThemeName> = {
 };
 
 export function themeLabel(name: string | null | undefined): string {
-  return themes.find((theme) => theme.name === name)?.label ?? "Midnight";
+  return themes.find((theme) => theme.name === name)?.label ?? "Paper";
 }
 
 export function themeMode(name: string | null | undefined): ThemeMode {
-  return themeModes[name as ThemeName] ?? "dark";
+  return themeModes[name as ThemeName] ?? "light";
 }
 
 export function isDarkTheme(name: string | null | undefined): boolean {

@@ -1,6 +1,6 @@
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@music/shared";
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Outfit } from "next/font/google";
+import { Geist_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
 
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { AuthProvider } from "@/components/auth/AuthProvider";
@@ -9,9 +9,16 @@ import { ThemeProvider } from "@/components/ThemeProvider";
 
 import "./globals.css";
 
-const outfit = Outfit({
+const instrumentSans = Instrument_Sans({
   subsets: ["latin"],
-  variable: "--font-outfit",
+  variable: "--font-instrument",
+  display: "swap",
+});
+
+const instrumentSerif = Instrument_Serif({
+  subsets: ["latin"],
+  weight: "400",
+  variable: "--font-instrument-serif",
   display: "swap",
 });
 
@@ -50,7 +57,7 @@ export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#0b0e13",
+  themeColor: "#f4efe6",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -58,7 +65,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${outfit.variable} ${geistMono.variable} antialiased`}
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
     >
       <body>
         <ThemeProvider>

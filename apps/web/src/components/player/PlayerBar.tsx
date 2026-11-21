@@ -20,18 +20,18 @@ import { SaveButton } from "./SaveButton";
 
 type PlayerBarProps = {
   /**
-   * `docked` drops the floating card: the controls become the last row of the
-   * nav dock, under the tabs and the seek strip, in the same glass.
+   * `docked` drops the floating card: the transport becomes the last row of the
+   * nav dock, under the tabs and the seek rule, in the same printed panel.
    */
   variant?: "floating" | "docked";
 };
 
 const transport =
-  "grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-all duration-200 hover:bg-secondary hover:text-foreground active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60";
+  "grid size-8 shrink-0 place-items-center rounded-[3px] text-muted-foreground outline-none transition-colors duration-200 hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90";
 
 /**
- * The seek strip on its own. Inside the dock it sits under the tabs as the
- * card's last row; on its own it renders nothing until a track is loaded.
+ * The seek rule on its own. Inside the dock it sits under the tabs as the
+ * panel's last row; on its own it renders nothing until a track is loaded.
  */
 export function PlayerProgress() {
   const { track } = usePreviewPlayer();
@@ -44,8 +44,8 @@ export function PlayerProgress() {
   const total = duration > 0 ? duration : track.durationSeconds;
 
   return (
-    <div className="relative flex items-center gap-1.5 border-t border-border/60 px-3 pt-1 pb-1.5">
-      <span className="w-7 shrink-0 text-right text-[9px] text-muted-foreground tabular-nums">
+    <div className="relative flex items-center gap-2 border-t border-foreground/25 px-2.5 py-1.5">
+      <span className="w-7 shrink-0 text-right font-mono text-[9px] text-muted-foreground tabular-nums">
         {formatDuration(position)}
       </span>
       <ProgressSlider
@@ -55,7 +55,7 @@ export function PlayerProgress() {
         variant="bar"
         className="min-w-0 flex-1"
       />
-      <span className="w-7 shrink-0 text-[9px] text-muted-foreground tabular-nums">
+      <span className="w-7 shrink-0 font-mono text-[9px] text-muted-foreground tabular-nums">
         {formatDuration(total)}
       </span>
     </div>
@@ -77,18 +77,16 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
 
   const controls = (
     <div
-      className={`relative flex items-center gap-0.5 ${
-        docked
-          ? "dock-player border-t border-border/60 bg-foreground/[0.04] px-1.5 pt-1.5 pb-1"
-          : "px-1.5 pt-2 pb-0.5"
+      className={`relative flex items-center gap-1 ${
+        docked ? "border-t border-foreground/25 px-2 py-2" : "px-2 pt-2 pb-1"
       }`}
     >
       <Link
         href="/nowplaying"
         aria-label={`Open ${track.title} by ${track.artist}`}
-        className="group flex min-w-0 flex-1 items-center gap-2 rounded-lg pr-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-[3px] pr-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
-        <span className="relative size-9 shrink-0 overflow-hidden rounded-lg bg-secondary ring-1 ring-border/50 transition-transform duration-300 group-hover:scale-[1.04]">
+        <span className="relative size-10 shrink-0 overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary">
           {track.artworkUrl ? (
             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
             <img src={track.artworkUrl} alt="" className="size-full object-cover" />
@@ -100,10 +98,10 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
         </span>
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate text-[13px] leading-tight font-medium">
+          <span className="block truncate font-display text-[17px] leading-[1.1] tracking-[-0.01em]">
             {track.title}
           </span>
-          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+          <span className="eyebrow mt-1 block truncate text-[8px] tracking-[0.16em]">
             {track.artist}
           </span>
         </span>
@@ -124,7 +122,7 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
         type="button"
         onClick={() => void togglePlayback()}
         aria-label={playing ? "Pause" : "Play"}
-        className="mx-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_18px_-10px_var(--primary)] outline-none transition-transform duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="mx-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         {loading ? (
           <IconLoader2 aria-hidden stroke={2} className="size-4 animate-spin" />
@@ -157,8 +155,8 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
   );
 
   const progress = (
-    <div className="flex items-center gap-1.5 px-2.5 pb-1.5">
-      <span className="w-7 shrink-0 text-right text-[9px] text-muted-foreground tabular-nums">
+    <div className="flex items-center gap-2 px-2.5 pb-1.5">
+      <span className="w-7 shrink-0 text-right font-mono text-[9px] text-muted-foreground tabular-nums">
         {formatDuration(position)}
       </span>
       <ProgressSlider
@@ -168,7 +166,7 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
         variant="bar"
         className="min-w-0 flex-1"
       />
-      <span className="w-7 shrink-0 text-[9px] text-muted-foreground tabular-nums">
+      <span className="w-7 shrink-0 font-mono text-[9px] text-muted-foreground tabular-nums">
         {formatDuration(total)}
       </span>
     </div>
@@ -180,10 +178,10 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3">
-      <div className="glass pointer-events-auto relative mx-auto w-full max-w-sm overflow-hidden rounded-[1.4rem] border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+      <div className="glass pointer-events-auto relative mx-auto w-full max-w-sm overflow-hidden rounded-[10px] border border-foreground/35 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-primary"
         />
 
         {controls}

@@ -134,7 +134,7 @@ export default function AppearancePage() {
           options={glassModes.map(({ id, label, note }) => ({ value: id, label, note }))}
           value={preferences.glassMode}
           onChange={(value) => update("glassMode", value)}
-          note="Frosted is even blur. Liquid glass adds a specular rim and an accent pool, so the header, dock and player read as a pane instead of a rectangle."
+          note="Frosted is a plain translucent pane. Varnish adds an ink rim and a fine sheet-light weave, like a printed cover catching the light."
         />
         <ul className="flex flex-col gap-2">
           <SliderRow

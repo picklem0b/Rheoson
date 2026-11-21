@@ -96,7 +96,7 @@ export const recentSearchLimits = [3, 5, 8] as const;
 export type RecentSearchLimit = (typeof recentSearchLimits)[number];
 
 export const fontChoices = [
-  { id: "outfit", label: "Outfit", note: "The Rheoson default." },
+  { id: "outfit", label: "Instrument", note: "The house voice." },
   { id: "system", label: "System", note: "Your device's native interface font." },
   { id: "serif", label: "Serif", note: "A book-like reading font." },
   { id: "mono", label: "Monospace", note: "Fixed width, technical feel." },

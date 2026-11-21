@@ -21,10 +21,10 @@ import {
 } from "@/lib/previewPlayer";
 
 const skip =
-  "grid size-10 place-items-center rounded-full text-foreground/85 outline-none transition-all duration-200 hover:bg-secondary hover:text-foreground active:scale-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60";
+  "grid size-10 place-items-center rounded-[2px] text-foreground/85 outline-none transition-colors duration-200 hover:bg-secondary hover:text-foreground active:scale-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50";
 
 const mode =
-  "relative grid size-9 place-items-center rounded-full outline-none transition-all duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60";
+  "relative grid size-9 place-items-center rounded-[2px] outline-none transition-colors duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/50";
 
 export function PlaybackControls() {
   const { track, playingId, loadingId, shuffle, repeat } = usePreviewPlayer();
@@ -40,7 +40,7 @@ export function PlaybackControls() {
         aria-label="Shuffle"
         title={shuffle ? "Shuffle on" : "Shuffle off"}
         className={`${mode} ${
-          shuffle ? "bg-primary/15 text-primary" : "text-muted-foreground hover:text-foreground"
+          shuffle ? "text-primary" : "text-muted-foreground hover:text-foreground"
         }`}
       >
         <IconArrowsShuffle aria-hidden stroke={1.9} className="size-[18px]" />
@@ -64,7 +64,7 @@ export function PlaybackControls() {
         onClick={() => void togglePlayback()}
         disabled={!track}
         aria-label={playing ? "Pause" : "Play"}
-        className="mx-1 grid size-14 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_12px_30px_-12px_var(--primary)] outline-none transition-transform duration-200 hover:scale-105 active:scale-95 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring/60"
+        className="mx-2 grid size-14 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform duration-200 hover:scale-105 active:scale-95 disabled:opacity-50 focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         {loading ? (
           <IconLoader2 aria-hidden stroke={2} className="size-6 animate-spin" />
@@ -96,9 +96,7 @@ export function PlaybackControls() {
         }
         aria-pressed={repeat !== "off"}
         className={`${mode} ${
-          repeat !== "off"
-            ? "bg-primary/15 text-primary"
-            : "text-muted-foreground hover:text-foreground"
+          repeat !== "off" ? "text-primary" : "text-muted-foreground hover:text-foreground"
         }`}
       >
         {repeat === "one" ? (

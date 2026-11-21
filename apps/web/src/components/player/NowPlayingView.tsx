@@ -27,7 +27,7 @@ import { SaveButton } from "./SaveButton";
 
 export function NowPlayingView() {
   const router = useRouter();
-  const { track, queue, error } = usePreviewPlayer();
+  const { track, queue, error, toggle } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress(250);
   const { preferences } = usePreferences();
   const { isFollowing, toggle: toggleFollow } = useFollows();
@@ -51,11 +51,11 @@ export function NowPlayingView() {
   if (!track) {
     return (
       <div className="flex min-h-svh flex-col items-center justify-center gap-4 px-6 text-center">
-        <span className="grid size-16 place-items-center rounded-full bg-secondary text-muted-foreground">
+        <span className="grid size-16 place-items-center border border-foreground/25 text-muted-foreground">
           <IconMusic aria-hidden stroke={1.4} className="size-7" />
         </span>
         <div className="space-y-1">
-          <p className="text-base font-semibold">Nothing is playing</p>
+          <p className="font-display text-[24px] leading-tight">Nothing is playing</p>
           <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
             Pick a track from Home, Search or your Library and it opens here.
           </p>
@@ -94,30 +94,41 @@ export function NowPlayingView() {
     : null;
   const following = isFollowing(track.artistId);
 
+  /* The three records after this one, so the sleeve is never a dead end. */
+  const head = queue.findIndex((item) => item.id === track.id);
+  const nextUp = head >= 0 ? queue.slice(head + 1, head + 4) : queue.slice(0, 3);
+
   return (
     <div className="relative isolate min-h-svh overflow-x-hidden">
       {showBackdrop ? (
         <div aria-hidden className="pointer-events-none fixed inset-0 -z-10 overflow-hidden">
           {track.artworkUrl ? (
-            // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+            // biome-ignore lint/performance/noImgElement: the backdrop is the playing artwork
             <img
               src={track.artworkUrl}
               alt=""
-              className="size-full scale-150 object-cover opacity-40 blur-3xl saturate-150"
+              className="size-full scale-125 object-cover opacity-20 grayscale"
             />
           ) : (
-            <div className="size-full bg-[radial-gradient(circle_at_30%_20%,var(--primary),transparent_65%)] opacity-40" />
+            <div className="size-full bg-[radial-gradient(circle_at_30%_20%,var(--primary),transparent_65%)] opacity-20" />
           )}
-          <div className="absolute inset-0 bg-gradient-to-b from-background/40 via-background/80 to-background" />
+          {/* A halftone screen rather than a glass blur: the cover is printed
+              behind the page, not smeared across it. */}
+          <div className="absolute inset-0 bg-background/70" />
+          <div
+            className="absolute inset-0 opacity-35"
+            style={{
+              backgroundImage:
+                "radial-gradient(color-mix(in oklab, var(--foreground) 22%, transparent) 0.5px, transparent 0.7px)",
+              backgroundSize: "3px 3px",
+            }}
+          />
         </div>
       ) : null}
 
       <header
-        className="fixed inset-x-0 top-0 z-30 border-b border-border/40 backdrop-blur-xl backdrop-saturate-150"
-        style={{
-          backgroundColor: "color-mix(in oklab, var(--background) 72%, transparent)",
-          paddingTop: "env(safe-area-inset-top)",
-        }}
+        className="fixed inset-x-0 top-0 z-30 border-b border-foreground/55 bg-background"
+        style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="mx-auto flex h-14 w-full max-w-md items-center justify-between px-3">
           <button
@@ -129,7 +140,8 @@ export function NowPlayingView() {
             <IconChevronDown aria-hidden stroke={2} className="size-5" />
           </button>
 
-          <p className="text-[10px] font-semibold tracking-[0.18em] text-muted-foreground/80 uppercase">
+          <p className="eyebrow flex items-center gap-2 tracking-[0.22em]">
+            <span aria-hidden className="size-1.5 rounded-full bg-primary" />
             Now playing
           </p>
 
@@ -153,7 +165,7 @@ export function NowPlayingView() {
       <main className="mx-auto w-full max-w-md px-5 pt-[calc(3.5rem+env(safe-area-inset-top)+0.5rem)] pb-28">
         {/* The cover and transport fill the screen; the sections start below it. */}
         <div className="flex min-h-[min(calc(100svh-5.5rem),46rem)] flex-col justify-center">
-          <div className="relative mx-auto aspect-square w-full max-w-[min(17.5rem,36svh)] overflow-hidden rounded-[1.75rem] border border-border/50 bg-secondary shadow-[0_35px_70px_-30px_rgba(0,0,0,0.7)] motion-safe:animate-in motion-safe:zoom-in-95 motion-safe:duration-500">
+          <div className="relative mx-auto aspect-square w-full max-w-[min(17.5rem,36svh)] overflow-hidden rounded-[2px] border border-foreground/35 bg-secondary shadow-[6px_6px_0_0_var(--border)] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500">
             {track.artworkUrl ? (
               // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
               <img
@@ -171,18 +183,18 @@ export function NowPlayingView() {
 
           <div className="mt-5 flex items-start gap-3">
             <div className="min-w-0 flex-1">
-              <h1 className="truncate text-[22px] leading-tight font-semibold tracking-tight">
+              <h1 className="font-display text-[30px] leading-[1.02] tracking-[-0.02em]">
                 {track.title}
               </h1>
               {artistHref ? (
                 <Link
                   href={artistHref}
-                  className="mt-1 inline-block max-w-full truncate text-[13px] text-muted-foreground underline-offset-4 outline-none transition-colors hover:text-foreground hover:underline focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="eyebrow mt-1.5 inline-block max-w-full truncate underline-offset-4 outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   {track.artist}
                 </Link>
               ) : (
-                <p className="mt-1 truncate text-[13px] text-muted-foreground">{track.artist}</p>
+                <p className="eyebrow mt-1.5 truncate">{track.artist}</p>
               )}
             </div>
 
@@ -200,7 +212,7 @@ export function NowPlayingView() {
 
           <div className="mt-3">
             <ProgressSlider position={position} duration={total} onSeek={seekTo} />
-            <div className="mt-1 flex justify-between text-[10px] text-muted-foreground tabular-nums">
+            <div className="mt-1 flex justify-between font-mono text-[9px] text-muted-foreground tabular-nums">
               <span>{formatDuration(position)}</span>
               <span>{formatDuration(total)}</span>
             </div>
@@ -210,7 +222,7 @@ export function NowPlayingView() {
             <PlaybackControls />
           </div>
 
-          <div className="mt-4 grid grid-cols-4 gap-1">
+          <div className="mt-4 grid grid-cols-4 border-y border-border/70 [&>*:last-child]:border-r-0">
             <ActionButton label="Lyrics" onClick={() => openPlayerPanel("lyrics")}>
               <IconMicrophone2 aria-hidden stroke={1.7} className="size-[19px]" />
             </ActionButton>
@@ -226,25 +238,75 @@ export function NowPlayingView() {
             {artistHref ? (
               <Link
                 href={artistHref}
-                className="flex flex-col items-center gap-1 rounded-xl py-1.5 text-[10px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="eyebrow flex flex-col items-center gap-1.5 border-r border-border/70 py-2.5 text-[8px] outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 <IconUserCircle aria-hidden stroke={1.7} className="size-[19px]" />
                 Artist
               </Link>
             ) : (
-              <span className="flex flex-col items-center gap-1 py-1.5 text-[10px] text-muted-foreground/40">
+              <span className="eyebrow flex flex-col items-center gap-1.5 border-r border-border/70 py-2.5 text-[8px] opacity-40">
                 <IconUserCircle aria-hidden stroke={1.7} className="size-[19px]" />
                 Artist
               </span>
             )}
           </div>
 
+          {nextUp.length > 0 ? (
+            <section className="mt-6 flex flex-col">
+              <div className="flex items-baseline justify-between gap-3 border-b border-foreground/55 pb-1.5">
+                <h2 className="font-display text-[19px] leading-none">Up next</h2>
+                <span className="eyebrow">{queue.length} in the queue</span>
+              </div>
+
+              <ul>
+                {nextUp.map((item, position) => (
+                  <li key={item.id} className="border-b border-border/70">
+                    <button
+                      type="button"
+                      onClick={() => void toggle(item, queue)}
+                      aria-label={`Play ${item.title} by ${item.artist}`}
+                      className="flex w-full items-center gap-3 py-2 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
+                    >
+                      <span className="w-4 shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
+                        {String(position + 1).padStart(2, "0")}
+                      </span>
+                      <span className="size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
+                        {item.artworkUrl ? (
+                          // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+                          <img
+                            src={item.artworkUrl}
+                            alt=""
+                            loading="lazy"
+                            className="size-full object-cover"
+                          />
+                        ) : (
+                          <span className="grid size-full place-items-center text-muted-foreground">
+                            <IconMusic aria-hidden className="size-3.5" />
+                          </span>
+                        )}
+                      </span>
+                      <span className="min-w-0 flex-1">
+                        <span className="block truncate text-[13px] leading-tight font-medium">
+                          {item.title}
+                        </span>
+                        <span className="eyebrow mt-0.5 block truncate">{item.artist}</span>
+                      </span>
+                      <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
+                        {formatDuration(item.durationSeconds)}
+                      </span>
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
           {artist && artistHref ? (
-            <section className="mt-4 flex items-center gap-3 rounded-2xl border border-border/50 bg-card/40 p-3">
+            <section className="mt-4 flex items-center gap-3 border border-foreground/25 bg-card p-3">
               <Link
                 href={artistHref}
                 aria-label={`Open ${track.artist}`}
-                className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-border/50 bg-secondary outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary outline-none transition-transform hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 {track.artworkUrl ? (
                   // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
@@ -259,12 +321,10 @@ export function NowPlayingView() {
               </Link>
 
               <div className="min-w-0 flex-1">
-                <p className="text-[9px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
-                  Artist
-                </p>
+                <p className="eyebrow">Artist</p>
                 <Link
                   href={artistHref}
-                  className="block truncate text-[14px] leading-tight font-semibold tracking-tight outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="mt-0.5 block truncate font-display text-[18px] leading-none outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   {track.artist}
                 </Link>
@@ -274,7 +334,7 @@ export function NowPlayingView() {
                 type="button"
                 onClick={() => toggleFollow(artist)}
                 aria-pressed={following}
-                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold outline-none transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                className={`eyebrow shrink-0 rounded-[2px] px-2.5 py-1.5 text-[8px] outline-none transition-colors active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/50 ${
                   following
                     ? "border border-border/70 bg-secondary text-foreground"
                     : "bg-primary text-primary-foreground"
@@ -301,7 +361,7 @@ function ActionButton({ label, onClick, children }: ActionButtonProps) {
     <button
       type="button"
       onClick={onClick}
-      className="flex flex-col items-center gap-1 rounded-xl py-1.5 text-[10px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+      className="eyebrow flex flex-col items-center gap-1.5 border-r border-border/70 py-2.5 text-[8px] outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       {children}
       {label}
