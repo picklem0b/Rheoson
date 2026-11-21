@@ -20,6 +20,12 @@ export type PlayerState = {
   repeat: RepeatMode;
   /** 0–1, applied straight to the audio element. */
   volume: number;
+  /** Playback speed, 0.5–2. Applied to the audio element. */
+  rate: number;
+  /** Sleep timer length in minutes, or null when it is off. */
+  sleepMinutes: number | null;
+  /** When the sleep timer pauses playback, in epoch ms. */
+  sleepAt: number | null;
 };
 
 export const idlePlayerState: PlayerState = {
@@ -32,7 +38,13 @@ export const idlePlayerState: PlayerState = {
   shuffle: false,
   repeat: "off",
   volume: 0.85,
+  rate: 1,
+  sleepMinutes: null,
+  sleepAt: null,
 };
+
+export const playbackRates = [0.75, 1, 1.25, 1.5, 2] as const;
+export const sleepLengths = [15, 30, 45, 60] as const;
 
 const VOLUME_KEY = "rheoson-volume";
 
@@ -55,6 +67,7 @@ let state: PlayerState = { ...idlePlayerState, volume: readStoredVolume() };
 let audio: HTMLAudioElement | null = null;
 let playToken = 0;
 let previewTimer: number | null = null;
+let sleepTimer: number | null = null;
 const listeners = new Set<() => void>();
 
 function emit(next: PlayerState): void {
@@ -130,6 +143,7 @@ function element(): HTMLAudioElement {
   audio = new Audio();
   audio.preload = "none";
   audio.volume = state.volume;
+  audio.playbackRate = state.rate;
   audio.addEventListener("ended", handleEnded);
   audio.addEventListener("error", () =>
     emit({ ...state, playingId: null, loadingId: null, error: "That stream could not be played." }),
@@ -217,6 +231,7 @@ async function loadAndPlay(track: Track, queue: Track[], index: number): Promise
     }
 
     player.src = url;
+    player.playbackRate = state.rate;
     await player.play();
 
     /* A newer request already took over: its state owns the player now. */
@@ -399,6 +414,40 @@ export function cycleRepeat(): void {
   emit({ ...state, repeat: next });
 }
 
+/** Playback speed: a podcast at 1.25×, a demo at 0.75×. */
+export function setPlaybackRate(value: number): void {
+  const next = Math.min(2, Math.max(0.5, Math.round(value * 100) / 100));
+
+  if (audio) {
+    audio.playbackRate = next;
+  }
+
+  emit({ ...state, rate: next });
+}
+
+/** Pause playback after a set number of minutes; null turns it off. */
+export function setSleepTimer(minutes: number | null): void {
+  if (sleepTimer !== null) {
+    window.clearTimeout(sleepTimer);
+    sleepTimer = null;
+  }
+
+  if (minutes === null) {
+    emit({ ...state, sleepMinutes: null, sleepAt: null });
+    return;
+  }
+
+  const sleepAt = Date.now() + minutes * 60_000;
+
+  sleepTimer = window.setTimeout(() => {
+    sleepTimer = null;
+    audio?.pause();
+    emit({ ...state, sleepMinutes: null, sleepAt: null, playingId: null });
+  }, minutes * 60_000);
+
+  emit({ ...state, sleepMinutes: minutes, sleepAt });
+}
+
 export function setVolume(value: number): void {
   const next = Math.min(1, Math.max(0, value));
 
@@ -468,6 +517,12 @@ export function removeFromQueue(position: number): void {
 
 export function stopPlayback(): void {
   clearPreviewTimer();
+
+  if (sleepTimer !== null) {
+    window.clearTimeout(sleepTimer);
+    sleepTimer = null;
+  }
+
   playToken += 1;
   audio?.pause();
 
@@ -476,5 +531,11 @@ export function stopPlayback(): void {
     audio.load();
   }
 
-  emit({ ...idlePlayerState, shuffle: state.shuffle, repeat: state.repeat });
+  emit({
+    ...idlePlayerState,
+    shuffle: state.shuffle,
+    repeat: state.repeat,
+    rate: state.rate,
+    volume: state.volume,
+  });
 }

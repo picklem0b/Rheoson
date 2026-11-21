@@ -4,7 +4,9 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { usePreferences } from "@/hooks/usePreferences";
+import { useProfile } from "@/hooks/useProfile";
 import { isActivePath, primaryNav } from "@/lib/navItems";
+import { defaultProfile, profileAccentGradient, profileInitials } from "@/lib/profile";
 
 type BottomNavProps = {
   placement: "top" | "bottom";
@@ -15,6 +17,11 @@ const spring = "duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]";
 export function BottomNav({ placement }: BottomNavProps) {
   const pathname = usePathname();
   const { preferences } = usePreferences();
+  const profile = useProfile();
+  /* Clerk is not installed yet, so a profile with a real name stands in for a
+     signed-in account. When the session lands, read this from the user there. */
+  const signedIn =
+    profile.displayName !== defaultProfile.displayName || profile.handle !== defaultProfile.handle;
   const style = preferences.navStyle;
   const alwaysLabelled = preferences.navLabelMode === "always";
   const compact = style === "minimal" || !alwaysLabelled;
@@ -80,15 +87,31 @@ export function BottomNav({ placement }: BottomNavProps) {
                     } ${active ? "scale-100 opacity-100" : "scale-90 opacity-0"}`}
                   />
 
-                  <item.icon
-                    aria-hidden
-                    stroke={active ? 2.1 : 1.6}
-                    className={`relative size-[21px] shrink-0 transition-all ${spring} ${
-                      active
-                        ? "-translate-y-px text-primary drop-shadow-[0_0_12px_var(--primary)]"
-                        : "text-muted-foreground group-hover:text-foreground"
-                    }`}
-                  />
+                  {item.href === "/profile" && signedIn ? (
+                    /* Signed in: the tab wears your avatar instead of the icon. */
+                    <span
+                      aria-hidden
+                      className={`relative grid size-[21px] shrink-0 place-items-center overflow-hidden rounded-full bg-gradient-to-br ${profileAccentGradient(
+                        profile.accent,
+                      )} text-[8px] font-bold text-white transition-all ${spring} ${
+                        active
+                          ? "-translate-y-px ring-2 ring-primary ring-offset-1 ring-offset-background"
+                          : "ring-1 ring-border/70 group-hover:ring-foreground/40"
+                      }`}
+                    >
+                      {profileInitials(profile.displayName)}
+                    </span>
+                  ) : (
+                    <item.icon
+                      aria-hidden
+                      stroke={active ? 2.1 : 1.6}
+                      className={`relative size-[21px] shrink-0 transition-all ${spring} ${
+                        active
+                          ? "-translate-y-px text-primary drop-shadow-[0_0_12px_var(--primary)]"
+                          : "text-muted-foreground group-hover:text-foreground"
+                      }`}
+                    />
+                  )}
 
                   {showLabel ? (
                     <span

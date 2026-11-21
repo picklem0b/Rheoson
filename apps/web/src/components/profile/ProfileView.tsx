@@ -1,44 +1,28 @@
 "use client";
 
-import { APP_NAME, formatDuration } from "@music/shared";
+import { APP_NAME } from "@music/shared";
 import {
   IconArchive,
-  IconArrowsShuffle,
   IconChartBar,
   IconCheck,
   IconChevronDown,
   IconDevices,
   IconDownload,
   IconLock,
-  IconMusic,
-  IconPlayerPause,
-  IconPlayerPlay,
-  IconPlayerSkipForward,
-  IconRepeat,
   IconUserCircle,
-  IconVolume,
   IconWand,
 } from "@tabler/icons-react";
 import { type FormEvent, useEffect, useState } from "react";
 
-import { ProgressSlider } from "@/components/player/ProgressSlider";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useFollows } from "@/hooks/useFollows";
 import { useFriends } from "@/hooks/useFriends";
 import { useListeningStats } from "@/hooks/useListeningStats";
-import { useLibrary, usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
+import { useLibrary } from "@/hooks/usePreviewPlayer";
 import { useProfile } from "@/hooks/useProfile";
 import { downloadBackup, readLocalUsage } from "@/lib/backup";
 import type { TablerIcon } from "@/lib/icons";
 import { readListeningStreak } from "@/lib/listeningDays";
-import {
-  cycleRepeat,
-  nextTrack,
-  seekTo,
-  setVolume,
-  togglePlayback,
-  toggleShuffle,
-} from "@/lib/previewPlayer";
 import {
   type ProfileAccent,
   profileAccentGradient,
@@ -47,7 +31,7 @@ import {
   updateProfile,
 } from "@/lib/profile";
 
-type Section = "security" | "subscription" | "playback" | "devices" | "data";
+type Section = "security" | "subscription" | "devices" | "data";
 
 const sections: {
   id: Section;
@@ -66,12 +50,6 @@ const sections: {
     title: "Subscription",
     hint: "What plan this account runs on",
     icon: IconWand,
-  },
-  {
-    id: "playback",
-    title: "Playback",
-    hint: "Transport, shuffle, repeat and volume",
-    icon: IconPlayerPlay,
   },
   {
     id: "devices",
@@ -133,8 +111,6 @@ export function ProfileView() {
   const { count: followingCount } = useFollows();
   const social = useFriends();
   const stats = useListeningStats();
-  const player = usePreviewPlayer();
-  const { position, duration } = usePlaybackProgress(500);
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(profile.displayName);
   const [handle, setHandle] = useState(profile.handle);
@@ -421,58 +397,6 @@ export function ProfileView() {
             </div>
           </>
         )}
-
-        <div className="flex items-center gap-2 rounded-xl border border-border/50 bg-background/40 p-2">
-          <span className="grid size-9 shrink-0 place-items-center overflow-hidden rounded-lg bg-secondary">
-            {player.track?.artworkUrl ? (
-              // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-              <img src={player.track.artworkUrl} alt="" className="size-full object-cover" />
-            ) : (
-              <IconMusic aria-hidden stroke={1.6} className="size-4 text-muted-foreground" />
-            )}
-          </span>
-
-          <div className="min-w-0 flex-1">
-            <p className="truncate text-[12px] font-semibold">
-              {player.track ? player.track.title : "Nothing playing"}
-            </p>
-            <p className="truncate text-[10px] text-muted-foreground">
-              {player.track ? player.track.artist : "Start a track and it shows here"}
-            </p>
-          </div>
-
-          <button
-            type="button"
-            onClick={() => void togglePlayback()}
-            disabled={!player.track}
-            aria-label={player.playingId ? "Pause" : "Play"}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform active:scale-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
-          >
-            {player.playingId ? (
-              <IconPlayerPause aria-hidden stroke={2} className="size-4" />
-            ) : (
-              <IconPlayerPlay aria-hidden stroke={2} className="size-4" />
-            )}
-          </button>
-        </div>
-
-        {player.track ? (
-          <div className="flex items-center gap-2">
-            <span className="text-[9px] text-muted-foreground tabular-nums">
-              {formatDuration(position)}
-            </span>
-            <ProgressSlider
-              position={position}
-              duration={duration > 0 ? duration : player.track.durationSeconds}
-              onSeek={seekTo}
-              variant="bar"
-              className="min-w-0 flex-1"
-            />
-            <span className="text-[9px] text-muted-foreground tabular-nums">
-              {formatDuration(duration > 0 ? duration : player.track.durationSeconds)}
-            </span>
-          </div>
-        ) : null}
       </section>
 
       <section className="flex flex-col gap-2">
@@ -549,102 +473,6 @@ export function ProfileView() {
                           Audio comes straight from the open catalogue.
                         </li>
                       </ul>
-                    ) : null}
-
-                    {item.id === "playback" ? (
-                      <div className="flex flex-col gap-3">
-                        <div className="flex items-center gap-2 rounded-lg border border-border/50 bg-card/50 p-2">
-                          <button
-                            type="button"
-                            onClick={() => void togglePlayback()}
-                            disabled={!player.track}
-                            aria-label={player.playingId ? "Pause" : "Play"}
-                            className="grid size-8 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform active:scale-90 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
-                          >
-                            {player.playingId ? (
-                              <IconPlayerPause aria-hidden stroke={2} className="size-3.5" />
-                            ) : (
-                              <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />
-                            )}
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={nextTrack}
-                            disabled={!player.track}
-                            aria-label="Next track"
-                            className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
-                          >
-                            <IconPlayerSkipForward aria-hidden stroke={1.9} className="size-4" />
-                          </button>
-
-                          <span className="min-w-0 flex-1 truncate text-[12px] text-foreground">
-                            {player.track
-                              ? `${player.track.title} · ${player.track.artist}`
-                              : "Nothing playing"}
-                          </span>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={toggleShuffle}
-                            aria-pressed={player.shuffle}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                              player.shuffle
-                                ? "bg-primary/15 text-primary"
-                                : "text-muted-foreground hover:bg-secondary"
-                            }`}
-                          >
-                            <IconArrowsShuffle aria-hidden stroke={1.9} className="size-3.5" />
-                            Shuffle
-                          </button>
-
-                          <button
-                            type="button"
-                            onClick={cycleRepeat}
-                            aria-pressed={player.repeat !== "off"}
-                            className={`inline-flex items-center gap-1 rounded-lg px-2 py-1 text-[11px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                              player.repeat !== "off"
-                                ? "bg-primary/15 text-primary"
-                                : "text-muted-foreground hover:bg-secondary"
-                            }`}
-                          >
-                            <IconRepeat aria-hidden stroke={1.9} className="size-3.5" />
-                            {player.repeat === "one"
-                              ? "Track"
-                              : player.repeat === "all"
-                                ? "Queue"
-                                : "Repeat"}
-                          </button>
-                        </div>
-
-                        <div className="flex items-center gap-2">
-                          <IconVolume
-                            aria-hidden
-                            stroke={1.9}
-                            className="size-4 shrink-0 text-muted-foreground"
-                          />
-                          <input
-                            type="range"
-                            min={0}
-                            max={100}
-                            step={1}
-                            value={Math.round(player.volume * 100)}
-                            onChange={(event) => setVolume(Number(event.target.value) / 100)}
-                            aria-label="Volume"
-                            className="seek-range seek-range-volume min-w-0 flex-1"
-                          />
-                          <span className="w-8 shrink-0 text-right text-[10px] text-muted-foreground tabular-nums">
-                            {Math.round(player.volume * 100)}%
-                          </span>
-                        </div>
-
-                        <p>
-                          These controls drive the same player as the bar. Autoplay, audio quality
-                          and normalisation live in Settings → Playback.
-                        </p>
-                      </div>
                     ) : null}
 
                     {item.id === "devices" ? (
