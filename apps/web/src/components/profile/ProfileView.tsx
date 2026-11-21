@@ -22,6 +22,7 @@ import {
 import { type FormEvent, useEffect, useState } from "react";
 
 import { ProgressSlider } from "@/components/player/ProgressSlider";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useFollows } from "@/hooks/useFollows";
 import { useFriends } from "@/hooks/useFriends";
 import { useListeningStats } from "@/hooks/useListeningStats";
@@ -142,6 +143,7 @@ export function ProfileView() {
   const [device, setDevice] = useState("this device");
   const [usage, setUsage] = useState({ bytes: 0, keys: 0 });
   const [streak, setStreak] = useState(0);
+  const [resetOpen, setResetOpen] = useState(false);
 
   useEffect(() => {
     setDevice(describeDevice());
@@ -317,7 +319,7 @@ export function ProfileView() {
           {stats.plays > 0 ? (
             <button
               type="button"
-              onClick={stats.clear}
+              onClick={() => setResetOpen(true)}
               className="shrink-0 rounded-lg px-2 py-1 text-[10px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               Reset
@@ -700,6 +702,19 @@ export function ProfileView() {
         Profile details are local until sign-in works, so a friend sees the name you set here.
         Security, devices and subscription then read from the account instead of this browser.
       </p>
+
+      <ConfirmDialog
+        open={resetOpen}
+        title="Reset listening stats?"
+        description={`This clears ${stats.plays} recorded ${stats.plays === 1 ? "play" : "plays"}, your top artists and the seven-day chart on this device. It cannot be undone.`}
+        confirmLabel="Reset stats"
+        cancelLabel="Keep stats"
+        onConfirm={() => {
+          stats.clear();
+          setResetOpen(false);
+        }}
+        onCancel={() => setResetOpen(false)}
+      />
     </div>
   );
 }

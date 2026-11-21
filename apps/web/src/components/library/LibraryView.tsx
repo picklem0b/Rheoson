@@ -24,6 +24,7 @@ import { type FormEvent, useEffect, useState } from "react";
 
 import { AddSongs } from "@/components/library/AddSongs";
 import { TrackRow } from "@/components/search/TrackRow";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useBlends } from "@/hooks/useBlends";
 import { useFriends } from "@/hooks/useFriends";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
@@ -151,7 +152,6 @@ type PlaylistCardProps = {
   playlist: Playlist;
   view: View;
   menuOpen: boolean;
-  confirming: boolean;
   onToggleMenu: () => void;
   onRename: () => void;
   onDelete: () => void;
@@ -161,7 +161,6 @@ function PlaylistCard({
   playlist,
   view,
   menuOpen,
-  confirming,
   onToggleMenu,
   onRename,
   onDelete,
@@ -190,7 +189,7 @@ function PlaylistCard({
         className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left text-xs font-medium text-destructive outline-none transition-colors hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring/60"
       >
         <IconTrash aria-hidden stroke={1.9} className="size-3.5" />
-        {confirming ? "Tap to confirm" : "Delete"}
+        Delete
       </button>
     </div>
   ) : null;
@@ -396,7 +395,7 @@ export function LibraryView() {
   const [menuFor, setMenuFor] = useState<string | null>(null);
   const [renaming, setRenaming] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
-  const [confirmDelete, setConfirmDelete] = useState<string | null>(null);
+  const [deleting, setDeleting] = useState<Playlist | null>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -411,7 +410,6 @@ export function LibraryView() {
     const onKey = (event: KeyboardEvent) => {
       if (event.key === "Escape") {
         setMenuFor(null);
-        setConfirmDelete(null);
       }
     };
 
@@ -439,17 +437,14 @@ export function LibraryView() {
     (blend) => matches(blend.name) || blend.tracks.some((track) => matches(track.title)),
   );
 
-  let visibleLiked = liked
-    .filter((track) => !hidden.includes(track.id))
-    .filter((track) => matches(track.title) || matches(track.artist));
+  /* Hidden tracks stay listed as disabled rows; only playback skips them. */
+  let visibleLiked = liked.filter((track) => matches(track.title) || matches(track.artist));
 
   if (sort === "alpha") {
     visibleLiked = [...visibleLiked].sort((a, b) => a.title.localeCompare(b.title));
   }
 
-  const visibleRecents = recents
-    .filter((track) => !hidden.includes(track.id))
-    .filter((track) => matches(track.title) || matches(track.artist));
+  const visibleRecents = recents.filter((track) => matches(track.title) || matches(track.artist));
   const artists = uniqueArtists([...liked, ...recents]).filter((track) => matches(track.artist));
 
   const totalTracks = liked.length + playlists.reduce((sum, item) => sum + item.tracks.length, 0);
@@ -517,19 +512,13 @@ export function LibraryView() {
   }
 
   function toggleMenu(playlistId: string) {
-    setConfirmDelete(null);
     setMenuFor((current) => (current === playlistId ? null : playlistId));
   }
 
+  /* Deleting a playlist cannot be undone, so it waits for the dialog. */
   function requestDelete(playlist: Playlist) {
-    if (confirmDelete !== playlist.id) {
-      setConfirmDelete(playlist.id);
-      return;
-    }
-
-    deletePlaylist(playlist.id);
-    setConfirmDelete(null);
     setMenuFor(null);
+    setDeleting(playlist);
   }
 
   if (!mounted) {
@@ -912,7 +901,7 @@ export function LibraryView() {
 
             <button
               type="button"
-              onClick={() => playQueue(liked)}
+              onClick={() => playQueue(liked.filter((track) => !hidden.includes(track.id)))}
               disabled={liked.length === 0}
               className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
             >
@@ -981,7 +970,6 @@ export function LibraryView() {
                       playlist={playlist}
                       view="grid"
                       menuOpen={menuFor === playlist.id}
-                      confirming={confirmDelete === playlist.id}
                       onToggleMenu={() => toggleMenu(playlist.id)}
                       onRename={() => startRename(playlist)}
                       onDelete={() => requestDelete(playlist)}
@@ -997,7 +985,6 @@ export function LibraryView() {
                       playlist={playlist}
                       view="list"
                       menuOpen={menuFor === playlist.id}
-                      confirming={confirmDelete === playlist.id}
                       onToggleMenu={() => toggleMenu(playlist.id)}
                       onRename={() => startRename(playlist)}
                       onDelete={() => requestDelete(playlist)}
@@ -1087,6 +1074,21 @@ export function LibraryView() {
           Search covers this device&apos;s library and the blends you share.
         </p>
       ) : null}
+
+      <ConfirmDialog
+        open={deleting !== null}
+        title={`Delete “${deleting?.name ?? "this playlist"}”?`}
+        description="This playlist and its track list are removed from this device. It cannot be undone, and the songs themselves stay in the catalogue."
+        confirmLabel="Delete playlist"
+        onConfirm={() => {
+          if (deleting) {
+            deletePlaylist(deleting.id);
+          }
+
+          setDeleting(null);
+        }}
+        onCancel={() => setDeleting(null)}
+      />
     </div>
   );
 }

@@ -17,6 +17,7 @@ import { useRouter } from "next/navigation";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { TrackRow } from "@/components/search/TrackRow";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useBlends } from "@/hooks/useBlends";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { useLibrary } from "@/hooks/usePreviewPlayer";
@@ -71,7 +72,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   const [myId, setMyId] = useState("");
   const [renaming, setRenaming] = useState(false);
   const [draftName, setDraftName] = useState("");
-  const [confirming, setConfirming] = useState(false);
+  const [dialog, setDialog] = useState<"playlist" | "blend" | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
 
   const playlist = playlists.find((item) => item.id === playlistId);
@@ -90,7 +91,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
 
     setAdding(false);
     setRenaming(false);
-    setConfirming(false);
+    setDialog(null);
     setNotice(null);
   }, [playlistId]);
 
@@ -101,7 +102,9 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
   }
 
   if (playlist) {
-    const visible = playlist.tracks.filter((track) => !hidden.includes(track.id));
+    /* Hidden tracks stay visible as disabled rows; only playback skips them. */
+    const visible = playlist.tracks;
+    const playable = visible.filter((track) => !hidden.includes(track.id));
 
     return (
       <div className="flex flex-col gap-6">
@@ -109,6 +112,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
           label="Playlist"
           name={playlist.name}
           tracks={playlist.tracks}
+          playable={playable}
           countLabel={`${playlist.tracks.length} ${
             playlist.tracks.length === 1 ? "track" : "tracks"
           }`}
@@ -125,23 +129,11 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
 
           <button
             type="button"
-            onClick={() => {
-              if (!confirming) {
-                setConfirming(true);
-                return;
-              }
-
-              deletePlaylist(playlist.id);
-              router.push("/library");
-            }}
-            className={`ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-              confirming
-                ? "bg-destructive/15 text-destructive"
-                : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-            }`}
+            onClick={() => setDialog("playlist")}
+            className="ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             <IconTrash aria-hidden stroke={1.8} className="size-3.5" />
-            {confirming ? "Confirm delete" : "Delete"}
+            Delete
           </button>
         </CollectionHeader>
 
@@ -168,7 +160,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
               <TrackRow
                 key={track.id}
                 track={track}
-                queue={visible}
+                queue={playable}
                 onRemove={() => removeTrackFromPlaylist(playlist.id, track.id)}
               />
             ))}
@@ -181,13 +173,27 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
             </p>
           </div>
         )}
+
+        <ConfirmDialog
+          open={dialog === "playlist"}
+          title={`Delete “${playlist.name}”?`}
+          description="This playlist and its track list are removed from this device. It cannot be undone, and the songs themselves stay in the catalogue."
+          confirmLabel="Delete playlist"
+          onConfirm={() => {
+            deletePlaylist(playlist.id);
+            setDialog(null);
+            router.push("/library");
+          }}
+          onCancel={() => setDialog(null)}
+        />
       </div>
     );
   }
 
   if (blend) {
     const isOwner = blend.owner === myId;
-    const visible = blend.tracks.filter((track) => !hidden.includes(track.id));
+    const visible = blend.tracks;
+    const playable = visible.filter((track) => !hidden.includes(track.id));
 
     return (
       <div className="flex flex-col gap-6">
@@ -195,6 +201,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
           label="Blend"
           name={blend.name}
           tracks={blend.tracks}
+          playable={playable}
           countLabel={`${blend.tracks.length} ${blend.tracks.length === 1 ? "track" : "tracks"}`}
         >
           <button
@@ -224,23 +231,11 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
           {isOwner ? (
             <button
               type="button"
-              onClick={async () => {
-                if (!confirming) {
-                  setConfirming(true);
-                  return;
-                }
-
-                await blends.remove(blend.id);
-                router.push("/library");
-              }}
-              className={`ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                confirming
-                  ? "bg-destructive/15 text-destructive"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-              }`}
+              onClick={() => setDialog("blend")}
+              className="ml-auto inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               <IconTrash aria-hidden stroke={1.8} className="size-3.5" />
-              {confirming ? "Confirm" : "Delete"}
+              Delete
             </button>
           ) : null}
         </CollectionHeader>
@@ -328,7 +323,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
               <TrackRow
                 key={track.id}
                 track={track}
-                queue={visible}
+                queue={playable}
                 onRemove={() => void blends.removeTrack(blend.id, track.id)}
               />
             ))}
@@ -341,6 +336,19 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
             </p>
           </div>
         )}
+
+        <ConfirmDialog
+          open={dialog === "blend"}
+          title={`Delete “${blend.name}”?`}
+          description="The blend and every song in it disappear for all of its members. This cannot be undone."
+          confirmLabel="Delete blend"
+          onConfirm={async () => {
+            await blends.remove(blend.id);
+            setDialog(null);
+            router.push("/library");
+          }}
+          onCancel={() => setDialog(null)}
+        />
       </div>
     );
   }
@@ -373,11 +381,20 @@ type HeaderProps = {
   label: string;
   name: string;
   tracks: Track[];
+  /** What Play all actually queues: hidden tracks are left out. */
+  playable?: Track[];
   countLabel: string;
   children: React.ReactNode;
 };
 
-function CollectionHeader({ label, name, tracks, countLabel, children }: HeaderProps) {
+function CollectionHeader({
+  label,
+  name,
+  tracks,
+  playable = tracks,
+  countLabel,
+  children,
+}: HeaderProps) {
   const artwork = tracks.find((track) => track.artworkUrl)?.artworkUrl ?? null;
 
   return (
@@ -407,8 +424,8 @@ function CollectionHeader({ label, name, tracks, countLabel, children }: HeaderP
       <div className="flex flex-wrap items-center gap-2">
         <button
           type="button"
-          onClick={() => playQueue(tracks)}
-          disabled={tracks.length === 0}
+          onClick={() => playQueue(playable)}
+          disabled={playable.length === 0}
           className="inline-flex items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
         >
           <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />

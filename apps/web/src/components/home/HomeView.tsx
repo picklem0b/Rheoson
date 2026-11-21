@@ -6,7 +6,6 @@ import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { TrackRow } from "@/components/search/TrackRow";
-import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer, useRecentTracks } from "@/hooks/usePreviewPlayer";
 import { readRecentTracks } from "@/lib/recentTracks";
 
@@ -57,9 +56,9 @@ function SongList({
   empty?: ReactNode;
   layout?: "rows" | "grid";
 }) {
-  const { hidden } = useHiddenTracks();
   const [expanded, setExpanded] = useState(false);
-  const visible = tracks.filter((track) => !hidden.includes(track.id));
+  /* Hidden tracks stay in the list as disabled rows so they can be re-enabled. */
+  const visible = tracks;
   const shown = expanded ? visible : visible.slice(0, PREVIEW_COUNT);
   const remaining = visible.length - shown.length;
 

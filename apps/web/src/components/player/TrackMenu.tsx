@@ -7,6 +7,7 @@ import {
   IconChevronLeft,
   IconChevronRight,
   IconDots,
+  IconEye,
   IconEyeOff,
   IconListCheck,
   IconPlayerPlay,
@@ -158,13 +159,13 @@ export function TrackMenu({ track, size = "md" }: TrackMenuProps) {
             />
 
             <MenuItem
-              icon={IconEyeOff}
-              label={hidden ? "Unhide this track" : "Hide this track"}
+              icon={hidden ? IconEye : IconEyeOff}
+              label={hidden ? "Enable this track" : "Disable this track"}
               tone={hidden ? "primary" : "destructive"}
               onClick={() => {
                 if (hidden) {
                   unhide(track.id);
-                  setNotice("Back in your feeds");
+                  setNotice("Enabled again — it can play now");
                   return;
                 }
 

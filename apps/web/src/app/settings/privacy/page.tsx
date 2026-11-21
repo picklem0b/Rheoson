@@ -5,6 +5,7 @@ import { type ChangeEvent, useEffect, useRef, useState } from "react";
 
 import { OptionGroup } from "@/components/settings/OptionGroup";
 import { ToggleRow } from "@/components/settings/ToggleRow";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { usePreferences } from "@/hooks/usePreferences";
 import { backupFileName, downloadBackup, restoreBackup } from "@/lib/backup";
 import { recentSearchLimits } from "@/lib/preferences";
@@ -23,6 +24,7 @@ export default function PrivacyPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [historyCount, setHistoryCount] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
+  const [clearOpen, setClearOpen] = useState(false);
 
   useEffect(() => {
     setHistoryCount(readSearchHistory().length);
@@ -97,11 +99,7 @@ export default function PrivacyPage() {
             </span>
             <button
               type="button"
-              onClick={() => {
-                clearSearchHistory();
-                setHistoryCount(0);
-                setNotice("Search history cleared.");
-              }}
+              onClick={() => setClearOpen(true)}
               disabled={historyCount === 0}
               className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:border-border hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 disabled:opacity-40"
             >
@@ -223,6 +221,23 @@ export default function PrivacyPage() {
           {notice}
         </p>
       ) : null}
+
+      <ConfirmDialog
+        open={clearOpen}
+        title="Clear search history?"
+        description={`${historyCount} saved ${
+          historyCount === 1 ? "search" : "searches"
+        } will be removed from this device. There is no undo.`}
+        confirmLabel="Clear history"
+        cancelLabel="Keep history"
+        onConfirm={() => {
+          clearSearchHistory();
+          setHistoryCount(0);
+          setClearOpen(false);
+          setNotice("Search history cleared.");
+        }}
+        onCancel={() => setClearOpen(false)}
+      />
     </div>
   );
 }

@@ -1,5 +1,6 @@
 import type { Track } from "@music/providers";
 
+import { getHiddenSnapshot } from "./hiddenTracks";
 import { readPreferences } from "./preferences";
 import { rememberRecentTrack } from "./recentTracks";
 
@@ -183,6 +184,19 @@ function clearPreviewTimer(): void {
 }
 
 async function loadAndPlay(track: Track, queue: Track[], index: number): Promise<void> {
+  /* A hidden track cannot play anywhere: not from a row, a queue, a friend's
+     message or an old deep link. It returns to the catalogue's rotation only
+     once it is enabled again from its row menu. */
+  if (getHiddenSnapshot().includes(track.id)) {
+    emit({
+      ...state,
+      playingId: null,
+      loadingId: null,
+      error: "That track is hidden. Enable it from its ••• menu to play it.",
+    });
+    return;
+  }
+
   clearPreviewTimer();
 
   const token = ++playToken;
@@ -405,6 +419,10 @@ export function setVolume(value: number): void {
 
 /** Add a track to the end without disturbing what is playing. */
 export function enqueueTrack(track: Track): void {
+  if (getHiddenSnapshot().includes(track.id)) {
+    return;
+  }
+
   if (state.queue.length === 0) {
     void loadAndPlay(track, [track], 0);
     return;

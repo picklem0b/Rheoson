@@ -44,7 +44,8 @@ export function CatalogueTracks({ id, kind }: CatalogueTracksProps) {
     return () => controller.abort();
   }, [id]);
 
-  const visible = tracks.filter((track) => !hidden.includes(track.id));
+  const visible = tracks;
+  const playable = tracks.filter((track) => !hidden.includes(track.id));
   const artwork = tracks.find((track) => track.artworkUrl)?.artworkUrl ?? null;
   const label = kind === "album" ? "Album" : "Public playlist";
 
@@ -107,7 +108,7 @@ export function CatalogueTracks({ id, kind }: CatalogueTracksProps) {
           <>
             <button
               type="button"
-              onClick={() => playQueue(visible)}
+              onClick={() => playQueue(playable)}
               className="inline-flex w-fit items-center gap-1.5 rounded-full bg-primary px-4 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />

@@ -14,7 +14,6 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import { TrackRow } from "@/components/search/TrackRow";
-import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { clearSearchHistory, readSearchHistory, rememberSearch } from "@/lib/searchHistory";
 
 type Filter = "all" | "tracks" | "artists" | "albums" | "playlists";
@@ -61,7 +60,6 @@ export function SearchView() {
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);
-  const { hidden } = useHiddenTracks();
 
   const activeTerm = request?.term ?? null;
 
@@ -173,7 +171,8 @@ export function SearchView() {
     setHistory([]);
   }
 
-  const visibleTracks = results.tracks.filter((track) => !hidden.includes(track.id));
+  /* Hidden tracks are still listed, as disabled rows, so they can be re-enabled. */
+  const visibleTracks = results.tracks;
   const counts: Record<Filter, number> = {
     all:
       visibleTracks.length +

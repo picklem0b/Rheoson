@@ -20,6 +20,7 @@ import {
 import { type FormEvent, useEffect, useRef, useState } from "react";
 
 import { PlayerSheet } from "@/components/player/PlayerSheet";
+import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useFriends } from "@/hooks/useFriends";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { friendInviteUrl, whatsappInviteUrl } from "@/lib/friends/client";
@@ -74,7 +75,7 @@ export function ChatView() {
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [copied, setCopied] = useState(false);
-  const [confirmRemove, setConfirmRemove] = useState(false);
+  const [removeOpen, setRemoveOpen] = useState(false);
   const typingTimer = useRef<number | null>(null);
   const scrollRef = useRef<HTMLDivElement>(null);
 
@@ -313,7 +314,7 @@ export function ChatView() {
               onClick={() => {
                 setActiveId(null);
                 clearTyping();
-                setConfirmRemove(false);
+                setRemoveOpen(false);
               }}
               aria-label="Back to friends"
               className="grid size-9 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
@@ -346,25 +347,9 @@ export function ChatView() {
 
             <button
               type="button"
-              onClick={async () => {
-                if (!confirmRemove) {
-                  setConfirmRemove(true);
-                  return;
-                }
-
-                await social.remove(active.id);
-                setActiveId(null);
-                setConfirmRemove(false);
-                setNotice(`Removed ${active.name}.`);
-              }}
-              aria-label={
-                confirmRemove ? `Confirm removing ${active.name}` : `Remove ${active.name}`
-              }
-              className={`grid size-8 shrink-0 place-items-center rounded-full outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                confirmRemove
-                  ? "bg-destructive/15 text-destructive"
-                  : "text-muted-foreground hover:bg-secondary hover:text-foreground"
-              }`}
+              onClick={() => setRemoveOpen(true)}
+              aria-label={`Remove ${active.name}`}
+              className="grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               <IconTrash aria-hidden stroke={1.9} className="size-4" />
             </button>
@@ -600,6 +585,25 @@ export function ChatView() {
           ) : null}
         </div>
       )}
+
+      <ConfirmDialog
+        open={removeOpen && active !== null}
+        title={`Remove ${active?.name ?? "this friend"}?`}
+        description="You both disappear from each other's friend lists and this conversation is removed from your view. You would need a new friends link to reconnect."
+        confirmLabel="Remove friend"
+        cancelLabel="Keep friend"
+        onConfirm={async () => {
+          if (!active) {
+            return;
+          }
+
+          await social.remove(active.id);
+          setRemoveOpen(false);
+          setActiveId(null);
+          setNotice(`Removed ${active.name}.`);
+        }}
+        onCancel={() => setRemoveOpen(false)}
+      />
 
       <PlayerSheet
         open={inviteOpen}
