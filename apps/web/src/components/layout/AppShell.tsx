@@ -61,9 +61,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
-      {showPlayer ? <PlayerBar aboveNav={!navOnTop && showDock} /> : null}
+      {/* Where the dock shows, the player rides inside it; everywhere else it
+          keeps the floating bar it has always had. */}
+      {showPlayer && (navOnTop || !showDock) ? <PlayerBar /> : null}
       <PlayerPanels />
-      {navOnTop || !showDock ? null : <BottomNav placement="bottom" />}
+      {navOnTop || !showDock ? null : (
+        <BottomNav placement="bottom">
+          {showPlayer ? <PlayerBar variant="docked" /> : null}
+        </BottomNav>
+      )}
     </div>
   );
 }

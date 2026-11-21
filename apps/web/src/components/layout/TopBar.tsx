@@ -27,7 +27,6 @@ export function TopBar() {
   const router = useRouter();
   const { preferences } = usePreferences();
   const [collapsed, setCollapsed] = useState(false);
-  const [scrolled, setScrolled] = useState(false);
   const lastY = useRef(0);
   const frame = useRef(0);
 
@@ -50,19 +49,6 @@ export function TopBar() {
     setCollapsed(false);
     lastY.current = window.scrollY;
   }, [pathname]);
-
-  /* Once the page has moved, the bar earns a hairline and a soft shadow, so it
-     reads as a layer above the content instead of a seam in it. */
-  useEffect(() => {
-    function handleScroll() {
-      setScrolled(window.scrollY > 4);
-    }
-
-    handleScroll();
-    window.addEventListener("scroll", handleScroll, { passive: true });
-
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   /* Swiping up (scrolling down) tucks the tab bar away; any upward flick brings
      it back, and the very top of the page always shows it. */
@@ -119,21 +105,9 @@ export function TopBar() {
     router.push(backFallback);
   }
 
-  const barStyle = {
-    backgroundColor:
-      "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
-  };
-
-  const frameTone = scrolled
-    ? "border-border/70 shadow-[0_14px_30px_-26px_rgba(0,0,0,0.85)]"
-    : "border-transparent";
-
   if (sectionBar) {
     return (
-      <header
-        className={`sticky top-0 z-30 border-b backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-500 ${frameTone}`}
-        style={barStyle}
-      >
+      <header className="glass sticky top-0 z-30 backdrop-blur-xl backdrop-saturate-150">
         <div className={`relative mx-auto flex h-14 w-full items-center px-3 ${width}`}>
           <button
             type="button"
@@ -153,10 +127,7 @@ export function TopBar() {
   }
 
   return (
-    <header
-      className={`sticky top-0 z-30 border-b backdrop-blur-xl backdrop-saturate-150 transition-[border-color,box-shadow] duration-500 ${frameTone}`}
-      style={barStyle}
-    >
+    <header className="glass sticky top-0 z-30 backdrop-blur-xl backdrop-saturate-150">
       <span
         aria-hidden
         className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-foreground/15 to-transparent"

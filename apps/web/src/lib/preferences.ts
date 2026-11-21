@@ -29,6 +29,21 @@ export const navPositions = [
 
 export type NavPosition = (typeof navPositions)[number]["id"];
 
+export const glassModes = [
+  {
+    id: "frosted",
+    label: "Frosted",
+    note: "Even blur with a translucent tint — the default.",
+  },
+  {
+    id: "liquid",
+    label: "Liquid glass",
+    note: "A tinted lens: specular rim, edge light and an accent pool that bends the content behind it.",
+  },
+] as const;
+
+export type GlassMode = (typeof glassModes)[number]["id"];
+
 export const cornerStyles = [
   { id: "default", label: "Default", note: "The soft corners the app ships with." },
   { id: "compact", label: "Compact", note: "Tighter corners on cards, rows and buttons." },
@@ -113,6 +128,7 @@ export type Preferences = {
   saveHistory: boolean;
   personalisedPicks: boolean;
   accent: AccentPreset;
+  glassMode: GlassMode;
   glassOpacity: number;
   reduceMotion: boolean;
   navStyle: NavStyle;
@@ -153,6 +169,7 @@ export const defaultPreferences: Preferences = {
   saveHistory: true,
   personalisedPicks: true,
   accent: "theme",
+  glassMode: "frosted",
   glassOpacity: 0.85,
   reduceMotion: false,
   navStyle: "pill",
@@ -201,6 +218,10 @@ function isNavStyle(value: unknown): value is NavStyle {
 
 function isNavPosition(value: unknown): value is NavPosition {
   return navPositions.some((position) => position.id === value);
+}
+
+function isGlassMode(value: unknown): value is GlassMode {
+  return glassModes.some((mode) => mode.id === value);
 }
 
 function isFontChoice(value: unknown): value is FontChoice {
@@ -277,6 +298,7 @@ export function parsePreferences(value: unknown): Preferences {
     saveHistory: readBoolean(parsed.saveHistory, defaultPreferences.saveHistory),
     personalisedPicks: readBoolean(parsed.personalisedPicks, defaultPreferences.personalisedPicks),
     accent: isAccent(parsed.accent) ? parsed.accent : defaultPreferences.accent,
+    glassMode: isGlassMode(parsed.glassMode) ? parsed.glassMode : defaultPreferences.glassMode,
     glassOpacity: isGlassOpacity(parsed.glassOpacity)
       ? parsed.glassOpacity
       : defaultPreferences.glassOpacity,

@@ -10,11 +10,13 @@ import { defaultProfile, profileAccentGradient, profileInitials } from "@/lib/pr
 
 type BottomNavProps = {
   placement: "top" | "bottom";
+  /** The docked player rides in the same glass, under the tabs. */
+  children?: React.ReactNode;
 };
 
 const spring = "duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]";
 
-export function BottomNav({ placement }: BottomNavProps) {
+export function BottomNav({ placement, children }: BottomNavProps) {
   const pathname = usePathname();
   const { preferences } = usePreferences();
   const profile = useProfile();
@@ -43,11 +45,7 @@ export function BottomNav({ placement }: BottomNavProps) {
       }
     >
       <div
-        className={`${placement === "bottom" ? "pointer-events-auto" : ""} relative flex w-full max-w-sm flex-col overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${shell}`}
-        style={{
-          backgroundColor:
-            "color-mix(in oklab, var(--background) calc(var(--glass-alpha, 0.85) * 100%), transparent)",
-        }}
+        className={`glass ${placement === "bottom" ? "pointer-events-auto" : ""} relative flex w-full max-w-sm flex-col overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${shell}`}
       >
         {/* iOS-style hairline: a single bright edge along the top of the glass. */}
         <span
@@ -135,6 +133,8 @@ export function BottomNav({ placement }: BottomNavProps) {
             );
           })}
         </ul>
+
+        {children}
       </div>
     </nav>
   );

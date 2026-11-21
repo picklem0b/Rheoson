@@ -15,6 +15,7 @@ import {
   cornerStyles,
   densities,
   fontChoices,
+  glassModes,
   navLabelModes,
   navPositions,
   navStyles,
@@ -128,10 +129,17 @@ export default function AppearancePage() {
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Glass
         </h2>
+        <OptionGroup
+          title="Glass finish"
+          options={glassModes.map(({ id, label, note }) => ({ value: id, label, note }))}
+          value={preferences.glassMode}
+          onChange={(value) => update("glassMode", value)}
+          note="Frosted is even blur. Liquid glass adds a specular rim and an accent pool, so the header, dock and player read as a pane instead of a rectangle."
+        />
         <ul className="flex flex-col gap-2">
           <SliderRow
             title="Glass opacity"
-            note="How opaque the header and the navigation bar are when they sit over content."
+            note="How opaque the header, the dock and the player are over content."
             value={preferences.glassOpacity}
             min={0.4}
             max={1}
