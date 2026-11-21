@@ -7,7 +7,13 @@ import { useState } from "react";
 import { useLibrary } from "@/hooks/usePreviewPlayer";
 import { addTrackToPlaylist, createPlaylist } from "@/lib/library";
 
-export function PlaylistPicker({ track }: { track: Track }) {
+type PlaylistPickerProps = {
+  track: Track;
+  /** Called once a playlist actually received the track, so a caller can close. */
+  onAdded?: () => void;
+};
+
+export function PlaylistPicker({ track, onAdded }: PlaylistPickerProps) {
   const { playlists } = useLibrary();
   const [name, setName] = useState("");
   const [addedTo, setAddedTo] = useState<string | null>(null);
@@ -18,6 +24,10 @@ export function PlaylistPicker({ track }: { track: Track }) {
 
     setAddedTo(playlistId);
     setNotice(added ? `Added to ${playlistName}` : `${track.title} is already in ${playlistName}`);
+
+    if (added) {
+      onAdded?.();
+    }
   }
 
   function handleCreate(event: React.FormEvent<HTMLFormElement>) {
@@ -28,6 +38,7 @@ export function PlaylistPicker({ track }: { track: Track }) {
     setName("");
     setAddedTo(playlist.id);
     setNotice(`Created ${playlist.name} and added ${track.title}`);
+    onAdded?.();
   }
 
   return (

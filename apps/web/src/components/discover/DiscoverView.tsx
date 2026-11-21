@@ -16,10 +16,11 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 import { type UIEvent, useEffect, useRef, useState } from "react";
-
+import { PlayerSheet } from "@/components/player/PlayerSheet";
+import { PlaylistPicker } from "@/components/player/PlaylistPicker";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useLibrary, usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
-import { enqueueTrack, playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
+import { playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
 import { readRecentTracks } from "@/lib/recentTracks";
 
 type Reel = { track: Track; label: string };
@@ -65,6 +66,8 @@ export function DiscoverView() {
   /* Audio may only start after a gesture, so the feed stays quiet until the
      listener presses play once. After that, reels preview themselves. */
   const [soundOn, setSoundOn] = useState(false);
+  /* The reel being filed into a playlist. */
+  const [playlistTrack, setPlaylistTrack] = useState<Track | null>(null);
 
   const [seed] = useState(() => readRecentTracks());
   const containerRef = useRef<HTMLDivElement>(null);
@@ -432,9 +435,9 @@ export function DiscoverView() {
 
                       <button
                         type="button"
-                        onClick={() => enqueueTrack(track)}
-                        aria-label={`Add ${track.title} to the queue`}
-                        title="Add to queue"
+                        onClick={() => setPlaylistTrack(track)}
+                        aria-label={`Add ${track.title} to a playlist`}
+                        title="Add to playlist"
                         className="grid size-11 shrink-0 place-items-center rounded-full border border-white/20 bg-white/10 text-white/85 backdrop-blur outline-none transition-colors hover:bg-white/20 hover:text-white focus-visible:ring-2 focus-visible:ring-white/40"
                       >
                         <IconPlus aria-hidden stroke={2} className="size-4" />
@@ -474,10 +477,21 @@ export function DiscoverView() {
           </section>
 
           <p className="px-1 text-center text-[11px] text-muted-foreground/70">
-            Saved reels land in Library → Saved songs.
+            Saved reels land in Library → Saved songs. The + files a reel into any playlist.
           </p>
         </>
       ) : null}
+
+      <PlayerSheet
+        open={playlistTrack !== null}
+        onClose={() => setPlaylistTrack(null)}
+        title="Add to playlist"
+        subtitle={playlistTrack?.title}
+      >
+        {playlistTrack ? (
+          <PlaylistPicker track={playlistTrack} onAdded={() => setPlaylistTrack(null)} />
+        ) : null}
+      </PlayerSheet>
     </div>
   );
 }
