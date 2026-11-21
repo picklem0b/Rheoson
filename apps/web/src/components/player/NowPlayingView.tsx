@@ -1,9 +1,9 @@
 "use client";
 
+import type { Artist } from "@music/providers";
 import { formatDuration } from "@music/shared";
 import {
   IconChevronDown,
-  IconChevronRight,
   IconDots,
   IconMicrophone2,
   IconMusic,
@@ -15,69 +15,27 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { useFollows } from "@/hooks/useFollows";
 import { usePreferences } from "@/hooks/usePreferences";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { openPlayerPanel, togglePlayerPanel } from "@/lib/playerPanels";
 import { seekTo } from "@/lib/previewPlayer";
 
-import { ArtistAboutCard } from "./ArtistAboutCard";
-import { LyricsPreview } from "./LyricsPreview";
 import { PlaybackControls } from "./PlaybackControls";
 import { ProgressSlider } from "./ProgressSlider";
-import { QueuePreview } from "./QueuePreview";
 import { SaveButton } from "./SaveButton";
-
-const tabs = [
-  { id: "np-about", label: "About" },
-  { id: "np-lyrics", label: "Lyrics" },
-  { id: "np-queue", label: "Up next" },
-] as const;
 
 export function NowPlayingView() {
   const router = useRouter();
   const { track, queue, error } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress(250);
   const { preferences } = usePreferences();
-  const [tab, setTab] = useState<string>("np-about");
+  const { isFollowing, toggle: toggleFollow } = useFollows();
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
-
-  /* The tab follows the section in the middle of the screen as the page scrolls. */
-  useEffect(() => {
-    if (!track) {
-      return;
-    }
-
-    const sections = tabs
-      .map((item) => document.getElementById(item.id))
-      .filter((node): node is HTMLElement => node !== null);
-
-    if (sections.length === 0) {
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((entry) => entry.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-
-        if (visible) {
-          setTab(visible.target.id);
-        }
-      },
-      { rootMargin: "-28% 0px -52% 0px", threshold: [0, 0.2, 0.6] },
-    );
-
-    for (const section of sections) {
-      observer.observe(section);
-    }
-
-    return () => observer.disconnect();
-  }, [track]);
 
   function close() {
     const state = window.history.state as { idx?: number } | null;
@@ -88,11 +46,6 @@ export function NowPlayingView() {
     }
 
     router.push("/");
-  }
-
-  function goToSection(id: string) {
-    setTab(id);
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
   if (!track) {
@@ -129,6 +82,17 @@ export function NowPlayingView() {
   const total = duration > 0 ? duration : track.durationSeconds;
   const showBackdrop = mounted && preferences.moodBackdrop;
   const artistHref = track.artistId ? `/artist/${track.artistId}` : null;
+  const artist: Artist | null = track.artistId
+    ? {
+        id: track.artistId,
+        provider: track.provider,
+        name: track.artist,
+        handle: null,
+        artworkUrl: track.artworkUrl,
+        permalinkUrl: null,
+      }
+    : null;
+  const following = isFollowing(track.artistId);
 
   return (
     <div className="relative isolate min-h-svh overflow-x-hidden">
@@ -169,8 +133,20 @@ export function NowPlayingView() {
             Now playing
           </p>
 
-          {/* The options live in the ••• button pinned to the bottom corner. */}
-          <span aria-hidden className="size-10" />
+          <button
+            type="button"
+            onClick={() => togglePlayerPanel("menu")}
+            aria-label="Player options"
+            title="Player options"
+            className="relative grid size-10 place-items-center rounded-full text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+          >
+            <IconDots aria-hidden stroke={2} className="size-5" />
+            {queue.length > 0 ? (
+              <span className="absolute top-1 right-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] leading-4 font-bold text-primary-foreground">
+                {queue.length}
+              </span>
+            ) : null}
+          </button>
         </div>
       </header>
 
@@ -263,91 +239,53 @@ export function NowPlayingView() {
             )}
           </div>
 
-          <div
-            role="tablist"
-            aria-label="Now playing sections"
-            className="sticky top-[calc(3.5rem+env(safe-area-inset-top)+0.25rem)] z-20 -mx-1 mt-5 flex gap-1 rounded-full border border-border/50 bg-secondary/70 p-1 backdrop-blur-xl"
-          >
-            {tabs.map((item) => (
+          {artist && artistHref ? (
+            <section className="mt-4 flex items-center gap-3 rounded-2xl border border-border/50 bg-card/40 p-3">
+              <Link
+                href={artistHref}
+                aria-label={`Open ${track.artist}`}
+                className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-full border border-border/50 bg-secondary outline-none transition-transform hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                {track.artworkUrl ? (
+                  // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+                  <img src={track.artworkUrl} alt="" className="size-full object-cover" />
+                ) : (
+                  <IconUserCircle
+                    aria-hidden
+                    stroke={1.5}
+                    className="size-5 text-muted-foreground"
+                  />
+                )}
+              </Link>
+
+              <div className="min-w-0 flex-1">
+                <p className="text-[9px] font-semibold tracking-[0.16em] text-muted-foreground uppercase">
+                  Artist
+                </p>
+                <Link
+                  href={artistHref}
+                  className="block truncate text-[14px] leading-tight font-semibold tracking-tight outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/60"
+                >
+                  {track.artist}
+                </Link>
+              </div>
+
               <button
-                key={item.id}
                 type="button"
-                role="tab"
-                aria-selected={tab === item.id}
-                onClick={() => goToSection(item.id)}
-                className={`flex-1 rounded-full px-2 py-1.5 text-[11px] font-semibold tracking-tight outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                  tab === item.id
-                    ? "bg-background text-foreground shadow-[0_2px_10px_-6px_rgba(0,0,0,0.8)] ring-1 ring-border/70"
-                    : "text-muted-foreground hover:text-foreground"
+                onClick={() => toggleFollow(artist)}
+                aria-pressed={following}
+                className={`shrink-0 rounded-full px-3 py-1.5 text-[11px] font-semibold outline-none transition-all active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                  following
+                    ? "border border-border/70 bg-secondary text-foreground"
+                    : "bg-primary text-primary-foreground"
                 }`}
               >
-                {item.label}
+                {following ? "Following" : "Follow"}
               </button>
-            ))}
-          </div>
+            </section>
+          ) : null}
         </div>
-
-        <section id="np-about" className="scroll-mt-28 pt-6">
-          <ArtistAboutCard
-            artistId={track.artistId}
-            artistName={track.artist}
-            artworkUrl={track.artworkUrl}
-          />
-        </section>
-
-        <section id="np-lyrics" className="scroll-mt-28 pt-6">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-sm font-medium">Lyrics</h2>
-            <button
-              type="button"
-              onClick={() => openPlayerPanel("lyrics")}
-              className="inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              Full lyrics
-              <IconChevronRight aria-hidden stroke={1.9} className="size-3.5" />
-            </button>
-          </div>
-
-          <div className="mt-2 rounded-2xl border border-border/50 bg-card/40 p-4">
-            <LyricsPreview track={track} />
-          </div>
-        </section>
-
-        <section id="np-queue" className="scroll-mt-28 pt-6">
-          <div className="flex items-center justify-between px-1">
-            <h2 className="text-sm font-medium">Up next</h2>
-            <button
-              type="button"
-              onClick={() => openPlayerPanel("queue")}
-              className="inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              Queue
-              <span className="rounded-full bg-secondary px-1.5 text-[10px] font-semibold tabular-nums">
-                {queue.length}
-              </span>
-            </button>
-          </div>
-
-          <div className="mt-2 rounded-2xl border border-border/50 bg-card/40 p-1.5">
-            <QueuePreview />
-          </div>
-        </section>
       </main>
-
-      <button
-        type="button"
-        onClick={() => togglePlayerPanel("menu")}
-        aria-label="Open player options"
-        title="Player options"
-        className="fixed right-4 bottom-[max(1.25rem,env(safe-area-inset-bottom))] z-40 grid size-12 place-items-center rounded-full border border-border/60 bg-popover/90 text-foreground shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)] backdrop-blur-xl outline-none transition-transform hover:scale-105 active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60"
-      >
-        <IconDots aria-hidden stroke={2} className="size-5" />
-        {queue.length > 0 ? (
-          <span className="absolute -top-0.5 -right-0.5 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] leading-4 font-bold text-primary-foreground">
-            {queue.length}
-          </span>
-        ) : null}
-      </button>
     </div>
   );
 }

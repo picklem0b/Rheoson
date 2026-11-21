@@ -25,6 +25,7 @@ import { type FormEvent, useEffect, useState } from "react";
 import { AddSongs } from "@/components/library/AddSongs";
 import { TrackRow } from "@/components/search/TrackRow";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { LoadMore } from "@/components/ui/LoadMore";
 import { useBlends } from "@/hooks/useBlends";
 import { useFriends } from "@/hooks/useFriends";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
@@ -40,19 +41,9 @@ import {
 } from "@/lib/library";
 import { playQueue } from "@/lib/previewPlayer";
 
-type Filter = "all" | "blends" | "playlists" | "liked" | "recent" | "artists";
 type Sort = "recent" | "alpha" | "tracks";
 type View = "grid" | "list";
 type Kind = "playlist" | "blend";
-
-const filters: { id: Filter; label: string }[] = [
-  { id: "all", label: "Everything" },
-  { id: "blends", label: "Blends" },
-  { id: "playlists", label: "Playlists" },
-  { id: "liked", label: "Saved songs" },
-  { id: "recent", label: "Recent" },
-  { id: "artists", label: "Artists" },
-];
 
 const sorts: { id: Sort; label: string }[] = [
   { id: "recent", label: "Recently added" },
@@ -388,7 +379,6 @@ export function LibraryView() {
   const [draftFriends, setDraftFriends] = useState<string[]>([]);
   const [formError, setFormError] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
-  const [filter, setFilter] = useState<Filter>("all");
   const [sort, setSort] = useState<Sort>("recent");
   const [view, setView] = useState<View>("grid");
   const [query, setQuery] = useState("");
@@ -396,6 +386,12 @@ export function LibraryView() {
   const [renaming, setRenaming] = useState<string | null>(null);
   const [draft, setDraft] = useState("");
   const [deleting, setDeleting] = useState<Playlist | null>(null);
+  const [openSections, setOpenSections] = useState<{
+    playlists: boolean;
+    blends: boolean;
+    liked: boolean;
+    recents: boolean;
+  }>({ playlists: false, blends: false, liked: false, recents: false });
 
   useEffect(() => {
     setMounted(true);
@@ -445,16 +441,26 @@ export function LibraryView() {
   }
 
   const visibleRecents = recents.filter((track) => matches(track.title) || matches(track.artist));
+
+  /* Searching shows everything; otherwise each section keeps the fold low. */
+  const COLLAPSED = 6;
+  const showAll = needle.length > 0;
+  const shownPlaylists =
+    showAll || openSections.playlists ? visiblePlaylists : visiblePlaylists.slice(0, COLLAPSED);
+  const shownBlends =
+    showAll || openSections.blends ? visibleBlends : visibleBlends.slice(0, COLLAPSED);
+  const shownLiked =
+    showAll || openSections.liked ? visibleLiked : visibleLiked.slice(0, COLLAPSED);
+  const shownRecents =
+    showAll || openSections.recents ? visibleRecents : visibleRecents.slice(0, COLLAPSED);
   const artists = uniqueArtists([...liked, ...recents]).filter((track) => matches(track.artist));
 
   const totalTracks = liked.length + playlists.reduce((sum, item) => sum + item.tracks.length, 0);
   const empty =
     liked.length === 0 && playlists.length === 0 && blends.length === 0 && recents.length === 0;
-  const showBlends = filter === "all" || filter === "blends";
-  const showPlaylists = filter === "all" || filter === "playlists";
-  const showLiked = filter === "all" || filter === "liked";
-  const showRecents = filter === "all" || filter === "recent";
-  const showArtists = filter === "all" || filter === "artists";
+  function toggleSection(id: keyof typeof openSections) {
+    setOpenSections((current) => ({ ...current, [id]: !current[id] }));
+  }
 
   function startCreating(kind: Kind) {
     setCreating(kind);
@@ -807,28 +813,6 @@ export function LibraryView() {
         </div>
       </div>
 
-      <div className="-mx-1 -mt-2 flex gap-1.5 overflow-x-auto px-1 pb-1">
-        {filters.map((option) => {
-          const active = filter === option.id;
-
-          return (
-            <button
-              key={option.id}
-              type="button"
-              onClick={() => setFilter(option.id)}
-              aria-pressed={active}
-              className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium whitespace-nowrap outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                active
-                  ? "bg-primary text-primary-foreground"
-                  : "border border-border/60 bg-card/50 text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              {option.label}
-            </button>
-          );
-        })}
-      </div>
-
       {renaming ? (
         <form
           onSubmit={finishRename}
@@ -885,191 +869,208 @@ export function LibraryView() {
         </div>
       ) : null}
 
-      {showLiked ? (
-        <section className="overflow-hidden rounded-2xl border border-border/50 bg-gradient-to-br from-primary/15 via-card/70 to-card/40 p-3.5">
-          <div className="flex items-center gap-3">
-            <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/60 text-primary-foreground shadow-[0_12px_28px_-14px_var(--primary)]">
-              <IconBookmarkFilled aria-hidden stroke={1.5} className="size-6" />
-            </span>
+      <section className="overflow-hidden rounded-2xl border border-border/50 bg-gradient-to-br from-primary/15 via-card/70 to-card/40 p-3.5">
+        <div className="flex items-center gap-3">
+          <span className="grid size-14 shrink-0 place-items-center rounded-xl bg-gradient-to-br from-primary to-primary/60 text-primary-foreground shadow-[0_12px_28px_-14px_var(--primary)]">
+            <IconBookmarkFilled aria-hidden stroke={1.5} className="size-6" />
+          </span>
 
-            <div className="min-w-0 flex-1">
-              <p className="text-[15px] font-semibold tracking-tight">Saved songs</p>
-              <p className="text-[11px] text-muted-foreground">
-                {liked.length} {liked.length === 1 ? "track" : "tracks"} · {totalMinutes(liked)}
-              </p>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => playQueue(liked.filter((track) => !hidden.includes(track.id)))}
-              disabled={liked.length === 0}
-              className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />
-              Play
-            </button>
-          </div>
-        </section>
-      ) : null}
-
-      {showBlends ? (
-        <section className="flex flex-col gap-2.5">
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="flex items-center gap-1.5 text-sm font-medium">
-              <IconUsersGroup aria-hidden stroke={1.8} className="size-4 text-muted-foreground" />
-              Blends
-            </h2>
-            <span className="text-[11px] text-muted-foreground">
-              {blendStatus === "loading" ? "Syncing…" : `${visibleBlends.length}/${blends.length}`}
-            </span>
-          </div>
-
-          {visibleBlends.length > 0 ? (
-            view === "grid" ? (
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {visibleBlends.map((blend) => (
-                  <li key={blend.id}>
-                    <BlendCard blend={blend} view="grid" />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {visibleBlends.map((blend) => (
-                  <li key={blend.id}>
-                    <BlendCard blend={blend} view="list" />
-                  </li>
-                ))}
-              </ul>
-            )
-          ) : (
-            <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-xs text-muted-foreground">
-              {needle.length > 0
-                ? `No blend matches “${query.trim()}”.`
-                : "No blends yet. Pick friends and songs with the Blend button and everyone you chose can add more."}
+          <div className="min-w-0 flex-1">
+            <p className="text-[15px] font-semibold tracking-tight">Saved songs</p>
+            <p className="text-[11px] text-muted-foreground">
+              {liked.length} {liked.length === 1 ? "track" : "tracks"} · {totalMinutes(liked)}
             </p>
-          )}
-        </section>
-      ) : null}
-
-      {showPlaylists ? (
-        <section className="flex flex-col gap-2.5">
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="text-sm font-medium">Your playlists</h2>
-            <span className="text-[11px] text-muted-foreground">
-              {visiblePlaylists.length}/{playlists.length}
-            </span>
           </div>
 
-          {visiblePlaylists.length > 0 ? (
-            view === "grid" ? (
-              <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
-                {visiblePlaylists.map((playlist) => (
-                  <li key={playlist.id}>
-                    <PlaylistCard
-                      playlist={playlist}
-                      view="grid"
-                      menuOpen={menuFor === playlist.id}
-                      onToggleMenu={() => toggleMenu(playlist.id)}
-                      onRename={() => startRename(playlist)}
-                      onDelete={() => requestDelete(playlist)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <ul className="flex flex-col gap-2">
-                {visiblePlaylists.map((playlist) => (
-                  <li key={playlist.id}>
-                    <PlaylistCard
-                      playlist={playlist}
-                      view="list"
-                      menuOpen={menuFor === playlist.id}
-                      onToggleMenu={() => toggleMenu(playlist.id)}
-                      onRename={() => startRename(playlist)}
-                      onDelete={() => requestDelete(playlist)}
-                    />
-                  </li>
-                ))}
-              </ul>
-            )
+          <button
+            type="button"
+            onClick={() => playQueue(liked.filter((track) => !hidden.includes(track.id)))}
+            disabled={liked.length === 0}
+            className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-3.5 py-1.5 text-xs font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/60"
+          >
+            <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />
+            Play
+          </button>
+        </div>
+      </section>
+
+      <section className="flex flex-col gap-2.5">
+        <div className="flex items-baseline justify-between px-1">
+          <h2 className="flex items-center gap-1.5 text-sm font-medium">
+            <IconUsersGroup aria-hidden stroke={1.8} className="size-4 text-muted-foreground" />
+            Blends
+          </h2>
+          <span className="text-[11px] text-muted-foreground">
+            {blendStatus === "loading" ? "Syncing…" : `${visibleBlends.length}/${blends.length}`}
+          </span>
+        </div>
+
+        {visibleBlends.length > 0 ? (
+          view === "grid" ? (
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+              {shownBlends.map((blend) => (
+                <li key={blend.id}>
+                  <BlendCard blend={blend} view="grid" />
+                </li>
+              ))}
+            </ul>
           ) : (
-            <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-xs text-muted-foreground">
-              {needle.length > 0
-                ? `No playlist matches “${query.trim()}”.`
-                : "No playlists yet. Make one with the Playlist button and search for its first songs."}
-            </p>
-          )}
-        </section>
-      ) : null}
+            <ul className="flex flex-col gap-2">
+              {shownBlends.map((blend) => (
+                <li key={blend.id}>
+                  <BlendCard blend={blend} view="list" />
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-xs text-muted-foreground">
+            {needle.length > 0
+              ? `No blend matches “${query.trim()}”.`
+              : "No blends yet. Pick friends and songs with the Blend button and everyone you chose can add more."}
+          </p>
+        )}
 
-      {showLiked && visibleLiked.length > 0 ? (
-        <section className="flex flex-col gap-2">
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="text-sm font-medium">Saved tracks</h2>
-            <span className="text-[11px] text-muted-foreground">{totalMinutes(visibleLiked)}</span>
-          </div>
+        <LoadMore
+          total={visibleBlends.length}
+          limit={COLLAPSED}
+          expanded={openSections.blends}
+          onToggle={() => toggleSection("blends")}
+        />
+      </section>
 
-          <ul className="flex flex-col gap-2">
-            {visibleLiked.map((track) => (
-              <TrackRow key={`liked-${track.id}`} track={track} queue={visibleLiked} />
-            ))}
-          </ul>
-        </section>
-      ) : null}
+      <section className="flex flex-col gap-2.5">
+        <div className="flex items-baseline justify-between px-1">
+          <h2 className="text-sm font-medium">Your playlists</h2>
+          <span className="text-[11px] text-muted-foreground">
+            {visiblePlaylists.length}/{playlists.length}
+          </span>
+        </div>
 
-      {showRecents && visibleRecents.length > 0 ? (
-        <section className="flex flex-col gap-2">
-          <div className="flex items-baseline justify-between px-1">
-            <h2 className="text-sm font-medium">Recently played</h2>
-            <span className="text-[11px] text-muted-foreground">{visibleRecents.length}</span>
-          </div>
+        {visiblePlaylists.length > 0 ? (
+          view === "grid" ? (
+            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4">
+              {shownPlaylists.map((playlist) => (
+                <li key={playlist.id}>
+                  <PlaylistCard
+                    playlist={playlist}
+                    view="grid"
+                    menuOpen={menuFor === playlist.id}
+                    onToggleMenu={() => toggleMenu(playlist.id)}
+                    onRename={() => startRename(playlist)}
+                    onDelete={() => requestDelete(playlist)}
+                  />
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <ul className="flex flex-col gap-2">
+              {shownPlaylists.map((playlist) => (
+                <li key={playlist.id}>
+                  <PlaylistCard
+                    playlist={playlist}
+                    view="list"
+                    menuOpen={menuFor === playlist.id}
+                    onToggleMenu={() => toggleMenu(playlist.id)}
+                    onRename={() => startRename(playlist)}
+                    onDelete={() => requestDelete(playlist)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-xs text-muted-foreground">
+            {needle.length > 0
+              ? `No playlist matches “${query.trim()}”.`
+              : "No playlists yet. Make one with the Playlist button and search for its first songs."}
+          </p>
+        )}
 
-          <ul className="flex flex-col gap-2">
-            {visibleRecents.map((track) => (
-              <TrackRow key={`recent-${track.id}`} track={track} queue={visibleRecents} />
-            ))}
-          </ul>
-        </section>
-      ) : null}
+        <LoadMore
+          total={visiblePlaylists.length}
+          limit={COLLAPSED}
+          expanded={openSections.playlists}
+          onToggle={() => toggleSection("playlists")}
+        />
+      </section>
 
-      {showArtists && artists.length > 0 ? (
-        <section className="flex flex-col gap-2.5">
-          <h2 className="px-1 text-sm font-medium">Artists you play</h2>
+      <section className="flex flex-col gap-2">
+        <div className="flex items-baseline justify-between px-1">
+          <h2 className="text-sm font-medium">Saved tracks</h2>
+          <span className="text-[11px] text-muted-foreground">{totalMinutes(visibleLiked)}</span>
+        </div>
 
-          <ul className="flex gap-2 overflow-x-auto pb-1">
-            {artists.map((track) => (
-              <li key={track.artistId} className="shrink-0">
-                <Link
-                  href={`/artist/${track.artistId}`}
-                  className="group flex w-[5.5rem] flex-col items-center gap-1.5 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
-                >
-                  <span className="size-[4.25rem] overflow-hidden rounded-full border border-border/50 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">
-                    {track.artworkUrl ? (
-                      // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-                      <img
-                        src={track.artworkUrl}
-                        alt=""
-                        loading="lazy"
-                        className="size-full object-cover"
-                      />
-                    ) : (
-                      <span className="grid size-full place-items-center text-[11px] font-semibold text-muted-foreground">
-                        {track.artist.slice(0, 2)}
-                      </span>
-                    )}
-                  </span>
-                  <span className="line-clamp-2 text-[11px] leading-tight font-medium">
-                    {track.artist}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ) : null}
+        <ul className="flex flex-col gap-2">
+          {shownLiked.map((track) => (
+            <TrackRow key={`liked-${track.id}`} track={track} queue={visibleLiked} />
+          ))}
+        </ul>
 
-      {!empty && needle.length > 0 && !showArtists ? (
+        <LoadMore
+          total={visibleLiked.length}
+          limit={COLLAPSED}
+          expanded={openSections.liked}
+          onToggle={() => toggleSection("liked")}
+          noun="saved"
+        />
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <div className="flex items-baseline justify-between px-1">
+          <h2 className="text-sm font-medium">Recently played</h2>
+          <span className="text-[11px] text-muted-foreground">{visibleRecents.length}</span>
+        </div>
+
+        <ul className="flex flex-col gap-2">
+          {shownRecents.map((track) => (
+            <TrackRow key={`recent-${track.id}`} track={track} queue={visibleRecents} />
+          ))}
+        </ul>
+
+        <LoadMore
+          total={visibleRecents.length}
+          limit={COLLAPSED}
+          expanded={openSections.recents}
+          onToggle={() => toggleSection("recents")}
+        />
+      </section>
+
+      <section className="flex flex-col gap-2.5">
+        <h2 className="px-1 text-sm font-medium">Artists you play</h2>
+
+        <ul className="flex gap-2 overflow-x-auto pb-1">
+          {artists.map((track) => (
+            <li key={track.artistId} className="shrink-0">
+              <Link
+                href={`/artist/${track.artistId}`}
+                className="group flex w-[5.5rem] flex-col items-center gap-1.5 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                <span className="size-[4.25rem] overflow-hidden rounded-full border border-border/50 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">
+                  {track.artworkUrl ? (
+                    // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+                    <img
+                      src={track.artworkUrl}
+                      alt=""
+                      loading="lazy"
+                      className="size-full object-cover"
+                    />
+                  ) : (
+                    <span className="grid size-full place-items-center text-[11px] font-semibold text-muted-foreground">
+                      {track.artist.slice(0, 2)}
+                    </span>
+                  )}
+                </span>
+                <span className="line-clamp-2 text-[11px] leading-tight font-medium">
+                  {track.artist}
+                </span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {!empty && needle.length > 0 ? (
         <p className="px-1 text-center text-[11px] text-muted-foreground">
           Search covers this device&apos;s library and the blends you share.
         </p>

@@ -73,6 +73,7 @@ export function DiscoverView() {
   const containerRef = useRef<HTMLDivElement>(null);
   const manualPauseRef = useRef(false);
   const activeRef = useRef(0);
+  const settleTimerRef = useRef<number | null>(null);
 
   activeRef.current = active;
 
@@ -173,6 +174,8 @@ export function DiscoverView() {
     return () => window.clearTimeout(timer);
   }, [active, preferences.previewLength, preferences.reelAutoplay, reels.length, soundOn]);
 
+  /* Swiping is deliberately deliberate: a drag has to pass half the card before
+     it changes the reel, and a hard flick still moves exactly one card. */
   function handleScroll(event: UIEvent<HTMLDivElement>) {
     const container = event.currentTarget;
     const height = container.clientHeight;
@@ -181,11 +184,53 @@ export function DiscoverView() {
       return;
     }
 
-    const index = Math.round(container.scrollTop / height);
-
-    if (index !== active && index >= 0 && index < reels.length) {
-      setActive(index);
+    if (settleTimerRef.current !== null) {
+      window.clearTimeout(settleTimerRef.current);
     }
+
+    settleTimerRef.current = window.setTimeout(() => {
+      settleTimerRef.current = null;
+
+      const current = activeRef.current;
+      const ratio = container.scrollTop / height;
+      const moved = ratio - current;
+
+      if (Math.abs(moved) < 0.5) {
+        /* A light swipe springs back instead of costing a track. */
+        container.scrollTo({
+          top: current * height,
+          behavior: motionIsReduced() ? "auto" : "smooth",
+        });
+        return;
+      }
+
+      const next = moved > 0 ? Math.min(current + 1, reels.length - 1) : Math.max(current - 1, 0);
+
+      container.scrollTo({
+        top: next * height,
+        behavior: motionIsReduced() ? "auto" : "smooth",
+      });
+
+      if (next !== current) {
+        setActive(next);
+        enableSoundFromScroll();
+      }
+    }, 140);
+  }
+
+  /* Scrolling is a gesture of its own, so the next reel starts playing once the
+     reader lands on it. Browsers that block audio until activation just stay
+     quiet until the play button is pressed. */
+  function enableSoundFromScroll() {
+    const activation = (navigator as Navigator & { userActivation?: { hasBeenActive?: boolean } })
+      .userActivation;
+
+    if (activation?.hasBeenActive === false) {
+      return;
+    }
+
+    manualPauseRef.current = false;
+    setSoundOn(true);
   }
 
   function handlePrimary(reel: Reel, index: number, tracks: Track[]) {
@@ -273,7 +318,7 @@ export function DiscoverView() {
             ref={containerRef}
             onScroll={handleScroll}
             aria-label="Discover reels"
-            className="h-[calc(100svh-18.5rem)] max-h-[44rem] min-h-[22rem] touch-pan-y snap-y snap-mandatory overflow-y-auto overscroll-contain rounded-[1.8rem] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="h-[calc(100svh-18.5rem)] max-h-[44rem] min-h-[22rem] touch-pan-y overflow-y-auto overscroll-contain rounded-[1.8rem] [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {reels.map((reel, index) => {
               const { track } = reel;
@@ -289,7 +334,7 @@ export function DiscoverView() {
                   key={`${track.provider}-${track.id}`}
                   aria-roledescription="reel"
                   aria-label={`${index + 1} of ${reels.length}: ${track.title} by ${track.artist}`}
-                  className="relative flex h-full w-full snap-start flex-col overflow-hidden rounded-[1.8rem] border border-border/50 bg-card"
+                  className="relative flex h-full w-full flex-col overflow-hidden rounded-[1.8rem] border border-border/50 bg-card"
                 >
                   {track.artworkUrl ? (
                     // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
