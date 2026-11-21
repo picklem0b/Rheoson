@@ -208,6 +208,17 @@
     --sidebar-ring: oklch(0.45 0.12 255 / 45%);
 }
 
+/* Brutalism: square stock, ink rules and hard offset blocks. Declared after the
+   theme blocks so every palette inherits the same construction, while the accent
+   settings still move only the hue. */
+:root {
+    --radius: 0rem;
+    --brutal-ink: color-mix(in oklab, var(--foreground) 88%, transparent);
+    --brutal-block: 3px 3px 0 0 var(--brutal-ink);
+    --border: color-mix(in oklab, var(--foreground) 42%, transparent);
+    --input: color-mix(in oklab, var(--foreground) 58%, transparent);
+}
+
 /* The base font stack. `PreferencesEffects` overrides --app-font-sans on <html>
    when the font setting changes, so this is only the default. */
 :root {
@@ -236,6 +247,22 @@
 
     .rule-ink {
         border-color: color-mix(in oklab, var(--foreground) 62%, transparent);
+    }
+
+    /* Every control is a block: an ink outline and a hard offset that collapses
+       when the button is pressed into the page. `translate` is used rather than
+       `transform` so utilities that already scale on press still apply. */
+    button:not(:disabled),
+    [role="button"]:not([aria-disabled="true"]) {
+        box-shadow:
+            0 0 0 1px var(--brutal-ink),
+            var(--brutal-block);
+    }
+
+    button:not(:disabled):active,
+    [role="button"]:not([aria-disabled="true"]):active {
+        box-shadow: 0 0 0 1px var(--brutal-ink);
+        translate: 2px 2px;
     }
 }
 
@@ -304,12 +331,19 @@ html[data-density="compact"] .settings-page li {
     }
     body {
         @apply bg-background text-foreground;
-        /* A whisper of newsprint: dots at 4px, barely visible on paper and on ink. */
-        background-image: radial-gradient(
-            color-mix(in oklab, var(--foreground) 9%, transparent) 0.5px,
-            transparent 0.6px
-        );
-        background-size: 4px 4px;
+        /* Brutalist graph stock: one coarse grid, ruled in ink. */
+        background-image:
+            linear-gradient(
+                to right,
+                color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+                transparent 1px
+            ),
+            linear-gradient(
+                to bottom,
+                color-mix(in oklab, var(--foreground) 7%, transparent) 1px,
+                transparent 1px
+            );
+        background-size: 28px 28px;
         text-rendering: optimizeLegibility;
         transition:
             background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -340,7 +374,7 @@ html[data-density="compact"] .settings-page li {
 
 .seek-range::-webkit-slider-runnable-track {
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: linear-gradient(
         to right,
         var(--primary) var(--played, 0%),
@@ -350,7 +384,7 @@ html[data-density="compact"] .settings-page li {
 
 .seek-range::-moz-range-track {
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: linear-gradient(
         to right,
         var(--primary) var(--played, 0%),
@@ -364,7 +398,7 @@ html[data-density="compact"] .settings-page li {
     width: 12px;
     height: 12px;
     margin-top: -4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--primary);
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, transparent);
     transform: scale(0.001);
@@ -375,7 +409,7 @@ html[data-density="compact"] .settings-page li {
     width: 12px;
     height: 12px;
     border: none;
-    border-radius: 999px;
+    border-radius: 0;
     background: var(--primary);
     box-shadow: 0 0 0 4px color-mix(in oklab, var(--primary) 18%, transparent);
     transform: scale(0.001);
@@ -410,7 +444,7 @@ html[data-density="compact"] .settings-page li {
 
 .seek-range[data-variant="bar"]::-webkit-slider-runnable-track {
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: linear-gradient(
         to right,
         var(--primary) 0%,
@@ -423,7 +457,7 @@ html[data-density="compact"] .settings-page li {
 
 .seek-range[data-variant="bar"]::-moz-range-track {
     height: 4px;
-    border-radius: 999px;
+    border-radius: 0;
     background: linear-gradient(
         to right,
         var(--primary) 0%,
@@ -610,14 +644,17 @@ html[data-reduce-motion="true"] *::after {
 
 /* One translucent panel in an otherwise printed app: the floating player. Its
    opacity comes from preferences, so the slider still has a surface to move. */
+/* Brutalist glass: no fog and no blur, just a cut-out of the page stock with an
+   ink rule. The opacity setting still moves how much card shows through. */
 .glass {
     background-color: color-mix(
         in oklab,
         var(--card) calc(var(--glass-alpha, 0.85) * 100%),
-        transparent
+        var(--background)
     );
-    backdrop-filter: blur(14px) saturate(115%);
-    -webkit-backdrop-filter: blur(14px) saturate(115%);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    box-shadow: 0 0 0 1px var(--brutal-ink);
 }
 
 /* Liquid glass is a lens, not a fog: a tinted body, a specular rim along the
