@@ -1,6 +1,5 @@
 "use client";
 
-import { APP_NAME } from "@music/shared";
 import {
   IconActivity,
   IconArchive,
@@ -11,7 +10,6 @@ import {
   IconDownload,
   IconLock,
   IconUserCircle,
-  IconWand,
 } from "@tabler/icons-react";
 import { type FormEvent, useEffect, useState } from "react";
 
@@ -37,7 +35,7 @@ import {
 import { ActivitySettings } from "./ActivitySettings";
 import { PrivacySettings } from "./PrivacySettings";
 
-type Section = "security" | "activity" | "subscription" | "devices" | "data";
+type Section = "security" | "activity" | "devices" | "data";
 
 const sections: {
   id: Section;
@@ -56,12 +54,6 @@ const sections: {
     title: "Activity",
     hint: "Who sees what you play, and what this device remembers",
     icon: IconActivity,
-  },
-  {
-    id: "subscription",
-    title: "Subscription",
-    hint: "What plan this account runs on",
-    icon: IconWand,
   },
   {
     id: "devices",
@@ -424,32 +416,38 @@ export function ProfileView() {
       ) : null}
 
       <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-          Account settings
-        </h2>
+        <div className="flex items-baseline justify-between gap-3 border-b border-foreground/55 pb-1.5">
+          <h2 className="font-display text-[21px] leading-none">Account settings</h2>
+          <span className="eyebrow">
+            {sections.length} sections · {signedIn ? "account" : "guest"}
+          </span>
+        </div>
 
-        <ul className="flex flex-col gap-2">
-          {sections.map((item) => {
+        <ul className="flex flex-col border-t border-foreground/25">
+          {sections.map((item, index) => {
             const expanded = open === item.id;
 
             return (
-              <li
-                key={item.id}
-                className="overflow-hidden rounded-xl border border-border/60 bg-card/60"
-              >
+              <li key={item.id} className="border-b border-foreground/25">
                 <button
                   type="button"
                   onClick={() => setOpen(expanded ? null : item.id)}
                   aria-expanded={expanded}
-                  className="flex w-full items-center gap-3 px-3 py-2.5 text-left outline-none transition-colors hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="flex w-full items-center gap-3 px-1 py-3 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
-                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-foreground">
-                    <item.icon aria-hidden stroke={1.6} className="size-[18px]" />
+                  <span className="w-5 shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
+                    {String(index + 1).padStart(2, "0")}
+                  </span>
+
+                  <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-foreground/20 text-foreground">
+                    <item.icon aria-hidden stroke={1.6} className="size-4" />
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-medium">{item.title}</span>
-                    <span className="block truncate text-[11px] text-muted-foreground">
+                    <span className="block truncate font-display text-[17px] leading-none tracking-[-0.01em]">
+                      {item.title}
+                    </span>
+                    <span className="mt-1 block truncate text-[11px] leading-none text-muted-foreground">
                       {item.hint}
                     </span>
                   </span>
@@ -464,7 +462,7 @@ export function ProfileView() {
                 </button>
 
                 {expanded ? (
-                  <div className="border-t border-border/50 bg-background/30 px-3 py-3 text-[12px] leading-relaxed text-muted-foreground motion-safe:animate-in motion-safe:fade-in">
+                  <div className="mb-3 border-l-2 border-primary/60 bg-foreground/[0.03] px-3 py-3 text-[12px] leading-relaxed text-muted-foreground motion-safe:animate-in motion-safe:fade-in">
                     {item.id === "security" ? (
                       <div className="space-y-4">
                         <AccountSection />
@@ -473,23 +471,6 @@ export function ProfileView() {
                     ) : null}
 
                     {item.id === "activity" ? <ActivitySettings /> : null}
-
-                    {item.id === "subscription" ? (
-                      <ul className="space-y-1.5">
-                        <li className="flex items-center gap-1.5">
-                          <IconCheck aria-hidden stroke={2.4} className="size-3.5 text-primary" />
-                          Free plan, with every feature of {APP_NAME} unlocked.
-                        </li>
-                        <li className="flex items-center gap-1.5">
-                          <IconCheck aria-hidden stroke={2.4} className="size-3.5 text-primary" />
-                          No card on file, no trial countdown.
-                        </li>
-                        <li className="flex items-center gap-1.5">
-                          <IconCheck aria-hidden stroke={2.4} className="size-3.5 text-primary" />
-                          Audio comes straight from the open catalogue.
-                        </li>
-                      </ul>
-                    ) : null}
 
                     {item.id === "devices" ? (
                       <div className="space-y-2">
@@ -540,11 +521,10 @@ export function ProfileView() {
         </ul>
       </section>
 
-      <p className="rounded-xl border border-dashed border-border/60 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="border-t border-foreground/25 pt-3 text-[11px] leading-relaxed text-muted-foreground">
         <IconUserCircle aria-hidden stroke={1.7} className="-mt-0.5 mr-1 inline size-3.5" />
         Profile details are local until sign-in works, so a friend sees the name you set here.
-        Privacy &amp; security, devices and subscription then read from the account instead of this
-        browser.
+        Privacy &amp; security and devices then read from the account instead of this browser.
       </p>
 
       <ConfirmDialog

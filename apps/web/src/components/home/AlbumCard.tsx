@@ -1,17 +1,26 @@
+"use client";
+
 import type { Album } from "@music/providers";
 import { IconAlbum } from "@tabler/icons-react";
+import { useState } from "react";
 
 /** One release: a printed square sleeve, with every word kept below the cover. */
 export function AlbumCard({ album }: { album: Album }) {
+  /* Audius rotates artwork between CDN hosts and some of them expire, so a
+     dead URL should leave the sleeve, not a broken-image glyph. */
+  const [failed, setFailed] = useState(false);
+  const showCover = Boolean(album.artworkUrl) && !failed;
+
   const body = (
     <>
       <div className="relative aspect-square overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary shadow-[3px_3px_0_0_var(--border)]">
-        {album.artworkUrl ? (
+        {showCover ? (
           // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
           <img
-            src={album.artworkUrl}
+            src={album.artworkUrl ?? ""}
             alt=""
             loading="lazy"
+            onError={() => setFailed(true)}
             className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         ) : (

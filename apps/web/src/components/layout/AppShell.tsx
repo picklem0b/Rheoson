@@ -20,8 +20,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { track } = usePreviewPlayer();
   useGlobalShortcuts();
 
-  /* Now Playing owns the whole screen: no header, no dock, no mini player. */
-  const immersive = pathname.startsWith("/nowplaying");
+  /* Now Playing and the landing page own the whole screen: no header, no
+     dock, no mini player. */
+  const immersive = pathname.startsWith("/nowplaying") || pathname.startsWith("/welcome");
 
   /* Search and Settings are destinations, not tabs. The dock would offer a tab
      bar and a player at once, so the player takes the dock's place. */
@@ -68,17 +69,17 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
-      {/* Where the dock shows, the player is part of it: tabs, then the seek
-          strip, then the transport, all in one glass panel. Everywhere else it
-          keeps the floating bar it has always had. */}
+      {/* Where the dock shows, the player rides above the tabs in the same
+          panel: transport, seek rule, then navigation pinned to the bottom.
+          Everywhere else it keeps the floating bar it has always had. */}
       {showPlayer && (navOnTop || !showDock) ? <PlayerBar /> : null}
       <PlayerPanels />
       {navOnTop || !showDock ? null : (
         <BottomNav placement="bottom">
           {showPlayer ? (
             <>
-              <PlayerProgress />
               <PlayerBar variant="docked" />
+              <PlayerProgress />
             </>
           ) : null}
         </BottomNav>

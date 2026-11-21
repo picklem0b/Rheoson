@@ -608,6 +608,29 @@ export function enqueueTrack(track: Track): void {
   emit({ ...state, queue: [...state.queue, track] });
 }
 
+/** Add a whole list to the end of the queue without interrupting playback. */
+export function enqueueTracks(tracks: Track[]): void {
+  const hidden = getHiddenSnapshot();
+  const existing = new Set(state.queue.map((item) => item.id));
+  const fresh = tracks.filter((track) => !hidden.includes(track.id) && !existing.has(track.id));
+
+  if (fresh.length === 0) {
+    return;
+  }
+
+  if (state.queue.length === 0) {
+    const [first] = fresh;
+
+    if (first) {
+      void loadAndPlay(first, fresh, 0);
+    }
+
+    return;
+  }
+
+  emit({ ...state, queue: [...state.queue, ...fresh] });
+}
+
 /** The current track is what is playing: it leaves the queue by being skipped. */
 /** Long-press reordering: move one queued track to another position. */
 export function moveQueueItem(from: number, to: number): void {

@@ -96,17 +96,49 @@ export const recentSearchLimits = [3, 5, 8] as const;
 export type RecentSearchLimit = (typeof recentSearchLimits)[number];
 
 export const fontChoices = [
-  { id: "outfit", label: "Instrument", note: "The house voice." },
-  { id: "system", label: "System", note: "Your device's native interface font." },
-  { id: "serif", label: "Serif", note: "A book-like reading font." },
-  { id: "mono", label: "Monospace", note: "Fixed width, technical feel." },
+  {
+    id: "instrument",
+    label: "Instrument",
+    note: "The house voice: editorial, a little condensed.",
+    stack: "var(--font-instrument), ui-sans-serif, system-ui, sans-serif",
+  },
+  {
+    id: "outfit",
+    label: "Outfit",
+    note: "Geometric and even — calm over long lists.",
+    stack: "var(--font-outfit), ui-sans-serif, system-ui, sans-serif",
+  },
+  {
+    id: "system",
+    label: "System",
+    note: "Your device's native interface font.",
+    stack: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
+  },
+  {
+    id: "serif",
+    label: "Serif",
+    note: "A book-like reading font.",
+    stack: "ui-serif, Georgia, Cambria, 'Times New Roman', serif",
+  },
+  {
+    id: "mono",
+    label: "Monospace",
+    note: "Fixed width, technical feel.",
+    stack: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace",
+  },
 ] as const;
 
 export type FontChoice = (typeof fontChoices)[number]["id"];
 
+/** The stack each choice applies, keyed by id, for live specimens in settings. */
+export const fontStacks = Object.fromEntries(
+  fontChoices.map((font) => [font.id, font.stack]),
+) as Record<FontChoice, string>;
+
+/** One hierarchy: small, medium, large. Percentages scale the root font size. */
 export const textSizes = [
   { id: "small", label: "Small", note: "Fits more on screen — 14 px base.", scale: 87.5 },
-  { id: "default", label: "Default", note: "Balanced readability — 16 px.", scale: 100 },
+  { id: "medium", label: "Medium", note: "Balanced readability — 16 px base.", scale: 100 },
   { id: "large", label: "Large", note: "Easier to read — 18 px base.", scale: 112.5 },
 ] as const;
 
@@ -174,8 +206,8 @@ export const defaultPreferences: Preferences = {
   reduceMotion: false,
   navStyle: "pill",
   navPosition: "bottom",
-  fontFamily: "outfit",
-  textSize: "default",
+  fontFamily: "instrument",
+  textSize: "medium",
   soundEffects: true,
   chimeVolume: "medium",
   saveSearchHistory: true,

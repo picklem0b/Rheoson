@@ -20,8 +20,8 @@ import { SaveButton } from "./SaveButton";
 
 type PlayerBarProps = {
   /**
-   * `docked` drops the floating card: the transport becomes the last row of the
-   * nav dock, under the tabs and the seek rule, in the same printed panel.
+   * `docked` drops the floating card: the transport becomes the top row of the
+   * nav dock, above the seek rule and the tabs, in the same printed panel.
    */
   variant?: "floating" | "docked";
 };
@@ -30,8 +30,8 @@ const transport =
   "grid size-8 shrink-0 place-items-center rounded-[3px] text-muted-foreground outline-none transition-colors duration-200 hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90";
 
 /**
- * The seek rule on its own. Inside the dock it sits under the tabs as the
- * panel's last row; on its own it renders nothing until a track is loaded.
+ * The seek rule on its own. Inside the dock it separates the transport from
+ * the tabs; on its own it renders nothing until a track is loaded.
  */
 export function PlayerProgress() {
   const { track } = usePreviewPlayer();
@@ -78,7 +78,7 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
   const controls = (
     <div
       className={`relative flex items-center gap-1 ${
-        docked ? "border-t border-foreground/25 px-2 py-2" : "px-2 pt-2 pb-1"
+        docked ? "px-2 pt-2 pb-1.5" : "px-2 pt-2 pb-1"
       }`}
     >
       <Link

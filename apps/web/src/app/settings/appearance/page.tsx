@@ -15,6 +15,7 @@ import {
   cornerStyles,
   densities,
   fontChoices,
+  fontStacks,
   glassModes,
   navLabelModes,
   navPositions,
@@ -180,21 +181,54 @@ export default function AppearancePage() {
         note="Top moves the tabs under the header, which trades thumb reach for a shorter screen."
       />
 
-      <OptionGroup
-        title="Font"
-        options={fontChoices.map(({ id, label, note }) => ({ value: id, label, note }))}
-        value={preferences.fontFamily}
-        onChange={(value) => update("fontFamily", value)}
-      />
+      <section className="flex flex-col gap-2">
+        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          Type
+        </h2>
 
-      <OptionGroup
-        title="Text size"
-        options={textSizes.map(({ id, label, note }) => ({ value: id, label, note }))}
-        value={preferences.textSize}
-        onChange={(value) => update("textSize", value)}
-        layout="grid"
-        note="Scales the whole interface, because every size in the app is relative to the root font size."
-      />
+        <OptionGroup
+          title="Font"
+          options={fontChoices.map(({ id, label, note }) => ({
+            value: id,
+            label,
+            note,
+            swatch: (
+              <span
+                aria-hidden
+                className="grid size-9 shrink-0 place-items-center border border-foreground/25 bg-background text-[19px] leading-none"
+                style={{ fontFamily: fontStacks[id] }}
+              >
+                Aa
+              </span>
+            ),
+          }))}
+          value={preferences.fontFamily}
+          onChange={(value) => update("fontFamily", value)}
+          note="The reading voice of the whole app. Display headlines stay in Instrument Serif so the printed masthead never changes."
+        />
+
+        <OptionGroup
+          title="Text size"
+          options={textSizes.map(({ id, label, note, scale }) => ({
+            value: id,
+            label,
+            note,
+            swatch: (
+              <span
+                aria-hidden
+                className="grid w-9 shrink-0 place-items-center font-display leading-none text-foreground"
+                style={{ fontSize: `${Math.round(14 * (scale / 100))}px` }}
+              >
+                Aa
+              </span>
+            ),
+          }))}
+          value={preferences.textSize}
+          onChange={(value) => update("textSize", value)}
+          layout="grid"
+          note="Three steps: small, medium and large. Everything in the app scales together, because each size is relative to the root font size."
+        />
+      </section>
 
       <OptionGroup
         title="Layout width"

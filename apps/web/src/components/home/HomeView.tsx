@@ -229,9 +229,11 @@ export function HomeView() {
       {/* The masthead is the issue: dateline, headline, deck and the record
           currently on the turntable. */}
       <header className="flex flex-col gap-4 border-b-2 border-foreground/70 pt-1 pb-5 lg:sticky lg:top-20">
-        <div className="flex items-center justify-between gap-3">
+        {/* Two ruled lines rather than one row: the desktop column is narrow
+            enough that a long dateline and the on-air state would collide. */}
+        <div className="flex flex-col gap-1.5">
           <p className="eyebrow">{dateline ?? "Today's edition"}</p>
-          <span className="eyebrow flex shrink-0 items-center gap-1.5 text-primary">
+          <span className="eyebrow flex items-center gap-1.5 text-primary">
             <span aria-hidden className="size-1.5 rounded-full bg-primary" />
             {track ? (playingId === track.id ? "On air" : "Paused") : "Standing by"}
           </span>

@@ -10,7 +10,7 @@ import { defaultProfile, profileAccentGradient, profileInitials } from "@/lib/pr
 
 type BottomNavProps = {
   placement: "top" | "bottom";
-  /** The docked player rides in the same panel, under the tabs. */
+  /** The docked player rides in the same panel, above the tabs. */
   children?: React.ReactNode;
 };
 
@@ -49,7 +49,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
       }
     >
       <div
-        className={`relative flex w-full max-w-sm flex-col overflow-hidden border border-foreground/30 bg-background shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)] ${shell} ${
+        className={`relative flex w-full max-w-sm flex-col overflow-hidden border border-foreground/30 bg-background shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)] lg:max-w-md ${shell} ${
           placement === "bottom" ? "pointer-events-auto" : ""
         }`}
       >
@@ -57,6 +57,9 @@ export function BottomNav({ placement, children }: BottomNavProps) {
           aria-hidden
           className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-foreground/15"
         />
+
+        {/* The player sits on top; navigation stays pinned to the bottom edge. */}
+        {children}
 
         <ul className="relative flex items-stretch">
           {primaryNav.map((item) => {
@@ -116,8 +119,6 @@ export function BottomNav({ placement, children }: BottomNavProps) {
             );
           })}
         </ul>
-
-        {children}
       </div>
     </nav>
   );

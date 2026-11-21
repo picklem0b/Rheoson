@@ -3,16 +3,9 @@
 import { useEffect } from "react";
 
 import { usePreferences } from "@/hooks/usePreferences";
-import { type FontChoice, textSizes } from "@/lib/preferences";
+import { fontStacks, textSizes } from "@/lib/preferences";
 import { getPlayerSnapshot, togglePlayback } from "@/lib/previewPlayer";
 import { clearSearchHistory } from "@/lib/searchHistory";
-
-const fontStacks: Record<FontChoice, string> = {
-  outfit: "var(--font-instrument), ui-sans-serif, system-ui, sans-serif",
-  system: "ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif",
-  serif: "ui-serif, Georgia, Cambria, 'Times New Roman', serif",
-  mono: "ui-monospace, SFMono-Regular, 'SF Mono', Menlo, monospace",
-};
 
 /**
  * Applies the preferences that are not tied to one component: the accent hue,

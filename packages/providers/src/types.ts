@@ -35,6 +35,17 @@ export type Artist = {
   handle: string | null;
   artworkUrl: string | null;
   permalinkUrl: string | null;
+  /* Everything below is optional: catalogue APIs expose different amounts,
+     and a missing bio should not stop the artist screen rendering. */
+  bio?: string | null;
+  location?: string | null;
+  coverArtworkUrl?: string | null;
+  followerCount?: number;
+  followingCount?: number;
+  trackCount?: number;
+  albumCount?: number;
+  playlistCount?: number;
+  verified?: boolean;
 };
 
 /** A playlist the catalogue makes public: anyone can open and play it. */

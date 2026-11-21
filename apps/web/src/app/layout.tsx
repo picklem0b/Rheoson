@@ -1,6 +1,6 @@
 import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@music/shared";
 import type { Metadata, Viewport } from "next";
-import { Geist_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Geist_Mono, Instrument_Sans, Instrument_Serif, Outfit } from "next/font/google";
 
 import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { AuthProvider } from "@/components/auth/AuthProvider";
@@ -19,6 +19,12 @@ const instrumentSerif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
   variable: "--font-instrument-serif",
+  display: "swap",
+});
+
+const outfit = Outfit({
+  subsets: ["latin"],
+  variable: "--font-outfit",
   display: "swap",
 });
 
@@ -65,7 +71,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${geistMono.variable} antialiased`}
+      className={`${instrumentSans.variable} ${instrumentSerif.variable} ${outfit.variable} ${geistMono.variable} antialiased`}
     >
       <body>
         <ThemeProvider>

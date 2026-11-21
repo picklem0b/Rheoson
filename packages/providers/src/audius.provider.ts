@@ -24,7 +24,17 @@ type AudiusArtist = {
   name?: string;
   handle?: string;
   permalink?: string;
+  bio?: string | null;
+  location?: string | null;
   profile_picture?: Record<string, string | undefined> | null;
+  cover_photo?: Record<string, string | undefined> | null;
+  follower_count?: number;
+  followee_count?: number;
+  track_count?: number;
+  album_count?: number;
+  playlist_count?: number;
+  verified?: boolean;
+  is_verified?: boolean;
 } | null;
 
 type AudiusArtistResponse = {
@@ -203,16 +213,34 @@ async function searchCatalogues(query: string, options: SearchOptions) {
   return Array.isArray(payload.data) ? payload.data : [];
 }
 
+function count(value: number | undefined): number | undefined {
+  return typeof value === "number" && Number.isFinite(value)
+    ? Math.max(0, Math.round(value))
+    : undefined;
+}
+
 function toArtist(raw: NonNullable<AudiusArtist>): Artist {
   const picture = raw.profile_picture ?? {};
+  const cover = raw.cover_photo ?? {};
+  const bio = raw.bio?.trim();
+  const location = raw.location?.trim();
 
   return {
     id: raw.id ?? "",
     provider: "audius",
     name: raw.name ?? raw.handle ?? "Unknown artist",
     handle: raw.handle ?? null,
-    artworkUrl: picture["480x480"] ?? picture["150x150"] ?? null,
+    artworkUrl: picture["480x480"] ?? picture["150x150"] ?? picture["1000x1000"] ?? null,
     permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
+    bio: bio ? bio : null,
+    location: location ? location : null,
+    coverArtworkUrl: cover["640x"] ?? cover["2000x"] ?? null,
+    followerCount: count(raw.follower_count),
+    followingCount: count(raw.followee_count),
+    trackCount: count(raw.track_count),
+    albumCount: count(raw.album_count),
+    playlistCount: count(raw.playlist_count),
+    verified: Boolean(raw.verified ?? raw.is_verified),
   };
 }
 
