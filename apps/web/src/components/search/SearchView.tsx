@@ -433,7 +433,7 @@ export function SearchView() {
                         href={`/playlist/${playlist.id}`}
                         className="group flex flex-col gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                       >
-                        <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[1.4rem] border border-border/50 bg-secondary shadow-[0_12px_28px_-24px_rgba(0,0,0,0.9)]">
+                        <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary shadow-[3px_3px_0_0_var(--border)]">
                           {playlist.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                             <img
@@ -483,7 +483,7 @@ export function SearchView() {
                         href={`/album/${album.id}`}
                         className="group flex flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                       >
-                        <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-2xl border border-border/50 bg-secondary">
+                        <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary">
                           {album.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                             <img
@@ -538,7 +538,7 @@ export function SearchView() {
                         href={`/artist/${artist.id}`}
                         className="group flex flex-col items-center gap-1.5 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                       >
-                        <span className="grid size-full aspect-square max-w-[6.5rem] place-items-center overflow-hidden rounded-full border border-border/50 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">
+                        <span className="grid aspect-square size-full max-w-[6.5rem] place-items-center overflow-hidden rounded-full border border-foreground/25 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">
                           {artist.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                             <img

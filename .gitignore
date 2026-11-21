@@ -26,3 +26,4 @@ coverage/
 .claude/skills/
 agent/skills/
 skills-lock.json
+artifacts/

@@ -94,6 +94,10 @@ export function TrackRow({
                 src={track.artworkUrl}
                 alt=""
                 loading="lazy"
+                onError={(event) => {
+                  /* A dead CDN host leaves the placeholder, never a broken icon. */
+                  event.currentTarget.style.display = "none";
+                }}
                 className="size-full object-cover"
               />
             ) : (
@@ -149,7 +153,15 @@ export function TrackRow({
         <span className="relative size-11 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
           {track.artworkUrl ? (
             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts, so next/image has no stable pattern to allowlist
-            <img src={track.artworkUrl} alt="" loading="lazy" className="size-full object-cover" />
+            <img
+              src={track.artworkUrl}
+              alt=""
+              loading="lazy"
+              onError={(event) => {
+                event.currentTarget.style.display = "none";
+              }}
+              className="size-full object-cover"
+            />
           ) : (
             <span className="grid size-full place-items-center text-muted-foreground">
               <IconMusic aria-hidden className="size-4" />

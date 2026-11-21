@@ -237,7 +237,7 @@ export function HomeView() {
           </span>
         </div>
 
-        <h2 className="max-w-lg font-display text-[clamp(2.1rem,8.5vw,3rem)] leading-[0.92] tracking-[-0.02em] text-balance">
+        <h2 className="max-w-lg font-display text-[clamp(2.1rem,8.5vw,3rem)] leading-[0.92] tracking-[-0.02em] text-balance lg:text-[2.3rem]">
           Every song is a <em className="text-primary">rumour</em> worth following.
         </h2>
 
