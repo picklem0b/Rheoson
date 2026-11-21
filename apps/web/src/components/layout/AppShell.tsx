@@ -108,8 +108,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <BottomNav placement="bottom">
               {showPlayer ? (
                 <>
-                  <PlayerProgress />
                   <PlayerBar variant="docked" />
+                  <PlayerProgress />
                 </>
               ) : null}
             </BottomNav>

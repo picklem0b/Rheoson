@@ -77,8 +77,16 @@ export const contentWidths = [
 export type ContentWidth = (typeof contentWidths)[number]["id"];
 
 export const navLabelModes = [
-  { id: "always", label: "Always", note: "Every tab keeps its label." },
-  { id: "active", label: "Active only", note: "Labels appear only on the current tab." },
+  {
+    id: "always",
+    label: "Always",
+    note: "Every tab keeps its label in the top tab bar; the bottom dock is icons only.",
+  },
+  {
+    id: "active",
+    label: "Active only",
+    note: "Only the current tab is named in the top tab bar; the bottom dock is icons only.",
+  },
 ] as const;
 
 export type NavLabelMode = (typeof navLabelModes)[number]["id"];
