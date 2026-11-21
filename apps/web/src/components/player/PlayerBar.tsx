@@ -1,6 +1,8 @@
 "use client";
 
+import { formatDuration } from "@music/shared";
 import {
+  IconDots,
   IconLoader2,
   IconMusic,
   IconPlayerPause,
@@ -11,10 +13,10 @@ import {
 import Link from "next/link";
 
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
+import { togglePlayerPanel } from "@/lib/playerPanels";
 import { nextTrack, previousTrack, seekTo, togglePlayback } from "@/lib/previewPlayer";
-
-import { LikeButton } from "./LikeButton";
 import { ProgressSlider } from "./ProgressSlider";
+import { SaveButton } from "./SaveButton";
 
 type PlayerBarProps = {
   /** The dock floats above the bottom edge; the bar stacks on top of it. */
@@ -58,15 +60,7 @@ export function PlayerBar({ aboveNav }: PlayerBarProps) {
           className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
         />
 
-        <ProgressSlider
-          position={position}
-          duration={total}
-          onSeek={seekTo}
-          variant="bar"
-          className="absolute inset-x-0 top-0 z-10 w-full"
-        />
-
-        <div className="flex items-center gap-0.5 px-2 pt-3 pb-2">
+        <div className="flex items-center gap-0.5 px-1.5 pt-2 pb-0.5">
           <Link
             href="/nowplaying"
             aria-label={`Open ${track.title} by ${track.artist}`}
@@ -93,13 +87,13 @@ export function PlayerBar({ aboveNav }: PlayerBarProps) {
             </span>
           </Link>
 
-          <LikeButton track={track} size="sm" />
+          <SaveButton track={track} size="sm" />
 
           <button
             type="button"
             onClick={previousTrack}
             aria-label="Previous track"
-            className={`${transport} hidden min-[360px]:grid`}
+            className={`${transport} hidden min-[380px]:grid`}
           >
             <IconPlayerSkipBack aria-hidden stroke={1.8} className="size-4" />
           </button>
@@ -108,7 +102,7 @@ export function PlayerBar({ aboveNav }: PlayerBarProps) {
             type="button"
             onClick={() => void togglePlayback()}
             aria-label={playing ? "Pause" : "Play"}
-            className="grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="mx-0.5 grid size-9 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_8px_18px_-10px_var(--primary)] outline-none transition-transform duration-200 active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             {loading ? (
               <IconLoader2 aria-hidden stroke={2} className="size-4 animate-spin" />
@@ -127,6 +121,33 @@ export function PlayerBar({ aboveNav }: PlayerBarProps) {
           >
             <IconPlayerSkipForward aria-hidden stroke={1.8} className="size-4" />
           </button>
+
+          <button
+            type="button"
+            onClick={() => togglePlayerPanel("menu")}
+            aria-label="Player options"
+            title="Player options"
+            className={`${transport} text-foreground/80`}
+          >
+            <IconDots aria-hidden stroke={2} className="size-[18px]" />
+          </button>
+        </div>
+
+        {/* Progress stays visible at a glance: elapsed on the left, length on the right. */}
+        <div className="flex items-center gap-1.5 px-2.5 pb-1.5">
+          <span className="w-7 shrink-0 text-right text-[9px] text-muted-foreground tabular-nums">
+            {formatDuration(position)}
+          </span>
+          <ProgressSlider
+            position={position}
+            duration={total}
+            onSeek={seekTo}
+            variant="bar"
+            className="min-w-0 flex-1"
+          />
+          <span className="w-7 shrink-0 text-[9px] text-muted-foreground tabular-nums">
+            {formatDuration(total)}
+          </span>
         </div>
       </div>
     </div>

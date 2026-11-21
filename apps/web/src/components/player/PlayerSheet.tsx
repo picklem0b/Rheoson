@@ -1,7 +1,7 @@
 "use client";
 
 import { IconX } from "@tabler/icons-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
 type PlayerSheetProps = {
@@ -15,6 +15,7 @@ type PlayerSheetProps = {
 /** A bottom sheet that stays inside the player, over the now playing screen. */
 export function PlayerSheet({ open, title, subtitle, onClose, children }: PlayerSheetProps) {
   const [mounted, setMounted] = useState(false);
+  const closeRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     setMounted(true);
@@ -32,13 +33,17 @@ export function PlayerSheet({ open, title, subtitle, onClose, children }: Player
     };
 
     const previousOverflow = document.body.style.overflow;
+    const previousFocus = document.activeElement as HTMLElement | null;
 
     document.body.style.overflow = "hidden";
     document.addEventListener("keydown", onKey);
+    /* Keyboard and screen-reader users land inside the sheet, not behind it. */
+    closeRef.current?.focus({ preventScroll: true });
 
     return () => {
       document.body.style.overflow = previousOverflow;
       document.removeEventListener("keydown", onKey);
+      previousFocus?.focus?.({ preventScroll: true });
     };
   }, [open, onClose]);
 
@@ -78,6 +83,7 @@ export function PlayerSheet({ open, title, subtitle, onClose, children }: Player
           </div>
 
           <button
+            ref={closeRef}
             type="button"
             onClick={onClose}
             aria-label="Close"

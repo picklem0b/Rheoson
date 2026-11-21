@@ -11,6 +11,7 @@ export type {
   Artist,
   MusicProvider,
   ProviderId,
+  PublicPlaylist,
   SearchOptions,
   Track,
   TrendingOptions,

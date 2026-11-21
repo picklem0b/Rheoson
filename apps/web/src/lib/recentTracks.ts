@@ -1,5 +1,8 @@
 import type { Track } from "@music/providers";
 
+import { rememberListeningDay } from "./listeningDays";
+import { recordListeningPlay } from "./listeningStats";
+
 const STORAGE_KEY = "rheoson-recents";
 const LIMIT = 12;
 
@@ -82,6 +85,10 @@ function write(next: Track[]): void {
 
 /** Playing a track is what makes it recent; repeats move it back to the front. */
 export function rememberRecentTrack(track: Track): Track[] {
+  /* One play is also one listening day, which is what the profile streak reads. */
+  rememberListeningDay();
+  recordListeningPlay(track);
+
   const next = [track, ...getRecentSnapshot().filter((item) => item.id !== track.id)].slice(
     0,
     LIMIT,

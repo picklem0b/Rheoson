@@ -23,12 +23,15 @@ type LyricsPayload = {
   instrumental: boolean;
 };
 
-async function fetchJson(url: string): Promise<LrclibTrack | null> {
-  const response = await fetch(url, {
-    headers: HEADERS,
-    signal: AbortSignal.timeout(6000),
-    next: { revalidate: 86_400 },
-  });
+/* A retry has to reach LRCLIB again, so it skips the data cache this route
+   otherwise relies on. */
+async function fetchJson(url: string, bypassCache: boolean): Promise<LrclibTrack | null> {
+  const response = await fetch(
+    url,
+    bypassCache
+      ? { headers: HEADERS, signal: AbortSignal.timeout(6000), cache: "no-store" }
+      : { headers: HEADERS, signal: AbortSignal.timeout(6000), next: { revalidate: 86_400 } },
+  );
 
   if (!response.ok) {
     return null;
@@ -56,6 +59,8 @@ export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const artist = params.get("artist")?.trim() ?? "";
   const title = params.get("title")?.trim() ?? "";
+  /* The panel's Try again button sends this, and it must not read a stale miss. */
+  const retry = params.has("retry");
 
   if (!artist || !title) {
     return NextResponse.json({ error: "A track title and artist are required." }, { status: 400 });
@@ -64,7 +69,7 @@ export async function GET(request: Request) {
   const query = new URLSearchParams({ artist_name: artist, track_name: title });
 
   try {
-    const exact = await fetchJson(`${LRCLIB}/get?${query.toString()}`);
+    const exact = await fetchJson(`${LRCLIB}/get?${query.toString()}`, retry);
     const payload = toPayload(exact);
 
     if (payload) {
@@ -73,11 +78,12 @@ export async function GET(request: Request) {
 
     /* The exact lookup is strict about titles, so fall back to a search and
        keep the first result that actually carries lyrics. */
-    const response = await fetch(`${LRCLIB}/search?${query.toString()}`, {
-      headers: HEADERS,
-      signal: AbortSignal.timeout(6000),
-      next: { revalidate: 86_400 },
-    });
+    const response = await fetch(
+      `${LRCLIB}/search?${query.toString()}`,
+      retry
+        ? { headers: HEADERS, signal: AbortSignal.timeout(6000), cache: "no-store" }
+        : { headers: HEADERS, signal: AbortSignal.timeout(6000), next: { revalidate: 86_400 } },
+    );
     const rows = response.ok ? ((await response.json().catch(() => [])) as LrclibTrack[]) : [];
 
     for (const row of Array.isArray(rows) ? rows : []) {

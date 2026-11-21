@@ -1,11 +1,18 @@
 "use client";
 
 import type { Album, Artist, Track } from "@music/providers";
-import { IconArrowsShuffle, IconPlayerPlay, IconUserCircle } from "@tabler/icons-react";
+import {
+  IconArrowsShuffle,
+  IconPlayerPlay,
+  IconUserCheck,
+  IconUserCircle,
+  IconUserPlus,
+} from "@tabler/icons-react";
 import { useEffect, useState } from "react";
 
 import { AlbumCard } from "@/components/home/AlbumCard";
 import { TrackRow } from "@/components/search/TrackRow";
+import { useFollows } from "@/hooks/useFollows";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { playQueue, toggleShuffle } from "@/lib/previewPlayer";
 
@@ -20,6 +27,8 @@ type Status = "loading" | "ready" | "error";
 
 export function ArtistView({ artistId }: { artistId: string }) {
   const { shuffle } = usePreviewPlayer();
+  const { isFollowing, toggle } = useFollows();
+  const following = isFollowing(artistId);
   const [payload, setPayload] = useState<ArtistPayload>({});
   const [status, setStatus] = useState<Status>("loading");
   const [attempt, setAttempt] = useState(0);
@@ -133,6 +142,26 @@ export function ArtistView({ artistId }: { artistId: string }) {
             <IconArrowsShuffle aria-hidden stroke={1.9} className="size-3.5" />
             Shuffle
           </button>
+
+          {artist ? (
+            <button
+              type="button"
+              onClick={() => toggle(artist)}
+              aria-pressed={following}
+              className={`inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                following
+                  ? "border-primary/40 bg-primary/15 text-primary hover:bg-primary/20"
+                  : "border-border/60 hover:bg-secondary"
+              }`}
+            >
+              {following ? (
+                <IconUserCheck aria-hidden stroke={1.9} className="size-3.5" />
+              ) : (
+                <IconUserPlus aria-hidden stroke={1.9} className="size-3.5" />
+              )}
+              {following ? "Following" : "Follow"}
+            </button>
+          ) : null}
         </div>
       </section>
 

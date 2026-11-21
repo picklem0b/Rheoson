@@ -145,6 +145,22 @@ export function createPlaylist(name: string, tracks: Track[] = []): Playlist {
   return playlist;
 }
 
+export function renamePlaylist(playlistId: string, name: string): void {
+  const current = getLibrarySnapshot();
+  const next = name.trim().slice(0, 48);
+
+  if (next.length === 0) {
+    return;
+  }
+
+  emit({
+    ...current,
+    playlists: current.playlists.map((playlist) =>
+      playlist.id === playlistId ? { ...playlist, name: next } : playlist,
+    ),
+  });
+}
+
 export function addTrackToPlaylist(playlistId: string, track: Track): boolean {
   const current = getLibrarySnapshot();
   let added = false;
@@ -195,6 +211,30 @@ export function syncLibraryFromStorage(event: StorageEvent): void {
   for (const listener of listeners) {
     listener();
   }
+}
+
+/** 00hr 00min, exactly as the playlist and blend cards print it. */
+export function formatPlaylistDuration(totalSeconds: number): string {
+  const totalMinutes = Math.round(Math.max(0, totalSeconds) / 60);
+  const hours = Math.floor(totalMinutes / 60);
+  const minutes = totalMinutes % 60;
+
+  return `${String(hours).padStart(2, "0")}hr ${String(minutes).padStart(2, "0")}min`;
+}
+
+/** The genre labels a playlist has earned, from the tracks inside it. */
+export function playlistGenres(tracks: Track[]): string[] {
+  const seen = new Set<string>();
+
+  for (const track of tracks) {
+    const genre = track.genre?.trim();
+
+    if (genre) {
+      seen.add(genre);
+    }
+  }
+
+  return [...seen];
 }
 
 /** A stable id so deep links to a local playlist survive a reload. */

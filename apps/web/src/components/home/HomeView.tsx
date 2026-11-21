@@ -1,16 +1,17 @@
 "use client";
 
 import type { Album, Track } from "@music/providers";
-import { IconArrowRight, IconDisc } from "@tabler/icons-react";
+import { IconArrowRight, IconChevronDown, IconChevronUp, IconDisc } from "@tabler/icons-react";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { type ReactNode, useEffect, useState } from "react";
 
+import { TrackRow } from "@/components/search/TrackRow";
+import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer, useRecentTracks } from "@/hooks/usePreviewPlayer";
 import { readRecentTracks } from "@/lib/recentTracks";
 
 import { AlbumCard } from "./AlbumCard";
 import { HomeRow } from "./HomeRow";
-import { TrackCard } from "./TrackCard";
 
 type HomePayload = {
   trending?: Track[];
@@ -22,7 +23,7 @@ type HomePayload = {
 
 type Status = "loading" | "ready" | "error";
 
-const skeletonIds = ["one", "two", "three", "four", "five"] as const;
+const PREVIEW_COUNT = 4;
 
 function uniqueValues<T>(values: T[]): T[] {
   const seen = new Set<T>();
@@ -38,17 +39,100 @@ function uniqueValues<T>(values: T[]): T[] {
   });
 }
 
-function RailSkeleton({ count }: { count: number }) {
+/**
+ * A song is a row, never a cover: artwork on the left, words beside it. Four
+ * rows read as a shelf; the rest arrive on demand with a fade and an icon, so
+ * the feed stays short for someone who is only passing through.
+ */
+function SongList({
+  title,
+  tracks,
+  loading = false,
+  empty,
+  layout = "rows",
+}: {
+  title: string;
+  tracks: Track[];
+  loading?: boolean;
+  empty?: ReactNode;
+  layout?: "rows" | "grid";
+}) {
+  const { hidden } = useHiddenTracks();
+  const [expanded, setExpanded] = useState(false);
+  const visible = tracks.filter((track) => !hidden.includes(track.id));
+  const shown = expanded ? visible : visible.slice(0, PREVIEW_COUNT);
+  const remaining = visible.length - shown.length;
+
   return (
-    <>
-      {skeletonIds.slice(0, count).map((id) => (
-        <div key={id} className="w-[9.5rem] shrink-0">
-          <div className="aspect-square animate-pulse rounded-xl bg-secondary" />
-          <div className="mt-2 h-3 w-4/5 animate-pulse rounded bg-secondary" />
-          <div className="mt-1.5 h-2.5 w-3/5 animate-pulse rounded bg-secondary" />
-        </div>
-      ))}
-    </>
+    <section className="flex flex-col gap-2">
+      <div className="flex items-baseline justify-between gap-2 px-1">
+        <h2 className="truncate text-[15px] font-semibold tracking-tight">{title}</h2>
+        {visible.length > 0 ? (
+          <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
+            {visible.length}
+          </span>
+        ) : null}
+      </div>
+
+      {loading && tracks.length === 0 ? (
+        <ul aria-hidden className="flex flex-col gap-2">
+          {[0, 1, 2].map((row) => (
+            <li
+              key={row}
+              className="flex items-center gap-3 rounded-xl border border-border/40 bg-card/30 p-2"
+            >
+              <span className="size-12 shrink-0 animate-pulse rounded-xl bg-secondary" />
+              <span className="flex-1 space-y-2">
+                <span className="block h-3 w-1/2 animate-pulse rounded-full bg-secondary" />
+                <span className="block h-2.5 w-1/3 animate-pulse rounded-full bg-secondary/70" />
+              </span>
+            </li>
+          ))}
+        </ul>
+      ) : visible.length > 0 ? (
+        <>
+          <ul className={layout === "grid" ? "grid grid-cols-2 gap-2" : "flex flex-col gap-2"}>
+            {shown.map((track, position) => (
+              <TrackRow
+                key={track.id}
+                track={track}
+                queue={visible}
+                compact={layout === "grid"}
+                className={
+                  position >= PREVIEW_COUNT
+                    ? "motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-top-1 motion-safe:duration-300"
+                    : ""
+                }
+              />
+            ))}
+          </ul>
+
+          {visible.length > PREVIEW_COUNT ? (
+            <div className="relative mt-1 flex justify-center">
+              <span
+                aria-hidden
+                className="pointer-events-none absolute inset-x-8 -top-6 h-6 bg-gradient-to-t from-background to-transparent"
+              />
+              <button
+                type="button"
+                onClick={() => setExpanded((value) => !value)}
+                aria-expanded={expanded}
+                className="relative inline-flex items-center gap-1 rounded-full border border-border/60 bg-card/70 px-3 py-1.5 text-[11px] font-semibold text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                {expanded ? (
+                  <IconChevronUp aria-hidden stroke={2.2} className="size-3.5" />
+                ) : (
+                  <IconChevronDown aria-hidden stroke={2.2} className="size-3.5" />
+                )}
+                {expanded ? "Show less" : `Load ${remaining} more`}
+              </button>
+            </div>
+          ) : null}
+        </>
+      ) : (
+        empty
+      )}
+    </section>
   );
 }
 
@@ -134,16 +218,15 @@ export function HomeView() {
         </p>
       ) : null}
 
-      <HomeRow title="Recently listened">
-        {recents.length > 0 ? (
-          recents.map((track) => (
-            <TrackCard key={`recent-${track.id}`} track={track} queue={recents} />
-          ))
-        ) : (
-          <div className="flex w-full items-center gap-3 rounded-xl border border-dashed border-border/60 px-3 py-4">
+      <SongList
+        title="Recently listened"
+        tracks={recents}
+        layout="grid"
+        empty={
+          <div className="flex items-center gap-3 rounded-xl border border-dashed border-border/60 px-3 py-4">
             <IconDisc aria-hidden stroke={1.6} className="size-6 shrink-0 text-muted-foreground" />
             <p className="text-xs leading-relaxed text-muted-foreground">
-              Nothing played yet. Press play on any track and it lands here.
+              Nothing played yet. Tap any track and it lands here.
             </p>
             <Link
               href="/search"
@@ -153,8 +236,8 @@ export function HomeView() {
               <IconArrowRight aria-hidden stroke={1.8} className="size-3.5" />
             </Link>
           </div>
-        )}
-      </HomeRow>
+        }
+      />
 
       {status === "error" ? (
         <div className="flex flex-col items-start gap-2 rounded-xl border border-border/60 bg-card/50 px-3 py-4">
@@ -172,23 +255,9 @@ export function HomeView() {
         </div>
       ) : null}
 
-      <HomeRow title="Trending now">
-        {loading && trending.length === 0 ? (
-          <RailSkeleton count={5} />
-        ) : (
-          trending.map((track) => <TrackCard key={track.id} track={track} queue={trending} />)
-        )}
-      </HomeRow>
+      <SongList title="Trending now" tracks={trending.slice(0, 12)} loading={loading} />
 
-      <HomeRow title="Recommended for you">
-        {loading && recommended.length === 0 ? (
-          <RailSkeleton count={5} />
-        ) : (
-          recommended.map((track) => (
-            <TrackCard key={`rec-${track.id}`} track={track} queue={recommended} />
-          ))
-        )}
-      </HomeRow>
+      <SongList title="Recommended for you" tracks={recommended.slice(0, 12)} loading={loading} />
 
       {albums.length > 0 && payload.albumArtist ? (
         <HomeRow title={`More of ${payload.albumArtist}`}>

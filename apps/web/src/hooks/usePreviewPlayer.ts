@@ -42,7 +42,7 @@ export function useRecentTracks() {
   return tracks;
 }
 
-/** Liked tracks and local playlists, shared by every heart button in the app. */
+/** Saved tracks and local playlists, shared by every save button in the app. */
 export function useLibrary() {
   const library = useSyncExternalStore(subscribeToLibrary, getLibrarySnapshot, () => emptyLibrary);
 
@@ -55,6 +55,8 @@ export function useLibrary() {
 
   return {
     ...library,
+    isSaved: (trackId: string) => library.liked.some((track) => track.id === trackId),
+    toggleSaved: toggleLikedTrack,
     isLiked: (trackId: string) => library.liked.some((track) => track.id === trackId),
     toggleLiked: toggleLikedTrack,
   };

@@ -17,3 +17,12 @@ build/
 .DS_Store
 *.log
 coverage/
+
+# Local social store (friends and blends) while Postgres is not wired
+.data/
+
+# Agent skill vendor copies (installed by the skills CLI, reusable, not app code)
+.agents/
+.claude/skills/
+agent/skills/
+skills-lock.json

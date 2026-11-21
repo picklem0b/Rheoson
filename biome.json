@@ -12,7 +12,10 @@
       "!**/.next",
       "!**/dist",
       "!**/next-env.d.ts",
-      "!**/*.css"
+      "!**/*.css",
+      "!**/.agents",
+      "!**/.claude",
+      "!**/agent/skills"
     ]
   },
   "formatter": {

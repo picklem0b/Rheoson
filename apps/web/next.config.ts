@@ -10,6 +10,8 @@ const devOrigin = process.env.NEXT_DEV_ORIGIN;
 const nextConfig: NextConfig = {
   transpilePackages: ["@music/providers", "@music/shared"],
   typedRoutes: false,
+  /* The floating dev badge parks itself over the header wordmark on a phone. */
+  devIndicators: false,
   ...(devOrigin ? { allowedDevOrigins: [devOrigin] } : {}),
 };
 

@@ -3,12 +3,16 @@
 import { usePathname } from "next/navigation";
 
 import { PlayerBar } from "@/components/player/PlayerBar";
+import { PlayerPanels } from "@/components/player/PlayerPanels";
 import { PreferencesEffects } from "@/components/preferences/PreferencesEffects";
 import { useGlobalShortcuts } from "@/hooks/useGlobalShortcuts";
 import { usePreferences } from "@/hooks/usePreferences";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { BottomNav } from "./BottomNav";
 import { TopBar } from "./TopBar";
+
+/* Screens that live inside a tab: the dock belongs to the tab, not to them. */
+const nestedPrefixes = ["/artist/", "/library/", "/album/", "/playlist/"];
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
@@ -21,17 +25,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
   /* Search and Settings are destinations, not tabs. The dock would offer a tab
      bar and a player at once, so the player takes the dock's place. */
-  const dockHidden = pathname.startsWith("/search") || pathname.startsWith("/settings");
+  const dockHidden =
+    pathname.startsWith("/search") ||
+    pathname.startsWith("/settings") ||
+    nestedPrefixes.some((prefix) => pathname.startsWith(prefix));
+
+  /* A reel carries its own transport, so the mini player would sit on its
+     artwork and hide the actions underneath it. Chat owns its composer the
+     same way: the bar would cover the field the listener is typing in. */
+  const showPlayer =
+    Boolean(track) && !pathname.startsWith("/discover") && !pathname.startsWith("/chat");
+
   const navOnTop = preferences.navPosition === "top";
   const showDock = !dockHidden;
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
-  const padding = track ? (showDock ? "pb-44" : "pb-32") : showDock ? "pb-32" : "pb-16";
+  const padding = showPlayer ? (showDock ? "pb-44" : "pb-32") : showDock ? "pb-32" : "pb-16";
 
   if (immersive) {
     return (
       <div className="min-h-svh bg-background text-foreground">
         <PreferencesEffects />
         {children}
+        <PlayerPanels />
       </div>
     );
   }
@@ -46,7 +61,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
-      <PlayerBar aboveNav={!navOnTop && showDock} />
+      {showPlayer ? <PlayerBar aboveNav={!navOnTop && showDock} /> : null}
+      <PlayerPanels />
       {navOnTop || !showDock ? null : <BottomNav placement="bottom" />}
     </div>
   );

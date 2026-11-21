@@ -17,6 +17,8 @@ export type PlayerState = {
   error: string | null;
   shuffle: boolean;
   repeat: RepeatMode;
+  /** 0–1, applied straight to the audio element. */
+  volume: number;
 };
 
 export const idlePlayerState: PlayerState = {
@@ -28,11 +30,30 @@ export const idlePlayerState: PlayerState = {
   error: null,
   shuffle: false,
   repeat: "off",
+  volume: 0.85,
 };
 
-let state: PlayerState = idlePlayerState;
+const VOLUME_KEY = "rheoson-volume";
+
+function readStoredVolume(): number {
+  if (typeof window === "undefined") {
+    return idlePlayerState.volume;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(VOLUME_KEY);
+    const value = raw === null ? Number.NaN : Number(raw);
+
+    return Number.isFinite(value) ? Math.min(1, Math.max(0, value)) : idlePlayerState.volume;
+  } catch {
+    return idlePlayerState.volume;
+  }
+}
+
+let state: PlayerState = { ...idlePlayerState, volume: readStoredVolume() };
 let audio: HTMLAudioElement | null = null;
 let playToken = 0;
+let previewTimer: number | null = null;
 const listeners = new Set<() => void>();
 
 function emit(next: PlayerState): void {
@@ -107,6 +128,7 @@ function element(): HTMLAudioElement {
 
   audio = new Audio();
   audio.preload = "none";
+  audio.volume = state.volume;
   audio.addEventListener("ended", handleEnded);
   audio.addEventListener("error", () =>
     emit({ ...state, playingId: null, loadingId: null, error: "That stream could not be played." }),
@@ -153,7 +175,16 @@ async function resolveStreamUrl(track: Track): Promise<string | null> {
   return payload?.track?.streamUrl ?? null;
 }
 
+function clearPreviewTimer(): void {
+  if (previewTimer !== null) {
+    window.clearTimeout(previewTimer);
+    previewTimer = null;
+  }
+}
+
 async function loadAndPlay(track: Track, queue: Track[], index: number): Promise<void> {
+  clearPreviewTimer();
+
   const token = ++playToken;
   const player = element();
 
@@ -216,6 +247,8 @@ function queueFor(track: Track, context?: Track[]): Track[] {
  * queue, so next/previous walk the list the listener was looking at.
  */
 export async function toggleTrack(track: Track, context?: Track[]): Promise<void> {
+  clearPreviewTimer();
+
   if (state.track?.id === track.id) {
     if (state.playingId === track.id) {
       element().pause();
@@ -246,6 +279,8 @@ export async function toggleTrack(track: Track, context?: Track[]): Promise<void
 
 /** Play all from the top of a list, without toggling the current track off. */
 export function playQueue(tracks: Track[], startIndex = 0): void {
+  clearPreviewTimer();
+
   const track = tracks[startIndex];
 
   if (!track) {
@@ -263,6 +298,42 @@ export function playQueue(tracks: Track[], startIndex = 0): void {
   }
 
   void loadAndPlay(track, tracks, startIndex);
+}
+
+/**
+ * Start a limited preview: the same player, stopped after `seconds`. Discover
+ * uses it so a swipe does not quietly play a whole catalogue track.
+ */
+export async function playPreview(
+  track: Track,
+  context: Track[] | undefined,
+  seconds: number,
+): Promise<void> {
+  if (state.track?.id !== track.id || state.playingId !== track.id) {
+    const queue = queueFor(track, context);
+    const index = queue.findIndex((item) => item.id === track.id);
+
+    await loadAndPlay(track, queue, index);
+  }
+
+  if (state.playingId !== track.id) {
+    return;
+  }
+
+  clearPreviewTimer();
+
+  const token = playToken;
+
+  previewTimer = window.setTimeout(() => {
+    previewTimer = null;
+
+    if (token !== playToken || state.playingId !== track.id) {
+      return;
+    }
+
+    audio?.pause();
+    emit({ ...state, playingId: null });
+  }, Math.max(5, seconds) * 1000);
 }
 
 /** The bar's own button: resume or pause whatever it is holding. */
@@ -314,7 +385,71 @@ export function cycleRepeat(): void {
   emit({ ...state, repeat: next });
 }
 
+export function setVolume(value: number): void {
+  const next = Math.min(1, Math.max(0, value));
+
+  if (audio) {
+    audio.volume = next;
+  }
+
+  emit({ ...state, volume: next });
+
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.setItem(VOLUME_KEY, String(next));
+    } catch {
+      // Volume still applies for this session.
+    }
+  }
+}
+
+/** Add a track to the end without disturbing what is playing. */
+export function enqueueTrack(track: Track): void {
+  if (state.queue.length === 0) {
+    void loadAndPlay(track, [track], 0);
+    return;
+  }
+
+  emit({ ...state, queue: [...state.queue, track] });
+}
+
+/** The current track is what is playing: it leaves the queue by being skipped. */
+/** Long-press reordering: move one queued track to another position. */
+export function moveQueueItem(from: number, to: number): void {
+  const queue = [...state.queue];
+
+  if (from === to || from < 0 || to < 0 || from >= queue.length || to >= queue.length) {
+    return;
+  }
+
+  const [moved] = queue.splice(from, 1);
+
+  if (!moved) {
+    return;
+  }
+
+  queue.splice(to, 0, moved);
+
+  const index = state.track ? queue.findIndex((item) => item.id === state.track?.id) : -1;
+
+  emit({ ...state, queue, index });
+}
+
+export function removeFromQueue(position: number): void {
+  const target = state.queue[position];
+
+  if (!target || target.id === state.track?.id) {
+    return;
+  }
+
+  const queue = state.queue.filter((_, index) => index !== position);
+  const index = state.track ? queue.findIndex((item) => item.id === state.track?.id) : -1;
+
+  emit({ ...state, queue, index });
+}
+
 export function stopPlayback(): void {
+  clearPreviewTimer();
   playToken += 1;
   audio?.pause();
 

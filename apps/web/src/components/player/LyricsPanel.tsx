@@ -2,111 +2,16 @@
 
 import type { Track } from "@music/providers";
 import { IconMicrophone2 } from "@tabler/icons-react";
-import { useEffect, useMemo, useState } from "react";
 
+import { useLyrics } from "@/hooks/useLyrics";
 import { usePlaybackProgress } from "@/hooks/usePreviewPlayer";
-
-type Lyrics = {
-  plain: string | null;
-  synced: string | null;
-  instrumental: boolean;
-};
-
-type Status = "loading" | "ready" | "empty" | "error";
-
-type LyricLine = { time: number; text: string };
-
-const STAMP = /\[(\d{1,2}):(\d{2})(?:[.:](\d{1,3}))?\]/g;
-
-/** Turns an LRC block into timed lines; unsynced text stays as plain lyrics. */
-function parseSynced(raw: string): LyricLine[] {
-  const lines: LyricLine[] = [];
-
-  for (const line of raw.split("\n")) {
-    const stamps = [...line.matchAll(STAMP)];
-
-    if (stamps.length === 0) {
-      continue;
-    }
-
-    const text = line.replace(STAMP, "").trim();
-
-    for (const stamp of stamps) {
-      const minutes = Number(stamp[1]);
-      const seconds = Number(stamp[2]);
-      const fraction = stamp[3] ? Number(`0.${stamp[3]}`) : 0;
-
-      lines.push({ time: minutes * 60 + seconds + fraction, text });
-    }
-  }
-
-  return lines.sort((a, b) => a.time - b.time);
-}
+import { activeLineIndex } from "@/lib/lyrics";
 
 export function LyricsPanel({ track }: { track: Track }) {
   const { position } = usePlaybackProgress(300);
-  const [lyrics, setLyrics] = useState<Lyrics | null>(null);
-  const [status, setStatus] = useState<Status>("loading");
-  const [attempt, setAttempt] = useState(0);
+  const { lyrics, lines, status, retry } = useLyrics(track);
 
-  useEffect(() => {
-    const controller = new AbortController();
-
-    setStatus("loading");
-    setLyrics(null);
-
-    const query = new URLSearchParams({ artist: track.artist, title: track.title });
-
-    if (attempt > 0) {
-      query.set("retry", String(attempt));
-    }
-
-    fetch(`/api/lyrics?${query.toString()}`, { signal: controller.signal })
-      .then(async (response) => {
-        const payload = (await response.json().catch(() => null)) as {
-          lyrics?: Lyrics | null;
-        } | null;
-
-        if (!response.ok) {
-          throw new Error("The lyrics service did not answer.");
-        }
-
-        if (!payload?.lyrics) {
-          setStatus("empty");
-          return;
-        }
-
-        setLyrics(payload.lyrics);
-        setStatus("ready");
-      })
-      .catch(() => {
-        if (controller.signal.aborted) {
-          return;
-        }
-
-        setStatus("error");
-      });
-
-    return () => controller.abort();
-  }, [track.artist, track.title, attempt]);
-
-  const lines = useMemo(() => (lyrics?.synced ? parseSynced(lyrics.synced) : []), [lyrics]);
-
-  const activeIndex = useMemo(() => {
-    let active = -1;
-
-    for (let index = 0; index < lines.length; index += 1) {
-      const line = lines[index];
-
-      if (!line || line.time > position + 0.25) {
-        break;
-      }
-
-      active = index;
-    }
-
-    return active;
-  }, [lines, position]);
+  const activeIndex = activeLineIndex(lines, position);
 
   if (status === "loading") {
     return (
@@ -128,7 +33,7 @@ export function LyricsPanel({ track }: { track: Track }) {
         <p className="text-sm font-medium">The lyrics service is quiet</p>
         <button
           type="button"
-          onClick={() => setAttempt((value) => value + 1)}
+          onClick={retry}
           className="rounded-lg border border-border/60 px-3 py-1.5 text-xs font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
         >
           Try again

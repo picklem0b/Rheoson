@@ -3,6 +3,7 @@ import {
   type Artist,
   type MusicProvider,
   ProviderError,
+  type PublicPlaylist,
   type SearchOptions,
   type Track,
   type TrendingOptions,
@@ -35,6 +36,7 @@ type AudiusTrack = {
   title: string;
   duration: number;
   permalink?: string;
+  genre?: string | null;
   artwork?: Record<string, string | undefined> | null;
   user?: AudiusUser;
 };
@@ -55,6 +57,10 @@ type AudiusPlaylist = {
 
 type AudiusPlaylistResponse = {
   data?: AudiusPlaylist[];
+};
+
+type AudiusUserResponse = {
+  data?: AudiusArtist[];
 };
 
 let hostCache: { host: string; expiresAt: number } | null = null;
@@ -135,7 +141,66 @@ function toTrack(raw: AudiusTrack): Track {
     durationSeconds: Math.max(0, Math.round(raw.duration ?? 0)),
     streamUrl: null,
     permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
+    genre: raw.genre?.trim() ? raw.genre.trim() : null,
   };
+}
+
+function toPublicPlaylist(raw: AudiusPlaylist): PublicPlaylist {
+  return {
+    id: raw.id,
+    provider: "audius",
+    title: raw.playlist_name,
+    artist: raw.user?.name ?? raw.user?.handle ?? "Unknown curator",
+    artworkUrl: artworkUrl(raw),
+    trackCount: Math.max(0, Math.round(raw.track_count ?? 0)),
+    permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
+  };
+}
+
+async function searchArtistRows(query: string, limit: number): Promise<AudiusArtist[]> {
+  const trimmed = query.trim();
+
+  if (trimmed.length === 0) {
+    return [];
+  }
+
+  const payload = await requestJson<AudiusUserResponse>("/v1/users/search", {
+    query: trimmed,
+    limit,
+  });
+
+  return Array.isArray(payload.data) ? payload.data.filter(Boolean) : [];
+}
+
+async function albumsForArtist(artistId: string | undefined, limit: number): Promise<Album[]> {
+  if (!artistId) {
+    return [];
+  }
+
+  const payload = await requestJson<AudiusPlaylistResponse>(`/v1/users/${artistId}/albums`, {
+    limit,
+    offset: 0,
+  }).catch(() => null);
+
+  const rows = Array.isArray(payload?.data) ? payload.data : [];
+
+  return rows.map(toAlbum);
+}
+
+async function searchCatalogues(query: string, options: SearchOptions) {
+  const trimmed = query.trim();
+
+  if (trimmed.length === 0) {
+    return [];
+  }
+
+  const payload = await requestJson<AudiusPlaylistResponse>("/v1/playlists/search", {
+    query: trimmed,
+    limit: Math.min(options.limit ?? 20, 100),
+    offset: options.offset ?? 0,
+  });
+
+  return Array.isArray(payload.data) ? payload.data : [];
 }
 
 function toArtist(raw: NonNullable<AudiusArtist>): Artist {
@@ -189,6 +254,59 @@ export const audiusProvider: MusicProvider = {
       offset: options.offset ?? 0,
     });
 
+    const rows = Array.isArray(payload.data) ? payload.data : [];
+
+    return rows.map(toTrack);
+  },
+
+  async searchArtists(query: string, options: SearchOptions = {}): Promise<Artist[]> {
+    const rows = await searchArtistRows(query, Math.min(options.limit ?? 8, 100));
+
+    return rows.filter((row): row is NonNullable<AudiusArtist> => Boolean(row?.id)).map(toArtist);
+  },
+
+  async searchAlbums(query: string, options: SearchOptions = {}): Promise<Album[]> {
+    const limit = options.limit ?? 12;
+    const rows = await searchCatalogues(query, options);
+    const tagged = rows.filter((row) => row.is_album).map(toAlbum);
+
+    if (tagged.length > 0) {
+      return tagged.slice(0, limit);
+    }
+
+    /* Playlist search rarely marks its rows as albums, so the albums shelf is
+       built from the matching artists' own release lists instead. */
+    const artists = await searchArtistRows(query, 3).catch(() => [] as AudiusArtist[]);
+    const found = await Promise.all(
+      artists.slice(0, 2).map((artist) => albumsForArtist(artist?.id, 6)),
+    );
+    const seen = new Set<string>();
+
+    return found
+      .flat()
+      .filter((album) => {
+        if (seen.has(album.id)) {
+          return false;
+        }
+
+        seen.add(album.id);
+
+        return true;
+      })
+      .slice(0, limit);
+  },
+
+  async searchPlaylists(query: string, options: SearchOptions = {}): Promise<PublicPlaylist[]> {
+    const rows = await searchCatalogues(query, options);
+
+    return rows
+      .filter((row) => !row.is_album)
+      .map(toPublicPlaylist)
+      .slice(0, options.limit ?? 12);
+  },
+
+  async getPlaylistTracks(playlistId: string): Promise<Track[]> {
+    const payload = await requestJson<AudiusTrackResponse>(`/v1/playlists/${playlistId}/tracks`);
     const rows = Array.isArray(payload.data) ? payload.data : [];
 
     return rows.map(toTrack);

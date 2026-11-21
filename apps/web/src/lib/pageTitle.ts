@@ -31,6 +31,14 @@ export function pageTitle(pathname: string): string {
     return "Playlist";
   }
 
+  if (pathname.startsWith("/album")) {
+    return "Album";
+  }
+
+  if (pathname.startsWith("/playlist")) {
+    return "Playlist";
+  }
+
   const tab = primaryNav.find((item) => isActivePath(pathname, item.href));
 
   if (tab) {

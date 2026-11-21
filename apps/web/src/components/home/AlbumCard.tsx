@@ -1,10 +1,11 @@
 import type { Album } from "@music/providers";
 import { IconAlbum } from "@tabler/icons-react";
 
+/** One release: a plain square sleeve, with every word kept below the cover. */
 export function AlbumCard({ album }: { album: Album }) {
   const body = (
     <>
-      <div className="relative aspect-square overflow-hidden rounded-xl border border-border/50 bg-secondary">
+      <div className="relative aspect-square overflow-hidden rounded-2xl border border-border/50 bg-secondary shadow-[0_12px_30px_-24px_rgba(0,0,0,0.9)]">
         {album.artworkUrl ? (
           // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
           <img
@@ -22,13 +23,14 @@ export function AlbumCard({ album }: { album: Album }) {
 
       <p className="mt-2 line-clamp-2 text-[13px] leading-snug font-medium">{album.title}</p>
       <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
-        {album.trackCount} {album.trackCount === 1 ? "track" : "tracks"}
+        Album · {album.artist || "Unknown artist"} · {album.trackCount}{" "}
+        {album.trackCount === 1 ? "track" : "tracks"}
       </p>
     </>
   );
 
   return (
-    <div className="group w-[9.5rem] shrink-0">
+    <div className="group w-36 shrink-0">
       {album.permalinkUrl ? (
         <a
           href={album.permalinkUrl}

@@ -14,6 +14,8 @@ export type Track = {
   streamUrl: string | null;
   /** Human-facing page on the provider's site, when one exists. */
   permalinkUrl: string | null;
+  /** The catalogue's own genre label, used for playlist and blend labels. */
+  genre?: string | null;
 };
 
 export type Album = {
@@ -35,6 +37,17 @@ export type Artist = {
   permalinkUrl: string | null;
 };
 
+/** A playlist the catalogue makes public: anyone can open and play it. */
+export type PublicPlaylist = {
+  id: string;
+  provider: ProviderId;
+  title: string;
+  artist: string;
+  artworkUrl: string | null;
+  trackCount: number;
+  permalinkUrl: string | null;
+};
+
 export type SearchOptions = {
   limit?: number;
   offset?: number;
@@ -49,6 +62,14 @@ export interface MusicProvider {
   readonly id: ProviderId;
   readonly label: string;
   searchTracks(query: string, options?: SearchOptions): Promise<Track[]>;
+  /** Artists matching a query, for the search tab's artist filter. */
+  searchArtists(query: string, options?: SearchOptions): Promise<Artist[]>;
+  /** Albums matching a query. */
+  searchAlbums(query: string, options?: SearchOptions): Promise<Album[]>;
+  /** Public playlists matching a query. */
+  searchPlaylists(query: string, options?: SearchOptions): Promise<PublicPlaylist[]>;
+  /** Tracks inside a public playlist, in its own order. */
+  getPlaylistTracks(playlistId: string): Promise<Track[]>;
   getTrack(id: string): Promise<Track | null>;
   /** What the catalogue itself is surfacing right now. */
   trendingTracks(options?: TrendingOptions): Promise<Track[]>;
