@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "typecheck": "tsc --noEmit",
-    "dev": "tsx watch src/dev.ts"
+    "dev": "tsx watch src/dev.ts",
+    "start": "tsx src/dev.ts"
   },
   "dependencies": {
     "@hono/node-server": "^1.19.6",

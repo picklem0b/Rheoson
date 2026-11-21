@@ -26,3 +26,8 @@ app.onError((error, c) => {
 });
 
 export type ApiApp = typeof app;
+
+/* Vercel's Hono preset looks for a default export under src/ and sends every
+   request to it, which is what keeps /health and /stream reachable at the root
+   rather than only under /api. */
+export default app;

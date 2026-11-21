@@ -158,12 +158,23 @@ export function areFriends(database: SocialDatabase, a: string, b: string): bool
   );
 }
 
+/** Invite codes are credentials, so they come from the platform CSPRNG. */
 export function makeCode(): string {
   const alphabet = "abcdefghjkmnpqrstuvwxyz23456789";
+  const bytes = new Uint8Array(6);
+
+  if (typeof crypto !== "undefined" && typeof crypto.getRandomValues === "function") {
+    crypto.getRandomValues(bytes);
+  } else {
+    for (let index = 0; index < bytes.length; index += 1) {
+      bytes[index] = Math.floor(Math.random() * 256);
+    }
+  }
+
   let code = "";
 
-  for (let index = 0; index < 6; index += 1) {
-    code += alphabet[Math.floor(Math.random() * alphabet.length)];
+  for (const byte of bytes) {
+    code += alphabet.charAt(byte % alphabet.length);
   }
 
   return code;

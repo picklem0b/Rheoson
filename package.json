@@ -10,7 +10,8 @@
     "build": "pnpm -r build",
     "typecheck": "pnpm -r typecheck",
     "lint": "biome check .",
-    "format": "biome format --write ."
+    "format": "biome format --write .",
+    "start": "pnpm --filter @music/web start"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.3.4"
