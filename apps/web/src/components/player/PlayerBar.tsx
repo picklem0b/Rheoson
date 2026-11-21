@@ -20,10 +20,10 @@ import { SaveButton } from "./SaveButton";
 
 type PlayerBarProps = {
   /**
-   * `stacked` drops the fixed positioning: AppShell places the card directly
-   * above the nav dock, and the seek strip moves into the dock instead.
+   * `docked` drops the floating card: the controls become the last row of the
+   * nav dock, under the tabs and the seek strip, in the same glass.
    */
-  variant?: "floating" | "stacked";
+  variant?: "floating" | "docked";
 };
 
 const transport =
@@ -73,11 +73,15 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
   const playing = playingId === track.id;
   const loading = loadingId === track.id;
   const total = duration > 0 ? duration : track.durationSeconds;
-  const stacked = variant === "stacked";
+  const docked = variant === "docked";
 
   const controls = (
     <div
-      className={`flex items-center gap-0.5 ${stacked ? "px-1.5 py-1.5" : "px-1.5 pt-2 pb-0.5"}`}
+      className={`relative flex items-center gap-0.5 ${
+        docked
+          ? "dock-player border-t border-border/60 bg-foreground/[0.04] px-1.5 pt-1.5 pb-1"
+          : "px-1.5 pt-2 pb-0.5"
+      }`}
     >
       <Link
         href="/nowplaying"
@@ -170,34 +174,20 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
     </div>
   );
 
-  const card = (
-    <div
-      className={`glass relative w-full max-w-sm overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${
-        stacked ? "rounded-[1.1rem]" : "rounded-[1.4rem]"
-      }`}
-    >
-      <span
-        aria-hidden
-        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
-      />
-
-      {controls}
-      {stacked ? null : progress}
-    </div>
-  );
-
-  if (stacked) {
-    return (
-      <div className="pointer-events-auto mx-auto w-full max-w-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
-        {card}
-      </div>
-    );
+  if (docked) {
+    return controls;
   }
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3">
-      <div className="pointer-events-auto mx-auto w-full max-w-sm motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
-        {card}
+      <div className="glass pointer-events-auto relative mx-auto w-full max-w-sm overflow-hidden rounded-[1.4rem] border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+        <span
+          aria-hidden
+          className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-foreground/25 to-transparent"
+        />
+
+        {controls}
+        {progress}
       </div>
     </div>
   );

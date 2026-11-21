@@ -10,15 +10,13 @@ import { defaultProfile, profileAccentGradient, profileInitials } from "@/lib/pr
 
 type BottomNavProps = {
   placement: "top" | "bottom";
-  /** The seek strip lives inside the dock, under the tabs. */
+  /** The docked player rides in the same glass, under the tabs. */
   children?: React.ReactNode;
-  /** Cards that sit above the dock in the same bottom stack, e.g. the player. */
-  above?: React.ReactNode;
 };
 
 const spring = "duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]";
 
-export function BottomNav({ placement, children, above }: BottomNavProps) {
+export function BottomNav({ placement, children }: BottomNavProps) {
   const pathname = usePathname();
   const { preferences } = usePreferences();
   const profile = useProfile();
@@ -30,14 +28,15 @@ export function BottomNav({ placement, children, above }: BottomNavProps) {
   const alwaysLabelled = preferences.navLabelMode === "always";
   const compact = style === "minimal" || !alwaysLabelled;
 
-  /* With the seek strip inside, the dock is a panel rather than a pill: the
-     tighter radius keeps the tabs and the progress row reading as one block. */
+  /* With the player inside, the dock becomes a panel rather than a pill: the
+     12px radius keeps the tabs, the seek strip and the transport reading as
+     one connected surface. */
   const combined = Boolean(children);
   const shell =
     style === "flat"
-      ? "rounded-none border-x-0 border-t-0 border-b border-border/60 px-1 py-1 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]"
+      ? "rounded-none border-x-0 border-t-0 border-b border-border/60 px-1 pt-1 pb-0 shadow-[0_10px_30px_-20px_rgba(0,0,0,0.6)]"
       : combined
-        ? "rounded-[5px] px-2 pt-1.5 pb-0"
+        ? "rounded-[12px] px-2 pt-1.5 pb-0"
         : style === "minimal"
           ? "rounded-full px-1.5 py-1.5"
           : "rounded-[1.9rem] px-2 py-1.5";
@@ -48,11 +47,9 @@ export function BottomNav({ placement, children, above }: BottomNavProps) {
       className={
         placement === "top"
           ? "z-30 flex justify-center px-3 pt-3 pb-1"
-          : "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex flex-col items-center gap-2 px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          : "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
       }
     >
-      {above}
-
       <div
         className={`glass ${placement === "bottom" ? "pointer-events-auto" : ""} relative flex w-full max-w-sm flex-col overflow-hidden border border-border/50 shadow-[0_18px_45px_-16px_rgba(0,0,0,0.65)] backdrop-blur-2xl backdrop-saturate-150 ${shell}`}
       >

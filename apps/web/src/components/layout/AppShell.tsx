@@ -39,7 +39,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const navOnTop = preferences.navPosition === "top";
   const showDock = !dockHidden;
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
-  const padding = showPlayer ? (showDock ? "pb-48" : "pb-32") : showDock ? "pb-32" : "pb-16";
+  const padding = showPlayer ? (showDock ? "pb-52" : "pb-32") : showDock ? "pb-32" : "pb-16";
 
   if (immersive) {
     return (
@@ -61,14 +61,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         {children}
       </main>
-      {/* Where the dock shows, the player floats directly above it and only
-          the seek strip moves into the dock; everywhere else it keeps the
-          floating bar it has always had. */}
+      {/* Where the dock shows, the player is part of it: tabs, then the seek
+          strip, then the transport, all in one glass panel. Everywhere else it
+          keeps the floating bar it has always had. */}
       {showPlayer && (navOnTop || !showDock) ? <PlayerBar /> : null}
       <PlayerPanels />
       {navOnTop || !showDock ? null : (
-        <BottomNav placement="bottom" above={showPlayer ? <PlayerBar variant="stacked" /> : null}>
-          {showPlayer ? <PlayerProgress /> : null}
+        <BottomNav placement="bottom">
+          {showPlayer ? (
+            <>
+              <PlayerProgress />
+              <PlayerBar variant="docked" />
+            </>
+          ) : null}
         </BottomNav>
       )}
     </div>
