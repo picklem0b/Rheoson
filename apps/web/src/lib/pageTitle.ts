@@ -4,7 +4,7 @@ const settingsSections: Record<string, string> = {
   appearance: "Appearance",
   playback: "Playback",
   discovery: "Discovery",
-  notifications: "Notifications",
+  sounds: "Sounds",
   activity: "Activity",
   privacy: "Privacy & security",
   storage: "Storage",

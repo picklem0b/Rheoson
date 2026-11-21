@@ -3,6 +3,7 @@
 import type { Artist } from "@music/providers";
 import { useSyncExternalStore } from "react";
 
+import { requireAuth } from "@/lib/authGate";
 import {
   emptyFollows,
   getFollowSnapshot,
@@ -18,6 +19,13 @@ export function useFollows() {
     count: followed.length,
     isFollowing: (artistId: string | null | undefined) =>
       Boolean(artistId && followed.some((artist) => artist.id === artistId)),
-    toggle: (artist: Artist) => toggleFollowedArtist(artist),
+    /* Following is account state: it has to survive the next device. */
+    toggle: (artist: Artist) => {
+      if (!requireAuth("follow artists")) {
+        return;
+      }
+
+      toggleFollowedArtist(artist);
+    },
   };
 }

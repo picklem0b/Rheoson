@@ -6,6 +6,7 @@ import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 
 import { TrackRow } from "@/components/search/TrackRow";
+import { usePreferences } from "@/hooks/usePreferences";
 import { usePreviewPlayer, useRecentTracks } from "@/hooks/usePreviewPlayer";
 import { readRecentTracks } from "@/lib/recentTracks";
 
@@ -138,14 +139,16 @@ function SongList({
 export function HomeView() {
   const recents = useRecentTracks();
   const { error: playerError } = usePreviewPlayer();
+  const { preferences } = usePreferences();
   const [status, setStatus] = useState<Status>("loading");
   const [payload, setPayload] = useState<HomePayload>({});
   const [attempt, setAttempt] = useState(0);
 
   /* Seed the catalogue request once, from the history that existed when the tab
      opened. Playing a track updates the recents rail in place but must not
-     refetch and reshuffle the other rows underneath the reader. */
-  const [seed] = useState(() => readRecentTracks());
+     refetch and reshuffle the other rows underneath the reader. Picks switched
+     off send no seeds at all, so the catalogue answers with its own list. */
+  const [seed] = useState(() => (preferences.personalisedPicks ? readRecentTracks() : []));
   const seedArtists = uniqueValues(seed.map((track) => track.artist));
   const seedArtistIds = uniqueValues(
     seed.map((track) => track.artistId).filter((id): id is string => Boolean(id)),
@@ -256,7 +259,11 @@ export function HomeView() {
 
       <SongList title="Trending now" tracks={trending.slice(0, 12)} loading={loading} />
 
-      <SongList title="Recommended for you" tracks={recommended.slice(0, 12)} loading={loading} />
+      <SongList
+        title={preferences.personalisedPicks ? "Recommended for you" : "Fresh from the catalogue"}
+        tracks={recommended.slice(0, 12)}
+        loading={loading}
+      />
 
       {albums.length > 0 && payload.albumArtist ? (
         <HomeRow title={`More of ${payload.albumArtist}`}>

@@ -1,6 +1,10 @@
 "use client";
 
+import type { Track } from "@music/providers";
 import { useEffect, useState, useSyncExternalStore } from "react";
+
+import { captureEvent } from "@/lib/analytics";
+import { requireAuth } from "@/lib/authGate";
 
 import {
   emptyLibrary,
@@ -42,7 +46,11 @@ export function useRecentTracks() {
   return tracks;
 }
 
-/** Saved tracks and local playlists, shared by every save button in the app. */
+/**
+ * Saved tracks and account-owned playlists. Saving is the one library action
+ * that asks for an account: a save that only exists in this browser would be
+ * missing on the next device, so it is better to say so before writing it.
+ */
 export function useLibrary() {
   const library = useSyncExternalStore(subscribeToLibrary, getLibrarySnapshot, () => emptyLibrary);
 
@@ -53,12 +61,23 @@ export function useLibrary() {
     return () => window.removeEventListener("storage", sync);
   }, []);
 
+  const toggleSaved = (track: Track): boolean => {
+    if (!requireAuth("save songs to your library")) {
+      return false;
+    }
+
+    toggleLikedTrack(track);
+    captureEvent("track_saved", { trackId: track.id, provider: track.provider });
+
+    return true;
+  };
+
   return {
     ...library,
     isSaved: (trackId: string) => library.liked.some((track) => track.id === trackId),
-    toggleSaved: toggleLikedTrack,
+    toggleSaved,
     isLiked: (trackId: string) => library.liked.some((track) => track.id === trackId),
-    toggleLiked: toggleLikedTrack,
+    toggleLiked: toggleSaved,
   };
 }
 

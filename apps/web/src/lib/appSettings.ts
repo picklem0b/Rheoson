@@ -51,10 +51,10 @@ export const appSettings: SettingsItem[] = [
     href: "/settings/discovery",
   },
   {
-    id: "notifications",
-    title: "Notifications",
+    id: "sounds",
+    title: "Sounds",
     icon: IconBell,
-    href: "/settings/notifications",
+    href: "/settings/sounds",
   },
   {
     id: "activity",

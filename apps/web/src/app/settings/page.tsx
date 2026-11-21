@@ -9,7 +9,6 @@ import { useEffect, useState } from "react";
 import { SettingRow } from "@/components/settings/SettingRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { appSettings } from "@/lib/appSettings";
-import { qualityLabel } from "@/lib/preferences";
 import { themeLabel } from "@/lib/themes";
 
 export default function SettingsPage() {
@@ -23,17 +22,10 @@ export default function SettingsPage() {
     setMounted(true);
   }, []);
 
-  const notificationCount = [
-    preferences.notifyReleases,
-    preferences.notifyPlaylists,
-    preferences.notifyFollowers,
-  ].filter(Boolean).length;
-
   const values: Record<string, string> = {
     appearance: themeLabel(mounted ? theme : undefined),
-    playback: qualityLabel(preferences.quality),
+    playback: preferences.autoplay ? "Autoplay on" : "Autoplay off",
     discovery: `${preferences.previewLength}s previews`,
-    notifications: `${notificationCount} on`,
     activity: preferences.pauseActivity
       ? "Paused"
       : preferences.activityVisibility === "friends"

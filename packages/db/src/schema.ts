@@ -1,22 +1,27 @@
 import { relations } from "drizzle-orm";
 import {
+  bigint,
   index,
   integer,
+  jsonb,
   pgTable,
   primaryKey,
   text,
   timestamp,
   uniqueIndex,
-  uuid,
 } from "drizzle-orm/pg-core";
 
-/** Mirrors the Clerk user, written by the Clerk webhook. */
+/**
+ * Mirrors the Clerk user. A sync request upserts the row by id, so the app
+ * works before the Clerk webhook is wired; the webhook later fills in the
+ * email and display name.
+ */
 export const users = pgTable(
   "users",
   {
     id: text("id").primaryKey(), // Clerk user id
-    email: text("email").notNull(),
-    displayName: text("display_name").notNull(),
+    email: text("email"),
+    displayName: text("display_name").notNull().default("Listener"),
     imageUrl: text("image_url"),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
@@ -24,7 +29,10 @@ export const users = pgTable(
   (table) => [uniqueIndex("users_email_unique").on(table.email)],
 );
 
-/** Tracks are provider-owned; we only store the identifier and display fields. */
+/**
+ * Tracks stay provider-owned. The whole `Track` is stored as jsonb so a
+ * restored row can play straight away without a catalogue round-trip.
+ */
 export const likes = pgTable(
   "likes",
   {
@@ -33,10 +41,7 @@ export const likes = pgTable(
       .references(() => users.id, { onDelete: "cascade" }),
     trackId: text("track_id").notNull(),
     provider: text("provider").notNull(),
-    title: text("title").notNull(),
-    artist: text("artist").notNull(),
-    artworkUrl: text("artwork_url"),
-    durationSeconds: integer("duration_seconds").notNull().default(0),
+    track: jsonb("track").notNull(),
     createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [
@@ -45,15 +50,16 @@ export const likes = pgTable(
   ],
 );
 
+/** Playlist ids come from the client so a local playlist keeps its deep link. */
 export const playlists = pgTable(
   "playlists",
   {
-    id: uuid("id").primaryKey().defaultRandom(),
+    id: text("id").primaryKey(),
     userId: text("user_id")
       .notNull()
       .references(() => users.id, { onDelete: "cascade" }),
     name: text("name").notNull(),
-    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+    createdAtMs: bigint("created_at_ms", { mode: "number" }).notNull(),
     updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (table) => [index("playlists_user_idx").on(table.userId)],
@@ -62,15 +68,12 @@ export const playlists = pgTable(
 export const playlistTracks = pgTable(
   "playlist_tracks",
   {
-    playlistId: uuid("playlist_id")
+    playlistId: text("playlist_id")
       .notNull()
       .references(() => playlists.id, { onDelete: "cascade" }),
     trackId: text("track_id").notNull(),
     provider: text("provider").notNull(),
-    title: text("title").notNull(),
-    artist: text("artist").notNull(),
-    artworkUrl: text("artwork_url"),
-    durationSeconds: integer("duration_seconds").notNull().default(0),
+    track: jsonb("track").notNull(),
     position: integer("position").notNull(),
     addedAt: timestamp("added_at", { withTimezone: true }).notNull().defaultNow(),
   },
@@ -80,9 +83,38 @@ export const playlistTracks = pgTable(
   ],
 );
 
-export const usersRelations = relations(users, ({ many }) => ({
+/** Artists a listener follows, account-owned so following survives devices. */
+export const follows = pgTable(
+  "follows",
+  {
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    artistId: text("artist_id").notNull(),
+    provider: text("provider").notNull(),
+    artist: jsonb("artist").notNull(),
+    createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (table) => [
+    primaryKey({ columns: [table.userId, table.provider, table.artistId] }),
+    index("follows_user_idx").on(table.userId),
+  ],
+);
+
+/** One validated preferences blob per account. */
+export const userPreferences = pgTable("user_preferences", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  data: jsonb("data").notNull(),
+  updatedAt: timestamp("updated_at", { withTimezone: true }).notNull().defaultNow(),
+});
+
+export const usersRelations = relations(users, ({ many, one }) => ({
   likes: many(likes),
   playlists: many(playlists),
+  follows: many(follows),
+  preferences: one(userPreferences),
 }));
 
 export const playlistsRelations = relations(playlists, ({ one, many }) => ({

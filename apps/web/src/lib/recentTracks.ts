@@ -93,6 +93,13 @@ export function rememberRecentTrack(track: Track): Track[] {
     return getRecentSnapshot();
   }
 
+  /* History off means nothing about the play is written down: no recents, no
+     listening day, no stats. It is the single switch for "remember what I
+     played", so it has to reach all three stores. */
+  if (!preferences.saveHistory) {
+    return getRecentSnapshot();
+  }
+
   /* One play is also one listening day, which is what the profile streak reads. */
   rememberListeningDay();
   recordListeningPlay(track);

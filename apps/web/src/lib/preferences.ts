@@ -1,23 +1,3 @@
-export const audioQualities = [
-  {
-    id: "saver",
-    label: "Data saver",
-    note: "Smallest stream. Good when the connection is thin.",
-  },
-  {
-    id: "balanced",
-    label: "Balanced",
-    note: "The default: clean sound without burning through data.",
-  },
-  {
-    id: "best",
-    label: "Best available",
-    note: "Asks the catalogue for the highest bitrate it serves.",
-  },
-] as const;
-
-export type AudioQuality = (typeof audioQualities)[number]["id"];
-
 export const previewLengths = [15, 30, 45] as const;
 
 export type PreviewLength = (typeof previewLengths)[number];
@@ -126,15 +106,10 @@ export const chimeVolumes = [
 export type ChimeVolume = (typeof chimeVolumes)[number]["id"];
 
 export type Preferences = {
-  quality: AudioQuality;
   autoplay: boolean;
-  normalizeVolume: boolean;
   reelAutoplay: boolean;
   moodBackdrop: boolean;
   previewLength: PreviewLength;
-  notifyReleases: boolean;
-  notifyPlaylists: boolean;
-  notifyFollowers: boolean;
   saveHistory: boolean;
   personalisedPicks: boolean;
   accent: AccentPreset;
@@ -171,15 +146,10 @@ export type Preferences = {
 };
 
 export const defaultPreferences: Preferences = {
-  quality: "balanced",
   autoplay: true,
-  normalizeVolume: true,
   reelAutoplay: true,
   moodBackdrop: true,
   previewLength: 30,
-  notifyReleases: false,
-  notifyPlaylists: false,
-  notifyFollowers: false,
   saveHistory: true,
   personalisedPicks: true,
   accent: "theme",
@@ -216,10 +186,6 @@ export const defaultPreferences: Preferences = {
 };
 
 const STORAGE_KEY = "rheoson-preferences";
-
-function isAudioQuality(value: unknown): value is AudioQuality {
-  return audioQualities.some((quality) => quality.id === value);
-}
 
 function isPreviewLength(value: unknown): value is PreviewLength {
   return previewLengths.some((length) => length === value);
@@ -289,6 +255,88 @@ function readBoolean(value: unknown, fallback: boolean): boolean {
   return typeof value === "boolean" ? value : fallback;
 }
 
+/**
+ * Validates any object against the schema. The local reader and the account
+ * sync both go through here, so a hand-edited backup or a stale server row
+ * cannot introduce a value the app does not understand.
+ */
+export function parsePreferences(value: unknown): Preferences {
+  if (!value || typeof value !== "object") {
+    return defaultPreferences;
+  }
+
+  const parsed = value as Partial<Preferences>;
+
+  return {
+    autoplay: readBoolean(parsed.autoplay, defaultPreferences.autoplay),
+    reelAutoplay: readBoolean(parsed.reelAutoplay, defaultPreferences.reelAutoplay),
+    moodBackdrop: readBoolean(parsed.moodBackdrop, defaultPreferences.moodBackdrop),
+    previewLength: isPreviewLength(parsed.previewLength)
+      ? parsed.previewLength
+      : defaultPreferences.previewLength,
+    saveHistory: readBoolean(parsed.saveHistory, defaultPreferences.saveHistory),
+    personalisedPicks: readBoolean(parsed.personalisedPicks, defaultPreferences.personalisedPicks),
+    accent: isAccent(parsed.accent) ? parsed.accent : defaultPreferences.accent,
+    glassOpacity: isGlassOpacity(parsed.glassOpacity)
+      ? parsed.glassOpacity
+      : defaultPreferences.glassOpacity,
+    reduceMotion: readBoolean(parsed.reduceMotion, defaultPreferences.reduceMotion),
+    navStyle: isNavStyle(parsed.navStyle) ? parsed.navStyle : defaultPreferences.navStyle,
+    navPosition: isNavPosition(parsed.navPosition)
+      ? parsed.navPosition
+      : defaultPreferences.navPosition,
+    fontFamily: isFontChoice(parsed.fontFamily) ? parsed.fontFamily : defaultPreferences.fontFamily,
+    textSize: isTextSize(parsed.textSize) ? parsed.textSize : defaultPreferences.textSize,
+    soundEffects: readBoolean(parsed.soundEffects, defaultPreferences.soundEffects),
+    chimeVolume: isChimeVolume(parsed.chimeVolume)
+      ? parsed.chimeVolume
+      : defaultPreferences.chimeVolume,
+    saveSearchHistory: readBoolean(parsed.saveSearchHistory, defaultPreferences.saveSearchHistory),
+    recentSearchLimit: isRecentSearchLimit(parsed.recentSearchLimit)
+      ? parsed.recentSearchLimit
+      : defaultPreferences.recentSearchLimit,
+    cornerStyle: isCornerStyle(parsed.cornerStyle)
+      ? parsed.cornerStyle
+      : defaultPreferences.cornerStyle,
+    density: isDensity(parsed.density) ? parsed.density : defaultPreferences.density,
+    contrast: isContrast(parsed.contrast) ? parsed.contrast : defaultPreferences.contrast,
+    contentWidth: isContentWidth(parsed.contentWidth)
+      ? parsed.contentWidth
+      : defaultPreferences.contentWidth,
+    navLabelMode: isNavLabelMode(parsed.navLabelMode)
+      ? parsed.navLabelMode
+      : defaultPreferences.navLabelMode,
+    activityVisibility: isActivityVisibility(parsed.activityVisibility)
+      ? parsed.activityVisibility
+      : defaultPreferences.activityVisibility,
+    shareNowPlaying: readBoolean(parsed.shareNowPlaying, defaultPreferences.shareNowPlaying),
+    sharePresence: readBoolean(parsed.sharePresence, defaultPreferences.sharePresence),
+    shareTyping: readBoolean(parsed.shareTyping, defaultPreferences.shareTyping),
+    showListeningStats: readBoolean(
+      parsed.showListeningStats,
+      defaultPreferences.showListeningStats,
+    ),
+    showStreak: readBoolean(parsed.showStreak, defaultPreferences.showStreak),
+    showTopArtists: readBoolean(parsed.showTopArtists, defaultPreferences.showTopArtists),
+    keepRecentlyPlayed: readBoolean(
+      parsed.keepRecentlyPlayed,
+      defaultPreferences.keepRecentlyPlayed,
+    ),
+    activityDays: isActivityWindow(parsed.activityDays)
+      ? parsed.activityDays
+      : defaultPreferences.activityDays,
+    pauseActivity: readBoolean(parsed.pauseActivity, defaultPreferences.pauseActivity),
+    shareProfileName: readBoolean(parsed.shareProfileName, defaultPreferences.shareProfileName),
+    quietShareLinks: readBoolean(parsed.quietShareLinks, defaultPreferences.quietShareLinks),
+    pauseWhenHidden: readBoolean(parsed.pauseWhenHidden, defaultPreferences.pauseWhenHidden),
+    clearSearchOnLaunch: readBoolean(
+      parsed.clearSearchOnLaunch,
+      defaultPreferences.clearSearchOnLaunch,
+    ),
+    autoHideHeader: readBoolean(parsed.autoHideHeader, defaultPreferences.autoHideHeader),
+  };
+}
+
 export function readPreferences(): Preferences {
   if (typeof window === "undefined") {
     return defaultPreferences;
@@ -301,89 +349,7 @@ export function readPreferences(): Preferences {
       return defaultPreferences;
     }
 
-    const parsed = JSON.parse(raw) as Partial<Preferences>;
-
-    return {
-      quality: isAudioQuality(parsed.quality) ? parsed.quality : defaultPreferences.quality,
-      autoplay: readBoolean(parsed.autoplay, defaultPreferences.autoplay),
-      normalizeVolume: readBoolean(parsed.normalizeVolume, defaultPreferences.normalizeVolume),
-      reelAutoplay: readBoolean(parsed.reelAutoplay, defaultPreferences.reelAutoplay),
-      moodBackdrop: readBoolean(parsed.moodBackdrop, defaultPreferences.moodBackdrop),
-      previewLength: isPreviewLength(parsed.previewLength)
-        ? parsed.previewLength
-        : defaultPreferences.previewLength,
-      notifyReleases: readBoolean(parsed.notifyReleases, defaultPreferences.notifyReleases),
-      notifyPlaylists: readBoolean(parsed.notifyPlaylists, defaultPreferences.notifyPlaylists),
-      notifyFollowers: readBoolean(parsed.notifyFollowers, defaultPreferences.notifyFollowers),
-      saveHistory: readBoolean(parsed.saveHistory, defaultPreferences.saveHistory),
-      personalisedPicks: readBoolean(
-        parsed.personalisedPicks,
-        defaultPreferences.personalisedPicks,
-      ),
-      accent: isAccent(parsed.accent) ? parsed.accent : defaultPreferences.accent,
-      glassOpacity: isGlassOpacity(parsed.glassOpacity)
-        ? parsed.glassOpacity
-        : defaultPreferences.glassOpacity,
-      reduceMotion: readBoolean(parsed.reduceMotion, defaultPreferences.reduceMotion),
-      navStyle: isNavStyle(parsed.navStyle) ? parsed.navStyle : defaultPreferences.navStyle,
-      navPosition: isNavPosition(parsed.navPosition)
-        ? parsed.navPosition
-        : defaultPreferences.navPosition,
-      fontFamily: isFontChoice(parsed.fontFamily)
-        ? parsed.fontFamily
-        : defaultPreferences.fontFamily,
-      textSize: isTextSize(parsed.textSize) ? parsed.textSize : defaultPreferences.textSize,
-      soundEffects: readBoolean(parsed.soundEffects, defaultPreferences.soundEffects),
-      chimeVolume: isChimeVolume(parsed.chimeVolume)
-        ? parsed.chimeVolume
-        : defaultPreferences.chimeVolume,
-      saveSearchHistory: readBoolean(
-        parsed.saveSearchHistory,
-        defaultPreferences.saveSearchHistory,
-      ),
-      recentSearchLimit: isRecentSearchLimit(parsed.recentSearchLimit)
-        ? parsed.recentSearchLimit
-        : defaultPreferences.recentSearchLimit,
-      cornerStyle: isCornerStyle(parsed.cornerStyle)
-        ? parsed.cornerStyle
-        : defaultPreferences.cornerStyle,
-      density: isDensity(parsed.density) ? parsed.density : defaultPreferences.density,
-      contrast: isContrast(parsed.contrast) ? parsed.contrast : defaultPreferences.contrast,
-      contentWidth: isContentWidth(parsed.contentWidth)
-        ? parsed.contentWidth
-        : defaultPreferences.contentWidth,
-      navLabelMode: isNavLabelMode(parsed.navLabelMode)
-        ? parsed.navLabelMode
-        : defaultPreferences.navLabelMode,
-      activityVisibility: isActivityVisibility(parsed.activityVisibility)
-        ? parsed.activityVisibility
-        : defaultPreferences.activityVisibility,
-      shareNowPlaying: readBoolean(parsed.shareNowPlaying, defaultPreferences.shareNowPlaying),
-      sharePresence: readBoolean(parsed.sharePresence, defaultPreferences.sharePresence),
-      shareTyping: readBoolean(parsed.shareTyping, defaultPreferences.shareTyping),
-      showListeningStats: readBoolean(
-        parsed.showListeningStats,
-        defaultPreferences.showListeningStats,
-      ),
-      showStreak: readBoolean(parsed.showStreak, defaultPreferences.showStreak),
-      showTopArtists: readBoolean(parsed.showTopArtists, defaultPreferences.showTopArtists),
-      keepRecentlyPlayed: readBoolean(
-        parsed.keepRecentlyPlayed,
-        defaultPreferences.keepRecentlyPlayed,
-      ),
-      activityDays: isActivityWindow(parsed.activityDays)
-        ? parsed.activityDays
-        : defaultPreferences.activityDays,
-      pauseActivity: readBoolean(parsed.pauseActivity, defaultPreferences.pauseActivity),
-      shareProfileName: readBoolean(parsed.shareProfileName, defaultPreferences.shareProfileName),
-      quietShareLinks: readBoolean(parsed.quietShareLinks, defaultPreferences.quietShareLinks),
-      pauseWhenHidden: readBoolean(parsed.pauseWhenHidden, defaultPreferences.pauseWhenHidden),
-      clearSearchOnLaunch: readBoolean(
-        parsed.clearSearchOnLaunch,
-        defaultPreferences.clearSearchOnLaunch,
-      ),
-      autoHideHeader: readBoolean(parsed.autoHideHeader, defaultPreferences.autoHideHeader),
-    };
+    return parsePreferences(JSON.parse(raw) as unknown);
   } catch {
     return defaultPreferences;
   }
@@ -411,10 +377,6 @@ export function resetPreferences(): void {
   } catch {
     return;
   }
-}
-
-export function qualityLabel(id: AudioQuality): string {
-  return audioQualities.find((quality) => quality.id === id)?.label ?? "Balanced";
 }
 
 export function chimeVolumeValue(id: ChimeVolume): number {

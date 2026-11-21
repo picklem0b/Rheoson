@@ -31,6 +31,7 @@ import { useFriends } from "@/hooks/useFriends";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { useLibrary, useRecentTracks } from "@/hooks/usePreviewPlayer";
 import { useProfile } from "@/hooks/useProfile";
+import { requireAuth } from "@/lib/authGate";
 import {
   createPlaylist,
   deletePlaylist,
@@ -463,6 +464,12 @@ export function LibraryView() {
   }
 
   function startCreating(kind: Kind) {
+    /* A playlist that only exists in this browser is a playlist the listener
+       will look for on their phone and not find. */
+    if (!requireAuth(kind === "blend" ? "create shared blends" : "create playlists")) {
+      return;
+    }
+
     setCreating(kind);
     setName("");
     setDraftTracks([]);
@@ -856,8 +863,8 @@ export function LibraryView() {
           </span>
           <p className="text-sm font-medium">Your library is waiting</p>
           <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-            Save a track from any row menu and it lands here. Playlists stay on this device; blends
-            are shared with the friends you pick.
+            Save a track from any row menu and it lands here. Saves and playlists follow your
+            account to every device; blends are shared with the friends you pick.
           </p>
           <Link
             href="/"
@@ -1079,7 +1086,7 @@ export function LibraryView() {
       <ConfirmDialog
         open={deleting !== null}
         title={`Delete “${deleting?.name ?? "this playlist"}”?`}
-        description="This playlist and its track list are removed from this device. It cannot be undone, and the songs themselves stay in the catalogue."
+        description="This playlist and its track list are removed from your account. It cannot be undone, and the songs themselves stay in the catalogue."
         confirmLabel="Delete playlist"
         onConfirm={() => {
           if (deleting) {

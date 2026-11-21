@@ -1,6 +1,8 @@
 import type { Track } from "@music/providers";
 
+import { captureEvent } from "./analytics";
 import { getHiddenSnapshot } from "./hiddenTracks";
+import { applyMediaSession, applyMediaSessionPosition } from "./mediaSession";
 import { readPreferences } from "./preferences";
 import { rememberRecentTrack } from "./recentTracks";
 
@@ -47,6 +49,70 @@ export const playbackRates = [0.75, 1, 1.25, 1.5, 2] as const;
 export const sleepLengths = [15, 30, 45, 60] as const;
 
 const VOLUME_KEY = "rheoson-volume";
+const QUEUE_KEY = "rheoson-queue";
+
+type StoredQueue = {
+  trackId: string | null;
+  queue: Track[];
+  shuffle: boolean;
+  repeat: RepeatMode;
+};
+
+function isStoredTrack(value: unknown): value is Track {
+  if (!value || typeof value !== "object") {
+    return false;
+  }
+
+  const track = value as Partial<Track>;
+
+  return (
+    typeof track.id === "string" &&
+    typeof track.title === "string" &&
+    typeof track.artist === "string" &&
+    typeof track.durationSeconds === "number" &&
+    (track.provider === "audius" || track.provider === "jamendo")
+  );
+}
+
+/** The queue a reload lands in: same order, same position, same modes. */
+function readStoredQueue(): Pick<
+  PlayerState,
+  "track" | "queue" | "index" | "shuffle" | "repeat"
+> | null {
+  if (typeof window === "undefined") {
+    return null;
+  }
+
+  try {
+    const raw = window.localStorage.getItem(QUEUE_KEY);
+
+    if (!raw) {
+      return null;
+    }
+
+    const parsed = JSON.parse(raw) as Partial<StoredQueue>;
+
+    if (!Array.isArray(parsed.queue)) {
+      return null;
+    }
+
+    /* An empty queue is still worth restoring: shuffle and repeat were set
+       before anything played and must survive the reload too. */
+    const queue = parsed.queue.filter(isStoredTrack);
+    const index = queue.findIndex((item) => item.id === parsed.trackId);
+
+    return {
+      track: index >= 0 ? (queue[index] ?? null) : null,
+      queue,
+      index,
+      shuffle: parsed.shuffle === true,
+      repeat:
+        parsed.repeat === "all" || parsed.repeat === "one" ? parsed.repeat : ("off" as RepeatMode),
+    };
+  } catch {
+    return null;
+  }
+}
 
 function readStoredVolume(): number {
   if (typeof window === "undefined") {
@@ -63,15 +129,59 @@ function readStoredVolume(): number {
   }
 }
 
-let state: PlayerState = { ...idlePlayerState, volume: readStoredVolume() };
+let state: PlayerState = {
+  ...idlePlayerState,
+  volume: readStoredVolume(),
+  ...(readStoredQueue() ?? {}),
+};
 let audio: HTMLAudioElement | null = null;
 let playToken = 0;
 let previewTimer: number | null = null;
 let sleepTimer: number | null = null;
 const listeners = new Set<() => void>();
 
+function persistQueue(): void {
+  if (typeof window === "undefined") {
+    return;
+  }
+
+  const stored: StoredQueue = {
+    trackId: state.track?.id ?? null,
+    queue: state.queue,
+    shuffle: state.shuffle,
+    repeat: state.repeat,
+  };
+
+  try {
+    window.localStorage.setItem(QUEUE_KEY, JSON.stringify(stored));
+  } catch {
+    // The queue still plays this session.
+  }
+}
+
+const mediaControls = {
+  play: () => {
+    if (!state.playingId) {
+      void togglePlayback();
+    }
+  },
+  pause: () => {
+    if (state.playingId) {
+      void togglePlayback();
+    }
+  },
+  next: () => void nextTrack(),
+  previous: () => previousTrack(),
+  seek: (seconds: number) => seekTo(seconds),
+  seekBy: (seconds: number) => seekTo(getPlaybackProgress().position + seconds),
+  stop: () => stopPlayback(),
+};
+
 function emit(next: PlayerState): void {
   state = next;
+  persistQueue();
+  /* One call site keeps lock screens, headphone buttons and the app in step. */
+  applyMediaSession(state, mediaControls);
 
   for (const listener of listeners) {
     listener();
@@ -135,21 +245,38 @@ function handleEnded(): void {
   void nextTrack();
 }
 
+function syncMediaSessionPosition(): void {
+  if (!audio) {
+    return;
+  }
+
+  applyMediaSessionPosition(
+    Number.isFinite(audio.currentTime) ? audio.currentTime : 0,
+    Number.isFinite(audio.duration) ? audio.duration : 0,
+    state.rate,
+  );
+}
+
 function element(): HTMLAudioElement {
   if (audio) {
     return audio;
   }
 
-  audio = new Audio();
-  audio.preload = "none";
-  audio.volume = state.volume;
-  audio.playbackRate = state.rate;
-  audio.addEventListener("ended", handleEnded);
-  audio.addEventListener("error", () =>
+  const player = new Audio();
+  player.preload = "none";
+  player.volume = state.volume;
+  player.playbackRate = state.rate;
+  player.addEventListener("ended", handleEnded);
+  player.addEventListener("loadedmetadata", syncMediaSessionPosition);
+  player.addEventListener("seeked", syncMediaSessionPosition);
+  player.addEventListener("timeupdate", syncMediaSessionPosition);
+  player.addEventListener("error", () =>
     emit({ ...state, playingId: null, loadingId: null, error: "That stream could not be played." }),
   );
 
-  return audio;
+  audio = player;
+
+  return player;
 }
 
 /** Read straight from the element: progress changes far too often for the store. */
@@ -241,6 +368,7 @@ async function loadAndPlay(track: Track, queue: Track[], index: number): Promise
 
     emit({ ...state, track, queue, index, playingId: track.id, loadingId: null, error: null });
     rememberRecentTrack(track);
+    captureEvent("track_played", { trackId: track.id, provider: track.provider });
   } catch (cause) {
     if (token !== playToken) {
       return;

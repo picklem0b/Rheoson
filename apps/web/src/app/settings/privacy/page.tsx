@@ -79,13 +79,13 @@ export default function PrivacyPage() {
           />
           <ToggleRow
             title="Save listening history"
-            note="Powers recently played and keeps your place in a queue once playback ships."
+            note="Powers recently played, your listening stats and the queue's history. Off stops writing new plays the moment you switch it."
             checked={preferences.saveHistory}
             onChange={(value) => update("saveHistory", value)}
           />
           <ToggleRow
             title="Personalised picks"
-            note="Let listening history shape Discover and the made-for-you rows."
+            note="Lets Home build its made-for-you row from what you have played. Off shows the catalogue's own chart instead."
             checked={preferences.personalisedPicks}
             onChange={(value) => update("personalisedPicks", value)}
           />

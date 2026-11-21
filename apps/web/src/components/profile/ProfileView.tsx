@@ -15,7 +15,9 @@ import {
 import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
+import { AccountSection } from "@/components/auth/AccountSection";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
+import { useAuthState } from "@/hooks/useAuthState";
 import { useFollows } from "@/hooks/useFollows";
 import { useFriends } from "@/hooks/useFriends";
 import { useListeningStats } from "@/hooks/useListeningStats";
@@ -109,6 +111,7 @@ function formatBytes(bytes: number): string {
 
 export function ProfileView() {
   const profile = useProfile();
+  const { signedIn } = useAuthState();
   const { liked, playlists } = useLibrary();
   const { count: followingCount } = useFollows();
   const social = useFriends();
@@ -172,7 +175,7 @@ export function ProfileView() {
             </p>
             <p className="truncate text-xs text-muted-foreground">@{profile.handle}</p>
             <span className="mt-1.5 inline-flex items-center gap-1 rounded-md bg-secondary px-1.5 py-0.5 text-[10px] font-medium text-muted-foreground">
-              Guest account
+              {signedIn ? "Signed in" : "Guest account"}
             </span>
           </div>
 
@@ -450,18 +453,7 @@ export function ProfileView() {
                   <div className="border-t border-border/50 bg-background/30 px-3 py-3 text-[12px] leading-relaxed text-muted-foreground motion-safe:animate-in motion-safe:fade-in">
                     {item.id === "security" ? (
                       <div className="space-y-2">
-                        <p>
-                          This account runs as a guest: no email, password or two-factor is stored
-                          yet. Sign-in is wired for Clerk, but {APP_NAME} only starts it once the
-                          Clerk secret key is set on the server.
-                        </p>
-                        <button
-                          type="button"
-                          disabled
-                          className="rounded-lg border border-border/60 px-2.5 py-1 text-[11px] font-medium opacity-50"
-                        >
-                          Sign in (not configured)
-                        </button>
+                        <AccountSection />
                         <Link
                           href="/settings/privacy"
                           className="inline-flex items-center gap-1 rounded-lg border border-border/60 px-2.5 py-1 text-[11px] font-medium text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
@@ -502,9 +494,8 @@ export function ProfileView() {
                           </span>
                         </div>
                         <p>
-                          Saved songs and playlists are stored in this browser. Friends, messages
-                          and blends are shared through this app&apos;s server, so they follow you
-                          between browsers.
+                          Saved songs, playlists, follows and settings sync through your account.
+                          Recently played, listening stats and the queue stay on this device.
                         </p>
                       </div>
                     ) : null}

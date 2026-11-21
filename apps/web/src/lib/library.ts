@@ -51,6 +51,20 @@ function isPlaylist(value: unknown): value is Playlist {
   );
 }
 
+/** Validates a stored or synced library; junk entries are dropped, not trusted. */
+export function parseLibrary(value: unknown): LibraryState {
+  if (!value || typeof value !== "object") {
+    return emptyLibrary;
+  }
+
+  const parsed = value as Partial<LibraryState>;
+
+  return {
+    liked: Array.isArray(parsed.liked) ? parsed.liked.filter(isTrack) : [],
+    playlists: Array.isArray(parsed.playlists) ? parsed.playlists.filter(isPlaylist) : [],
+  };
+}
+
 function readLibrary(): LibraryState {
   if (typeof window === "undefined") {
     return emptyLibrary;
@@ -125,6 +139,11 @@ export function toggleLikedTrack(track: Track): Track[] {
   emit({ ...current, liked });
 
   return liked;
+}
+
+/** Adopt a library from the account instead of overwriting it with this device's copy. */
+export function replaceLibrary(next: LibraryState): LibraryState {
+  return emit(parseLibrary(next));
 }
 
 export function isTrackLiked(track: Track): boolean {

@@ -5,6 +5,7 @@ import { useCallback, useEffect, useSyncExternalStore } from "react";
 import {
   defaultPreferences,
   type Preferences,
+  parsePreferences,
   readPreferences,
   resetPreferences,
   writePreferences,
@@ -48,6 +49,16 @@ function subscribe(listener: () => void): () => void {
   return () => {
     listeners.delete(listener);
   };
+}
+
+/** Read preferences from a non-React module such as the account sync. */
+export function subscribeToPreferences(listener: () => void): () => void {
+  return subscribe(listener);
+}
+
+/** Adopt the account's settings; every subscriber re-renders and they persist locally. */
+export function adoptPreferences(value: unknown): void {
+  emit(parsePreferences(value));
 }
 
 /** Another tab wrote to the same key: adopt it instead of serving stale state. */

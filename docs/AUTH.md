@@ -1,0 +1,81 @@
+# Accounts and sync
+
+## The rule
+
+**Guests can do everything that does not need to survive this browser.** Accounts exist for the
+data whose whole point is being somewhere else tomorrow.
+
+| Guest can                                        | Guest is asked to sign in for       |
+| ------------------------------------------------ | ----------------------------------- |
+| play any track, queue, shuffle, repeat           | saving a track to the library       |
+| search, browse Discover, open artists and albums | following an artist                 |
+| edit every app setting on this device            | creating a playlist or a blend      |
+| share a track, read lyrics                       | anything that writes to the account |
+
+The gate is an alert dialog (`components/auth/AuthDialog.tsx`) with **Continue** and **Cancel**.
+Cancel leaves the app exactly as it was: the save does not happen, nothing is queued, no half state.
+Continue opens Clerk's sign-in modal.
+
+## Pieces
+
+| File                                 | Job                                                                                             |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `lib/authGate.ts`                    | Plain store: `configured`, `signedIn`, the open prompt. `requireAuth(action)` returns a boolean |
+| `components/auth/AuthProvider.tsx`   | Renders `ClerkProvider` only when a publishable key exists                                      |
+| `components/auth/ClerkBridge.tsx`    | The only Clerk consumer: publishes session state, starts sync, identifies analytics             |
+| `components/auth/AuthDialog.tsx`     | The Continue/Cancel alert dialog                                                                |
+| `components/auth/AccountSection.tsx` | Profile tab block: sign in, identity, sign out                                                  |
+| `src/proxy.ts`                       | `clerkMiddleware()` when configured, a pass-through otherwise                                   |
+| `lib/cloudSync.ts`                   | Pull, merge, adopt, then push debounced writes                                                  |
+
+Without `NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY` the app is guest-only: middleware does nothing, the
+dialog says sign-in is not configured, and every gate is a no-op that keeps working locally.
+Without `CLERK_SECRET_KEY`, `auth()` is never called, so a clone with no keys still builds, runs and
+serves.
+
+## Sync protocol
+
+On sign-in `startCloudSync()` runs once:
+
+1. `GET /api/sync/library`, `/api/sync/follows`, `/api/sync/preferences`.
+2. Merge: likes and follows are unioned by provider + id; playlists are unioned by id and their
+   tracks merged; settings take the account's copy (a returning device should look the way it was
+   left, not the way this fresh browser is configured).
+3. Adopt the merged result locally.
+4. `PUT` all three back, so the account now holds the union.
+5. Subscribe to every store; any later change pushes all three after a 900 ms debounce.
+
+`ready` flips only after the first merge, so adopting the server copy does not echo back as a write.
+
+### Routes
+
+| Route                   | Methods      | Auth                                                |
+| ----------------------- | ------------ | --------------------------------------------------- |
+| `/api/sync/library`     | `GET`, `PUT` | Clerk session, 401 for guests, 503 with no database |
+| `/api/sync/follows`     | `GET`, `PUT` | same                                                |
+| `/api/sync/preferences` | `GET`, `PUT` | same                                                |
+
+Every handler re-validates the body through `parseLibrary` / `parseFollows` / `parsePreferences`, so
+a hand-crafted request cannot store a shape the client cannot read. Bodies are capped at 512 KB and
+responses are `no-store`.
+
+## Ownership and isolation
+
+Every query is scoped by `userId` from the Clerk session — never by an id in the request body. Likes,
+playlists, follows and preferences are deleted and rewritten per user on each sync, inside that
+user's row set. A signed-in listener cannot read or write another account's data.
+
+## What is still device-local
+
+Recently played, listening stats, streaks, the queue and hidden tracks stay in localStorage. They
+are high-frequency writes with little cross-device value; syncing them would cost more than it
+gives.
+
+## Remaining work
+
+- **Clerk webhook** (`/api/webhooks/clerk`) to keep `users.email` and `display_name` current.
+  Today a sync upserts the user row by id with a default display name, which is enough for
+  ownership but not for showing an email in the account panel.
+- **Sign-in page** for the redirect flow; the modal is the primary path today.
+- **Friends and blends** still live in a JSON file store (`lib/friends/store.ts`) and remain
+  unauthenticated. They are the next piece to move behind Clerk.

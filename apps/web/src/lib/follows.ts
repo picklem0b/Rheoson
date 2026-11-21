@@ -37,6 +37,30 @@ function readFollows(): Artist[] {
 
 export const emptyFollows: Artist[] = [];
 
+/** Validates a stored or synced follow list before it reaches the UI. */
+export function parseFollows(value: unknown): Artist[] {
+  if (!Array.isArray(value)) {
+    return [];
+  }
+
+  const seen = new Set<string>();
+
+  return value.filter((artist): artist is Artist => {
+    if (!isArtist(artist) || seen.has(artist.id)) {
+      return false;
+    }
+
+    seen.add(artist.id);
+
+    return true;
+  });
+}
+
+/** Adopt the account's follows: another device already knows them. */
+export function replaceFollows(artists: Artist[]): Artist[] {
+  return write(parseFollows(artists));
+}
+
 export function getFollowSnapshot(): Artist[] {
   if (!snapshot) {
     snapshot = readFollows();

@@ -9,7 +9,7 @@ import { usePreferences } from "@/hooks/usePreferences";
 import { playChime } from "@/lib/chime";
 import { chimeVolumes, chimeVolumeValue } from "@/lib/preferences";
 
-export default function NotificationsPage() {
+export default function SoundsPage() {
   const { preferences, update } = usePreferences();
   const [played, setPlayed] = useState(false);
 
@@ -33,7 +33,7 @@ export default function NotificationsPage() {
         <ul className="flex flex-col gap-2">
           <ToggleRow
             title="Sound effects"
-            note="Play the short chime when an action confirms. Synthesised on device — no audio is downloaded."
+            note="The short chime that confirms a save, a share or an added track. Synthesised on device — no audio is downloaded."
             checked={preferences.soundEffects}
             onChange={(value) => update("soundEffects", value)}
           />
@@ -70,36 +70,9 @@ export default function NotificationsPage() {
         layout="grid"
       />
 
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-          Activity
-        </h2>
-
-        <ul className="flex flex-col gap-2">
-          <ToggleRow
-            title="New releases"
-            note="An artist you follow drops something new."
-            checked={preferences.notifyReleases}
-            onChange={(value) => update("notifyReleases", value)}
-          />
-          <ToggleRow
-            title="Playlist updates"
-            note="A playlist you saved or share gets new tracks."
-            checked={preferences.notifyPlaylists}
-            onChange={(value) => update("notifyPlaylists", value)}
-          />
-          <ToggleRow
-            title="Follower activity"
-            note="Someone follows you or saves one of your playlists."
-            checked={preferences.notifyFollowers}
-            onChange={(value) => update("notifyFollowers", value)}
-          />
-        </ul>
-      </section>
-
       <p className="rounded-xl border border-dashed border-border/60 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
-        The chime works today. Release, playlist and follower alerts need an account to deliver
-        from, so these switches record your intent and start sending the moment Clerk is connected.
+        These are the only alerts the app makes: there is no push service, so nothing arrives while
+        Rheoson is closed.
       </p>
     </div>
   );

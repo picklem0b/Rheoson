@@ -21,6 +21,7 @@ import { useState } from "react";
 
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { useLibrary } from "@/hooks/usePreviewPlayer";
+import { playFeedback } from "@/lib/feedbackChime";
 import type { TablerIcon } from "@/lib/icons";
 import { openPlayerPanel } from "@/lib/playerPanels";
 import { enqueueTrack } from "@/lib/previewPlayer";
@@ -90,6 +91,7 @@ export function TrackMenu({ track, size = "md" }: TrackMenuProps) {
   async function handleShare() {
     const result = await shareTrack(track);
 
+    playFeedback();
     setNotice(result === "copied" ? "Link copied" : "Shared");
   }
 
@@ -134,7 +136,11 @@ export function TrackMenu({ track, size = "md" }: TrackMenuProps) {
               label={saved ? "Remove from saved songs" : "Save to your library"}
               tone={saved ? "primary" : undefined}
               onClick={() => {
-                toggleSaved(track);
+                if (!toggleSaved(track)) {
+                  return;
+                }
+
+                playFeedback();
                 setNotice(saved ? "Removed from saved songs" : "Saved to your library");
               }}
             />
@@ -146,6 +152,7 @@ export function TrackMenu({ track, size = "md" }: TrackMenuProps) {
               label="Add to queue"
               onClick={() => {
                 enqueueTrack(track);
+                playFeedback();
                 setNotice("Added to the end of the queue");
               }}
             />
