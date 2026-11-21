@@ -4,11 +4,14 @@ import type { Artist } from "@music/providers";
 import { formatDuration } from "@music/shared";
 import {
   IconChevronDown,
+  IconDisc,
   IconDots,
   IconMicrophone2,
+  IconMoon,
   IconMusic,
   IconPlaylist,
   IconPlaylistAdd,
+  IconShare,
   IconUserCircle,
 } from "@tabler/icons-react";
 import Link from "next/link";
@@ -19,12 +22,14 @@ import { useFollows } from "@/hooks/useFollows";
 import { usePreferences } from "@/hooks/usePreferences";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { openPlayerPanel, togglePlayerPanel } from "@/lib/playerPanels";
-import { seekTo } from "@/lib/previewPlayer";
+import { seekTo, setSleepTimer, sleepLengths } from "@/lib/previewPlayer";
+import { shareTrack } from "@/lib/shareTrack";
 
 import { LyricsPreview } from "./LyricsPreview";
 import { PlaybackControls } from "./PlaybackControls";
 import { ProgressSlider } from "./ProgressSlider";
 import { SaveButton } from "./SaveButton";
+import { TrackArtwork } from "./TrackArtwork";
 
 /** Shared heading rule for the sections under the sleeve. */
 function SectionHead({ title, action }: { title: string; action?: React.ReactNode }) {
@@ -38,15 +43,26 @@ function SectionHead({ title, action }: { title: string; action?: React.ReactNod
 
 export function NowPlayingView() {
   const router = useRouter();
-  const { track, queue, error, toggle } = usePreviewPlayer();
+  const { track, queue, error, toggle, sleepMinutes, sleepAt } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress(250);
   const { preferences } = usePreferences();
   const { isFollowing, toggle: toggleFollow } = useFollows();
   const [mounted, setMounted] = useState(false);
+  const [shared, setShared] = useState(false);
 
   useEffect(() => {
     setMounted(true);
   }, []);
+
+  useEffect(() => {
+    if (!shared) {
+      return;
+    }
+
+    const timer = window.setTimeout(() => setShared(false), 1800);
+
+    return () => window.clearTimeout(timer);
+  }, [shared]);
 
   function close() {
     const state = window.history.state as { idx?: number } | null;
@@ -75,13 +91,13 @@ export function NowPlayingView() {
           <button
             type="button"
             onClick={close}
-            className="rounded-lg border border-border/60 px-3 py-1.5 text-xs font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="rounded-[2px] border border-foreground/30 px-3 py-1.5 text-xs font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             Go back
           </button>
           <Link
             href="/search"
-            className="rounded-lg bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="rounded-[2px] bg-primary px-3 py-1.5 text-xs font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
           >
             Find music
           </Link>
@@ -91,6 +107,7 @@ export function NowPlayingView() {
   }
 
   const total = duration > 0 ? duration : track.durationSeconds;
+  const played = total > 0 ? Math.min(100, (position / total) * 100) : 0;
   const showBackdrop = mounted && preferences.moodBackdrop;
   const artistHref = track.artistId ? `/artist/${track.artistId}` : null;
   const artist: Artist | null = track.artistId
@@ -108,6 +125,28 @@ export function NowPlayingView() {
   /* The three records after this one, so the sleeve is never a dead end. */
   const head = queue.findIndex((item) => item.id === track.id);
   const nextUp = head >= 0 ? queue.slice(head + 1, head + 4) : queue.slice(0, 3);
+
+  /* The sleep timer cycles through the same lengths as the player menu. */
+  const sleepIndex =
+    sleepMinutes === null
+      ? -1
+      : sleepLengths.indexOf(sleepMinutes as (typeof sleepLengths)[number]);
+  const nextSleep = sleepIndex + 1 >= sleepLengths.length ? null : sleepLengths[sleepIndex + 1];
+  const sleepRemaining =
+    sleepAt === null ? 0 : Math.max(0, Math.ceil((sleepAt - Date.now()) / 60_000));
+  const sleepLabel = sleepMinutes === null ? "Sleep" : `Sleep · ${sleepRemaining}m`;
+
+  async function share() {
+    if (!track) {
+      return;
+    }
+
+    const result = await shareTrack(track);
+
+    if (result === "copied") {
+      setShared(true);
+    }
+  }
 
   return (
     <div className="relative isolate min-h-svh overflow-x-hidden">
@@ -138,60 +177,58 @@ export function NowPlayingView() {
       ) : null}
 
       <header
-        className="fixed inset-x-0 top-0 z-30 border-b border-foreground/55 bg-background"
+        className="fixed inset-x-0 top-0 z-30 border-b border-foreground/55 bg-background/95 backdrop-blur"
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
-        <div className="mx-auto flex h-14 w-full max-w-md items-center justify-between px-3 lg:max-w-5xl lg:px-8">
+        <div className="relative mx-auto flex min-h-16 w-full max-w-md items-center gap-3 px-3 py-1.5 lg:max-w-6xl lg:px-8">
           <button
             type="button"
             onClick={close}
             aria-label="Close now playing"
-            className="grid size-10 place-items-center rounded-full text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+            className="grid size-9 shrink-0 place-items-center rounded-[2px] border border-foreground/25 text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
           >
-            <IconChevronDown aria-hidden stroke={2} className="size-5" />
+            <IconChevronDown aria-hidden stroke={2} className="size-[18px]" />
           </button>
 
-          <p className="eyebrow flex items-center gap-2 tracking-[0.22em]">
-            <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-            Now playing
-          </p>
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow flex items-center gap-1.5 text-[8px]">
+              <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+              Now playing · {track.provider === "audius" ? "Audius" : "Catalogue"}
+            </p>
+            <p className="mt-1 truncate font-display text-[19px] leading-none tracking-[-0.01em]">
+              {track.title}
+            </p>
+          </div>
 
           <button
             type="button"
             onClick={() => togglePlayerPanel("menu")}
             aria-label="Player options"
             title="Player options"
-            className="relative grid size-10 place-items-center rounded-full text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+            className="relative grid size-9 shrink-0 place-items-center rounded-[2px] text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
           >
             <IconDots aria-hidden stroke={2} className="size-5" />
             {queue.length > 0 ? (
-              <span className="absolute top-1 right-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] leading-4 font-bold text-primary-foreground">
+              <span className="absolute -top-1 -right-1 grid min-w-4 place-items-center rounded-full bg-primary px-1 text-[9px] leading-4 font-bold text-primary-foreground">
                 {queue.length}
               </span>
             ) : null}
           </button>
         </div>
+
+        {/* The page carries its own bookmark: how far through the record. */}
+        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-foreground/15">
+          <span className="block h-full bg-primary" style={{ width: `${played}%` }} />
+        </span>
       </header>
 
-      <main className="mx-auto w-full max-w-md px-5 pt-[calc(3.5rem+env(safe-area-inset-top)+1.25rem)] pb-28 lg:max-w-5xl lg:px-8 lg:pb-20">
+      <main className="mx-auto w-full max-w-md px-5 pt-[calc(4rem+env(safe-area-inset-top)+1.25rem)] pb-20 lg:max-w-6xl lg:px-8">
         <div className="flex flex-col lg:grid lg:grid-cols-[minmax(0,22rem)_minmax(0,1fr)] lg:items-start lg:gap-12">
           {/* The sleeve and its transport: one column on a phone, the left
               plate of a spread on a desktop. */}
-          <div className="flex flex-col lg:sticky lg:top-[5rem]">
+          <div className="flex flex-col lg:sticky lg:top-[5.5rem]">
             <div className="relative mx-auto aspect-square w-full max-w-[min(17.5rem,36svh)] overflow-hidden rounded-[2px] border border-foreground/35 bg-secondary shadow-[6px_6px_0_0_var(--border)] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 lg:mx-0 lg:max-w-[20rem]">
-              {track.artworkUrl ? (
-                // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-                <img
-                  src={track.artworkUrl}
-                  alt=""
-                  draggable={false}
-                  className="size-full object-cover"
-                />
-              ) : (
-                <span className="grid size-full place-items-center text-muted-foreground">
-                  <IconMusic aria-hidden className="size-10" />
-                </span>
-              )}
+              <TrackArtwork track={track} className="size-full" iconClassName="size-10" />
             </div>
 
             <div className="mt-5 flex items-start gap-3">
@@ -209,6 +246,11 @@ export function NowPlayingView() {
                 ) : (
                   <p className="eyebrow mt-1.5 truncate">{track.artist}</p>
                 )}
+                {track.releaseTitle ? (
+                  <p className="mt-1 truncate text-[10px] leading-relaxed text-muted-foreground">
+                    from {track.releaseTitle}
+                  </p>
+                ) : null}
               </div>
 
               <SaveButton track={track} />
@@ -262,6 +304,34 @@ export function NowPlayingView() {
                   Artist
                 </span>
               )}
+            </div>
+
+            {/* The smaller house actions: pass it on, switch it off later,
+                or step out to the release it came from. */}
+            <div className="mt-2 flex flex-wrap items-center gap-1.5">
+              <SecondaryAction
+                icon={IconShare}
+                label={shared ? "Link copied" : "Share"}
+                active={shared}
+                onClick={() => void share()}
+              />
+
+              <SecondaryAction
+                icon={IconMoon}
+                label={sleepLabel}
+                active={sleepMinutes !== null}
+                onClick={() => setSleepTimer(nextSleep ?? null)}
+              />
+
+              {track.releaseId ? (
+                <Link
+                  href={`/album/${track.releaseId}`}
+                  className="eyebrow inline-flex items-center gap-1.5 border border-foreground/25 px-2 py-1.5 text-[8px] text-muted-foreground outline-none transition-colors hover:border-foreground/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  <IconDisc aria-hidden stroke={1.7} className="size-3.5" />
+                  Open album
+                </Link>
+              ) : null}
             </div>
           </div>
 
@@ -404,6 +474,30 @@ function ActionButton({ label, onClick, children }: ActionButtonProps) {
       className="eyebrow flex flex-col items-center gap-1.5 border-r border-border/70 py-2.5 text-[8px] outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       {children}
+      {label}
+    </button>
+  );
+}
+
+type SecondaryActionProps = {
+  icon: typeof IconShare;
+  label: string;
+  active?: boolean;
+  onClick: () => void;
+};
+
+function SecondaryAction({ icon: Icon, label, active = false, onClick }: SecondaryActionProps) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className={`eyebrow inline-flex items-center gap-1.5 border px-2 py-1.5 text-[8px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
+        active
+          ? "border-primary/60 bg-primary/10 text-primary"
+          : "border-foreground/25 text-muted-foreground hover:border-foreground/60 hover:text-foreground"
+      }`}
+    >
+      <Icon aria-hidden stroke={1.7} className="size-3.5" />
       {label}
     </button>
   );

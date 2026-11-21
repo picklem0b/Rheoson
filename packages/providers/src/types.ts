@@ -16,6 +16,10 @@ export type Track = {
   permalinkUrl: string | null;
   /** The catalogue's own genre label, used for playlist and blend labels. */
   genre?: string | null;
+  /** The release this track was published in, when the catalogue reports one. */
+  releaseId?: string | null;
+  releaseTitle?: string | null;
+  releaseKind?: "album" | "playlist" | null;
 };
 
 export type Album = {

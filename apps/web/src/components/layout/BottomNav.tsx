@@ -25,19 +25,9 @@ export function BottomNav({ placement, children }: BottomNavProps) {
   const signedIn =
     profile.displayName !== defaultProfile.displayName || profile.handle !== defaultProfile.handle;
   const style = preferences.navStyle;
-  const labelled = preferences.navLabelMode === "always";
-
-  /* With the player inside, the strip becomes a panel: a tighter corner keeps
-     the tabs, the seek rule and the transport reading as one printed block. */
-  const combined = Boolean(children);
-  const shell =
-    style === "flat"
-      ? "rounded-none border-x-0 border-b-0"
-      : combined
-        ? "rounded-[10px]"
-        : style === "minimal"
-          ? "rounded-[6px]"
-          : "rounded-[12px]";
+  /* Minimal drops the words as well as the shadow; every other style follows
+     the label setting. */
+  const labelled = style !== "minimal" && preferences.navLabelMode === "always";
 
   return (
     <nav
@@ -45,12 +35,16 @@ export function BottomNav({ placement, children }: BottomNavProps) {
       className={
         placement === "top"
           ? "z-30 flex justify-center px-4 pt-3 pb-1"
-          : "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          : "fixed inset-x-0 bottom-0 z-40"
       }
     >
       <div
-        className={`relative flex w-full max-w-sm flex-col overflow-hidden border border-foreground/30 bg-background shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)] lg:max-w-md ${shell} ${
-          placement === "bottom" ? "pointer-events-auto" : ""
+        className={`relative flex w-full flex-col bg-background ${
+          placement === "top"
+            ? "mx-auto max-w-md overflow-hidden rounded-[8px] border border-foreground/30 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)]"
+            : `border-t border-foreground/45 pb-[env(safe-area-inset-bottom)] ${
+                style === "flat" ? "" : "shadow-[0_-16px_36px_-30px_rgba(0,0,0,0.55)]"
+              }`
         }`}
       >
         <span
@@ -73,7 +67,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
                   aria-current={active ? "page" : undefined}
                   aria-label={showLabel ? undefined : item.label}
                   title={showLabel ? undefined : item.label}
-                  className={`group relative flex min-h-11 flex-col items-center justify-center outline-none transition-colors ${spring} focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                  className={`group relative flex min-h-12 flex-col items-center justify-center outline-none transition-colors ${spring} focus-visible:ring-2 focus-visible:ring-ring/50 ${
                     showLabel ? "gap-1 pt-2.5 pb-2" : "py-3"
                   } ${active ? "text-foreground" : "text-muted-foreground hover:text-foreground"}`}
                 >

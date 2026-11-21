@@ -4,7 +4,6 @@ import { formatDuration } from "@music/shared";
 import {
   IconDots,
   IconLoader2,
-  IconMusic,
   IconPlayerPause,
   IconPlayerPlay,
   IconPlayerSkipBack,
@@ -17,6 +16,7 @@ import { togglePlayerPanel } from "@/lib/playerPanels";
 import { nextTrack, previousTrack, seekTo, togglePlayback } from "@/lib/previewPlayer";
 import { ProgressSlider } from "./ProgressSlider";
 import { SaveButton } from "./SaveButton";
+import { TrackArtwork } from "./TrackArtwork";
 
 type PlayerBarProps = {
   /**
@@ -44,8 +44,8 @@ export function PlayerProgress() {
   const total = duration > 0 ? duration : track.durationSeconds;
 
   return (
-    <div className="relative flex items-center gap-2 border-t border-foreground/25 px-2.5 py-1.5">
-      <span className="w-7 shrink-0 text-right font-mono text-[9px] text-muted-foreground tabular-nums">
+    <div className="relative flex items-center gap-2 border-b border-foreground/25 px-2.5 py-1">
+      <span className="w-7 shrink-0 text-right font-mono text-[8.5px] text-muted-foreground tabular-nums">
         {formatDuration(position)}
       </span>
       <ProgressSlider
@@ -55,7 +55,7 @@ export function PlayerProgress() {
         variant="bar"
         className="min-w-0 flex-1"
       />
-      <span className="w-7 shrink-0 font-mono text-[9px] text-muted-foreground tabular-nums">
+      <span className="w-7 shrink-0 font-mono text-[8.5px] text-muted-foreground tabular-nums">
         {formatDuration(total)}
       </span>
     </div>
@@ -86,16 +86,11 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
         aria-label={`Open ${track.title} by ${track.artist}`}
         className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-[3px] pr-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
-        <span className="relative size-10 shrink-0 overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary">
-          {track.artworkUrl ? (
-            // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-            <img src={track.artworkUrl} alt="" className="size-full object-cover" />
-          ) : (
-            <span className="grid size-full place-items-center text-muted-foreground">
-              <IconMusic aria-hidden className="size-4" />
-            </span>
-          )}
-        </span>
+        <TrackArtwork
+          track={track}
+          className="size-10 rounded-[2px] border border-foreground/25"
+          iconClassName="size-4"
+        />
 
         <span className="min-w-0 flex-1">
           <span className="block truncate font-display text-[17px] leading-[1.1] tracking-[-0.01em]">
@@ -177,13 +172,8 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3">
-      <div className="glass pointer-events-auto relative mx-auto w-full max-w-sm overflow-hidden rounded-[10px] border border-foreground/35 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-primary"
-        />
-
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-foreground/45 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <div className="relative mx-auto w-full max-w-md overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
         {controls}
         {progress}
       </div>

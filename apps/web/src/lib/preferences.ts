@@ -15,16 +15,20 @@ export const accentPresets = [
 export type AccentPreset = (typeof accentPresets)[number]["id"];
 
 export const navStyles = [
-  { id: "pill", label: "Pill", note: "Floating rounded bar — the default." },
-  { id: "flat", label: "Flat", note: "Solid edge-to-edge bar, no rounding." },
-  { id: "minimal", label: "Minimal", note: "Icons only, no labels." },
+  { id: "pill", label: "Raised", note: "A soft shadow over the tabs — the default." },
+  { id: "flat", label: "Flat", note: "A single hairline, no shadow." },
+  { id: "minimal", label: "Minimal", note: "No shadow and no labels." },
 ] as const;
 
 export type NavStyle = (typeof navStyles)[number]["id"];
 
 export const navPositions = [
   { id: "bottom", label: "Bottom", note: "Standard mobile navigation." },
-  { id: "top", label: "Top", note: "Tabs sit under the header instead." },
+  {
+    id: "top",
+    label: "Top",
+    note: "Tabs sit under the header instead. Desktop always keeps the side rail.",
+  },
 ] as const;
 
 export type NavPosition = (typeof navPositions)[number]["id"];

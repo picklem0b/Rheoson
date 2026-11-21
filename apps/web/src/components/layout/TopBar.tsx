@@ -35,6 +35,10 @@ export function TopBar() {
      header leaves entirely instead of stacking a second title above it. */
   const sectionBar = searchActive || settingsActive;
   const backFallback = pathname.startsWith("/settings/") ? "/settings" : "/";
+  /* The settings index is the contents page, not a second masthead: it reads
+     "Overview" so the page's own title is not printed twice. */
+  const title = pathname === "/settings" ? "Overview" : pageTitle(pathname);
+  const crumb = searchActive ? "Catalogue" : settingsActive ? "Settings · this device" : APP_NAME;
 
   const width = preferences.contentWidth === "wide" ? "max-w-7xl" : "max-w-5xl";
 
@@ -103,84 +107,128 @@ export function TopBar() {
     router.push(backFallback);
   }
 
-  if (sectionBar) {
-    return (
-      <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background">
-        <div className={`relative mx-auto flex h-14 w-full items-center px-3 ${width}`}>
-          <button
-            type="button"
-            onClick={goBack}
-            aria-label={`Back to ${pageTitle(backFallback)}`}
-            className="-ml-1 grid size-10 shrink-0 place-items-center rounded-[3px] text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90"
-          >
-            <IconChevronLeft aria-hidden stroke={2} className="size-5" />
-          </button>
+  return (
+    <>
+      {sectionBar ? (
+        /* A ruled section masthead: the parent page above, the section name
+           set in the display face, and the folio on the right. */
+        <header className="sticky top-0 z-30 border-b-2 border-foreground/70 bg-background lg:hidden">
+          <div className={`relative mx-auto flex min-h-16 w-full items-center gap-3 px-3 ${width}`}>
+            <button
+              type="button"
+              onClick={goBack}
+              aria-label={`Back to ${pageTitle(backFallback)}`}
+              className="grid size-9 shrink-0 place-items-center rounded-[2px] border border-foreground/25 text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90"
+            >
+              <IconChevronLeft aria-hidden stroke={2} className="size-[18px]" />
+            </button>
 
-          <h1 className="pointer-events-none absolute inset-x-16 truncate text-center font-display text-[20px] leading-none">
-            {pageTitle(pathname)}
-          </h1>
+            <div className="min-w-0 flex-1 py-2">
+              <p className="eyebrow truncate text-[8px] text-muted-foreground">{crumb}</p>
+              <h1 className="mt-1 truncate font-display text-[22px] leading-none tracking-[-0.01em]">
+                {title}
+              </h1>
+            </div>
 
-          <span aria-hidden className="eyebrow ml-auto tracking-[0.22em]">
-            {APP_NAME}
-          </span>
+            <span aria-hidden className="eyebrow shrink-0 font-mono text-[8px] text-primary">
+              RHS
+            </span>
+          </div>
+        </header>
+      ) : (
+        <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background lg:hidden">
+          <div className={`relative mx-auto flex h-14 w-full items-center px-4 ${width}`}>
+            <div
+              className={`flex w-full items-center gap-1 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
+                collapsed
+                  ? "pointer-events-none -translate-y-1 opacity-0"
+                  : "translate-y-0 opacity-100"
+              }`}
+            >
+              <Link
+                href="/"
+                aria-label={`${APP_NAME} home`}
+                className="group mr-auto flex items-baseline gap-2 rounded-[3px] py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+              >
+                <span className="font-display text-[24px] leading-none tracking-[-0.015em]">
+                  {APP_NAME}
+                </span>
+                <span className="eyebrow hidden leading-none text-primary min-[380px]:inline">
+                  open radio
+                </span>
+              </Link>
+
+              <ModeToggle />
+
+              <Link
+                href="/search"
+                aria-label="Search"
+                aria-current={searchActive ? "page" : undefined}
+                className={`${iconButton} ${iconTone(searchActive)}`}
+              >
+                <IconSearch aria-hidden stroke={1.7} className="size-[18px]" />
+              </Link>
+
+              <Link
+                href="/settings"
+                aria-label="Settings"
+                aria-current={settingsActive ? "page" : undefined}
+                className={`${iconButton} ${iconTone(settingsActive)}`}
+              >
+                <IconSettings aria-hidden stroke={1.7} className="size-[18px]" />
+              </Link>
+            </div>
+
+            {/* The masthead leaves; the section name sits in the same ruled strip. */}
+            <p
+              aria-hidden={!collapsed}
+              className={`pointer-events-none absolute inset-x-0 flex items-center justify-center gap-2 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
+                collapsed ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
+              }`}
+            >
+              <span className="size-1.5 rounded-full bg-primary" />
+              <span className="eyebrow tracking-[0.2em] text-foreground">{title}</span>
+            </p>
+          </div>
+        </header>
+      )}
+
+      {/* Desktop running head: the rail already names the app, so this strip
+          carries the page name and the three house controls. */}
+      <header className="sticky top-0 z-30 hidden border-b border-foreground/55 bg-background/95 backdrop-blur lg:block">
+        <div className={`mx-auto flex h-16 w-full items-center gap-4 px-8 ${width}`}>
+          <div className="min-w-0 flex-1">
+            <p className="eyebrow truncate text-[8px] text-muted-foreground">
+              {crumb} · printed locally
+            </p>
+            <p className="mt-1 truncate font-display text-[24px] leading-none tracking-[-0.015em]">
+              {title}
+            </p>
+          </div>
+
+          <div className="flex shrink-0 items-center gap-1">
+            <ModeToggle />
+
+            <Link
+              href="/search"
+              aria-label="Search"
+              aria-current={searchActive ? "page" : undefined}
+              className={`${iconButton} ${iconTone(searchActive)}`}
+            >
+              <IconSearch aria-hidden stroke={1.7} className="size-[18px]" />
+            </Link>
+
+            <Link
+              href="/settings"
+              aria-label="Settings"
+              aria-current={settingsActive ? "page" : undefined}
+              className={`${iconButton} ${iconTone(settingsActive)}`}
+            >
+              <IconSettings aria-hidden stroke={1.7} className="size-[18px]" />
+            </Link>
+          </div>
         </div>
       </header>
-    );
-  }
-
-  return (
-    <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background">
-      <div className={`relative mx-auto flex h-14 w-full items-center px-4 ${width}`}>
-        <div
-          className={`flex w-full items-center gap-1 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
-            collapsed ? "pointer-events-none -translate-y-1 opacity-0" : "translate-y-0 opacity-100"
-          }`}
-        >
-          <Link
-            href="/"
-            aria-label={`${APP_NAME} home`}
-            className="group mr-auto flex items-baseline gap-2 rounded-[3px] py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-          >
-            <span className="font-display text-[24px] leading-none tracking-[-0.015em]">
-              {APP_NAME}
-            </span>
-            <span className="eyebrow hidden leading-none text-primary min-[380px]:inline">
-              open radio
-            </span>
-          </Link>
-
-          <ModeToggle />
-
-          <Link
-            href="/search"
-            aria-label="Search"
-            aria-current={searchActive ? "page" : undefined}
-            className={`${iconButton} ${iconTone(searchActive)}`}
-          >
-            <IconSearch aria-hidden stroke={1.7} className="size-[18px]" />
-          </Link>
-
-          <Link
-            href="/settings"
-            aria-label="Settings"
-            aria-current={settingsActive ? "page" : undefined}
-            className={`${iconButton} ${iconTone(settingsActive)}`}
-          >
-            <IconSettings aria-hidden stroke={1.7} className="size-[18px]" />
-          </Link>
-        </div>
-
-        {/* The masthead leaves; the section name sits in the same ruled strip. */}
-        <p
-          aria-hidden={!collapsed}
-          className={`pointer-events-none absolute inset-x-0 flex items-center justify-center gap-2 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
-            collapsed ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
-          }`}
-        >
-          <span className="size-1.5 rounded-full bg-primary" />
-          <span className="eyebrow tracking-[0.2em] text-foreground">{pageTitle(pathname)}</span>
-        </p>
-      </div>
-    </header>
+    </>
   );
 }

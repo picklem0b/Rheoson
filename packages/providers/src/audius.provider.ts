@@ -41,6 +41,11 @@ type AudiusArtistResponse = {
   data?: AudiusArtist;
 };
 
+type AudiusAlbumBacklink = {
+  playlist_id?: number | string;
+  playlist_name?: string;
+} | null;
+
 type AudiusTrack = {
   id: string;
   title: string;
@@ -49,6 +54,7 @@ type AudiusTrack = {
   genre?: string | null;
   artwork?: Record<string, string | undefined> | null;
   user?: AudiusUser;
+  album_backlink?: AudiusAlbumBacklink;
 };
 
 type AudiusTrackResponse = {
@@ -141,6 +147,14 @@ function artworkUrl(raw: { artwork?: Record<string, string | undefined> | null }
 }
 
 function toTrack(raw: AudiusTrack): Track {
+  /* A track published inside an album carries that release's id, which is the
+     numeric playlist id the album screen can open. */
+  const release = raw.album_backlink ?? null;
+  const releaseId =
+    release?.playlist_id === undefined || release.playlist_id === null
+      ? null
+      : String(release.playlist_id);
+
   return {
     id: raw.id,
     provider: "audius",
@@ -152,6 +166,9 @@ function toTrack(raw: AudiusTrack): Track {
     streamUrl: null,
     permalinkUrl: raw.permalink ? `https://audius.co${raw.permalink}` : null,
     genre: raw.genre?.trim() ? raw.genre.trim() : null,
+    releaseId,
+    releaseTitle: release?.playlist_name ?? null,
+    releaseKind: releaseId ? "album" : null,
   };
 }
 

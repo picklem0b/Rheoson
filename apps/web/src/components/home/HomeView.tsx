@@ -5,6 +5,7 @@ import { IconArrowRight, IconChevronDown, IconChevronUp, IconDisc } from "@table
 import Link from "next/link";
 import { type ReactNode, useEffect, useState } from "react";
 
+import { TrackArtwork } from "@/components/player/TrackArtwork";
 import { TrackRow } from "@/components/search/TrackRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { usePreviewPlayer, useRecentTracks } from "@/hooks/usePreviewPlayer";
@@ -253,16 +254,11 @@ export function HomeView() {
             href="/nowplaying"
             className="group flex items-center gap-3 border-t border-border/70 pt-3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            <span className="relative size-11 shrink-0 overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary">
-              {track.artworkUrl ? (
-                // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-                <img src={track.artworkUrl} alt="" className="size-full object-cover" />
-              ) : (
-                <span className="grid size-full place-items-center text-muted-foreground">
-                  <IconDisc aria-hidden className="size-4" />
-                </span>
-              )}
-            </span>
+            <TrackArtwork
+              track={track}
+              className="size-11 rounded-[2px] border border-foreground/25"
+              iconClassName="size-4"
+            />
 
             <span className="min-w-0 flex-1">
               <span className="eyebrow block">Now spinning</span>
