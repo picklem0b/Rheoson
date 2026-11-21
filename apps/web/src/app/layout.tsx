@@ -2,6 +2,7 @@ import { APP_DESCRIPTION, APP_NAME, APP_TAGLINE } from "@music/shared";
 import type { Metadata, Viewport } from "next";
 import { Geist_Mono, Outfit } from "next/font/google";
 
+import { AnalyticsTracker } from "@/components/AnalyticsTracker";
 import { AuthProvider } from "@/components/auth/AuthProvider";
 import { AppShell } from "@/components/layout/AppShell";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -61,6 +62,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
     >
       <body>
         <ThemeProvider>
+          <AnalyticsTracker />
           <AuthProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY ?? null}>
             <AppShell>{children}</AppShell>
           </AuthProvider>

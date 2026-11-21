@@ -10,11 +10,15 @@ PostHog, configured entirely by environment:
 `lib/analytics.ts` imports `posthog-js` lazily, initialises it once, and exposes
 `captureEvent`, `identifyUser` and `resetAnalytics`. A missing key makes all three no-ops.
 
+`components/AnalyticsTracker.tsx` mounts in the root layout, outside the account provider: it
+initialises the SDK and captures page views for every visitor, with or without Clerk. Only
+identify/reset live in `ClerkBridge`, because only it knows the signed-in user.
+
 ## Configuration
 
 - `autocapture: false` — no clicks, forms or element text are collected automatically.
 - `capture_pageview: false`, `capture_pageleave: false` — page views are sent explicitly by
-  `usePageViewCapture()` with the route path only.
+  `AnalyticsTracker` (via `usePageViewCapture()`) with the route path only.
 - `person_profiles: "identified_only"` — guests are never turned into person profiles.
 - No session replay, no feature-flag evaluation, no surveys.
 

@@ -3,25 +3,22 @@
 import { useAuth, useClerk } from "@clerk/nextjs";
 import { useEffect } from "react";
 
-import { usePageViewCapture } from "@/hooks/useAuthState";
-import { captureEvent, identifyUser, initAnalytics, resetAnalytics } from "@/lib/analytics";
+import { captureEvent, identifyUser, resetAnalytics } from "@/lib/analytics";
 import { setAuthCapability, setAuthSession } from "@/lib/authGate";
 import { startCloudSync } from "@/lib/cloudSync";
 
 /**
  * The only place that talks to Clerk. It publishes the sign-in capability and
  * the current session into the plain store the rest of the app reads, and it
- * starts (or stops) account sync as the session changes.
+ * starts (or stops) account sync as the session changes. Analytics boot and
+ * page views live in AnalyticsTracker, so they do not depend on this provider.
  */
 export function ClerkBridge() {
   const { isLoaded, isSignedIn, userId } = useAuth();
   const clerk = useClerk();
 
-  usePageViewCapture();
-
   useEffect(() => {
     setAuthCapability(true, () => clerk.openSignIn({}));
-    initAnalytics();
   }, [clerk]);
 
   useEffect(() => {
