@@ -35,14 +35,16 @@ export function BottomNav({ placement, children }: BottomNavProps) {
       className={
         placement === "top"
           ? "z-30 flex justify-center px-4 pt-3 pb-1"
-          : "pointer-events-none fixed inset-x-0 bottom-0 z-40 flex justify-center px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]"
+          : "fixed inset-x-0 bottom-0 z-40"
       }
     >
       <div
-        className={`relative mx-auto flex w-full flex-col overflow-hidden border-2 border-foreground bg-background ${
+        className={`relative flex w-full flex-col bg-background ${
           placement === "top"
-            ? "max-w-md shadow-[6px_6px_0_0_var(--foreground)]"
-            : `max-w-sm ${style === "flat" ? "" : "pointer-events-auto shadow-[6px_6px_0_0_var(--foreground)]"}`
+            ? "mx-auto max-w-md overflow-hidden rounded-[8px] border border-foreground/30 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)]"
+            : `border-t border-foreground/45 pb-[env(safe-area-inset-bottom)] ${
+                style === "flat" ? "" : "shadow-[0_-16px_36px_-30px_rgba(0,0,0,0.55)]"
+              }`
         }`}
       >
         <span
@@ -53,11 +55,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
         {/* The player sits on top; navigation stays pinned to the bottom edge. */}
         {children}
 
-        <ul
-          className={`relative flex items-stretch ${
-            children ? "border-t-2 border-foreground" : ""
-          }`}
-        >
+        <ul className="relative flex items-stretch">
           {primaryNav.map((item) => {
             const active = isActivePath(pathname, item.href);
             const showLabel = labelled || active;

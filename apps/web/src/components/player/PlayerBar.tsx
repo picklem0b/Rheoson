@@ -172,8 +172,8 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
   }
 
   return (
-    <div className="pointer-events-none fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 px-3">
-      <div className="pointer-events-auto relative mx-auto w-full max-w-sm overflow-hidden border-2 border-foreground bg-background shadow-[6px_6px_0_0_var(--foreground)] motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
+    <div className="fixed inset-x-0 bottom-0 z-40 border-t border-foreground/45 bg-background/95 pb-[env(safe-area-inset-bottom)] backdrop-blur">
+      <div className="relative mx-auto w-full max-w-md overflow-hidden motion-safe:animate-in motion-safe:fade-in motion-safe:slide-in-from-bottom-2">
         {controls}
         {progress}
       </div>
