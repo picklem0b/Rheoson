@@ -214,6 +214,17 @@
     --app-font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
     --app-font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
     --glass-alpha: 0.85;
+    /* Two depths of printed shadow: a sheet lying on the stock, and one lifted
+       off it (the floating dock, the now-playing card). */
+    --shadow-sheet: 0 1px 1px rgba(34, 24, 14, 0.05), 0 10px 26px -16px rgba(34, 24, 14, 0.22);
+    --shadow-lift: 0 2px 4px rgba(34, 24, 14, 0.06), 0 24px 48px -22px rgba(34, 24, 14, 0.32);
+}
+
+/* On ink stock a paper shadow would glow, so the dark palettes keep black. */
+.theme-midnight,
+.theme-ember {
+    --shadow-sheet: 0 1px 1px rgba(0, 0, 0, 0.4), 0 12px 28px -18px rgba(0, 0, 0, 0.62);
+    --shadow-lift: 0 2px 4px rgba(0, 0, 0, 0.45), 0 26px 52px -22px rgba(0, 0, 0, 0.72);
 }
 
 /* The house ornaments: a mono kicker for every section label, and a hairline
@@ -236,6 +247,15 @@
 
     .rule-ink {
         border-color: color-mix(in oklab, var(--foreground) 62%, transparent);
+    }
+
+    /* A sheet of the same stock, cut slightly lighter than the page and laid on
+       it: the one surface the deck and the dock both use. */
+    .sheet {
+        background-color: var(--card);
+        border: 1px solid color-mix(in oklab, var(--foreground) 18%, transparent);
+        border-radius: calc(var(--radius) * 1.15);
+        box-shadow: var(--shadow-sheet);
     }
 }
 
@@ -301,15 +321,31 @@ html[data-density="compact"] .settings-page li {
     html {
         @apply font-sans;
         -webkit-tap-highlight-color: transparent;
+        scrollbar-width: thin;
+        scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+    }
+    ::selection {
+        background-color: color-mix(in oklab, var(--primary) 24%, transparent);
+        color: var(--foreground);
     }
     body {
         @apply bg-background text-foreground;
-        /* A whisper of newsprint: dots at 4px, barely visible on paper and on ink. */
-        background-image: radial-gradient(
-            color-mix(in oklab, var(--foreground) 9%, transparent) 0.5px,
-            transparent 0.6px
-        );
-        background-size: 4px 4px;
+        /* A whisper of newsprint: dots at 4px, barely visible on paper and on
+           ink, over a soft light-fall from the top so the page has depth. */
+        background-image:
+            radial-gradient(
+                color-mix(in oklab, var(--foreground) 9%, transparent) 0.5px,
+                transparent 0.6px
+            ),
+            radial-gradient(
+                120% 70% at 50% -12%,
+                color-mix(in oklab, var(--foreground) 5%, transparent),
+                transparent 70%
+            );
+        background-size:
+            4px 4px,
+            100% 100%;
+        background-repeat: repeat, no-repeat;
         text-rendering: optimizeLegibility;
         transition:
             background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),

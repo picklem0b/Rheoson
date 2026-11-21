@@ -35,21 +35,23 @@ export function BottomNav({ placement, children }: BottomNavProps) {
       className={
         placement === "top"
           ? "z-30 flex justify-center px-4 pt-3 pb-1"
-          : "fixed inset-x-0 bottom-0 z-40"
+          : "fixed inset-x-0 bottom-0 z-40 px-2.5 pb-[max(0.65rem,env(safe-area-inset-bottom))]"
       }
     >
       <div
-        className={`relative flex w-full flex-col bg-background ${
+        className={`relative mx-auto flex w-full flex-col overflow-hidden ${
           placement === "top"
-            ? "mx-auto max-w-md overflow-hidden rounded-[8px] border border-foreground/30 shadow-[0_18px_40px_-28px_rgba(0,0,0,0.55)]"
-            : `border-t border-foreground/45 pb-[env(safe-area-inset-bottom)] ${
-                style === "flat" ? "" : "shadow-[0_-16px_36px_-30px_rgba(0,0,0,0.55)]"
+            ? "max-w-md rounded-[10px] border border-foreground/20 bg-background shadow-[var(--shadow-sheet)]"
+            : `max-w-sm rounded-[14px] border border-foreground/20 bg-card/95 backdrop-blur-xl ${
+                style === "flat" ? "" : "shadow-[var(--shadow-lift)]"
               }`
         }`}
       >
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 h-[2px] bg-foreground/15"
+          className={`pointer-events-none absolute inset-x-0 top-0 h-px ${
+            placement === "top" ? "bg-foreground/15" : "bg-foreground/[0.07]"
+          }`}
         />
 
         {/* The player sits on top; navigation stays pinned to the bottom edge. */}

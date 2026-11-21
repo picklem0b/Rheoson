@@ -224,27 +224,30 @@ export function HomeView() {
   const loading = status === "loading";
 
   return (
-    <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-12">
+    <div className="flex flex-col gap-8 lg:grid lg:grid-cols-[19rem_minmax(0,1fr)] lg:items-start lg:gap-10">
       <h1 className="sr-only">Home</h1>
 
       {/* The masthead is the issue: dateline, headline, deck and the record
           currently on the turntable. */}
-      <header className="flex flex-col gap-4 border-b-2 border-foreground/70 pt-1 pb-5 lg:sticky lg:top-20">
-        {/* Two ruled lines rather than one row: the desktop column is narrow
-            enough that a long dateline and the on-air state would collide. */}
-        <div className="flex flex-col gap-1.5">
+      <header className="relative flex flex-col gap-5 border-y-2 border-foreground/70 py-5 lg:sticky lg:top-20">
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1.5">
           <p className="eyebrow">{dateline ?? "Today's edition"}</p>
           <span className="eyebrow flex items-center gap-1.5 text-primary">
-            <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+            <span
+              aria-hidden
+              className={`size-1.5 rounded-full bg-primary ${
+                track && playingId === track.id ? "animate-pulse" : ""
+              }`}
+            />
             {track ? (playingId === track.id ? "On air" : "Paused") : "Standing by"}
           </span>
         </div>
 
-        <h2 className="max-w-lg font-display text-[clamp(2.1rem,8.5vw,3rem)] leading-[0.92] tracking-[-0.02em] text-balance lg:text-[2.3rem]">
+        <h2 className="font-display text-[clamp(2.3rem,9.5vw,3.4rem)] leading-[0.88] tracking-[-0.03em] text-pretty lg:text-[2.6rem]">
           Every song is a <em className="text-primary">rumour</em> worth following.
         </h2>
 
-        <p className="max-w-md text-[13px] leading-relaxed text-muted-foreground">
+        <p className="max-w-sm text-[13.5px] leading-[1.7] text-muted-foreground">
           A free player for the open catalogue. No account, no ads, no paywall — just the record and
           the room it fills.
         </p>
@@ -252,20 +255,22 @@ export function HomeView() {
         {track ? (
           <Link
             href="/nowplaying"
-            className="group flex items-center gap-3 border-t border-border/70 pt-3 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+            className="sheet group flex items-center gap-3 px-2.5 py-2.5 outline-none transition-transform duration-300 hover:-translate-y-0.5 focus-visible:ring-2 focus-visible:ring-ring/50"
           >
             <TrackArtwork
               track={track}
-              className="size-11 rounded-[2px] border border-foreground/25"
+              className="size-12 rounded-[3px] border border-foreground/20 shadow-[0_2px_7px_rgba(34,24,14,0.2)]"
               iconClassName="size-4"
             />
 
             <span className="min-w-0 flex-1">
-              <span className="eyebrow block">Now spinning</span>
-              <span className="mt-0.5 block truncate font-display text-[19px] leading-tight">
+              <span className="eyebrow block text-[8px] tracking-[0.16em]">Now spinning</span>
+              <span className="mt-1 block truncate font-display text-[20px] leading-none tracking-[-0.015em]">
                 {track.title}
               </span>
-              <span className="eyebrow mt-0.5 block truncate">{track.artist}</span>
+              <span className="eyebrow mt-1 block truncate text-[8px] tracking-[0.14em]">
+                {track.artist}
+              </span>
             </span>
 
             <IconArrowRight
@@ -276,12 +281,45 @@ export function HomeView() {
           </Link>
         ) : null}
 
-        <p className="eyebrow hidden text-[8px] tracking-[0.16em] lg:block">
-          Set in Instrument · Printed in your browser
-        </p>
+        {/* The contents column of the issue, with printed leaders. Only the
+            wide layout has the room to print it. */}
+        <nav
+          aria-label="In this issue"
+          className="hidden border-t border-foreground/25 pt-3 lg:block"
+        >
+          <p className="eyebrow mb-2 text-[8px] tracking-[0.18em]">In this issue</p>
+          <ol className="flex flex-col gap-1.5">
+            {[
+              ["01", "Recently listened"],
+              ["02", "Trending now"],
+              [
+                "03",
+                preferences.personalisedPicks ? "Recommended for you" : "Fresh from the catalogue",
+              ],
+            ].map(([folio, label]) => (
+              <li key={folio} className="flex items-baseline gap-2 text-[11px] leading-none">
+                <span className="font-mono text-[9px] tabular-nums text-primary">{folio}</span>
+                <span className="truncate text-muted-foreground">{label}</span>
+                <span
+                  aria-hidden
+                  className="mx-0.5 flex-1 border-b border-dotted border-foreground/30"
+                />
+                <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
+                  {folio}
+                </span>
+              </li>
+            ))}
+          </ol>
+        </nav>
+
+        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-foreground/20 pt-2.5">
+          <p className="eyebrow text-[8px] tracking-[0.18em]">Set in Instrument</p>
+          <p className="eyebrow text-[8px] tracking-[0.18em]">Printed in your browser</p>
+        </div>
       </header>
 
-      <div className="flex min-w-0 flex-col gap-8">
+      {/* The fold: one hairline between the issue and the programme. */}
+      <div className="flex min-w-0 flex-col gap-8 lg:border-l lg:border-foreground/15 lg:pl-10">
         {playerError ? (
           <p
             role="status"
@@ -297,7 +335,7 @@ export function HomeView() {
           tracks={recents}
           layout="grid"
           empty={
-            <div className="flex items-center gap-3 border border-dashed border-foreground/30 px-3 py-4">
+            <div className="flex items-center gap-3 rounded-[3px] border border-dashed border-foreground/25 bg-card/60 px-3 py-4">
               <IconDisc
                 aria-hidden
                 stroke={1.6}

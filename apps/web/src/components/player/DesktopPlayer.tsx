@@ -58,7 +58,7 @@ export function DesktopPlayer() {
 
   return (
     <div className="pointer-events-none fixed inset-x-0 bottom-0 z-40 hidden lg:block lg:pl-[15.5rem]">
-      <div className="pointer-events-auto relative border-t border-foreground/45 bg-background/95 backdrop-blur">
+      <div className="pointer-events-auto relative border-t border-foreground/35 bg-background/92 shadow-[0_-20px_46px_-34px_rgba(30,22,14,0.5)] backdrop-blur-xl">
         <span aria-hidden className="absolute inset-x-0 top-0 h-[2px] bg-foreground/15">
           <span className="block h-full bg-primary" style={{ width: `${percent}%` }} />
         </span>
@@ -115,7 +115,7 @@ export function DesktopPlayer() {
                 type="button"
                 onClick={() => void togglePlayback()}
                 aria-label={playing ? "Pause" : "Play"}
-                className="mx-1 grid size-10 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="mx-1 grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground shadow-[0_6px_16px_-6px_color-mix(in_oklab,var(--primary)_85%,transparent)] outline-none transition-transform active:scale-90 focus-visible:ring-2 focus-visible:ring-ring/50"
               >
                 {loading ? (
                   <IconLoader2 aria-hidden stroke={2} className="size-4 animate-spin" />

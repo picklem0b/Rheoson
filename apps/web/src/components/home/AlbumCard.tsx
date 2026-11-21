@@ -13,7 +13,7 @@ export function AlbumCard({ album }: { album: Album }) {
 
   const body = (
     <>
-      <div className="relative aspect-square overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary shadow-[3px_3px_0_0_var(--border)]">
+      <div className="relative aspect-square overflow-hidden rounded-[3px] border border-foreground/20 bg-secondary shadow-[var(--shadow-sheet)] transition-all duration-500 group-hover:-translate-y-1 group-hover:shadow-[var(--shadow-lift)]">
         {showCover ? (
           // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
           <img
@@ -30,7 +30,9 @@ export function AlbumCard({ album }: { album: Album }) {
         )}
       </div>
 
-      <p className="mt-2 line-clamp-2 text-[13px] leading-snug font-medium">{album.title}</p>
+      <p className="mt-2.5 line-clamp-2 text-[13px] leading-snug font-medium tracking-[-0.005em]">
+        {album.title}
+      </p>
       <p className="eyebrow mt-1 truncate text-[8px] tracking-[0.14em]">
         Album · {album.artist || "Unknown artist"} · {album.trackCount}{" "}
         {album.trackCount === 1 ? "track" : "tracks"}

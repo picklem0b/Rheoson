@@ -67,7 +67,7 @@ export function TrackRow({
 
   const disabled = isHidden
     ? "cursor-not-allowed opacity-45 saturate-50"
-    : "transition-colors hover:bg-foreground/[0.04]";
+    : "transition-[background-color,box-shadow] duration-300 hover:bg-foreground/[0.035] hover:shadow-[inset_2px_0_0_0_var(--primary)]";
 
   if (compact) {
     return (
@@ -150,7 +150,7 @@ export function TrackRow({
         }
         className="flex min-w-0 flex-1 items-center gap-3 py-2.5 pr-1 pl-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
       >
-        <span className="relative size-11 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
+        <span className="relative size-11 shrink-0 overflow-hidden rounded-[3px] border border-foreground/20 bg-secondary shadow-[0_1px_3px_rgba(34,24,14,0.16)] transition-transform duration-300 group-hover:-translate-y-px">
           {track.artworkUrl ? (
             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts, so next/image has no stable pattern to allowlist
             <img
@@ -204,7 +204,7 @@ export function TrackRow({
 
         <span className="min-w-0 flex-1">
           <span
-            className={`flex items-center gap-0.5 text-[13.5px] leading-snug font-medium tracking-[-0.005em] ${
+            className={`flex items-center gap-0.5 text-[14px] leading-snug font-medium tracking-[-0.008em] ${
               playing ? "text-primary" : ""
             }`}
           >
