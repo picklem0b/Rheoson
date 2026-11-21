@@ -17,8 +17,8 @@ export function ClerkAccount() {
         {email ? <p className="text-[11px] text-muted-foreground">{email}</p> : null}
       </div>
       <p>
-        Your library, follows and app settings sync to this account. Signing out leaves them on the
-        account, not in this browser.
+        Your library, follows and app settings sync to this account. Signing out clears the saved
+        songs, playlists and follows from this browser; they stay on the account.
       </p>
       <button
         type="button"

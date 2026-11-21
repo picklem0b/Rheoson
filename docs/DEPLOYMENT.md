@@ -87,5 +87,5 @@ Turbopack's cache corrupts and API routes start returning 500.
 - `GET /api/search?q=…` exercises the catalogue end to end.
 - `GET /api/sync/library` answers `401` when signed out and `503` with no database — both are
   expected states, not outages.
-- PostHog receives `page_view` when its key is configured; absence of events is the first sign the
+- PostHog receives `$pageview` when its key is configured; absence of events is the first sign the
   key is missing in that environment.

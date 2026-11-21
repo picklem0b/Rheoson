@@ -18,7 +18,8 @@ identify/reset live in `ClerkBridge`, because only it knows the signed-in user.
 
 - `autocapture: false` — no clicks, forms or element text are collected automatically.
 - `capture_pageview: false`, `capture_pageleave: false` — page views are sent explicitly by
-  `AnalyticsTracker` (via `usePageViewCapture()`) with the route path only.
+  `AnalyticsTracker`, which sends PostHog's standard `$pageview` once per route change; the SDK
+  fills in `$current_url` and `$pathname`, so the app's own dashboards and web analytics work.
 - `person_profiles: "identified_only"` — guests are never turned into person profiles.
 - No session replay, no feature-flag evaluation, no surveys.
 
@@ -26,7 +27,7 @@ identify/reset live in `ClerkBridge`, because only it knows the signed-in user.
 
 | Event               | Properties            | When                               |
 | ------------------- | --------------------- | ---------------------------------- |
-| `page_view`         | `path`                | Every route change                 |
+| `$pageview`         | `$current_url` (SDK)  | Every route change                 |
 | `track_played`      | `trackId`, `provider` | A stream starts playing            |
 | `track_saved`       | `trackId`, `provider` | A signed-in listener saves a track |
 | `auth_prompt_shown` | `action`              | The guest gate opens               |

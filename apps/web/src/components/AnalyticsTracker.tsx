@@ -1,9 +1,9 @@
 "use client";
 
+import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-import { usePageViewCapture } from "@/hooks/useAuthState";
-import { initAnalytics } from "@/lib/analytics";
+import { captureEvent, initAnalytics } from "@/lib/analytics";
 
 /**
  * Boots product analytics and records page views for every visitor. It sits
@@ -13,11 +13,18 @@ import { initAnalytics } from "@/lib/analytics";
  * which is the only code that knows who is signed in.
  */
 export function AnalyticsTracker() {
+  const pathname = usePathname();
+
   useEffect(() => {
     initAnalytics();
   }, []);
 
-  usePageViewCapture();
+  useEffect(() => {
+    // `$pageview` is the event PostHog's own insights and web analytics read;
+    // `$current_url` comes from the SDK, the path is passed so this effect is
+    // keyed by the route as well.
+    captureEvent("$pageview", { $pathname: pathname });
+  }, [pathname]);
 
   return null;
 }

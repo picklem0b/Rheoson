@@ -2,6 +2,7 @@ import type { Track } from "@music/providers";
 import { adoptPreferences, subscribeToPreferences } from "@/hooks/usePreferences";
 import { getFollowSnapshot, parseFollows, replaceFollows, subscribeToFollows } from "./follows";
 import {
+  emptyLibrary,
   getLibrarySnapshot,
   type LibraryState,
   parseLibrary,
@@ -63,23 +64,120 @@ function mergeLibrary(remote: LibraryState, local: LibraryState): LibraryState {
 }
 
 async function put(path: string, body: unknown): Promise<void> {
-  await fetch(path, {
+  const response = await fetch(path, {
     method: "PUT",
     headers: { "content-type": "application/json" },
     body: JSON.stringify(body),
   });
+
+  if (!response.ok) {
+    throw new Error(`${path} answered ${response.status}`);
+  }
 }
 
 async function readJson<T>(response: Response): Promise<T | null> {
   return (await response.json().catch(() => null)) as T | null;
 }
 
+const ACCOUNT_KEY = "rheoson-account";
+
+/**
+ * Set only after a successful pull, so it means "this browser holds an account
+ * copy the server already has". A browser whose first sync never happened has
+ * no flag and keeps its data when it signs out.
+ */
+function markSynced(): void {
+  try {
+    window.localStorage.setItem(ACCOUNT_KEY, "1");
+  } catch {
+    // No storage: clearing on sign-out is skipped, nothing else breaks.
+  }
+}
+
+/**
+ * Signing out drops the account's copy so the next person on this device does
+ * not inherit someone else's library. A guest with no account data is untouched.
+ */
+export function clearSyncedData(): void {
+  try {
+    if (window.localStorage.getItem(ACCOUNT_KEY) === null) {
+      return;
+    }
+
+    window.localStorage.removeItem(ACCOUNT_KEY);
+  } catch {
+    return;
+  }
+
+  replaceLibrary(emptyLibrary);
+  replaceFollows([]);
+}
+
 export function startCloudSync(): () => void {
   let stopped = false;
-  let ready = false;
+  let hydrated = false;
+  let hydrating: Promise<boolean> | null = null;
   let timer: number | null = null;
 
+  /**
+   * Pull the account's copy and fold this browser into it. Either every read
+   * succeeds or nothing is adopted and nothing is written: a partial pull
+   * followed by a push would replace the resource that did not load with this
+   * device's stale copy. Failed attempts retry on the next change or reconnect.
+   */
+  const hydrate = (): Promise<boolean> => {
+    if (!hydrating) {
+      hydrating = (async (): Promise<boolean> => {
+        try {
+          const [libraryResponse, followsResponse, preferencesResponse] = await Promise.all([
+            fetch("/api/sync/library", { cache: "no-store" }),
+            fetch("/api/sync/follows", { cache: "no-store" }),
+            fetch("/api/sync/preferences", { cache: "no-store" }),
+          ]);
+
+          if (stopped) {
+            return false;
+          }
+
+          if (!libraryResponse.ok || !followsResponse.ok || !preferencesResponse.ok) {
+            return false;
+          }
+
+          const library = await readJson<{ library?: unknown }>(libraryResponse);
+          const follows = await readJson<{ follows?: unknown }>(followsResponse);
+          const preferences = await readJson<{ preferences?: unknown }>(preferencesResponse);
+
+          replaceLibrary(mergeLibrary(parseLibrary(library?.library), getLibrarySnapshot()));
+          replaceFollows([...getFollowSnapshot(), ...parseFollows(follows?.follows)]);
+
+          if (preferences?.preferences) {
+            adoptPreferences(preferences.preferences);
+          }
+
+          hydrated = true;
+          markSynced();
+
+          return true;
+        } catch {
+          return false;
+        } finally {
+          hydrating = null;
+        }
+      })();
+    }
+
+    return hydrating;
+  };
+
   const push = async (): Promise<void> => {
+    if (stopped) {
+      return;
+    }
+
+    if (!hydrated && !(await hydrate())) {
+      return;
+    }
+
     if (stopped) {
       return;
     }
@@ -91,12 +189,12 @@ export function startCloudSync(): () => void {
         put("/api/sync/preferences", { preferences: readPreferences() }),
       ]);
     } catch {
-      /* Offline: the next change or reload pushes again. */
+      /* Offline or a failed write: the next change or reconnect tries again. */
     }
   };
 
   const schedule = (): void => {
-    if (!ready || stopped) {
+    if (stopped) {
       return;
     }
 
@@ -116,44 +214,12 @@ export function startCloudSync(): () => void {
     subscribeToPreferences(schedule),
   ];
 
-  void (async () => {
-    try {
-      const [libraryResponse, followsResponse, preferencesResponse] = await Promise.all([
-        fetch("/api/sync/library", { cache: "no-store" }),
-        fetch("/api/sync/follows", { cache: "no-store" }),
-        fetch("/api/sync/preferences", { cache: "no-store" }),
-      ]);
+  const onOnline = () => schedule();
 
-      if (stopped) {
-        return;
-      }
+  window.addEventListener("online", onOnline);
 
-      if (libraryResponse.ok) {
-        const payload = await readJson<{ library?: unknown }>(libraryResponse);
-
-        replaceLibrary(mergeLibrary(parseLibrary(payload?.library), getLibrarySnapshot()));
-      }
-
-      if (followsResponse.ok) {
-        const payload = await readJson<{ follows?: unknown }>(followsResponse);
-
-        replaceFollows([...getFollowSnapshot(), ...parseFollows(payload?.follows)]);
-      }
-
-      if (preferencesResponse.ok) {
-        const payload = await readJson<{ preferences?: unknown }>(preferencesResponse);
-
-        if (payload?.preferences) {
-          adoptPreferences(payload.preferences);
-        }
-      }
-
-      ready = true;
-      await push();
-    } catch {
-      ready = true;
-    }
-  })();
+  // The first push hydrates and then writes the union back, in that order.
+  void push();
 
   return () => {
     stopped = true;
@@ -162,6 +228,8 @@ export function startCloudSync(): () => void {
       window.clearTimeout(timer);
       timer = null;
     }
+
+    window.removeEventListener("online", onOnline);
 
     for (const off of unsubscribers) {
       off();

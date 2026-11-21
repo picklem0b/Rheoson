@@ -37,7 +37,7 @@ serves.
 
 ## Sync protocol
 
-On sign-in `startCloudSync()` runs once:
+On sign-in `startCloudSync()` starts one loop:
 
 1. `GET /api/sync/library`, `/api/sync/follows`, `/api/sync/preferences`.
 2. Merge: likes and follows are unioned by provider + id; playlists are unioned by id and their
@@ -45,9 +45,17 @@ On sign-in `startCloudSync()` runs once:
    left, not the way this fresh browser is configured).
 3. Adopt the merged result locally.
 4. `PUT` all three back, so the account now holds the union.
-5. Subscribe to every store; any later change pushes all three after a 900 ms debounce.
+5. From then on, every change to any of the three stores pushes all three after a 900 ms debounce.
 
-`ready` flips only after the first merge, so adopting the server copy does not echo back as a write.
+The first cycle is a push that hydrates first, so adopting the server copy never echoes back as a
+write. All three reads must succeed before anything is adopted or written: merging only the
+requests that answered and then pushing would replace the resource that did not load with this
+device's stale copy. A failed attempt retries on the next change or when the browser comes back
+online.
+
+Signing out stops the loop and clears the saved songs, playlists and follows this browser pulled
+from the account. A marker is written only after a successful first sync, so a guest's own library
+is never deleted; settings stay, because they belong to this device.
 
 ### Routes
 

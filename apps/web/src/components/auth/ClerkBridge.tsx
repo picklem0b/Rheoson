@@ -5,7 +5,7 @@ import { useEffect } from "react";
 
 import { captureEvent, identifyUser, resetAnalytics } from "@/lib/analytics";
 import { setAuthCapability, setAuthSession } from "@/lib/authGate";
-import { startCloudSync } from "@/lib/cloudSync";
+import { clearSyncedData, startCloudSync } from "@/lib/cloudSync";
 
 /**
  * The only place that talks to Clerk. It publishes the sign-in capability and
@@ -26,14 +26,17 @@ export function ClerkBridge() {
       return;
     }
 
-    setAuthSession(Boolean(isSignedIn));
-
     if (!isSignedIn || !userId) {
+      setAuthSession(false);
       resetAnalytics();
+      // A no-op unless this browser had a synced account copy, so a guest's
+      // own library survives every reload.
+      clearSyncedData();
 
       return;
     }
 
+    setAuthSession(true);
     identifyUser(userId);
     captureEvent("signed_in");
 
