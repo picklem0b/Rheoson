@@ -4,6 +4,8 @@ import { useEffect } from "react";
 
 import { usePreferences } from "@/hooks/usePreferences";
 import { type FontChoice, textSizes } from "@/lib/preferences";
+import { getPlayerSnapshot, togglePlayback } from "@/lib/previewPlayer";
+import { clearSearchHistory } from "@/lib/searchHistory";
 
 const fontStacks: Record<FontChoice, string> = {
   outfit: "var(--font-outfit), ui-sans-serif, system-ui, sans-serif",
@@ -48,6 +50,29 @@ export function PreferencesEffects() {
       root.removeAttribute("data-reduce-motion");
     }
   }, [loaded, preferences]);
+
+  /* A privacy switch, not a preference: the moment the app is hidden, silence. */
+  useEffect(() => {
+    if (!preferences.pauseWhenHidden) {
+      return;
+    }
+
+    const onHidden = () => {
+      if (document.visibilityState === "hidden" && getPlayerSnapshot().playingId) {
+        void togglePlayback();
+      }
+    };
+
+    document.addEventListener("visibilitychange", onHidden);
+
+    return () => document.removeEventListener("visibilitychange", onHidden);
+  }, [preferences.pauseWhenHidden]);
+
+  useEffect(() => {
+    if (loaded && preferences.clearSearchOnLaunch) {
+      clearSearchHistory();
+    }
+  }, [loaded, preferences.clearSearchOnLaunch]);
 
   return null;
 }

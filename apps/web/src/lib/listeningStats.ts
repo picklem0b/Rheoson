@@ -1,5 +1,7 @@
 import type { Track } from "@music/providers";
 
+import { readPreferences } from "./preferences";
+
 const STORAGE_KEY = "rheoson-listening-plays";
 const LIMIT = 500;
 const DAYS = 7;
@@ -52,6 +54,8 @@ function readPlays(): ListeningPlay[] {
       return [];
     }
 
+    const cutoff = Date.now() - readPreferences().activityDays * 86_400_000;
+
     return parsed.filter((value): value is ListeningPlay => {
       if (!value || typeof value !== "object") {
         return false;
@@ -63,7 +67,8 @@ function readPlays(): ListeningPlay[] {
         typeof play.id === "string" &&
         typeof play.title === "string" &&
         typeof play.artist === "string" &&
-        typeof play.at === "number"
+        typeof play.at === "number" &&
+        play.at >= cutoff
       );
     });
   } catch {
@@ -175,7 +180,7 @@ export function subscribeToListeningStats(listener: () => void): () => void {
 
 /** Every play is one row: what was played, from which genre, and for how long. */
 export function recordListeningPlay(track: Track): void {
-  if (typeof window === "undefined") {
+  if (typeof window === "undefined" || readPreferences().pauseActivity) {
     return;
   }
 

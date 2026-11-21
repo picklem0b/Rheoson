@@ -46,6 +46,7 @@ import {
   togglePlayback,
   toggleShuffle,
 } from "@/lib/previewPlayer";
+import { shareTrack } from "@/lib/shareTrack";
 
 import { LyricsPanel } from "./LyricsPanel";
 import { PlayerSheet } from "./PlayerSheet";
@@ -138,20 +139,12 @@ export function PlayerPanels() {
       return;
     }
 
-    const url = track.permalinkUrl ?? `${window.location.origin}/nowplaying`;
-    const payload = { title: track.title, text: `${track.title} by ${track.artist}`, url };
+    /* shareTrack reads the quiet-links switch, so both share buttons agree. */
+    const result = await shareTrack(track);
 
-    try {
-      if (typeof navigator.share === "function") {
-        await navigator.share(payload);
-        return;
-      }
-
-      await navigator.clipboard.writeText(url);
+    if (result === "copied") {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
-    } catch {
-      // A dismissed share sheet is not an error worth reporting.
     }
   }
 

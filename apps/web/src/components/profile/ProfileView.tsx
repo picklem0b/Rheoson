@@ -12,12 +12,14 @@ import {
   IconUserCircle,
   IconWand,
 } from "@tabler/icons-react";
+import Link from "next/link";
 import { type FormEvent, useEffect, useState } from "react";
 
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useFollows } from "@/hooks/useFollows";
 import { useFriends } from "@/hooks/useFriends";
 import { useListeningStats } from "@/hooks/useListeningStats";
+import { usePreferences } from "@/hooks/usePreferences";
 import { useLibrary } from "@/hooks/usePreviewPlayer";
 import { useProfile } from "@/hooks/useProfile";
 import { downloadBackup, readLocalUsage } from "@/lib/backup";
@@ -41,8 +43,8 @@ const sections: {
 }[] = [
   {
     id: "security",
-    title: "Security",
-    hint: "Sign-in method and session",
+    title: "Privacy & security",
+    hint: "Sign-in, session and what is shared",
     icon: IconLock,
   },
   {
@@ -111,6 +113,7 @@ export function ProfileView() {
   const { count: followingCount } = useFollows();
   const social = useFriends();
   const stats = useListeningStats();
+  const { preferences } = usePreferences();
   const [editing, setEditing] = useState(false);
   const [name, setName] = useState(profile.displayName);
   const [handle, setHandle] = useState(profile.handle);
@@ -266,7 +269,7 @@ export function ProfileView() {
         {[
           { label: "Following", value: followingCount },
           { label: "Friends", value: social.friends.length },
-          { label: "Streak", value: streak },
+          ...(preferences.showStreak ? [{ label: "Streak", value: streak }] : []),
         ].map((stat) => (
           <div
             key={stat.label}
@@ -280,124 +283,128 @@ export function ProfileView() {
         ))}
       </section>
 
-      <section className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-3.5">
-        <div className="flex items-center gap-2.5">
-          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-foreground">
-            <IconChartBar aria-hidden stroke={1.8} className="size-4" />
-          </span>
-          <div className="min-w-0 flex-1">
-            <h2 className="text-sm font-semibold tracking-tight">Listening stats</h2>
-            <p className="text-[11px] text-muted-foreground tabular-nums">
-              {stats.plays} {stats.plays === 1 ? "play" : "plays"} · {stats.minutes} min ·{" "}
-              {stats.todayPlays} today
-            </p>
+      {preferences.showListeningStats ? (
+        <section className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-3.5">
+          <div className="flex items-center gap-2.5">
+            <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-foreground">
+              <IconChartBar aria-hidden stroke={1.8} className="size-4" />
+            </span>
+            <div className="min-w-0 flex-1">
+              <h2 className="text-sm font-semibold tracking-tight">Listening stats</h2>
+              <p className="text-[11px] text-muted-foreground tabular-nums">
+                {stats.plays} {stats.plays === 1 ? "play" : "plays"} · {stats.minutes} min ·{" "}
+                {stats.todayPlays} today
+              </p>
+            </div>
+            {stats.plays > 0 ? (
+              <button
+                type="button"
+                onClick={() => setResetOpen(true)}
+                className="shrink-0 rounded-lg px-2 py-1 text-[10px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
+              >
+                Reset
+              </button>
+            ) : null}
           </div>
-          {stats.plays > 0 ? (
-            <button
-              type="button"
-              onClick={() => setResetOpen(true)}
-              className="shrink-0 rounded-lg px-2 py-1 text-[10px] font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              Reset
-            </button>
-          ) : null}
-        </div>
 
-        {stats.plays === 0 ? (
-          <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-[11px] leading-relaxed text-muted-foreground">
-            Play something and this fills in: listening time, the artists and tracks you return to,
-            and your last seven days.
-          </p>
-        ) : (
-          <>
-            <div className="flex h-20 items-end gap-1.5">
-              {stats.days.map((day) => {
-                const peak = Math.max(1, ...stats.days.map((entry) => entry.plays));
-                const height = Math.max(6, Math.round((day.plays / peak) * 100));
+          {stats.plays === 0 ? (
+            <p className="rounded-xl border border-dashed border-border/60 px-3 py-5 text-center text-[11px] leading-relaxed text-muted-foreground">
+              Play something and this fills in: listening time, the artists and tracks you return
+              to, and your last seven days.
+            </p>
+          ) : (
+            <>
+              <div className="flex h-20 items-end gap-1.5">
+                {stats.days.map((day) => {
+                  const peak = Math.max(1, ...stats.days.map((entry) => entry.plays));
+                  const height = Math.max(6, Math.round((day.plays / peak) * 100));
 
-                return (
-                  <div key={day.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
-                    <span
-                      aria-hidden
-                      className={`w-full rounded-t-md transition-[height] duration-500 ${
-                        day.plays > 0 ? "bg-primary/75" : "bg-secondary"
-                      }`}
-                      style={{ height: `${height}%` }}
-                    />
-                    <span className="text-[9px] font-medium text-muted-foreground">
-                      {day.label}
-                    </span>
-                    <span className="sr-only">
-                      {day.plays} {day.plays === 1 ? "play" : "plays"} on {day.date}
-                    </span>
+                  return (
+                    <div key={day.date} className="flex min-w-0 flex-1 flex-col items-center gap-1">
+                      <span
+                        aria-hidden
+                        className={`w-full rounded-t-md transition-[height] duration-500 ${
+                          day.plays > 0 ? "bg-primary/75" : "bg-secondary"
+                        }`}
+                        style={{ height: `${height}%` }}
+                      />
+                      <span className="text-[9px] font-medium text-muted-foreground">
+                        {day.label}
+                      </span>
+                      <span className="sr-only">
+                        {day.plays} {day.plays === 1 ? "play" : "plays"} on {day.date}
+                      </span>
+                    </div>
+                  );
+                })}
+              </div>
+
+              {preferences.showTopArtists ? (
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="flex flex-col gap-1.5">
+                    <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                      Top artists
+                    </p>
+                    <ul className="flex flex-col gap-1">
+                      {stats.artists.map((artist, index) => (
+                        <li
+                          key={artist.name}
+                          className="flex items-center gap-2 rounded-lg bg-background/40 px-2 py-1.5"
+                        >
+                          <span className="w-3 shrink-0 text-[10px] font-bold text-muted-foreground tabular-nums">
+                            {index + 1}
+                          </span>
+                          <span className="min-w-0 flex-1 truncate text-[12px] font-medium">
+                            {artist.name}
+                          </span>
+                          <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
+                            {artist.plays}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
                   </div>
-                );
-              })}
-            </div>
 
-            <div className="grid gap-3 sm:grid-cols-2">
-              <div className="flex flex-col gap-1.5">
-                <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                  Top artists
-                </p>
-                <ul className="flex flex-col gap-1">
-                  {stats.artists.map((artist, index) => (
-                    <li
-                      key={artist.name}
-                      className="flex items-center gap-2 rounded-lg bg-background/40 px-2 py-1.5"
-                    >
-                      <span className="w-3 shrink-0 text-[10px] font-bold text-muted-foreground tabular-nums">
-                        {index + 1}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium">
-                        {artist.name}
-                      </span>
-                      <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
-                        {artist.plays}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-
-              <div className="flex flex-col gap-1.5">
-                <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
-                  Top tracks
-                </p>
-                <ul className="flex flex-col gap-1">
-                  {stats.tracks.map((entry, index) => (
-                    <li
-                      key={entry.id}
-                      className="flex items-center gap-2 rounded-lg bg-background/40 px-2 py-1.5"
-                    >
-                      <span className="w-3 shrink-0 text-[10px] font-bold text-muted-foreground tabular-nums">
-                        {index + 1}
-                      </span>
-                      <span className="size-5 shrink-0 overflow-hidden rounded bg-secondary">
-                        {entry.artworkUrl ? (
-                          // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-                          <img
-                            src={entry.artworkUrl}
-                            alt=""
-                            loading="lazy"
-                            className="size-full object-cover"
-                          />
-                        ) : null}
-                      </span>
-                      <span className="min-w-0 flex-1 truncate text-[12px] font-medium">
-                        {entry.name}
-                      </span>
-                      <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
-                        {entry.plays}
-                      </span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            </div>
-          </>
-        )}
-      </section>
+                  <div className="flex flex-col gap-1.5">
+                    <p className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
+                      Top tracks
+                    </p>
+                    <ul className="flex flex-col gap-1">
+                      {stats.tracks.map((entry, index) => (
+                        <li
+                          key={entry.id}
+                          className="flex items-center gap-2 rounded-lg bg-background/40 px-2 py-1.5"
+                        >
+                          <span className="w-3 shrink-0 text-[10px] font-bold text-muted-foreground tabular-nums">
+                            {index + 1}
+                          </span>
+                          <span className="size-5 shrink-0 overflow-hidden rounded bg-secondary">
+                            {entry.artworkUrl ? (
+                              // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+                              <img
+                                src={entry.artworkUrl}
+                                alt=""
+                                loading="lazy"
+                                className="size-full object-cover"
+                              />
+                            ) : null}
+                          </span>
+                          <span className="min-w-0 flex-1 truncate text-[12px] font-medium">
+                            {entry.name}
+                          </span>
+                          <span className="shrink-0 text-[10px] text-muted-foreground tabular-nums">
+                            {entry.plays}
+                          </span>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                </div>
+              ) : null}
+            </>
+          )}
+        </section>
+      ) : null}
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
@@ -455,6 +462,12 @@ export function ProfileView() {
                         >
                           Sign in (not configured)
                         </button>
+                        <Link
+                          href="/settings/privacy"
+                          className="inline-flex items-center gap-1 rounded-lg border border-border/60 px-2.5 py-1 text-[11px] font-medium text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
+                        >
+                          Privacy &amp; security settings
+                        </Link>
                       </div>
                     ) : null}
 
@@ -528,7 +541,8 @@ export function ProfileView() {
       <p className="rounded-xl border border-dashed border-border/60 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
         <IconUserCircle aria-hidden stroke={1.7} className="-mt-0.5 mr-1 inline size-3.5" />
         Profile details are local until sign-in works, so a friend sees the name you set here.
-        Security, devices and subscription then read from the account instead of this browser.
+        Privacy &amp; security, devices and subscription then read from the account instead of this
+        browser.
       </p>
 
       <ConfirmDialog

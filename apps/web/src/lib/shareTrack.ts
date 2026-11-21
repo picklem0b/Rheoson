@@ -1,5 +1,7 @@
 import type { Track } from "@music/providers";
 
+import { readPreferences } from "./preferences";
+
 export function trackShareUrl(track: Track): string {
   if (track.permalinkUrl) {
     return track.permalinkUrl;
@@ -13,11 +15,10 @@ export function trackShareUrl(track: Track): string {
 /** Open the OS share sheet, or copy the link when there is none. */
 export async function shareTrack(track: Track): Promise<"shared" | "copied"> {
   const url = trackShareUrl(track);
-  const payload = {
-    title: track.title,
-    text: `${track.title} by ${track.artist} on Rheoson`,
-    url,
-  };
+  /* Quiet links carry no title, so the sheet cannot announce what is playing. */
+  const payload = readPreferences().quietShareLinks
+    ? { url }
+    : { title: track.title, text: `${track.title} by ${track.artist} on Rheoson`, url };
 
   if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
     try {

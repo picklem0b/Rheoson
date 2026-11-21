@@ -8,6 +8,7 @@ import { ToggleRow } from "@/components/settings/ToggleRow";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { usePreferences } from "@/hooks/usePreferences";
 import { backupFileName, downloadBackup, restoreBackup } from "@/lib/backup";
+import { resetFriendIdentity } from "@/lib/friends/client";
 import { recentSearchLimits } from "@/lib/preferences";
 import { clearSearchHistory, readSearchHistory } from "@/lib/searchHistory";
 
@@ -25,6 +26,7 @@ export default function PrivacyPage() {
   const [historyCount, setHistoryCount] = useState(0);
   const [notice, setNotice] = useState<string | null>(null);
   const [clearOpen, setClearOpen] = useState(false);
+  const [forgetOpen, setForgetOpen] = useState(false);
 
   useEffect(() => {
     setHistoryCount(readSearchHistory().length);
@@ -132,6 +134,74 @@ export default function PrivacyPage() {
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          Identity
+        </h2>
+
+        <ul className="flex flex-col gap-2">
+          <ToggleRow
+            title="Share my name with friends"
+            note="Off sends “Listener” instead of your display name and handle. Your avatar colour still travels so friends can tell you apart."
+            checked={preferences.shareProfileName}
+            onChange={(value) => update("shareProfileName", value)}
+          />
+
+          <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+            <span className="min-w-0 flex-1">
+              <span className="block text-sm font-medium">Forget this device&apos;s identity</span>
+              <span className="block text-xs text-muted-foreground">
+                Mints a new anonymous friend id. Friendships, messages and blends tied to the old id
+                stop syncing here.
+              </span>
+            </span>
+            <button
+              type="button"
+              onClick={() => setForgetOpen(true)}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5 text-xs font-medium text-destructive outline-none transition-colors hover:border-destructive/40 hover:bg-destructive/10 focus-visible:ring-2 focus-visible:ring-ring/60"
+            >
+              Forget
+            </button>
+          </li>
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          Sharing
+        </h2>
+
+        <ul className="flex flex-col gap-2">
+          <ToggleRow
+            title="Quiet share links"
+            note="Share sheets and copied links leave out the track title and artist, so only the URL leaves this device."
+            checked={preferences.quietShareLinks}
+            onChange={(value) => update("quietShareLinks", value)}
+          />
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          This device
+        </h2>
+
+        <ul className="flex flex-col gap-2">
+          <ToggleRow
+            title="Pause when I leave the app"
+            note="Stops playback the moment the tab or app goes to the background, so nothing keeps playing while the screen is away."
+            checked={preferences.pauseWhenHidden}
+            onChange={(value) => update("pauseWhenHidden", value)}
+          />
+          <ToggleRow
+            title="Clear search history on launch"
+            note="Wipes saved searches every time the app opens. Searches made during a session are still there until the next launch."
+            checked={preferences.clearSearchOnLaunch}
+            onChange={(value) => update("clearSearchOnLaunch", value)}
+          />
+        </ul>
+      </section>
+
+      <section className="flex flex-col gap-2">
+        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
           Backup and restore
         </h2>
 
@@ -209,8 +279,9 @@ export default function PrivacyPage() {
       </section>
 
       <p className="rounded-xl border border-border/60 bg-card/40 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
-        Nothing on this page is uploaded: your theme, settings and searches live in this
-        browser&apos;s local storage, and there is no account yet to attach them to.
+        Settings and searches stay in this browser. The friend identity and anything you choose to
+        share travel only through this app&apos;s own server to the friends you accepted — there is
+        no account yet to attach them to.
       </p>
 
       {notice ? (
@@ -221,6 +292,20 @@ export default function PrivacyPage() {
           {notice}
         </p>
       ) : null}
+
+      <ConfirmDialog
+        open={forgetOpen}
+        title="Forget this device?"
+        description="A new anonymous friend id replaces the current one. Your existing friends no longer see this device, the messages here stop syncing, and anything shared under the old id stays with it. This cannot be undone."
+        confirmLabel="Forget identity"
+        cancelLabel="Keep identity"
+        onConfirm={() => {
+          resetFriendIdentity();
+          setForgetOpen(false);
+          setNotice("Identity forgotten. A new one is minted on the next sync.");
+        }}
+        onCancel={() => setForgetOpen(false)}
+      />
 
       <ConfirmDialog
         open={clearOpen}

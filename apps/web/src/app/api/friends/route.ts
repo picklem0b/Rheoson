@@ -30,6 +30,8 @@ type FriendsBody =
       action: "sync";
       me: string;
       nowPlaying?: FriendView["nowPlaying"];
+      /** Set when the person hides their presence or pauses their activity. */
+      hidden?: boolean;
       typingTo?: string | null;
     } & Identity)
   | { action: "invite"; me: string }
@@ -117,9 +119,9 @@ export async function POST(request: Request) {
         person.name = body.name?.trim() || person.name;
         person.handle = body.handle?.trim() || person.handle;
         person.accent = body.accent || person.accent;
-        person.lastSeenAt = now;
-        person.nowPlaying = body.nowPlaying ?? null;
-        person.typingTo = body.typingTo ?? null;
+        person.lastSeenAt = body.hidden ? 0 : now;
+        person.nowPlaying = body.hidden ? null : (body.nowPlaying ?? null);
+        person.typingTo = body.hidden ? null : (body.typingTo ?? null);
 
         return snapshotFor(database, me, now);
       });

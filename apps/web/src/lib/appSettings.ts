@@ -1,4 +1,5 @@
 import {
+  IconActivity,
   IconAdjustments,
   IconBell,
   IconBrush,
@@ -56,8 +57,15 @@ export const appSettings: SettingsItem[] = [
     href: "/settings/notifications",
   },
   {
+    id: "activity",
+    title: "Activity",
+    hint: "Who sees what you play, and what this device remembers.",
+    icon: IconActivity,
+    href: "/settings/activity",
+  },
+  {
     id: "privacy",
-    title: "Privacy",
+    title: "Privacy & security",
     icon: IconShield,
     href: "/settings/privacy",
   },

@@ -84,6 +84,18 @@ export const navLabelModes = [
 
 export type NavLabelMode = (typeof navLabelModes)[number]["id"];
 
+export const activityAudiences = [
+  { id: "friends", label: "Friends", note: "Friends you accepted see what you share below." },
+  { id: "nobody", label: "Just me", note: "Nothing about your listening leaves this device." },
+] as const;
+
+export type ActivityVisibility = (typeof activityAudiences)[number]["id"];
+
+/** How far back the listening stats look, in days. */
+export const activityWindows = [7, 30, 90, 365] as const;
+
+export type ActivityWindow = (typeof activityWindows)[number];
+
 export const recentSearchLimits = [3, 5, 8] as const;
 
 export type RecentSearchLimit = (typeof recentSearchLimits)[number];
@@ -141,6 +153,20 @@ export type Preferences = {
   contrast: ContrastMode;
   contentWidth: ContentWidth;
   navLabelMode: NavLabelMode;
+  activityVisibility: ActivityVisibility;
+  shareNowPlaying: boolean;
+  sharePresence: boolean;
+  shareTyping: boolean;
+  showListeningStats: boolean;
+  showStreak: boolean;
+  showTopArtists: boolean;
+  keepRecentlyPlayed: boolean;
+  activityDays: ActivityWindow;
+  pauseActivity: boolean;
+  shareProfileName: boolean;
+  quietShareLinks: boolean;
+  pauseWhenHidden: boolean;
+  clearSearchOnLaunch: boolean;
   autoHideHeader: boolean;
 };
 
@@ -172,6 +198,20 @@ export const defaultPreferences: Preferences = {
   contrast: "normal",
   contentWidth: "comfortable",
   navLabelMode: "always",
+  activityVisibility: "friends",
+  shareNowPlaying: true,
+  sharePresence: true,
+  shareTyping: true,
+  showListeningStats: true,
+  showStreak: true,
+  showTopArtists: true,
+  keepRecentlyPlayed: true,
+  activityDays: 90,
+  pauseActivity: false,
+  shareProfileName: true,
+  quietShareLinks: false,
+  pauseWhenHidden: false,
+  clearSearchOnLaunch: false,
   autoHideHeader: true,
 };
 
@@ -235,6 +275,14 @@ function isRecentSearchLimit(value: unknown): value is RecentSearchLimit {
 
 function isGlassOpacity(value: unknown): value is number {
   return typeof value === "number" && Number.isFinite(value) && value >= 0.4 && value <= 1;
+}
+
+function isActivityVisibility(value: unknown): value is ActivityVisibility {
+  return activityAudiences.some((audience) => audience.id === value);
+}
+
+function isActivityWindow(value: unknown): value is ActivityWindow {
+  return activityWindows.some((window) => window === value);
 }
 
 function readBoolean(value: unknown, fallback: boolean): boolean {
@@ -307,6 +355,33 @@ export function readPreferences(): Preferences {
       navLabelMode: isNavLabelMode(parsed.navLabelMode)
         ? parsed.navLabelMode
         : defaultPreferences.navLabelMode,
+      activityVisibility: isActivityVisibility(parsed.activityVisibility)
+        ? parsed.activityVisibility
+        : defaultPreferences.activityVisibility,
+      shareNowPlaying: readBoolean(parsed.shareNowPlaying, defaultPreferences.shareNowPlaying),
+      sharePresence: readBoolean(parsed.sharePresence, defaultPreferences.sharePresence),
+      shareTyping: readBoolean(parsed.shareTyping, defaultPreferences.shareTyping),
+      showListeningStats: readBoolean(
+        parsed.showListeningStats,
+        defaultPreferences.showListeningStats,
+      ),
+      showStreak: readBoolean(parsed.showStreak, defaultPreferences.showStreak),
+      showTopArtists: readBoolean(parsed.showTopArtists, defaultPreferences.showTopArtists),
+      keepRecentlyPlayed: readBoolean(
+        parsed.keepRecentlyPlayed,
+        defaultPreferences.keepRecentlyPlayed,
+      ),
+      activityDays: isActivityWindow(parsed.activityDays)
+        ? parsed.activityDays
+        : defaultPreferences.activityDays,
+      pauseActivity: readBoolean(parsed.pauseActivity, defaultPreferences.pauseActivity),
+      shareProfileName: readBoolean(parsed.shareProfileName, defaultPreferences.shareProfileName),
+      quietShareLinks: readBoolean(parsed.quietShareLinks, defaultPreferences.quietShareLinks),
+      pauseWhenHidden: readBoolean(parsed.pauseWhenHidden, defaultPreferences.pauseWhenHidden),
+      clearSearchOnLaunch: readBoolean(
+        parsed.clearSearchOnLaunch,
+        defaultPreferences.clearSearchOnLaunch,
+      ),
       autoHideHeader: readBoolean(parsed.autoHideHeader, defaultPreferences.autoHideHeader),
     };
   } catch {

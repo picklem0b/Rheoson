@@ -1,5 +1,5 @@
 import type { Track } from "@music/providers";
-
+import { readPreferences } from "../preferences";
 import { getPlayerSnapshot } from "../previewPlayer";
 import { getProfileSnapshot } from "../profile";
 import {
@@ -88,6 +88,22 @@ export function friendIdentity(): FriendIdentity {
   };
 }
 
+/** Forgets this browser's anonymous identity; the next sync mints a new one. */
+export function resetFriendIdentity(): void {
+  identityId = null;
+
+  if (typeof window !== "undefined") {
+    try {
+      window.localStorage.removeItem(ID_KEY);
+    } catch {
+      // Storage can be unavailable; the in-memory reset still works.
+    }
+  }
+
+  emit({ ...emptySocialState });
+  void syncSocial();
+}
+
 export function friendInviteUrl(code: string): string {
   const origin = typeof window === "undefined" ? "" : window.location.origin;
 
@@ -131,6 +147,8 @@ export function syncSocial(): Promise<void> {
 
   const profile = getProfileSnapshot();
   const track = getPlayerSnapshot().track;
+  const preferences = readPreferences();
+  const sharing = !preferences.pauseActivity && preferences.activityVisibility === "friends";
 
   inFlight = fetch("/api/friends", {
     method: "POST",
@@ -138,11 +156,12 @@ export function syncSocial(): Promise<void> {
     body: JSON.stringify({
       action: "sync",
       me,
-      name: profile.displayName,
-      handle: profile.handle,
+      name: sharing && preferences.shareProfileName ? profile.displayName : "Listener",
+      handle: sharing && preferences.shareProfileName ? profile.handle : "listener",
       accent: profile.accent,
-      nowPlaying: sharedTrack(track),
-      typingTo,
+      nowPlaying: sharing && preferences.shareNowPlaying ? sharedTrack(track) : null,
+      typingTo: sharing && preferences.shareTyping ? typingTo : null,
+      hidden: !sharing || !preferences.sharePresence,
     }),
   })
     .then(async (response) => {
