@@ -12,6 +12,7 @@ import {
 } from "@tabler/icons-react";
 
 import { TrackMenu } from "@/components/player/TrackMenu";
+import { Badge } from "@/components/ui/Badge";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { providerLabel } from "@/lib/providers";
@@ -216,19 +217,21 @@ export function TrackRow({
           </span>
           <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
             <span className="truncate">{track.artist}</span>
-            <span
+            <Badge
+              variant="secondary"
               title={format.reason}
-              className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] uppercase"
+              className="h-auto shrink-0 rounded-full px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] uppercase"
             >
               {format.label}
-            </span>
+            </Badge>
             {track.previewSeconds ? (
-              <span
+              <Badge
+                variant="outline"
                 title={`${providerLabel(track.provider)} offers a short preview`}
-                className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] text-primary uppercase"
+                className="h-auto shrink-0 rounded-full border-primary/25 px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] text-primary uppercase"
               >
                 {providerLabel(track.provider)} · {track.previewSeconds}s
-              </span>
+              </Badge>
             ) : null}
           </span>
         </span>

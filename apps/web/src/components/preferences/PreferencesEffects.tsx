@@ -46,6 +46,20 @@ export function PreferencesEffects() {
     }
   }, [loaded, preferences]);
 
+  /* Catalogue CDNs rotate hosts and one occasionally answers 502; a missing
+     image should leave its own background, never a broken-image glyph. */
+  useEffect(() => {
+    function handleError(event: Event) {
+      if (event.target instanceof HTMLImageElement) {
+        event.target.style.visibility = "hidden";
+      }
+    }
+
+    document.addEventListener("error", handleError, true);
+
+    return () => document.removeEventListener("error", handleError, true);
+  }, []);
+
   /* A privacy switch, not a preference: the moment the app is hidden, silence. */
   useEffect(() => {
     if (!preferences.pauseWhenHidden) {

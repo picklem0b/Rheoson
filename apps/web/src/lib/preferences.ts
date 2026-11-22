@@ -129,6 +129,12 @@ export type RecentSearchLimit = (typeof recentSearchLimits)[number];
 
 export const fontChoices = [
   {
+    id: "geist",
+    label: "Geist",
+    note: "The shadcn preset font: neutral and geometric.",
+    stack: "var(--font-geist), ui-sans-serif, system-ui, sans-serif",
+  },
+  {
     id: "instrument",
     label: "Instrument",
     note: "The house voice: editorial, a little condensed.",
@@ -234,13 +240,13 @@ export const defaultPreferences: Preferences = {
   saveHistory: true,
   personalisedPicks: true,
   accent: "theme",
-  uiStyle: "printed",
+  uiStyle: "shadcn",
   glassMode: "liquid",
   glassOpacity: 0.85,
   reduceMotion: false,
   navStyle: "pill",
   navPosition: "bottom",
-  fontFamily: "instrument",
+  fontFamily: "geist",
   textSize: "medium",
   soundEffects: true,
   chimeVolume: "medium",
@@ -269,6 +275,11 @@ export const defaultPreferences: Preferences = {
 };
 
 const STORAGE_KEY = "rheoson-preferences";
+/* The shadcn look and its Geist font become the app's face. A stored profile
+   carries the older printed look, so one migration hands it the new one; the
+   setting still lets anyone switch back at any time. */
+const UI_MIGRATION_KEY = "rheoson-ui-migrated";
+const UI_MIGRATION_VERSION = "2";
 
 function isPreviewLength(value: unknown): value is PreviewLength {
   return previewLengths.some((length) => length === value);
@@ -442,7 +453,18 @@ export function readPreferences(): Preferences {
       return defaultPreferences;
     }
 
-    return parsePreferences(JSON.parse(raw) as unknown);
+    const preferences = parsePreferences(JSON.parse(raw) as unknown);
+
+    if (window.localStorage.getItem(UI_MIGRATION_KEY) !== UI_MIGRATION_VERSION) {
+      const next: Preferences = { ...preferences, uiStyle: "shadcn", fontFamily: "geist" };
+
+      window.localStorage.setItem(UI_MIGRATION_KEY, UI_MIGRATION_VERSION);
+      writePreferences(next);
+
+      return next;
+    }
+
+    return preferences;
   } catch {
     return defaultPreferences;
   }

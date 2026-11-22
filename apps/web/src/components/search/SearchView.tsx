@@ -17,6 +17,12 @@ import Link from "next/link";
 import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from "react";
 
 import { TrackRow } from "@/components/search/TrackRow";
+import { Badge } from "@/components/ui/Badge";
+import { Button } from "@/components/ui/Button";
+import { Card } from "@/components/ui/Card";
+import { Input } from "@/components/ui/Input";
+import { Skeleton } from "@/components/ui/Skeleton";
+import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { providerLabel } from "@/lib/providers";
 import {
@@ -134,15 +140,25 @@ function Artwork({
   round?: boolean;
   children: React.ReactNode;
 }) {
+  /* Catalogue CDNs rotate hosts; a dead one falls back to the icon instead of
+     leaving a broken image. */
+  const [failed, setFailed] = useState(false);
+
   return (
     <span
-      className={`relative grid size-16 shrink-0 place-items-center overflow-hidden border border-foreground/15 bg-secondary ${
+      className={`relative grid size-16 shrink-0 place-items-center overflow-hidden border border-border bg-secondary ${
         round ? "rounded-full" : "rounded-lg"
       }`}
     >
-      {src ? (
+      {src && !failed ? (
         // biome-ignore lint/performance/noImgElement: catalogue artwork rotates between CDN hosts
-        <img src={src} alt="" loading="lazy" className="size-full object-cover" />
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          className="size-full object-cover"
+          onError={() => setFailed(true)}
+        />
       ) : (
         children
       )}
@@ -159,25 +175,29 @@ function TopResult({ hero, queue }: { hero: Hero; queue: Track[] }) {
     const loading = loadingId === track.id;
 
     return (
-      <div className="flex items-center gap-3.5 rounded-xl border border-foreground/15 pane p-3">
+      <Card className="flex-row items-center gap-3.5 rounded-xl border border-foreground/15 bg-card p-3 shadow-none ring-0">
         <Artwork src={track.artworkUrl}>
           <IconWaveSine aria-hidden className="size-5 text-muted-foreground" />
         </Artwork>
 
         <div className="min-w-0 flex-1">
-          <p className="truncate font-display text-[21px] leading-tight tracking-[-0.01em]">
+          <p className="truncate text-[21px] leading-tight font-semibold tracking-[-0.01em]">
             {track.title}
           </p>
-          <p className="mt-1 truncate text-[12px] text-muted-foreground">
-            {trackKind(track).label} · {track.artist}
+          <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
+            <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[10px]">
+              {trackKind(track).label}
+            </Badge>
+            <span className="truncate">{track.artist}</span>
           </p>
         </div>
 
-        <button
+        <Button
           type="button"
+          size="icon"
           onClick={() => void toggle(track, queue)}
           aria-label={`${playing ? "Pause" : "Play"} ${track.title}`}
-          className="grid size-11 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground outline-none transition-transform duration-200 hover:scale-[1.04] active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60"
+          className="size-11 shrink-0 rounded-full"
         >
           {loading ? (
             <IconLoader2 aria-hidden stroke={2} className="size-5 animate-spin" />
@@ -186,8 +206,8 @@ function TopResult({ hero, queue }: { hero: Hero; queue: Track[] }) {
           ) : (
             <IconPlayerPlay aria-hidden stroke={2} className="size-5" />
           )}
-        </button>
-      </div>
+        </Button>
+      </Card>
     );
   }
 
@@ -383,7 +403,7 @@ export function SearchView() {
             stroke={1.9}
             className="pointer-events-none absolute top-1/2 left-3.5 size-[18px] -translate-y-1/2 text-muted-foreground"
           />
-          <input
+          <Input
             ref={inputRef}
             value={query}
             onChange={(event) => handleChange(event.target.value)}
@@ -400,7 +420,7 @@ export function SearchView() {
             spellCheck={false}
             aria-label="Search songs, artists, albums and playlists"
             placeholder="What do you want to play?"
-            className="h-12 w-full rounded-full border border-foreground/15 bg-secondary/60 pr-12 pl-11 text-[15px] outline-none transition-[border-color,background-color,box-shadow] placeholder:text-muted-foreground/65 focus:border-primary/50 focus:bg-secondary focus:ring-4 focus:ring-primary/10 [&::-webkit-search-cancel-button]:hidden"
+            className="h-12 rounded-full border-foreground/15 bg-secondary/60 pr-12 pl-11 text-[15px] shadow-none transition-[border-color,background-color,box-shadow] placeholder:text-muted-foreground/65 focus-visible:border-primary/50 focus-visible:bg-secondary focus-visible:ring-4 focus-visible:ring-primary/10 [&::-webkit-search-cancel-button]:hidden"
           />
 
           {loading ? (
@@ -412,14 +432,16 @@ export function SearchView() {
               />
             </span>
           ) : query.length > 0 ? (
-            <button
+            <Button
               type="button"
+              variant="ghost"
+              size="icon-sm"
               onClick={cancel}
               aria-label="Clear search"
-              className="absolute top-1/2 right-2 grid size-8 -translate-y-1/2 place-items-center rounded-full text-muted-foreground outline-none transition-colors hover:bg-foreground/10 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+              className="absolute top-1/2 right-2 -translate-y-1/2 rounded-full text-muted-foreground"
             >
               <IconX aria-hidden stroke={2} className="size-4" />
-            </button>
+            </Button>
           ) : null}
         </search>
       </form>
@@ -497,36 +519,31 @@ export function SearchView() {
       ) : null}
 
       {searching ? (
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-          {filters.map((option) => {
-            const active = filter === option.id;
-
-            return (
-              <button
+        <Tabs
+          value={filter}
+          onValueChange={(value) => setFilter(value as Filter)}
+          className="gap-0"
+        >
+          <TabsList
+            variant="line"
+            className="w-full justify-start overflow-x-auto [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+          >
+            {filters.map((option) => (
+              <TabsTrigger
                 key={option.id}
-                type="button"
-                onClick={() => setFilter(option.id)}
-                aria-pressed={active}
-                className={`flex shrink-0 items-center gap-1.5 rounded-full px-3 py-1.5 text-[12px] font-medium whitespace-nowrap outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 ${
-                  active
-                    ? "bg-foreground text-background"
-                    : "border border-foreground/20 text-muted-foreground hover:border-foreground/40 hover:text-foreground"
-                }`}
+                value={option.id}
+                className="flex-none gap-1.5 rounded-full px-3 text-[12px]"
               >
                 {option.label}
                 {status === "ready" ? (
-                  <span
-                    className={`rounded-full px-1 text-[10px] tabular-nums ${
-                      active ? "bg-background/25" : "bg-foreground/[0.06]"
-                    }`}
-                  >
+                  <span className="rounded-full bg-foreground/[0.06] px-1 text-[10px] tabular-nums">
                     {counts[option.id]}
                   </span>
                 ) : null}
-              </button>
-            );
-          })}
-        </div>
+              </TabsTrigger>
+            ))}
+          </TabsList>
+        </Tabs>
       ) : null}
 
       {status === "ready" && counts.all > 0 ? (
@@ -560,10 +577,10 @@ export function SearchView() {
         <ul aria-hidden className="flex flex-col gap-2">
           {[0, 1, 2, 3].map((row) => (
             <li key={row} className="flex items-center gap-3 py-2">
-              <span className="size-11 shrink-0 animate-pulse rounded-md bg-secondary" />
+              <Skeleton className="size-11 shrink-0 rounded-md" />
               <span className="flex-1 space-y-2">
-                <span className="block h-3 w-1/2 animate-pulse rounded-full bg-secondary" />
-                <span className="block h-2.5 w-1/3 animate-pulse rounded-full bg-secondary/70" />
+                <Skeleton className="h-3 w-1/2 rounded-full" />
+                <Skeleton className="h-2.5 w-1/3 rounded-full" />
               </span>
             </li>
           ))}
@@ -655,18 +672,20 @@ export function SearchView() {
                       href={`/artist/${artist.id}?provider=${artist.provider}`}
                       className="group flex flex-col items-center gap-2 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
-                      <span className="grid aspect-square w-full place-items-center overflow-hidden rounded-full border border-foreground/15 bg-secondary transition-transform duration-300 group-hover:scale-[1.03]">
+                      <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-full border border-border bg-secondary transition-transform duration-300 group-hover:scale-[1.03]">
+                        <IconMicrophone2 aria-hidden className="size-5 text-muted-foreground" />
                         {artist.artworkUrl ? (
                           // biome-ignore lint/performance/noImgElement: catalogue artwork rotates between CDN hosts
                           <img
                             src={artist.artworkUrl}
                             alt=""
                             loading="lazy"
-                            className="size-full object-cover"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                            }}
+                            className="absolute inset-0 size-full object-cover"
                           />
-                        ) : (
-                          <IconMicrophone2 aria-hidden className="size-5 text-muted-foreground" />
-                        )}
+                        ) : null}
                       </span>
                       <span className="line-clamp-2 text-[11.5px] leading-tight font-medium">
                         {artist.name}
@@ -694,18 +713,20 @@ export function SearchView() {
                       href={`/album/${album.id}?provider=${album.provider}`}
                       className="group flex flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
-                      <span className="grid aspect-square w-full place-items-center overflow-hidden rounded-lg border border-foreground/15 bg-secondary">
+                      <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-lg border border-border bg-secondary">
+                        <IconDisc aria-hidden className="size-5 text-muted-foreground" />
                         {album.artworkUrl ? (
                           // biome-ignore lint/performance/noImgElement: catalogue artwork rotates between CDN hosts
                           <img
                             src={album.artworkUrl}
                             alt=""
                             loading="lazy"
-                            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                            }}
+                            className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
-                        ) : (
-                          <IconDisc aria-hidden className="size-5 text-muted-foreground" />
-                        )}
+                        ) : null}
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-[12.5px] font-medium">
@@ -738,18 +759,20 @@ export function SearchView() {
                       href={`/playlist/${playlist.id}?provider=${playlist.provider}`}
                       className="group flex flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                     >
-                      <span className="grid aspect-square w-full place-items-center overflow-hidden rounded-lg border border-foreground/15 bg-secondary">
+                      <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-lg border border-border bg-secondary">
+                        <IconPlaylist aria-hidden className="size-5 text-muted-foreground" />
                         {playlist.artworkUrl ? (
                           // biome-ignore lint/performance/noImgElement: catalogue artwork rotates between CDN hosts
                           <img
                             src={playlist.artworkUrl}
                             alt=""
                             loading="lazy"
-                            className="size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
+                            onError={(event) => {
+                              event.currentTarget.style.display = "none";
+                            }}
+                            className="absolute inset-0 size-full object-cover transition-transform duration-500 group-hover:scale-[1.04]"
                           />
-                        ) : (
-                          <IconPlaylist aria-hidden className="size-5 text-muted-foreground" />
-                        )}
+                        ) : null}
                       </span>
                       <span className="min-w-0">
                         <span className="block truncate text-[12.5px] font-medium">
