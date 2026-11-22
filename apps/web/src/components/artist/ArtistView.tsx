@@ -4,9 +4,7 @@ import type { Album, Artist, Track } from "@music/providers";
 import {
   IconArrowsShuffle,
   IconCheck,
-  IconDisc,
   IconMapPin,
-  IconMusic,
   IconPlaylistAdd,
   IconUserCheck,
   IconUserCircle,
@@ -28,9 +26,6 @@ type ArtistPayload = {
 };
 
 type Status = "loading" | "ready" | "error";
-type ArtistTab = "tracks" | "releases";
-
-const BIO_LIMIT = 150;
 
 function compact(value: number | undefined): string | null {
   if (typeof value !== "number") {
@@ -56,8 +51,6 @@ export function ArtistView({ artistId }: { artistId: string }) {
   const [status, setStatus] = useState<Status>("loading");
   const [attempt, setAttempt] = useState(0);
   const [queued, setQueued] = useState(0);
-  const [tab, setTab] = useState<ArtistTab>("tracks");
-  const [bioOpen, setBioOpen] = useState(false);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -95,8 +88,6 @@ export function ArtistView({ artistId }: { artistId: string }) {
   const tracks = payload.tracks ?? [];
   const albums = payload.albums ?? [];
   const name = artist?.name ?? tracks[0]?.artist ?? "Artist";
-  const bio = artist?.bio?.trim() ?? "";
-  const longBio = bio.length > BIO_LIMIT;
 
   function playShuffled() {
     if (tracks.length === 0) {
@@ -116,172 +107,134 @@ export function ArtistView({ artistId }: { artistId: string }) {
   }
 
   const stats = [
-    { label: "Tracks", value: compact(artist?.trackCount) ?? compact(tracks.length) },
     { label: "Followers", value: compact(artist?.followerCount) },
     { label: "Following", value: compact(artist?.followingCount) },
+    { label: "Tracks", value: compact(artist?.trackCount) ?? compact(tracks.length) },
+    { label: "Releases", value: compact(artist?.albumCount) ?? compact(albums.length) },
   ].filter((entry): entry is { label: string; value: string } => Boolean(entry.value));
 
-  const tabs: { id: ArtistTab; label: string; count: number; icon: typeof IconMusic }[] = [
-    { id: "tracks", label: "Tracks", count: tracks.length, icon: IconMusic },
-    { id: "releases", label: "Releases", count: albums.length, icon: IconDisc },
-  ];
-
   return (
-    <div className="flex flex-col gap-6">
-      <header className="flex flex-col">
-        {/* The cover runs edge to edge and the portrait sits half over it, the
-            way an artist page is cut. */}
-        <div className="relative -mx-3 -mt-4 h-40 overflow-hidden bg-secondary sm:h-52 lg:-mx-8 lg:-mt-6 lg:h-60">
-          {artist?.coverArtworkUrl ? (
-            // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-            <img src={artist.coverArtworkUrl} alt="" className="size-full object-cover" />
-          ) : artist?.artworkUrl ? (
-            // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+    <div className="flex flex-col gap-7">
+      <section className="relative isolate overflow-hidden border-b-2 border-foreground/70 pb-5">
+        {artist?.coverArtworkUrl ? (
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+            {/* biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts */}
             <img
-              src={artist.artworkUrl}
+              src={artist.coverArtworkUrl}
               alt=""
-              className="size-full scale-110 object-cover blur-xl saturate-125"
+              className="size-full object-cover opacity-20 grayscale"
             />
-          ) : null}
-
-          <div
-            aria-hidden
-            className="absolute inset-0 bg-gradient-to-t from-background via-background/25 to-transparent"
-          />
-          <span className="eyebrow absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-[4px] bg-background/85 px-2 py-1 text-[8px] tracking-[0.18em] text-foreground backdrop-blur">
-            <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-            Artist file
-          </span>
-        </div>
-
-        <div className="flex flex-col px-0.5">
-          <div className="-mt-12 flex items-end justify-between gap-3 sm:-mt-14">
-            <span className="grid size-24 shrink-0 place-items-center overflow-hidden rounded-full border-[3px] border-background bg-secondary shadow-[var(--shadow-lift)] ring-1 ring-foreground/10 sm:size-28">
-              {artist?.artworkUrl ? (
-                // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-                <img src={artist.artworkUrl} alt="" className="size-full object-cover" />
-              ) : (
-                <IconUserCircle
-                  aria-hidden
-                  stroke={1.4}
-                  className="size-10 text-muted-foreground"
-                />
-              )}
-            </span>
-
-            {artist ? (
-              <button
-                type="button"
-                onClick={() => toggle(artist)}
-                aria-pressed={following}
-                className={`eyebrow mb-1 inline-flex shrink-0 items-center gap-1.5 rounded-[6px] border px-3.5 py-2 text-[9px] outline-none transition-colors active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/50 ${
-                  following
-                    ? "border-foreground/30 bg-secondary text-foreground"
-                    : "border-primary/60 text-primary hover:bg-primary hover:text-primary-foreground"
-                }`}
-              >
-                {following ? (
-                  <IconUserCheck aria-hidden stroke={2} className="size-3.5" />
-                ) : (
-                  <IconUserPlus aria-hidden stroke={2} className="size-3.5" />
-                )}
-                {following ? "Following" : "Follow"}
-              </button>
-            ) : null}
+            <div className="absolute inset-0 bg-background/60" />
           </div>
+        ) : null}
 
-          <h1 className="mt-3 flex items-center gap-2 font-display text-[clamp(1.9rem,7vw,2.6rem)] leading-[1.02] tracking-[-0.025em]">
-            <span className="truncate">{name}</span>
-            {artist?.verified ? (
-              <IconCheck
-                aria-label="Verified artist"
-                stroke={2.6}
-                className="size-[18px] shrink-0 rounded-full bg-primary p-0.5 text-primary-foreground"
-              />
-            ) : null}
-          </h1>
+        <p className="eyebrow flex items-center gap-2">
+          <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+          Artist file
+        </p>
 
-          <p className="eyebrow mt-1.5 flex flex-wrap items-center gap-x-2 gap-y-1 text-[9px]">
-            <span className="truncate">
+        <div className="mt-3 flex items-start gap-4">
+          <span className="grid size-[5.5rem] shrink-0 place-items-center overflow-hidden rounded-[2px] border border-foreground/35 bg-secondary shadow-[5px_5px_0_0_var(--border)]">
+            {artist?.artworkUrl ? (
+              // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
+              <img src={artist.artworkUrl} alt="" className="size-full object-cover" />
+            ) : (
+              <IconUserCircle aria-hidden stroke={1.5} className="size-8 text-muted-foreground" />
+            )}
+          </span>
+
+          <div className="min-w-0 flex-1">
+            <h1 className="flex items-center gap-2 font-display text-[30px] leading-[1.02] tracking-[-0.02em]">
+              <span className="truncate">{name}</span>
+              {artist?.verified ? (
+                <IconCheck
+                  aria-label="Verified artist"
+                  stroke={2.4}
+                  className="size-4 shrink-0 rounded-full bg-primary p-0.5 text-primary-foreground"
+                />
+              ) : null}
+            </h1>
+
+            <p className="eyebrow mt-1.5 truncate">
               {artist?.handle ? `@${artist.handle}` : "Open catalogue"}
-            </span>
+            </p>
+
             {artist?.location ? (
-              <span className="flex items-center gap-1 truncate">
+              <p className="eyebrow mt-1 flex items-center gap-1 truncate">
                 <IconMapPin aria-hidden stroke={1.8} className="size-3 shrink-0" />
                 {artist.location}
-              </span>
-            ) : null}
-          </p>
-
-          {stats.length > 0 ? (
-            <dl className="mt-3 flex flex-wrap items-baseline gap-x-4 gap-y-1">
-              {stats.map((stat, index) => (
-                <div key={stat.label} className="flex items-baseline gap-1.5">
-                  {index > 0 ? (
-                    <span aria-hidden className="mr-2 text-muted-foreground/50">
-                      ·
-                    </span>
-                  ) : null}
-                  <dd className="font-display text-[17px] leading-none tabular-nums">
-                    {stat.value}
-                  </dd>
-                  <dt className="eyebrow text-[8px]">{stat.label}</dt>
-                </div>
-              ))}
-            </dl>
-          ) : null}
-
-          {bio ? (
-            <div className="mt-3 max-w-prose">
-              <p
-                className={`text-[12.5px] leading-relaxed text-muted-foreground ${
-                  longBio && !bioOpen ? "line-clamp-2" : ""
-                }`}
-              >
-                {bio}
               </p>
-              {longBio ? (
-                <button
-                  type="button"
-                  onClick={() => setBioOpen((value) => !value)}
-                  aria-expanded={bioOpen}
-                  className="eyebrow mt-1 text-[8.5px] text-primary outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
-                >
-                  {bioOpen ? "Show less" : "Show more"}
-                </button>
-              ) : null}
-            </div>
-          ) : null}
-
-          <div className="mt-4 flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={playShuffled}
-              disabled={tracks.length === 0}
-              className="eyebrow inline-flex items-center gap-1.5 rounded-[4px] border border-foreground/25 px-3 py-2 text-[9px] outline-none transition-colors hover:bg-secondary disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
-            >
-              <IconArrowsShuffle aria-hidden stroke={1.9} className="size-3.5" />
-              Shuffle
-            </button>
-
-            <button
-              type="button"
-              onClick={queueEverything}
-              disabled={tracks.length === 0}
-              className="eyebrow inline-flex items-center gap-1.5 rounded-[4px] border border-foreground/25 px-3 py-2 text-[9px] outline-none transition-colors hover:bg-secondary disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
-            >
-              <IconPlaylistAdd aria-hidden stroke={1.9} className="size-3.5" />
-              Add all to queue
-            </button>
-
-            <p aria-live="polite" className="eyebrow min-h-3 text-[8px] text-muted-foreground">
-              {queued > 0
-                ? `${queued} ${queued === 1 ? "track" : "tracks"} added behind what is playing.`
-                : ""}
-            </p>
+            ) : null}
           </div>
         </div>
-      </header>
+
+        {stats.length > 0 ? (
+          <dl className="mt-4 grid grid-cols-4 border-y border-border/70 [&>*:last-child]:border-r-0">
+            {stats.map((stat) => (
+              <div key={stat.label} className="border-r border-border/70 px-1 py-2.5 text-center">
+                <dt className="eyebrow text-[8px]">{stat.label}</dt>
+                <dd className="mt-0.5 font-display text-[19px] leading-none tabular-nums">
+                  {stat.value}
+                </dd>
+              </div>
+            ))}
+          </dl>
+        ) : null}
+
+        {artist?.bio ? (
+          <p className="mt-3 max-w-prose text-[12px] leading-relaxed text-muted-foreground">
+            {artist.bio}
+          </p>
+        ) : null}
+
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          {artist ? (
+            <button
+              type="button"
+              onClick={() => toggle(artist)}
+              aria-pressed={following}
+              className={`eyebrow inline-flex items-center gap-1.5 rounded-[2px] px-3 py-2 text-[9px] outline-none transition-colors active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/50 ${
+                following
+                  ? "border border-foreground/30 bg-secondary text-foreground"
+                  : "bg-primary text-primary-foreground"
+              }`}
+            >
+              {following ? (
+                <IconUserCheck aria-hidden stroke={2} className="size-3.5" />
+              ) : (
+                <IconUserPlus aria-hidden stroke={2} className="size-3.5" />
+              )}
+              {following ? "Following" : "Follow"}
+            </button>
+          ) : null}
+
+          <button
+            type="button"
+            onClick={playShuffled}
+            disabled={tracks.length === 0}
+            className="eyebrow inline-flex items-center gap-1.5 rounded-[2px] border border-foreground/30 px-3 py-2 text-[9px] outline-none transition-colors hover:bg-secondary disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            <IconArrowsShuffle aria-hidden stroke={1.9} className="size-3.5" />
+            Shuffle
+          </button>
+
+          <button
+            type="button"
+            onClick={queueEverything}
+            disabled={tracks.length === 0}
+            className="eyebrow inline-flex items-center gap-1.5 rounded-[2px] border border-foreground/30 px-3 py-2 text-[9px] outline-none transition-colors hover:bg-secondary disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            <IconPlaylistAdd aria-hidden stroke={1.9} className="size-3.5" />
+            Add all to queue
+          </button>
+        </div>
+
+        <p aria-live="polite" className="eyebrow mt-2 min-h-3 text-[8px] text-muted-foreground">
+          {queued > 0
+            ? `${queued} ${queued === 1 ? "track" : "tracks"} added behind what is playing.`
+            : ""}
+        </p>
+      </section>
 
       {status === "error" ? (
         <div className="flex flex-col items-start gap-1.5 border-l-2 border-destructive pl-3">
@@ -299,53 +252,20 @@ export function ArtistView({ artistId }: { artistId: string }) {
         </div>
       ) : null}
 
-      {/* The sections of the file sit behind tabs, with a rule under the open one. */}
-      <div
-        role="tablist"
-        aria-label="Artist sections"
-        className="flex items-center gap-1 border-b border-foreground/25"
-      >
-        {tabs.map((entry) => {
-          const active = tab === entry.id;
+      <section className="flex flex-col">
+        <div className="flex items-baseline justify-between gap-3 border-b border-foreground/55 pb-1.5">
+          <h2 className="font-display text-[21px] leading-none">Popular tracks</h2>
+          <span className="eyebrow">{tracks.length ? "Most played" : "—"}</span>
+        </div>
 
-          return (
-            <button
-              key={entry.id}
-              type="button"
-              role="tab"
-              aria-selected={active}
-              onClick={() => setTab(entry.id)}
-              className={`relative -mb-px flex min-h-11 items-center gap-2 px-3 outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
-                active ? "text-foreground" : "text-muted-foreground hover:text-foreground"
-              }`}
-            >
-              <entry.icon aria-hidden stroke={active ? 2 : 1.7} className="size-[17px]" />
-              <span className="text-[13px] font-medium">{entry.label}</span>
-              {entry.count > 0 ? (
-                <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
-                  {entry.count}
-                </span>
-              ) : null}
-              <span
-                aria-hidden
-                className={`absolute inset-x-0 bottom-0 h-[2px] bg-primary transition-opacity ${
-                  active ? "opacity-100" : "opacity-0"
-                }`}
-              />
-            </button>
-          );
-        })}
-      </div>
-
-      {tab === "tracks" ? (
-        status === "loading" ? (
+        {status === "loading" ? (
           <ul className="flex flex-col" aria-busy>
             {[0, 1, 2, 3].map((row) => (
               <li key={row} className="flex items-center gap-3 border-b border-border/70 py-2.5">
-                <span className="size-11 shrink-0 animate-pulse rounded-[3px] bg-secondary" />
+                <span className="size-10 shrink-0 animate-pulse bg-secondary" />
                 <span className="flex-1 space-y-2">
-                  <span className="block h-3 w-1/2 animate-pulse rounded-[1px] bg-secondary" />
-                  <span className="block h-2.5 w-1/3 animate-pulse rounded-[1px] bg-secondary/70" />
+                  <span className="block h-3 w-1/2 animate-pulse rounded-full bg-secondary" />
+                  <span className="block h-2.5 w-1/3 animate-pulse rounded-full bg-secondary/70" />
                 </span>
               </li>
             ))}
@@ -359,25 +279,26 @@ export function ArtistView({ artistId }: { artistId: string }) {
         ) : (
           <p
             role="status"
-            className="border-b border-border/70 py-6 text-[12px] text-muted-foreground"
+            className="border-b border-border/70 py-4 text-[12px] text-muted-foreground"
           >
             No tracks came back for this artist.
           </p>
-        )
-      ) : albums.length > 0 ? (
-        <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-3 lg:grid-cols-4">
-          {albums.map((album) => (
-            <AlbumCard key={album.id} album={album} className="w-full" />
-          ))}
-        </div>
-      ) : (
-        <p
-          role="status"
-          className="border-b border-border/70 py-6 text-[12px] text-muted-foreground"
-        >
-          No releases yet.
-        </p>
-      )}
+        )}
+      </section>
+
+      {albums.length > 0 ? (
+        <section className="flex flex-col">
+          <div className="flex items-baseline justify-between gap-3 border-b border-foreground/55 pb-1.5">
+            <h2 className="font-display text-[21px] leading-none">Releases</h2>
+            <span className="eyebrow">{albums.length}</span>
+          </div>
+          <div className="mt-3 flex gap-3 overflow-x-auto pb-1">
+            {albums.map((album) => (
+              <AlbumCard key={album.id} album={album} />
+            ))}
+          </div>
+        </section>
+      ) : null}
     </div>
   );
 }
