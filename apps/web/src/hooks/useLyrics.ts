@@ -4,6 +4,7 @@ import type { Track } from "@music/providers";
 import { useEffect, useMemo, useState } from "react";
 
 import { fetchLyrics, type Lyrics, parseSyncedLines, readCachedLyrics } from "@/lib/lyrics";
+import { lyricsQuery } from "@/lib/trackTitle";
 
 export type LyricsStatus = "loading" | "ready" | "empty" | "error";
 
@@ -12,8 +13,9 @@ export function useLyrics(track: Track | null) {
   const [status, setStatus] = useState<LyricsStatus>("loading");
   const [attempt, setAttempt] = useState(0);
 
-  const artist = track?.artist ?? "";
-  const title = track?.title ?? "";
+  /* Lyrics services know releases, not upload titles: "Sally_Sossa_-_Star_Song
+     _ft_Lil_Durk_Lyrics" is asked for as "Star Song (feat. Lil Durk)". */
+  const { artist, title } = track ? lyricsQuery(track) : { artist: "", title: "" };
 
   useEffect(() => {
     if (!artist || !title) {

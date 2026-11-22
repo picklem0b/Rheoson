@@ -6,6 +6,7 @@ import {
   IconChevronDown,
   IconDisc,
   IconDots,
+  IconHistory,
   IconMicrophone2,
   IconMoon,
   IconMusic,
@@ -18,14 +19,24 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
+import { Button } from "@/components/ui/Button";
 import { useFollows } from "@/hooks/useFollows";
 import { usePreferences } from "@/hooks/usePreferences";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { openPlayerPanel, togglePlayerPanel } from "@/lib/playerPanels";
-import { seekTo, setSleepTimer, sleepLengths } from "@/lib/previewPlayer";
+import {
+  clearHistory,
+  jumpToHistoryItem,
+  seekTo,
+  setSleepTimer,
+  sleepLengths,
+} from "@/lib/previewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { shareTrack } from "@/lib/shareTrack";
+import { trackKind } from "@/lib/trackKind";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
+import { ArtistAboutCard } from "./ArtistAboutCard";
 import { LyricsPreview } from "./LyricsPreview";
 import { PlaybackControls } from "./PlaybackControls";
 import { ProgressSlider } from "./ProgressSlider";
@@ -44,7 +55,7 @@ function SectionHead({ title, action }: { title: string; action?: React.ReactNod
 
 export function NowPlayingView() {
   const router = useRouter();
-  const { track, queue, error, toggle, sleepMinutes, sleepAt } = usePreviewPlayer();
+  const { track, queue, history, error, toggle, sleepMinutes, sleepAt } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress(250);
   const { preferences } = usePreferences();
   const { isFollowing, toggle: toggleFollow } = useFollows();
@@ -108,8 +119,10 @@ export function NowPlayingView() {
   }
 
   const total = duration > 0 ? duration : track.durationSeconds;
-  const played = total > 0 ? Math.min(100, (position / total) * 100) : 0;
   const showBackdrop = mounted && preferences.moodBackdrop;
+  const title = displayTitle(track);
+  const artistName = displayArtist(track);
+  const format = trackKind(track);
   const artistHref = track.artistId ? `/artist/${track.artistId}` : null;
   const artist: Artist | null = track.artistId
     ? {
@@ -178,7 +191,7 @@ export function NowPlayingView() {
       ) : null}
 
       <header
-        className="glass fixed inset-x-0 top-0 z-30 rounded-none border-b border-foreground/25"
+        className="glass sticky inset-x-0 top-0 z-30 rounded-b-2xl border-b border-border"
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="relative mx-auto flex min-h-16 w-full max-w-md items-center gap-3 px-3 py-1.5 lg:max-w-6xl lg:px-8">
@@ -186,7 +199,7 @@ export function NowPlayingView() {
             type="button"
             onClick={close}
             aria-label="Close now playing"
-            className="grid size-9 shrink-0 place-items-center rounded-[2px] border border-foreground/25 text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+            className="grid size-9 shrink-0 place-items-center rounded-full border border-border text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
           >
             <IconChevronDown aria-hidden stroke={2} className="size-[18px]" />
           </button>
@@ -198,7 +211,7 @@ export function NowPlayingView() {
               {track.previewSeconds ? ` · ${track.previewSeconds}s preview` : ""}
             </p>
             <p className="mt-1 truncate font-display text-[19px] leading-none tracking-[-0.01em]">
-              {track.title}
+              {title}
             </p>
           </div>
 
@@ -207,7 +220,7 @@ export function NowPlayingView() {
             onClick={() => togglePlayerPanel("menu")}
             aria-label="Player options"
             title="Player options"
-            className="relative grid size-9 shrink-0 place-items-center rounded-[2px] text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+            className="relative grid size-9 shrink-0 place-items-center rounded-full text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
           >
             <IconDots aria-hidden stroke={2} className="size-5" />
             {queue.length > 0 ? (
@@ -217,11 +230,6 @@ export function NowPlayingView() {
             ) : null}
           </button>
         </div>
-
-        {/* The page carries its own bookmark: how far through the record. */}
-        <span aria-hidden className="absolute inset-x-0 bottom-0 h-[2px] bg-foreground/15">
-          <span className="block h-full bg-primary" style={{ width: `${played}%` }} />
-        </span>
       </header>
 
       <main className="mx-auto w-full max-w-md px-5 pt-[calc(4rem+env(safe-area-inset-top)+1.25rem)] pb-20 lg:max-w-6xl lg:px-8">
@@ -229,24 +237,24 @@ export function NowPlayingView() {
           {/* The sleeve and its transport: one column on a phone, the left
               plate of a spread on a desktop. */}
           <div className="flex flex-col lg:sticky lg:top-[5.5rem]">
-            <div className="relative mx-auto aspect-square w-full max-w-[min(17.5rem,36svh)] overflow-hidden rounded-[2px] border border-foreground/35 bg-secondary shadow-[6px_6px_0_0_var(--border)] motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 lg:mx-0 lg:max-w-[20rem]">
+            <div className="relative mx-auto aspect-square w-full max-w-[min(17.5rem,36svh)] overflow-hidden rounded-2xl border border-border bg-secondary shadow-lg motion-safe:animate-in motion-safe:fade-in motion-safe:duration-500 lg:mx-0 lg:max-w-[20rem]">
               <TrackArtwork track={track} className="size-full" iconClassName="size-10" />
             </div>
 
             <div className="mt-5 flex items-start gap-3">
               <div className="min-w-0 flex-1">
                 <h1 className="font-display text-[30px] leading-[1.02] tracking-[-0.02em]">
-                  {track.title}
+                  {title}
                 </h1>
                 {artistHref ? (
                   <Link
                     href={artistHref}
                     className="eyebrow mt-1.5 inline-block max-w-full truncate underline-offset-4 outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
                   >
-                    {track.artist}
+                    {artistName}
                   </Link>
                 ) : (
-                  <p className="eyebrow mt-1.5 truncate">{track.artist}</p>
+                  <p className="eyebrow mt-1.5 truncate">{artistName}</p>
                 )}
                 {track.releaseTitle ? (
                   <p className="mt-1 truncate text-[10px] leading-relaxed text-muted-foreground">
@@ -279,7 +287,7 @@ export function NowPlayingView() {
               <PlaybackControls />
             </div>
 
-            <div className="mt-4 grid grid-cols-4 border-y border-border/70 [&>*:last-child]:border-r-0">
+            <div className="mt-4 grid grid-cols-4 gap-1 rounded-xl border border-border p-1 [&>*:last-child]:border-r-0">
               <ActionButton label="Lyrics" onClick={() => openPlayerPanel("lyrics")}>
                 <IconMicrophone2 aria-hidden stroke={1.7} className="size-[19px]" />
               </ActionButton>
@@ -328,7 +336,7 @@ export function NowPlayingView() {
               {track.releaseId ? (
                 <Link
                   href={`/album/${track.releaseId}?provider=${track.provider}`}
-                  className="eyebrow inline-flex items-center gap-1.5 border border-foreground/25 px-2 py-1.5 text-[8px] text-muted-foreground outline-none transition-colors hover:border-foreground/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="eyebrow inline-flex items-center gap-1.5 rounded-full border border-border px-2.5 py-1.5 text-[8px] text-muted-foreground outline-none transition-colors hover:border-foreground/40 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <IconDisc aria-hidden stroke={1.7} className="size-3.5" />
                   Open album
@@ -355,7 +363,7 @@ export function NowPlayingView() {
                         aria-label={`Play ${item.title} by ${item.artist}`}
                         className="flex w-full items-center gap-3 py-2 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
-                        <span className="size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
+                        <span className="size-9 shrink-0 overflow-hidden rounded-md border border-border bg-secondary">
                           {item.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
                             <img
@@ -372,9 +380,11 @@ export function NowPlayingView() {
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-[13px] leading-tight font-medium">
-                            {item.title}
+                            {displayTitle(item)}
                           </span>
-                          <span className="eyebrow mt-0.5 block truncate">{item.artist}</span>
+                          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+                            {displayArtist(item)}
+                          </span>
                         </span>
                         <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
                           {formatDuration(item.durationSeconds)}
@@ -409,47 +419,103 @@ export function NowPlayingView() {
               </div>
             </section>
 
+            <section className="mt-6 flex flex-col">
+              <SectionHead
+                title="Details"
+                action={<span className="eyebrow">{providerLabel(track.provider)}</span>}
+              />
+
+              <dl className="divide-y divide-border/70">
+                <DetailRow label="Type" value={format.label} />
+                <DetailRow label="Artist" value={artistName} />
+                <DetailRow label="Length" value={formatDuration(track.durationSeconds)} />
+                <DetailRow label="Catalogue" value={providerLabel(track.provider)} />
+                <DetailRow
+                  label="Stream"
+                  value={
+                    track.previewSeconds ? `${track.previewSeconds}-second preview` : "Full track"
+                  }
+                />
+                {track.releaseTitle ? (
+                  <DetailRow label="Release" value={track.releaseTitle} />
+                ) : null}
+                {track.genre ? <DetailRow label="Genre" value={track.genre} /> : null}
+              </dl>
+            </section>
+
+            <section className="mt-6 flex flex-col">
+              <SectionHead
+                title="Recently played"
+                action={
+                  history.length > 0 ? (
+                    <button
+                      type="button"
+                      onClick={clearHistory}
+                      className="eyebrow rounded-full px-2 py-1 text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+                    >
+                      Clear
+                    </button>
+                  ) : undefined
+                }
+              />
+
+              {history.length > 0 ? (
+                <ul>
+                  {history
+                    .slice(-4)
+                    .reverse()
+                    .map((item) => (
+                      <li
+                        key={`${item.id}-${history.lastIndexOf(item)}`}
+                        className="border-b border-border/70"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => jumpToHistoryItem(history.lastIndexOf(item))}
+                          className="flex w-full items-center gap-3 py-2 text-left outline-none transition-colors hover:bg-secondary/60 focus-visible:ring-2 focus-visible:ring-ring/50"
+                        >
+                          <IconHistory
+                            aria-hidden
+                            stroke={1.8}
+                            className="size-4 shrink-0 text-muted-foreground"
+                          />
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-[13px] font-medium">
+                              {displayTitle(item)}
+                            </span>
+                            <span className="block truncate text-[11px] text-muted-foreground">
+                              {displayArtist(item)}
+                            </span>
+                          </span>
+                        </button>
+                      </li>
+                    ))}
+                </ul>
+              ) : (
+                <p className="border-b border-border/70 py-3 text-[12px] text-muted-foreground">
+                  Nothing before this one yet.
+                </p>
+              )}
+            </section>
+
             {artist && artistHref ? (
-              <section className="mt-6 flex items-center gap-3 border-b border-border/70 pb-3">
-                <Link
-                  href={artistHref}
-                  aria-label={`Open ${track.artist}`}
-                  className="grid size-11 shrink-0 place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary outline-none transition-transform hover:scale-[1.03] focus-visible:ring-2 focus-visible:ring-ring/50"
-                >
-                  {track.artworkUrl ? (
-                    // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
-                    <img src={track.artworkUrl} alt="" className="size-full object-cover" />
-                  ) : (
-                    <IconUserCircle
-                      aria-hidden
-                      stroke={1.5}
-                      className="size-5 text-muted-foreground"
-                    />
-                  )}
-                </Link>
+              <section className="mt-6 flex flex-col gap-2">
+                <ArtistAboutCard
+                  artistId={artist.id}
+                  artistName={artistName}
+                  artworkUrl={artist.artworkUrl ?? track.artworkUrl}
+                />
 
-                <div className="min-w-0 flex-1">
-                  <p className="eyebrow">Artist</p>
-                  <Link
-                    href={artistHref}
-                    className="mt-0.5 block truncate font-display text-[18px] leading-none outline-none transition-colors hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
-                  >
-                    {track.artist}
-                  </Link>
-                </div>
-
-                <button
+                <Button
                   type="button"
+                  variant={following ? "outline" : "default"}
+                  size="sm"
                   onClick={() => toggleFollow(artist)}
                   aria-pressed={following}
-                  className={`eyebrow shrink-0 rounded-[2px] px-2.5 py-1.5 text-[8px] outline-none transition-colors active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/50 ${
-                    following
-                      ? "border border-border/70 bg-secondary text-foreground"
-                      : "bg-primary text-primary-foreground"
-                  }`}
+                  className="self-start rounded-full text-[11px]"
                 >
                   {following ? "Following" : "Follow"}
-                </button>
+                </Button>
               </section>
             ) : null}
           </div>
@@ -465,16 +531,26 @@ type ActionButtonProps = {
   children: React.ReactNode;
 };
 
+function DetailRow({ label, value }: { label: string; value: string }) {
+  return (
+    <div className="flex items-baseline justify-between gap-3 py-2.5">
+      <dt className="text-[12px] text-muted-foreground">{label}</dt>
+      <dd className="min-w-0 truncate text-right text-[12.5px] font-medium">{value}</dd>
+    </div>
+  );
+}
+
 function ActionButton({ label, onClick, children }: ActionButtonProps) {
   return (
-    <button
+    <Button
       type="button"
+      variant="ghost"
       onClick={onClick}
-      className="eyebrow flex flex-col items-center gap-1.5 border-r border-border/70 py-2.5 text-[8px] outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+      className="eyebrow h-auto flex-col gap-1.5 rounded-lg py-2.5 text-[8px]"
     >
       {children}
       {label}
-    </button>
+    </Button>
   );
 }
 
@@ -487,17 +563,16 @@ type SecondaryActionProps = {
 
 function SecondaryAction({ icon: Icon, label, active = false, onClick }: SecondaryActionProps) {
   return (
-    <button
+    <Button
       type="button"
+      variant="outline"
       onClick={onClick}
-      className={`eyebrow inline-flex items-center gap-1.5 border px-2 py-1.5 text-[8px] outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
-        active
-          ? "border-primary/60 bg-primary/10 text-primary"
-          : "border-foreground/25 text-muted-foreground hover:border-foreground/60 hover:text-foreground"
+      className={`eyebrow h-auto gap-1.5 rounded-full px-2.5 py-1.5 text-[8px] ${
+        active ? "border-primary/60 bg-primary/10 text-primary" : "text-muted-foreground"
       }`}
     >
       <Icon aria-hidden stroke={1.7} className="size-3.5" />
       {label}
-    </button>
+    </Button>
   );
 }

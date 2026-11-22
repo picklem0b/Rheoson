@@ -113,7 +113,17 @@ export async function GET(request: Request) {
   }
 
   const home = activeProvider();
-  const providers = [home, ...listProviders().filter((item) => item.id !== activeProviderId)];
+  /* Advanced settings narrow the catalogues; the home catalogue leads whenever
+     it is one of them. */
+  const picked = new Set(
+    (params.get("providers") ?? "")
+      .split(",")
+      .map((id) => id.trim())
+      .filter(Boolean),
+  );
+  const candidates = [home, ...listProviders().filter((item) => item.id !== activeProviderId)];
+  const providers =
+    picked.size === 0 ? candidates : candidates.filter((provider) => picked.has(provider.id));
   const wants = (kind: keyof SearchPayload) => type === "all" || type === kind;
 
   try {

@@ -1,5 +1,13 @@
-import { activeProvider, type Track } from "@music/providers";
+import {
+  activeProvider,
+  activeProviderId,
+  listProviders,
+  type ProviderId,
+  type Track,
+} from "@music/providers";
 import { NextResponse } from "next/server";
+
+import { trackKind } from "@/lib/trackKind";
 
 /** One card in the reel feed: the track plus the reason it is here. */
 type Reel = { track: Track; label: string };
@@ -31,10 +39,20 @@ function uniqueStrings(values: string[]): string[] {
   });
 }
 
+/** A preview catalogue's chart entry is still a reel — it just plays 30s. */
+function chartLabel(track: Track, provider: ProviderId): string {
+  if (track.previewSeconds) {
+    return `${track.previewSeconds}-second preview`;
+  }
+
+  return provider === activeProviderId ? "Trending this week" : "From other catalogues";
+}
+
 /**
- * The Discover feed: two catalogue views interleaved so consecutive cards do not
- * look like the same list, plus a small run from the artist this device played
- * last. Labels are computed here because the client only ever sees tracks.
+ * The Discover feed: every catalogue's chart interleaved so consecutive cards
+ * do not look like the same list, plus a small run from the artist this device
+ * played last. Preview catalogues are kept in the feed rather than filtered
+ * out: a 30-second card is a full card that stops when the preview does.
  */
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -46,19 +64,40 @@ export async function GET(request: Request) {
   ).slice(0, 2);
   const attempt = Number(params.get("retry") ?? "0");
   const shift = Number.isFinite(attempt) && attempt > 0 ? attempt * 3 : 0;
-  const provider = activeProvider();
+
+  /* Advanced settings narrow the feed; an empty list keeps every catalogue and
+     every song shape. */
+  const wantedProviders = params.getAll("provider").filter(Boolean) as ProviderId[];
+  const wantedKinds = new Set(params.getAll("kind").filter(Boolean));
+
+  const providers = listProviders().filter((provider) => {
+    if (wantedProviders.length === 0) {
+      return true;
+    }
+
+    return wantedProviders.includes(provider.id);
+  });
+
+  const home = activeProvider();
+  const previews = providers.filter((provider) => provider.id !== activeProviderId);
 
   try {
-    const [rawWeek, rawMonth, ...personal] = await Promise.all([
-      provider.trendingTracks({ limit: 14, period: "week" }),
-      provider.trendingTracks({ limit: 14, period: "month" }),
-      ...artists.map((name) =>
-        provider.searchTracks(name, { limit: 4 }).catch(() => [] as Track[]),
+    const [rawWeek, rawMonth, ...rawPreviews] = await Promise.all([
+      home.trendingTracks({ limit: 14, period: "week" }).catch(() => [] as Track[]),
+      home.trendingTracks({ limit: 14, period: "month" }).catch(() => [] as Track[]),
+      ...previews.map((provider) =>
+        provider.trendingTracks({ limit: 10 }).catch(() => [] as Track[]),
       ),
     ]);
 
+    const personal = await Promise.all(
+      artists.map((name) => home.searchTracks(name, { limit: 4 }).catch(() => [] as Track[])),
+    );
+
     const week = rotate(rawWeek, shift);
     const month = rotate(rawMonth, shift + 1);
+    const taken = rawPreviews.map((group, index) => rotate(group, shift + index + 2));
+
     const reels: Reel[] = [];
     const seen = new Set<string>();
 
@@ -67,14 +106,30 @@ export async function GET(request: Request) {
         return;
       }
 
+      if (wantedKinds.size > 0 && !wantedKinds.has(trackKind(track).id)) {
+        return;
+      }
+
       seen.add(track.id);
       reels.push({ track, label });
     }
 
-    /* Alternate the two charts so a swipe always changes the story. */
-    for (let index = 0; index < Math.max(week.length, month.length); index += 1) {
+    /* Alternate the home charts with each preview catalogue, so a swipe always
+       changes the story and the 30-second cards are not crowded out. */
+    const longest = Math.max(week.length, month.length, ...taken.map((group) => group.length));
+
+    for (let index = 0; index < longest; index += 1) {
       push(week[index], "Trending this week");
       push(month[index], "On repeat this month");
+
+      for (let group = 0; group < previews.length; group += 1) {
+        const provider = previews[group];
+        const track = taken[group]?.[index];
+
+        if (provider && track) {
+          push(track, chartLabel(track, provider.id));
+        }
+      }
     }
 
     personal.flat().forEach((track, index) => {

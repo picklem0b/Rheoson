@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+import { cleanArtistName, cleanTitle } from "@/lib/trackTitle";
+
 /**
  * Lyrics come from every key-less service that still answers, best first:
  * LRCLIB (plain and time-synced, crowdsourced), NetEase Cloud Music (plain and
@@ -28,6 +30,8 @@ const NETEASE_HEADERS = {
 };
 
 type LrclibTrack = {
+  artistName?: string;
+  trackName?: string;
   plainLyrics?: string | null;
   syncedLyrics?: string | null;
   instrumental?: boolean;
@@ -48,6 +52,49 @@ export type LyricsPayload = {
 };
 
 const STAMP = /\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\]/g;
+
+/** The words that identify a song, without guests, versions or punctuation. */
+function tokens(value: string): string[] {
+  return value
+    .toLowerCase()
+    .replace(/\([^)]*\)|\[[^\]]*\]/g, " ")
+    .replace(/\b(?:ft|feat|featuring|remaster(?:ed)?|version|official|video|audio|lyrics?)\b/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .split(" ")
+    .filter((token) => token.length > 1);
+}
+
+/**
+ * How much of what we asked for is actually in the row. LRCLIB's search matches
+ * loosely — an upload title will happily return a different song with the same
+ * word in it — so a result is only used when the title and the artist both line
+ * up. Wrong lyrics are worse than no lyrics.
+ */
+function covers(wanted: string, candidate: string): number {
+  const wantedTokens = new Set(tokens(wanted));
+  const candidateTokens = new Set(tokens(candidate));
+
+  if (wantedTokens.size === 0) {
+    return 0;
+  }
+
+  let found = 0;
+
+  for (const token of wantedTokens) {
+    if (candidateTokens.has(token)) {
+      found += 1;
+    }
+  }
+
+  return found / wantedTokens.size;
+}
+
+function matchesSong(row: LrclibTrack, artist: string, title: string): boolean {
+  const rowTitle = row.trackName ?? "";
+  const rowArtist = row.artistName ?? "";
+
+  return covers(title, rowTitle) >= 0.6 && covers(artist, rowArtist) >= 0.5;
+}
 
 function cacheOption(bypassCache: boolean) {
   return bypassCache ? { cache: "no-store" as const } : { next: { revalidate: 86_400 } };
@@ -107,7 +154,7 @@ async function fromLrclib(
   for (const row of Array.isArray(rows) ? (rows as LrclibTrack[]) : []) {
     const found = toLrclibPayload(row);
 
-    if (found && (found.plain || found.synced)) {
+    if (found && (found.plain || found.synced) && matchesSong(row, artist, title)) {
       return found;
     }
   }
@@ -139,6 +186,14 @@ async function fromNetease(
 
   for (const song of songs.slice(0, 4)) {
     if (typeof song.id !== "number") {
+      continue;
+    }
+
+    const songArtist = (song.artists ?? []).map((entry) => entry.name ?? "").join(" ");
+
+    /* NetEase's search is even looser than LRCLIB's: name and artist must back
+       the answer before its lyrics are shown. */
+    if (covers(title, song.name ?? "") < 0.6 || covers(artist, songArtist) < 0.4) {
       continue;
     }
 
@@ -206,8 +261,12 @@ async function fromLyricsOvh(
 
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
-  const artist = params.get("artist")?.trim() ?? "";
-  const title = params.get("title")?.trim() ?? "";
+  const rawArtist = params.get("artist")?.trim() ?? "";
+  const rawTitle = params.get("title")?.trim() ?? "";
+  /* Upload titles arrive from older clients and from catalogue metadata; read
+     the song out of them before asking anyone for lyrics. */
+  const artist = cleanArtistName(rawArtist);
+  const title = cleanTitle(rawTitle, rawArtist);
   /* The panel's Try again button sends this, and it must not read a stale miss. */
   const retry = params.has("retry");
 

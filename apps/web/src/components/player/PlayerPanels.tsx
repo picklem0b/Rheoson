@@ -47,6 +47,7 @@ import {
   toggleShuffle,
 } from "@/lib/previewPlayer";
 import { shareTrack } from "@/lib/shareTrack";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { LyricsPanel } from "./LyricsPanel";
 import { PlayerSheet } from "./PlayerSheet";
@@ -153,8 +154,8 @@ export function PlayerPanels() {
       <PlayerSheet
         open={panel === "menu" && Boolean(track)}
         onClose={closePlayerPanel}
-        title={track ? track.title : "Track options"}
-        subtitle={track ? track.artist : undefined}
+        title={track ? displayTitle(track) : "Track options"}
+        subtitle={track ? displayArtist(track) : undefined}
       >
         {track ? (
           <div className="flex flex-col gap-2 pb-4">
@@ -169,9 +170,9 @@ export function PlayerPanels() {
                 </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-[12px] font-semibold">{track.title}</p>
+                  <p className="truncate text-[12px] font-semibold">{displayTitle(track)}</p>
                   <p className="truncate text-[10px] text-muted-foreground">
-                    {track.artist}
+                    {displayArtist(track)}
                     {rate !== 1 ? ` · ${rate}×` : ""}
                     {sleepMinutes !== null ? ` · sleep ${sleepLabel}` : ""}
                   </p>
@@ -380,7 +381,7 @@ export function PlayerPanels() {
         open={panel === "lyrics" && Boolean(track)}
         onClose={closePlayerPanel}
         title="Lyrics"
-        subtitle={track ? `${track.title} · ${track.artist}` : undefined}
+        subtitle={track ? `${displayTitle(track)} · ${displayArtist(track)}` : undefined}
       >
         {track ? <LyricsPanel track={track} /> : null}
       </PlayerSheet>
@@ -389,7 +390,7 @@ export function PlayerPanels() {
         open={panel === "playlist" && Boolean(track)}
         onClose={closePlayerPanel}
         title="Add to playlist"
-        subtitle={track?.title}
+        subtitle={track ? displayTitle(track) : undefined}
       >
         {track ? <PlaylistPicker track={track} /> : null}
       </PlayerSheet>

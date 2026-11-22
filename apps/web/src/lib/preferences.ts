@@ -1,3 +1,7 @@
+import type { ProviderId } from "@music/providers";
+
+import type { TrackKind } from "./trackKind";
+
 export const previewLengths = [15, 30, 45] as const;
 
 export type PreviewLength = (typeof previewLengths)[number];
@@ -125,6 +129,34 @@ export type ActivityWindow = (typeof activityWindows)[number];
 
 export const recentSearchLimits = [3, 5, 8] as const;
 
+/** Every catalogue the search bar may read from, in the order it lists them. */
+export const searchProviderChoices: { id: ProviderId; label: string; note: string }[] = [
+  { id: "audius", label: "Audius", note: "Full tracks from the home catalogue." },
+  {
+    id: "deezer",
+    label: "Deezer",
+    note: "Wide catalogue; each track plays a 30-second preview.",
+  },
+  {
+    id: "itunes",
+    label: "iTunes",
+    note: "Store previews, 30 seconds per track.",
+  },
+  { id: "jamendo", label: "Jamendo", note: "Independent releases, full length." },
+];
+
+/** Song shapes the catalogue may return: songs, beats, instrumentals and so on. */
+export const trackKindChoices: { id: TrackKind; label: string; note: string }[] = [
+  { id: "song", label: "Songs", note: "Vocals and a full arrangement." },
+  { id: "beat", label: "Beats", note: "Type beats and instrumental beats." },
+  { id: "instrumental", label: "Instrumentals", note: "No vocal line." },
+  { id: "remix", label: "Remixes", note: "Another artist's version." },
+  { id: "live", label: "Live", note: "Recorded in front of an audience." },
+  { id: "mix", label: "Mixes", note: "Continuous mixes and DJ sets." },
+  { id: "acapella", label: "Acapella", note: "Vocals on their own." },
+  { id: "interlude", label: "Interludes", note: "Short linking pieces and skits." },
+];
+
 export type RecentSearchLimit = (typeof recentSearchLimits)[number];
 
 export const fontChoices = [
@@ -230,6 +262,10 @@ export type Preferences = {
   pauseWhenHidden: boolean;
   clearSearchOnLaunch: boolean;
   autoHideHeader: boolean;
+  /** Catalogues search may read; an empty list means every one of them. */
+  searchProviders: ProviderId[];
+  /** Song shapes search and Discover may show; empty means all of them. */
+  searchKinds: TrackKind[];
 };
 
 export const defaultPreferences: Preferences = {
@@ -272,6 +308,8 @@ export const defaultPreferences: Preferences = {
   pauseWhenHidden: false,
   clearSearchOnLaunch: false,
   autoHideHeader: true,
+  searchProviders: ["audius", "deezer", "itunes"],
+  searchKinds: ["song", "beat", "instrumental", "remix", "live", "mix", "acapella", "interlude"],
 };
 
 const STORAGE_KEY = "rheoson-preferences";
@@ -351,6 +389,26 @@ function isActivityVisibility(value: unknown): value is ActivityVisibility {
 
 function isActivityWindow(value: unknown): value is ActivityWindow {
   return activityWindows.some((window) => window === value);
+}
+
+function readProviders(value: unknown): ProviderId[] {
+  if (!Array.isArray(value)) {
+    return defaultPreferences.searchProviders;
+  }
+
+  return value.filter((item): item is ProviderId =>
+    searchProviderChoices.some((choice) => choice.id === item),
+  );
+}
+
+function readKinds(value: unknown): TrackKind[] {
+  if (!Array.isArray(value)) {
+    return defaultPreferences.searchKinds;
+  }
+
+  return value.filter((item): item is TrackKind =>
+    trackKindChoices.some((choice) => choice.id === item),
+  );
 }
 
 function readBoolean(value: unknown, fallback: boolean): boolean {
@@ -438,6 +496,8 @@ export function parsePreferences(value: unknown): Preferences {
       defaultPreferences.clearSearchOnLaunch,
     ),
     autoHideHeader: readBoolean(parsed.autoHideHeader, defaultPreferences.autoHideHeader),
+    searchProviders: readProviders(parsed.searchProviders),
+    searchKinds: readKinds(parsed.searchKinds),
   };
 }
 
@@ -492,6 +552,16 @@ export function resetPreferences(): void {
   } catch {
     return;
   }
+}
+
+/** A catalogue is searched unless the advanced list explicitly narrows it. */
+export function allowsProvider(preferences: Preferences, provider: ProviderId): boolean {
+  return preferences.searchProviders.length === 0 || preferences.searchProviders.includes(provider);
+}
+
+/** Same rule for song shapes: an empty list is every shape. */
+export function allowsKind(preferences: Preferences, kind: TrackKind): boolean {
+  return preferences.searchKinds.length === 0 || preferences.searchKinds.includes(kind);
 }
 
 export function chimeVolumeValue(id: ChimeVolume): number {

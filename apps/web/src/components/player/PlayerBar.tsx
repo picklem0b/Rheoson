@@ -14,6 +14,7 @@ import Link from "next/link";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { togglePlayerPanel } from "@/lib/playerPanels";
 import { nextTrack, previousTrack, seekTo, togglePlayback } from "@/lib/previewPlayer";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 import { ProgressSlider } from "./ProgressSlider";
 import { SaveButton } from "./SaveButton";
 import { TrackArtwork } from "./TrackArtwork";
@@ -27,7 +28,7 @@ type PlayerBarProps = {
 };
 
 const transport =
-  "grid size-8 shrink-0 place-items-center rounded-[3px] text-muted-foreground outline-none transition-colors duration-200 hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90";
+  "grid size-8 shrink-0 place-items-center rounded-full text-muted-foreground outline-none transition-colors duration-200 hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90";
 
 /**
  * The seek rule on its own. Inside the dock it separates the transport from
@@ -83,21 +84,21 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
     >
       <Link
         href="/nowplaying"
-        aria-label={`Open ${track.title} by ${track.artist}`}
-        className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-[3px] pr-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        aria-label={`Open ${displayTitle(track)} by ${displayArtist(track)}`}
+        className="group flex min-w-0 flex-1 items-center gap-2.5 rounded-xl pr-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         <TrackArtwork
           track={track}
-          className="size-10 rounded-[2px] border border-foreground/25"
+          className="size-10 rounded-lg border border-border"
           iconClassName="size-4"
         />
 
         <span className="min-w-0 flex-1">
-          <span className="block truncate font-display text-[17px] leading-[1.1] tracking-[-0.01em]">
-            {track.title}
+          <span className="block truncate text-[14px] leading-tight font-semibold tracking-[-0.01em]">
+            {displayTitle(track)}
           </span>
-          <span className="eyebrow mt-1 block truncate text-[8px] tracking-[0.16em]">
-            {track.artist}
+          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
+            {displayArtist(track)}
           </span>
         </span>
       </Link>

@@ -11,8 +11,10 @@ export type RepeatMode = "off" | "all" | "one";
 export type PlayerState = {
   /** The track loaded into the player, playing or not. */
   track: Track | null;
-  /** Everything reachable with next/previous, in the order it was played from. */
+  /** Everything reachable with next, in the order it was played from. */
   queue: Track[];
+  /** Tracks played before this one, oldest first. Previous walks this, not the queue. */
+  history: Track[];
   /** Where `track` sits in `queue`. */
   index: number;
   playingId: string | null;
@@ -33,6 +35,7 @@ export type PlayerState = {
 export const idlePlayerState: PlayerState = {
   track: null,
   queue: [],
+  history: [],
   index: -1,
   playingId: null,
   loadingId: null,
@@ -327,7 +330,12 @@ function clearPreviewTimer(): void {
   }
 }
 
-async function loadAndPlay(track: Track, queue: Track[], index: number): Promise<void> {
+async function loadAndPlay(
+  track: Track,
+  queue: Track[],
+  index: number,
+  options: { history?: boolean } = {},
+): Promise<void> {
   /* A hidden track cannot play anywhere: not from a row, a queue, a friend's
      message or an old deep link. It returns to the catalogue's rotation only
      once it is enabled again from its row menu. */
@@ -346,8 +354,24 @@ async function loadAndPlay(track: Track, queue: Track[], index: number): Promise
   const token = ++playToken;
   const player = element();
 
+  /* Going back through history must not push the track you came from onto the
+     history you are walking. */
+  const history =
+    options.history === false || !state.track || state.track.id === track.id
+      ? state.history
+      : [...state.history, state.track].slice(-50);
+
   player.pause();
-  emit({ ...state, track, queue, index, playingId: null, loadingId: track.id, error: null });
+  emit({
+    ...state,
+    track,
+    queue,
+    history,
+    index,
+    playingId: null,
+    loadingId: track.id,
+    error: null,
+  });
 
   try {
     const url = await resolveStreamUrl(track);
@@ -369,7 +393,16 @@ async function loadAndPlay(track: Track, queue: Track[], index: number): Promise
       return;
     }
 
-    emit({ ...state, track, queue, index, playingId: track.id, loadingId: null, error: null });
+    emit({
+      ...state,
+      track,
+      queue,
+      history,
+      index,
+      playingId: track.id,
+      loadingId: null,
+      error: null,
+    });
     rememberRecentTrack(track);
     captureEvent("track_played", { trackId: track.id, provider: track.provider });
   } catch (cause) {
@@ -381,6 +414,7 @@ async function loadAndPlay(track: Track, queue: Track[], index: number): Promise
       ...state,
       track,
       queue,
+      history,
       index,
       playingId: null,
       loadingId: null,
@@ -507,24 +541,63 @@ export async function togglePlayback(): Promise<void> {
   await toggleTrack(track);
 }
 
+/**
+ * Previous walks what you actually played, not the list you pressed play in.
+ * A press inside the first three seconds steps back one track in history; after
+ * that it restarts the current one, which is what the button promises.
+ */
 export function previousTrack(): void {
   if (audio && audio.currentTime > 3) {
     audio.currentTime = 0;
     return;
   }
 
-  const { queue, index } = state;
+  const last = state.history[state.history.length - 1];
 
-  if (queue.length === 0) {
+  if (last) {
+    const history = state.history.slice(0, -1);
+    const position = state.queue.findIndex((item) => item.id === last.id);
+
+    emit({ ...state, history });
+
+    void loadAndPlay(
+      last,
+      position >= 0 ? state.queue : [last, ...state.queue],
+      Math.max(0, position),
+      { history: false },
+    );
     return;
   }
 
-  const previous = index - 1 >= 0 ? index - 1 : state.repeat === "all" ? queue.length - 1 : 0;
-  const track = queue[previous];
-
-  if (track) {
-    void loadAndPlay(track, queue, previous);
+  /* Nothing played before this one: restart it rather than pretend. */
+  if (audio && audio.currentTime > 0) {
+    audio.currentTime = 0;
   }
+}
+
+/** Clear the played-back list without touching what is playing now. */
+export function clearHistory(): void {
+  emit({ ...state, history: [] });
+}
+
+export function jumpToHistoryItem(index: number): void {
+  const track = state.history[index];
+
+  if (!track) {
+    return;
+  }
+
+  const history = state.history.slice(0, index);
+  const position = state.queue.findIndex((item) => item.id === track.id);
+
+  emit({ ...state, history });
+
+  void loadAndPlay(
+    track,
+    position >= 0 ? state.queue : [track, ...state.queue],
+    Math.max(0, position),
+    { history: false },
+  );
 }
 
 export function jumpToQueueItem(index: number): void {

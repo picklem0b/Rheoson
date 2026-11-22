@@ -19,15 +19,18 @@ import { type KeyboardEvent, type UIEvent, useEffect, useRef, useState } from "r
 
 import { PlayerSheet } from "@/components/player/PlayerSheet";
 import { PlaylistPicker } from "@/components/player/PlaylistPicker";
+import { QueuePreview } from "@/components/player/QueuePreview";
 import { TrackArtwork } from "@/components/player/TrackArtwork";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useLibrary, usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
+import { openPlayerPanel } from "@/lib/playerPanels";
 import { playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { readRecentTracks } from "@/lib/recentTracks";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 type Reel = { track: Track; label: string };
 type Payload = { reels?: Reel[]; error?: string };
@@ -63,7 +66,7 @@ function ReelSkeleton() {
  */
 export function DiscoverView() {
   const { preferences } = usePreferences();
-  const { track: currentTrack, playingId, loadingId } = usePreviewPlayer();
+  const { track: currentTrack, playingId, loadingId, queue, index } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress();
   const { isSaved, toggleSaved } = useLibrary();
 
@@ -96,6 +99,16 @@ export function DiscoverView() {
       query.set("retry", String(attempt));
     }
 
+    /* Advanced settings decide which catalogues and song shapes feed the reels;
+       30-second preview cards stay in the feed like any other. */
+    for (const provider of preferences.searchProviders) {
+      query.append("provider", provider);
+    }
+
+    for (const kind of preferences.searchKinds) {
+      query.append("kind", kind);
+    }
+
     setStatus("loading");
     setError(null);
 
@@ -120,7 +133,7 @@ export function DiscoverView() {
       });
 
     return () => controller.abort();
-  }, [attempt, seed]);
+  }, [attempt, preferences.searchKinds, preferences.searchProviders, seed]);
 
   /* A swiped-in reel previews itself, but only after the listener has opted into
      sound by pressing play. The first card never autoplays on load. */
@@ -279,6 +292,8 @@ export function DiscoverView() {
   }
 
   const playingReel = reels.find((reel) => reel.track.id === playingId);
+  /* Only promise an "up next" when the queue actually has one. */
+  const hasUpcoming = queue.length > index + 1;
 
   return (
     <div className="flex flex-col gap-3">
@@ -309,7 +324,7 @@ export function DiscoverView() {
       {status === "loading" ? (
         <div
           aria-hidden
-          className="h-[calc(100svh-18.5rem)] max-h-[44rem] min-h-[22rem] overflow-hidden rounded-xl"
+          className="h-[calc(100svh-13.5rem)] max-h-[54rem] min-h-[26rem] overflow-hidden rounded-xl"
         >
           <ReelSkeleton />
         </div>
@@ -343,7 +358,7 @@ export function DiscoverView() {
             onScroll={handleScroll}
             onKeyDown={handleKeys}
             aria-label="Discover reels"
-            className="h-[calc(100svh-18.5rem)] max-h-[44rem] min-h-[22rem] touch-pan-y overflow-y-auto overscroll-contain rounded-xl outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="h-[calc(100svh-13.5rem)] max-h-[54rem] min-h-[26rem] touch-pan-y overflow-y-auto overscroll-contain rounded-xl outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {reels.map((reel, index) => {
               const { track } = reel;
@@ -358,7 +373,7 @@ export function DiscoverView() {
                 <article
                   key={`${track.provider}-${track.id}`}
                   aria-roledescription="reel"
-                  aria-label={`${index + 1} of ${reels.length}: ${track.title} by ${track.artist}`}
+                  aria-label={`${index + 1} of ${reels.length}: ${displayTitle(track)} by ${displayArtist(track)}`}
                   className="relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-border/50 bg-card"
                 >
                   {track.artworkUrl ? (
@@ -426,7 +441,7 @@ export function DiscoverView() {
 
                     <div className="space-y-1">
                       <h2 className="line-clamp-2 text-[22px] leading-tight font-semibold tracking-tight text-white [text-shadow:0_2px_16px_rgba(0,0,0,0.7)]">
-                        {track.title}
+                        {displayTitle(track)}
                       </h2>
 
                       {track.artistId ? (
@@ -434,15 +449,26 @@ export function DiscoverView() {
                           href={`/artist/${track.artistId}?provider=${track.provider}`}
                           className="inline-block max-w-full truncate text-[13px] text-white/75 underline-offset-4 outline-none transition-colors hover:text-white hover:underline focus-visible:ring-2 focus-visible:ring-white/40"
                         >
-                          {track.artist}
+                          {displayArtist(track)}
                         </Link>
                       ) : (
-                        <p className="truncate text-[13px] text-white/75">{track.artist}</p>
+                        <p className="truncate text-[13px] text-white/75">{displayArtist(track)}</p>
                       )}
 
-                      <p className="text-[11px] text-white/55 tabular-nums">
-                        {formatDuration(track.durationSeconds)} · {providerLabel(track.provider)}
-                        {track.previewSeconds ? ` · ${track.previewSeconds}s preview` : ""}
+                      <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-white/55 tabular-nums">
+                        <span>{formatDuration(track.durationSeconds)}</span>
+                        <span aria-hidden>·</span>
+                        <span>{providerLabel(track.provider)}</span>
+                        {track.previewSeconds ? (
+                          <span className="rounded-full border border-white/25 px-1.5 py-0.5 text-[9px] font-semibold tracking-[0.06em] text-white/80 uppercase">
+                            {track.previewSeconds}s preview
+                          </span>
+                        ) : null}
+                        {track.genre ? (
+                          <span className="rounded-full border border-white/20 px-1.5 py-0.5 text-[9px] tracking-[0.04em] text-white/70">
+                            {track.genre}
+                          </span>
+                        ) : null}
                       </p>
                     </div>
 
@@ -558,6 +584,23 @@ export function DiscoverView() {
             </div>
           ) : null}
         </div>
+      ) : null}
+
+      {status === "ready" && reels.length > 0 && hasUpcoming ? (
+        <section className="rounded-xl border border-border bg-card p-2">
+          <div className="flex items-baseline justify-between gap-2 px-1.5 pt-0.5 pb-1">
+            <p className="text-[12px] font-semibold">Up next</p>
+            <Button
+              variant="ghost"
+              size="xs"
+              onClick={() => openPlayerPanel("queue")}
+              className="text-muted-foreground"
+            >
+              Queue
+            </Button>
+          </div>
+          <QueuePreview />
+        </section>
       ) : null}
 
       <PlayerSheet

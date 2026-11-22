@@ -11,11 +11,12 @@ import {
   IconVolume,
 } from "@tabler/icons-react";
 import { useEffect, useRef } from "react";
-
+import { Button } from "@/components/ui/Button";
 import { useLyrics } from "@/hooks/useLyrics";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { activeLineIndex } from "@/lib/lyrics";
-import { nextTrack, previousTrack, setVolume, togglePlayback } from "@/lib/previewPlayer";
+import { nextTrack, previousTrack, seekTo, setVolume, togglePlayback } from "@/lib/previewPlayer";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { TrackArtwork } from "./TrackArtwork";
 
@@ -29,7 +30,9 @@ export function LyricsPanel({ track }: { track: Track }) {
   const { playingId, volume } = usePreviewPlayer();
   const { lyrics, lines, status, retry } = useLyrics(track);
   const scrollRef = useRef<HTMLDivElement>(null);
-  const lineRefs = useRef<(HTMLParagraphElement | null)[]>([]);
+  const lineRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const title = displayTitle(track);
+  const artistName = displayArtist(track);
 
   const activeIndex = activeLineIndex(lines, position);
   const playing = playingId === track.id;
@@ -61,14 +64,14 @@ export function LyricsPanel({ track }: { track: Track }) {
       className="relative shrink-0 rounded-full outline-none focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-[0.98]"
       style={{
         background: `conic-gradient(var(--primary) ${percent}%, color-mix(in oklab, var(--foreground) 14%, transparent) ${percent}% 100%)`,
-        padding: 3,
+        padding: 2,
       }}
     >
-      <span className="block rounded-full pane p-[3px]">
+      <span className="block rounded-full pane p-[2px]">
         <TrackArtwork
           track={track}
-          className="size-24 rounded-full border-0 sm:size-36"
-          iconClassName="size-7"
+          className="size-14 rounded-full border-0 sm:size-36"
+          iconClassName="size-5 sm:size-7"
         />
       </span>
       <span className="absolute inset-0 grid place-items-center rounded-full bg-background/45 opacity-0 transition-opacity duration-200 hover:opacity-100">
@@ -121,7 +124,7 @@ export function LyricsPanel({ track }: { track: Track }) {
   );
 
   const volumeRow = (
-    <label className="flex w-full max-w-[12rem] items-center gap-2">
+    <label className="hidden w-full max-w-[12rem] items-center gap-2 sm:flex">
       <IconVolume aria-hidden stroke={1.8} className="size-4 shrink-0 text-muted-foreground" />
       <input
         type="range"
@@ -168,15 +171,11 @@ export function LyricsPanel({ track }: { track: Track }) {
 
   if (status === "error") {
     return (
-      <div className="flex flex-col items-start gap-2 px-2 py-8">
+      <div className="flex flex-col items-start gap-3 px-2 py-8">
         <p className="font-display text-[19px] leading-tight">Lyrics unavailable</p>
-        <button
-          type="button"
-          onClick={retry}
-          className="eyebrow mt-1 border-b border-foreground/40 pb-0.5 text-foreground outline-none transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
-        >
+        <Button variant="outline" size="sm" className="rounded-full" onClick={retry}>
           Try again
-        </button>
+        </Button>
       </div>
     );
   }
@@ -194,30 +193,33 @@ export function LyricsPanel({ track }: { track: Track }) {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-3xl flex-col gap-5 sm:flex-row sm:items-start sm:gap-6">
-      <aside className="flex flex-col gap-4 sm:w-[15rem] sm:shrink-0">
-        <div className="flex items-center gap-4 sm:flex-col sm:items-start">
-          {sleeve}
-          <div className="min-w-0">
-            <p className="truncate font-display text-[21px] leading-[1.1] tracking-[-0.015em]">
-              {track.title}
-            </p>
-            <p className="eyebrow mt-1 truncate text-[8px] tracking-[0.16em]">{track.artist}</p>
-          </div>
+    <div className="mx-auto flex w-full max-w-3xl flex-col gap-3 sm:flex-row sm:items-start sm:gap-6">
+      <aside className="flex items-center gap-3 sm:w-[15rem] sm:shrink-0 sm:flex-col sm:items-start sm:gap-4">
+        {sleeve}
+
+        <div className="min-w-0 flex-1 sm:order-first">
+          <p className="truncate text-[16px] leading-tight font-semibold tracking-[-0.01em] sm:font-display sm:text-[21px] sm:leading-[1.1]">
+            {title}
+          </p>
+          <p className="mt-1 truncate text-[12px] text-muted-foreground sm:eyebrow sm:text-[8px]">
+            {artistName}
+          </p>
         </div>
 
-        {transport}
-        {volumeRow}
+        <div className="order-last flex w-full flex-col items-start gap-2 sm:order-none">
+          {transport}
+          {volumeRow}
+        </div>
       </aside>
 
       <section className="relative min-w-0 flex-1">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-card/90 to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-6 bg-gradient-to-b from-card/90 to-transparent"
         />
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-card/90 to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-8 bg-gradient-to-t from-card/90 to-transparent"
         />
 
         {lyrics.instrumental ? (
@@ -227,34 +229,39 @@ export function LyricsPanel({ track }: { track: Track }) {
         ) : lines.length > 0 ? (
           <div
             ref={scrollRef}
-            className="max-h-[46svh] overflow-y-auto overscroll-contain py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className="max-h-[calc(100svh-24rem)] min-h-[13rem] overflow-y-auto overscroll-contain py-8 sm:max-h-[46svh] sm:py-10 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
           >
             {lines.map((line, index) => {
               const current = index === activeIndex;
 
               return (
-                <p
+                <button
                   key={`${line.time}-${line.text}`}
+                  type="button"
                   ref={(node) => {
                     lineRefs.current[index] = node;
                   }}
+                  onClick={() => seekTo(line.time)}
                   aria-current={current ? "true" : undefined}
-                  className={`px-1 py-[0.35rem] leading-snug transition-[color,font-size,opacity,transform] duration-300 ${
+                  aria-label={`Play from ${formatDuration(line.time)}`}
+                  className={`block w-full rounded-lg px-2 py-[0.3rem] text-left leading-snug outline-none transition-[color,font-size,opacity,background-color,transform] duration-300 hover:bg-secondary/50 focus-visible:ring-2 focus-visible:ring-ring/50 ${
                     current
-                      ? "scale-[1.01] font-display text-[21px] font-semibold tracking-[-0.01em] text-foreground"
+                      ? "scale-[1.01] text-[19px] font-semibold tracking-[-0.01em] text-foreground sm:text-[21px]"
                       : index < activeIndex
                         ? "text-[15px] text-muted-foreground/45"
-                        : "text-[15px] text-muted-foreground/75"
+                        : "text-[15px] text-muted-foreground/80"
                   }`}
                 >
                   {line.text || "♪"}
-                </p>
+                </button>
               );
             })}
           </div>
         ) : (
           <div className="py-2">
-            <p className="eyebrow mb-2 text-[8px] text-muted-foreground">Not timed to the track</p>
+            <p className="mb-2 px-2 text-[11px] font-medium text-muted-foreground">
+              Not timed to the track
+            </p>
             <p className="max-h-[46svh] overflow-y-auto whitespace-pre-line text-[15px] leading-relaxed text-foreground/85">
               {lyrics.plain}
             </p>

@@ -2,10 +2,13 @@
 
 import type { Album, Artist, PublicPlaylist, Track } from "@music/providers";
 import {
+  IconAlignLeft,
   IconArrowUpRight,
   IconDisc,
+  IconHistory,
   IconLoader2,
   IconMicrophone2,
+  IconMusic,
   IconPlayerPause,
   IconPlayerPlay,
   IconPlaylist,
@@ -14,7 +17,7 @@ import {
   IconX,
 } from "@tabler/icons-react";
 import Link from "next/link";
-import { type CSSProperties, type FormEvent, useEffect, useRef, useState } from "react";
+import { type CSSProperties, type FormEvent, useEffect, useMemo, useRef, useState } from "react";
 
 import { TrackRow } from "@/components/search/TrackRow";
 import { Badge } from "@/components/ui/Badge";
@@ -23,7 +26,9 @@ import { Card } from "@/components/ui/Card";
 import { Input } from "@/components/ui/Input";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/Tabs";
+import { usePreferences } from "@/hooks/usePreferences";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
+import { allowsKind, allowsProvider } from "@/lib/preferences";
 import { providerLabel } from "@/lib/providers";
 import {
   clearSearchHistory,
@@ -32,6 +37,7 @@ import {
   rememberSearch,
 } from "@/lib/searchHistory";
 import { trackKind } from "@/lib/trackKind";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 type Filter = "all" | "tracks" | "artists" | "albums" | "playlists";
 
@@ -65,6 +71,25 @@ type Results = {
 };
 
 const emptyResults: Results = { tracks: [], artists: [], albums: [], playlists: [] };
+
+/** At most this many suggestions are listed; repeat typing narrows the rest. */
+const SUGGESTION_LIMIT = 20;
+
+type Suggestion = {
+  kind: "recent" | "lyrics" | "track" | "artist";
+  label: string;
+  detail: string;
+  term: string;
+};
+
+type LyricMatch = { title: string; artist: string; snippet: string };
+
+const suggestionIcons = {
+  recent: IconHistory,
+  lyrics: IconAlignLeft,
+  track: IconMusic,
+  artist: IconMicrophone2,
+} as const;
 
 type SearchRequest = { term: string; nonce: number };
 
@@ -182,21 +207,30 @@ function TopResult({ hero, queue }: { hero: Hero; queue: Track[] }) {
 
         <div className="min-w-0 flex-1">
           <p className="truncate text-[21px] leading-tight font-semibold tracking-[-0.01em]">
-            {track.title}
+            {displayTitle(track)}
           </p>
           <p className="mt-1 flex min-w-0 items-center gap-1.5 text-[12px] text-muted-foreground">
-            <Badge variant="secondary" className="h-5 shrink-0 px-1.5 text-[10px]">
+            <Badge variant="secondary" className="h-5 shrink-0 rounded-full px-2 text-[10px]">
               {trackKind(track).label}
             </Badge>
-            <span className="truncate">{track.artist}</span>
+            <span className="truncate">{displayArtist(track)}</span>
           </p>
         </div>
+
+        {track.previewSeconds ? (
+          <Badge
+            variant="outline"
+            className="hidden shrink-0 rounded-full text-[10px] sm:inline-flex"
+          >
+            {track.previewSeconds}s
+          </Badge>
+        ) : null}
 
         <Button
           type="button"
           size="icon"
           onClick={() => void toggle(track, queue)}
-          aria-label={`${playing ? "Pause" : "Play"} ${track.title}`}
+          aria-label={`${playing ? "Pause" : "Play"} ${displayTitle(track)}`}
           className="size-11 shrink-0 rounded-full"
         >
           {loading ? (
@@ -248,16 +282,38 @@ function TopResult({ hero, queue }: { hero: Hero; queue: Track[] }) {
 
 export function SearchView() {
   const inputRef = useRef<HTMLInputElement>(null);
+  const { preferences } = usePreferences();
+  const { track: playingTrack, playingId } = usePreviewPlayer();
   const [query, setQuery] = useState("");
   const [request, setRequest] = useState<SearchRequest | null>(null);
-  const [results, setResults] = useState<Results>(emptyResults);
+  const [rawResults, setRawResults] = useState<Results>(emptyResults);
   const [filter, setFilter] = useState<Filter>("all");
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);
+  const [suggesting, setSuggesting] = useState(false);
+  const [lyricMatches, setLyricMatches] = useState<LyricMatch[]>([]);
 
   const activeTerm = request?.term ?? null;
   const loading = status === "loading";
+
+  /* Advanced settings own which catalogues and which song shapes are read. */
+  const results = useMemo<Results>(() => {
+    const byProvider = <T extends { provider: Track["provider"] }>(rows: T[]) =>
+      rows.filter((row) => allowsProvider(preferences, row.provider));
+
+    return {
+      tracks: byProvider(rawResults.tracks).filter((track) =>
+        allowsKind(preferences, trackKind(track).id),
+      ),
+      artists: byProvider(rawResults.artists),
+      albums: byProvider(rawResults.albums),
+      playlists: byProvider(rawResults.playlists),
+    };
+  }, [preferences, rawResults]);
+
+  /* Only the catalogues chosen in Advanced settings are asked. */
+  const providerParam = preferences.searchProviders.join(",");
 
   useEffect(() => {
     setHistory(readSearchHistory());
@@ -292,7 +348,13 @@ export function SearchView() {
     setStatus("loading");
     setError(null);
 
-    fetch(`/api/search?q=${encodeURIComponent(request.term)}`, { signal: controller.signal })
+    const query = new URLSearchParams({ q: request.term });
+
+    if (providerParam) {
+      query.set("providers", providerParam);
+    }
+
+    fetch(`/api/search?${query.toString()}`, { signal: controller.signal })
       .then(async (response) => {
         const payload = (await response.json().catch(() => null)) as
           | (Partial<Results> & { error?: string })
@@ -302,7 +364,7 @@ export function SearchView() {
           throw new Error(payload?.error ?? "Search is unavailable right now.");
         }
 
-        setResults({
+        setRawResults({
           tracks: payload?.tracks ?? [],
           artists: payload?.artists ?? [],
           albums: payload?.albums ?? [],
@@ -320,7 +382,100 @@ export function SearchView() {
       });
 
     return () => controller.abort();
-  }, [request]);
+  }, [providerParam, request]);
+
+  /* A phrase longer than a title is worth asking the lyrics service about; the
+     answer only survives when the line is actually in the song. */
+  useEffect(() => {
+    const term = query.trim();
+
+    if (term.length < 8 || term.split(/\s+/).length < 3) {
+      setLyricMatches([]);
+      return;
+    }
+
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => {
+      fetch(`/api/search/lyrics?q=${encodeURIComponent(term)}`, { signal: controller.signal })
+        .then(async (response) => {
+          const payload = (await response.json().catch(() => null)) as {
+            matches?: LyricMatch[];
+          } | null;
+
+          setLyricMatches(payload?.matches ?? []);
+        })
+        .catch(() => {
+          if (!controller.signal.aborted) {
+            setLyricMatches([]);
+          }
+        });
+    }, 600);
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, [query]);
+
+  /* While typing: recent searches that still match, verified lyric lines, then
+     the catalogue's own answers. Twenty is the ceiling, the rest is narrowed by
+     typing more. */
+  const suggestions = useMemo<Suggestion[]>(() => {
+    const term = query.trim().toLowerCase();
+
+    if (term.length < 2) {
+      return [];
+    }
+
+    const items: Suggestion[] = [];
+    const seen = new Set<string>();
+
+    const add = (entry: Suggestion) => {
+      const key = entry.label.toLowerCase();
+
+      if (seen.has(key)) {
+        return;
+      }
+
+      seen.add(key);
+      items.push(entry);
+    };
+
+    for (const entry of history) {
+      if (entry.toLowerCase().includes(term) && entry.toLowerCase() !== term) {
+        add({ kind: "recent", label: entry, detail: "Recent search", term: entry });
+      }
+    }
+
+    for (const match of lyricMatches) {
+      add({
+        kind: "lyrics",
+        label: match.title,
+        detail: `Lyrics: ${match.snippet}`,
+        term: `${match.title} ${match.artist}`,
+      });
+    }
+
+    for (const track of results.tracks.slice(0, 8)) {
+      add({
+        kind: "track",
+        label: displayTitle(track),
+        detail: `${displayArtist(track)} · ${providerLabel(track.provider)}`,
+        term: `${displayTitle(track)} ${displayArtist(track)}`,
+      });
+    }
+
+    for (const artist of results.artists.slice(0, 4)) {
+      add({
+        kind: "artist",
+        label: artist.name,
+        detail: `Artist · ${providerLabel(artist.provider)}`,
+        term: artist.name,
+      });
+    }
+
+    return items.slice(0, SUGGESTION_LIMIT);
+  }, [history, lyricMatches, query, results.artists, results.tracks]);
 
   function runSearch(raw: string, remember: boolean) {
     const trimmed = raw.trim();
@@ -342,7 +497,13 @@ export function SearchView() {
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    setSuggesting(false);
     runSearch(query, true);
+  }
+
+  function runSuggestion(entry: Suggestion) {
+    setSuggesting(false);
+    runSearch(entry.term, true);
   }
 
   function handleChange(value: string) {
@@ -350,7 +511,7 @@ export function SearchView() {
 
     if (value.trim().length === 0) {
       setRequest(null);
-      setResults(emptyResults);
+      setRawResults(emptyResults);
       setError(null);
       setStatus("idle");
     }
@@ -360,10 +521,12 @@ export function SearchView() {
   function cancel() {
     setQuery("");
     setRequest(null);
-    setResults(emptyResults);
+    setRawResults(emptyResults);
     setFilter("all");
     setError(null);
     setStatus("idle");
+    setSuggesting(false);
+    setLyricMatches([]);
     inputRef.current?.blur();
   }
 
@@ -418,7 +581,11 @@ export function SearchView() {
             autoComplete="off"
             name="search"
             spellCheck={false}
+            onFocus={() => setSuggesting(true)}
+            onBlur={() => window.setTimeout(() => setSuggesting(false), 120)}
             aria-label="Search songs, artists, albums and playlists"
+            aria-expanded={suggesting && suggestions.length > 0}
+            aria-controls="search-suggestions"
             placeholder="What do you want to play?"
             className="h-12 rounded-full border-foreground/15 bg-secondary/60 pr-12 pl-11 text-[15px] shadow-none transition-[border-color,background-color,box-shadow] placeholder:text-muted-foreground/65 focus-visible:border-primary/50 focus-visible:bg-secondary focus-visible:ring-4 focus-visible:ring-primary/10 [&::-webkit-search-cancel-button]:hidden"
           />
@@ -444,6 +611,56 @@ export function SearchView() {
             </Button>
           ) : null}
         </search>
+
+        {suggesting && suggestions.length > 0 ? (
+          <div
+            id="search-suggestions"
+            role="listbox"
+            aria-label="Search suggestions"
+            className="absolute inset-x-0 top-full z-30 mt-2 overflow-hidden rounded-xl border border-border bg-popover p-1 shadow-lg"
+          >
+            {suggestions.map((entry) => {
+              const Icon = suggestionIcons[entry.kind];
+
+              return (
+                <button
+                  key={`${entry.kind}-${entry.label}-${entry.term}`}
+                  type="button"
+                  role="option"
+                  aria-selected={false}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => runSuggestion(entry)}
+                  className="flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left outline-none transition-colors hover:bg-secondary focus-visible:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+                >
+                  <Icon
+                    aria-hidden
+                    stroke={1.8}
+                    className={`size-4 shrink-0 ${
+                      entry.kind === "lyrics" ? "text-primary" : "text-muted-foreground"
+                    }`}
+                  />
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-medium">{entry.label}</span>
+                    <span className="block truncate text-[11px] text-muted-foreground">
+                      {entry.detail}
+                    </span>
+                  </span>
+                  <IconArrowUpRight
+                    aria-hidden
+                    stroke={1.8}
+                    className="size-3.5 shrink-0 text-muted-foreground"
+                  />
+                </button>
+              );
+            })}
+
+            {suggestions.length >= SUGGESTION_LIMIT ? (
+              <p className="px-2.5 py-1.5 text-[11px] text-muted-foreground">
+                First {SUGGESTION_LIMIT} matches — type a little more to narrow them.
+              </p>
+            ) : null}
+          </div>
+        ) : null}
       </form>
 
       {status === "idle" ? (
@@ -452,16 +669,18 @@ export function SearchView() {
             <section className="space-y-2.5">
               <div className="flex items-baseline justify-between gap-2">
                 <h2 className="text-[13px] font-semibold">Recent searches</h2>
-                <button
+                <Button
                   type="button"
+                  variant="ghost"
+                  size="xs"
                   onClick={() => {
                     clearSearchHistory();
                     setHistory([]);
                   }}
-                  className="rounded-full px-2 py-1 text-[11px] text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="rounded-full text-[11px] text-muted-foreground"
                 >
                   Clear
-                </button>
+                </Button>
               </div>
 
               <ul className="flex flex-wrap gap-1.5">
@@ -546,6 +765,36 @@ export function SearchView() {
         </Tabs>
       ) : null}
 
+      {playingTrack && playingId === playingTrack.id ? (
+        <Link
+          href="/nowplaying"
+          className="flex items-center gap-2.5 rounded-xl border border-border bg-card px-2.5 py-2 outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          <span className="relative size-9 shrink-0 overflow-hidden rounded-md bg-secondary">
+            {playingTrack.artworkUrl ? (
+              // biome-ignore lint/performance/noImgElement: catalogue artwork rotates between CDN hosts
+              <img src={playingTrack.artworkUrl} alt="" className="size-full object-cover" />
+            ) : (
+              <span className="grid size-full place-items-center text-muted-foreground">
+                <IconMusic aria-hidden className="size-4" />
+              </span>
+            )}
+          </span>
+          <span className="min-w-0 flex-1">
+            <span className="block text-[10px] font-medium tracking-wide text-muted-foreground">
+              Playing
+            </span>
+            <span className="block truncate text-[13px] font-semibold">
+              {displayTitle(playingTrack)}
+            </span>
+            <span className="block truncate text-[11px] text-muted-foreground">
+              {displayArtist(playingTrack)}
+            </span>
+          </span>
+          <IconPlayerPause aria-hidden stroke={2} className="size-4 shrink-0 text-primary" />
+        </Link>
+      ) : null}
+
       {status === "ready" && counts.all > 0 ? (
         <p className="px-1 text-[11px] text-muted-foreground">
           {counts.all} {counts.all === 1 ? "result" : "results"}
@@ -563,13 +812,14 @@ export function SearchView() {
           <p className="min-w-0 flex-1 text-[12.5px]">
             {error ?? "Search is unavailable right now."}
           </p>
-          <button
+          <Button
             type="button"
+            size="sm"
             onClick={() => runSearch(activeTerm ?? "", false)}
-            className="shrink-0 rounded-full bg-primary px-3 py-1.5 text-[11.5px] font-semibold text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
+            className="shrink-0 rounded-full text-[11.5px]"
           >
             Try again
-          </button>
+          </Button>
         </div>
       ) : null}
 
@@ -645,13 +895,15 @@ export function SearchView() {
               </ul>
 
               {filter === "all" && results.tracks.length > 5 ? (
-                <button
+                <Button
                   type="button"
+                  variant="link"
+                  size="sm"
                   onClick={() => setFilter("tracks")}
-                  className="self-start rounded-full px-2 py-1 text-[11.5px] font-medium text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/60"
+                  className="self-start text-[11.5px]"
                 >
                   See all {results.tracks.length} songs
-                </button>
+                </Button>
               ) : null}
             </section>
           ) : null}
@@ -795,13 +1047,15 @@ export function SearchView() {
               <p className="text-[12.5px] text-muted-foreground">
                 No {filter} for “{activeTerm}”.
               </p>
-              <button
+              <Button
                 type="button"
+                variant="outline"
+                size="sm"
                 onClick={() => setFilter("all")}
-                className="rounded-full border border-foreground/20 px-3 py-1.5 text-[11.5px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="rounded-full text-[11.5px]"
               >
                 Show everything
-              </button>
+              </Button>
             </div>
           ) : null}
         </div>

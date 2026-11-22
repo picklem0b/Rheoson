@@ -17,6 +17,7 @@ import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { trackKind } from "@/lib/trackKind";
+import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 type TrackRowProps = {
   track: Track;
@@ -31,7 +32,7 @@ type TrackRowProps = {
 
 function HiddenBadge() {
   return (
-    <span className="eyebrow ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-[1px] border border-foreground/25 px-1 py-0.5 align-middle text-[8px] tracking-[0.12em]">
+    <span className="ml-1 inline-flex shrink-0 items-center gap-0.5 rounded-full border border-border px-1.5 py-0.5 align-middle text-[9px] font-semibold text-muted-foreground">
       <IconEyeOff aria-hidden stroke={2} className="size-2.5" />
       Hidden
     </span>
@@ -57,6 +58,9 @@ export function TrackRow({
   const { hidden, unhide } = useHiddenTracks();
   const isHidden = hidden.includes(track.id);
   const format = trackKind(track);
+  /* The release name, not the upload name. */
+  const title = displayTitle(track);
+  const artist = displayArtist(track);
   const playing = !isHidden && playingId === track.id;
   const loading = !isHidden && loadingId === track.id;
   const playableQueue = queue?.filter((item) => !hidden.includes(item.id));
@@ -86,12 +90,12 @@ export function TrackRow({
           title={isHidden ? "Hidden — turn it back on from •••" : undefined}
           aria-label={
             isHidden
-              ? `${track.title} is hidden and cannot play`
-              : `${playing ? "Pause" : "Play"} ${track.title} by ${track.artist}`
+              ? `${title} is hidden and cannot play`
+              : `${playing ? "Pause" : "Play"} ${title} by ${artist}`
           }
           className="flex min-w-0 flex-1 items-center gap-2 py-2 pr-1 pl-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
         >
-          <span className="relative size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
+          <span className="relative size-9 shrink-0 overflow-hidden rounded-md border border-border bg-secondary">
             {track.artworkUrl ? (
               // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts
               <img
@@ -123,11 +127,11 @@ export function TrackRow({
                 playing ? "text-primary" : ""
               }`}
             >
-              <span className="truncate">{loading ? "Loading…" : track.title}</span>
+              <span className="truncate">{loading ? "Loading…" : title}</span>
               {isHidden ? <HiddenBadge /> : null}
             </span>
-            <span className="eyebrow mt-1 block truncate text-[8px] tracking-[0.14em]">
-              {track.artist} · {format.label}
+            <span className="mt-1 block truncate text-[11px] text-muted-foreground">
+              {artist} · {format.label}
             </span>
           </span>
         </button>
@@ -149,12 +153,12 @@ export function TrackRow({
         title={isHidden ? "Hidden — turn it back on from •••" : undefined}
         aria-label={
           isHidden
-            ? `${track.title} is hidden and cannot play`
-            : `${playing ? "Pause" : "Play"} ${track.title} by ${track.artist}`
+            ? `${title} is hidden and cannot play`
+            : `${playing ? "Pause" : "Play"} ${title} by ${artist}`
         }
         className="flex min-w-0 flex-1 items-center gap-3 py-2.5 pr-1 pl-0.5 text-left outline-none focus-visible:ring-2 focus-visible:ring-ring/50 disabled:cursor-not-allowed"
       >
-        <span className="relative size-11 shrink-0 overflow-hidden rounded-[3px] border border-foreground/20 bg-secondary shadow-[0_1px_3px_rgba(34,24,14,0.16)] transition-transform duration-300 group-hover:-translate-y-px">
+        <span className="relative size-11 shrink-0 overflow-hidden rounded-lg border border-border bg-secondary shadow-sm transition-transform duration-300 group-hover:-translate-y-px">
           {track.artworkUrl ? (
             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts, so next/image has no stable pattern to allowlist
             <img
@@ -212,11 +216,11 @@ export function TrackRow({
               playing ? "text-primary" : ""
             }`}
           >
-            <span className="truncate">{track.title}</span>
+            <span className="truncate">{title}</span>
             {isHidden ? <HiddenBadge /> : null}
           </span>
           <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
-            <span className="truncate">{track.artist}</span>
+            <span className="truncate">{artist}</span>
             <Badge
               variant="secondary"
               title={format.reason}
@@ -247,8 +251,8 @@ export function TrackRow({
         <button
           type="button"
           onClick={onRemove}
-          aria-label={`Remove ${track.title} from this playlist`}
-          className="grid size-7 shrink-0 place-items-center rounded-[2px] text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/50"
+          aria-label={`Remove ${title} from this playlist`}
+          className="grid size-7 shrink-0 place-items-center rounded-md text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-destructive focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           <IconTrash aria-hidden stroke={1.8} className="size-3.5" />
         </button>
@@ -258,7 +262,7 @@ export function TrackRow({
         <button
           type="button"
           onClick={() => unhide(track.id)}
-          className="eyebrow shrink-0 rounded-[2px] px-2 py-1 text-[8px] font-semibold text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50"
+          className="eyebrow shrink-0 rounded-md px-2 py-1 text-[8px] font-semibold text-primary outline-none transition-colors hover:bg-primary/10 focus-visible:ring-2 focus-visible:ring-ring/50"
         >
           Enable
         </button>
