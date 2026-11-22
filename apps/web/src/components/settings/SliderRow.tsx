@@ -25,7 +25,7 @@ export function SliderRow({
   const percent = Math.round(((value - min) / (max - min)) * 100);
 
   return (
-    <li className="flex flex-col gap-2 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+    <li className="flex flex-col gap-2 rounded-xl border border-border/60 pane px-3 py-2.5">
       <span className="flex items-baseline justify-between gap-3">
         <span className="text-sm font-medium">{title}</span>
         <span className="text-xs font-medium text-muted-foreground tabular-nums">

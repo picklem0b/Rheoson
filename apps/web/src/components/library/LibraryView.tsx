@@ -167,7 +167,7 @@ function PlaylistCard({
   } · created ${formatCreatedDate(playlist.createdAt)}`;
 
   const menu = menuOpen ? (
-    <div className="absolute top-7 right-0 z-20 w-36 overflow-hidden rounded-xl border border-border/60 bg-popover p-1 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)]">
+    <div className="absolute top-7 right-0 z-20 w-36 overflow-hidden rounded-xl border border-border/60 pane p-1 shadow-[0_18px_40px_-18px_rgba(0,0,0,0.8)]">
       <button
         type="button"
         onClick={onRename}
@@ -598,7 +598,7 @@ export function LibraryView() {
       {creating ? (
         <form
           onSubmit={handleCreate}
-          className="-mt-3 flex flex-col gap-3 border border-foreground/30 border-l-2 border-l-primary bg-card p-3"
+          className="-mt-3 flex flex-col gap-3 border border-foreground/30 border-l-2 border-l-primary pane p-3"
         >
           <div className="flex items-center gap-2">
             <div className="flex flex-1 items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-2.5 py-1.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25">
@@ -827,7 +827,7 @@ export function LibraryView() {
       {renaming ? (
         <form
           onSubmit={finishRename}
-          className="-mt-3 flex items-center gap-2 rounded-xl border border-primary/40 bg-card/60 px-2.5 py-1.5 ring-1 ring-primary/20"
+          className="-mt-3 flex items-center gap-2 rounded-xl border border-primary/40 pane px-2.5 py-1.5 ring-1 ring-primary/20"
         >
           <IconPlaylist
             aria-hidden

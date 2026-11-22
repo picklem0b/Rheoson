@@ -65,7 +65,7 @@ export default function AppearancePage() {
                   aria-pressed={selected}
                   className={`flex w-full flex-col gap-3 rounded-2xl border p-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
                     selected
-                      ? "border-primary/60 bg-card ring-1 ring-primary/30"
+                      ? "border-primary/60 pane ring-1 ring-primary/30"
                       : "border-border/60 bg-card/60 hover:border-border hover:bg-card"
                   }`}
                 >
@@ -132,10 +132,33 @@ export default function AppearancePage() {
         </h2>
         <OptionGroup
           title="Glass finish"
-          options={glassModes.map(({ id, label, note }) => ({ value: id, label, note }))}
+          options={glassModes.map(({ id, label, note }) => ({
+            value: id,
+            label,
+            note,
+            swatch: (
+              <span
+                aria-hidden
+                className="size-6 shrink-0 rounded-[7px] border border-foreground/20"
+                style={
+                  id === "solid"
+                    ? { background: "var(--card)" }
+                    : id === "frosted"
+                      ? {
+                          background: "color-mix(in oklab, var(--card) 72%, transparent)",
+                        }
+                      : {
+                          background:
+                            "linear-gradient(150deg, #ffffffa8 0%, #ffffff1f 45%, #ffffff3d 100%), color-mix(in oklab, var(--primary) 22%, var(--card) 78%)",
+                          boxShadow: "inset 0 1px 0 #ffffffcc",
+                        }
+                }
+              />
+            ),
+          }))}
           value={preferences.glassMode}
           onChange={(value) => update("glassMode", value)}
-          note="Frosted is a plain translucent pane. Varnish adds an ink rim and a fine sheet-light weave, like a printed cover catching the light."
+          note="The finish applies to every surface in the app — the header and dock, cards, menus, dialogs and both players. Liquid is the tinted lens, Frosted is a lighter blur, Solid turns translucency off."
         />
         <ul className="flex flex-col gap-2">
           <SliderRow

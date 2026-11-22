@@ -64,7 +64,7 @@ export function LyricsPanel({ track }: { track: Track }) {
         padding: 3,
       }}
     >
-      <span className="block rounded-full bg-popover p-[3px]">
+      <span className="block rounded-full pane p-[3px]">
         <TrackArtwork
           track={track}
           className="size-24 rounded-full border-0 sm:size-36"
@@ -217,11 +217,11 @@ export function LyricsPanel({ track }: { track: Track }) {
       <section className="relative min-w-0 flex-1">
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-popover to-transparent"
+          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-8 bg-gradient-to-b from-card/90 to-transparent"
         />
         <span
           aria-hidden
-          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-popover to-transparent"
+          className="pointer-events-none absolute inset-x-0 bottom-0 z-10 h-10 bg-gradient-to-t from-card/90 to-transparent"
         />
 
         {lyrics.instrumental ? (

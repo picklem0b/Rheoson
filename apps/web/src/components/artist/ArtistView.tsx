@@ -163,7 +163,7 @@ export function ArtistView({ artistId }: { artistId: string }) {
 
   return (
     <div className="flex flex-col gap-6">
-      <section className="relative isolate overflow-hidden rounded-[20px] border border-foreground/15 px-4 pt-4 pb-4">
+      <section className="pane relative isolate overflow-hidden rounded-[20px] border border-foreground/15 px-4 pt-4 pb-4">
         {artist?.coverArtworkUrl ? (
           <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
             {/* biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts */}

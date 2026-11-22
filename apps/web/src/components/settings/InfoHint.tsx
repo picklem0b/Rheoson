@@ -67,7 +67,7 @@ export function InfoHint({ title, hint }: { title: string; hint: string }) {
           className="absolute inset-0 rounded-2xl bg-gradient-to-r from-primary/25 to-chart-2/20 blur-xl"
         />
 
-        <span className="relative block overflow-hidden rounded-2xl border border-border/70 bg-popover/95 p-3.5 text-left shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] backdrop-blur-md">
+        <span className="relative block overflow-hidden rounded-2xl border border-border/70 pane p-3.5 text-left shadow-[0_18px_40px_-12px_rgba(0,0,0,0.55)] backdrop-blur-md">
           <span className="relative z-10 flex items-start gap-2.5">
             <span className="mt-0.5 grid size-7 shrink-0 place-items-center rounded-full bg-primary/15 text-primary">
               <IconInfoCircle aria-hidden stroke={1.9} className="size-4" />
@@ -91,7 +91,7 @@ export function InfoHint({ title, hint }: { title: string; hint: string }) {
         {/* Tail, so the card points at the icon it belongs to. */}
         <span
           aria-hidden
-          className="absolute -bottom-1 right-3 size-2.5 rotate-45 rounded-[2px] border-r border-b border-border/70 bg-popover/95"
+          className="absolute -bottom-1 right-3 size-2.5 rotate-45 rounded-[2px] border-r border-b border-border/70 pane"
         />
       </span>
     </span>

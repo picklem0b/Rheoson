@@ -95,7 +95,7 @@ export function PrivacySettings() {
             onChange={(value) => update("personalisedPicks", value)}
           />
 
-          <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+          <li className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5">
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">Clear search history</span>
               <span className="block text-xs text-muted-foreground">
@@ -150,7 +150,7 @@ export function PrivacySettings() {
             onChange={(value) => update("shareProfileName", value)}
           />
 
-          <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+          <li className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5">
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">Forget this device&apos;s identity</span>
               <span className="block text-xs text-muted-foreground">
@@ -211,7 +211,7 @@ export function PrivacySettings() {
         </h2>
 
         <ul className="flex flex-col gap-2">
-          <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+          <li className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5">
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">Export backup</span>
               <span className="block text-xs text-muted-foreground">
@@ -231,7 +231,7 @@ export function PrivacySettings() {
             </button>
           </li>
 
-          <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+          <li className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5">
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">Restore from backup</span>
               <span className="block text-xs text-muted-foreground">
@@ -269,7 +269,7 @@ export function PrivacySettings() {
                 href={link.href}
                 target="_blank"
                 rel="noreferrer"
-                className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5 text-sm font-medium outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
+                className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5 text-sm font-medium outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <span className="min-w-0 flex-1">{link.label}</span>
                 <IconArrowUpRight
@@ -283,7 +283,7 @@ export function PrivacySettings() {
         </ul>
       </section>
 
-      <p className="rounded-xl border border-border/60 bg-card/40 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="rounded-xl border border-border/60 pane px-3 py-3 text-xs leading-relaxed text-muted-foreground">
         Settings and searches stay in this browser. The friend identity and anything you choose to
         share travel only through this app&apos;s own server to the friends you accepted — there is
         no account yet to attach them to.

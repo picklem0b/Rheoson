@@ -38,7 +38,7 @@ export default function SoundsPage() {
             onChange={(value) => update("soundEffects", value)}
           />
 
-          <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+          <li className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5">
             <span className="min-w-0 flex-1">
               <span className="block text-sm font-medium">
                 {played ? "Played at the chosen volume" : "Test sound effect"}

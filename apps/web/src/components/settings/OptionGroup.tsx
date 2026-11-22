@@ -49,9 +49,7 @@ export function OptionGroup<Value extends string | number>({
                 onClick={() => onChange(option.value)}
                 aria-pressed={selected}
                 className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                  selected
-                    ? "border-primary/50 bg-card"
-                    : "border-border/60 bg-card/60 hover:border-border hover:bg-card"
+                  selected ? "border-primary/50 pane" : "border-border/60 pane hover:border-border"
                 }`}
               >
                 {option.swatch}

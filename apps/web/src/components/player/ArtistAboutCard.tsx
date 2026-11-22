@@ -97,7 +97,7 @@ export function ArtistAboutCard({ artistId, artistName, artworkUrl }: Props) {
   );
 
   const shell =
-    "relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl border border-border/50 bg-card/50 p-3.5";
+    "relative flex w-full items-center gap-3.5 overflow-hidden rounded-2xl border border-border/50 pane p-3.5";
 
   return artistId ? (
     <Link

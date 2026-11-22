@@ -293,7 +293,7 @@ export function ChatView() {
       ) : null}
 
       {pendingInvite ? (
-        <section className="flex flex-col gap-3 border border-foreground/25 border-l-2 border-l-primary bg-card p-4">
+        <section className="flex flex-col gap-3 border border-foreground/25 border-l-2 border-l-primary pane p-4">
           <div className="flex items-center gap-2">
             <span className="grid size-9 place-items-center rounded-full bg-primary/20 text-primary">
               <IconUsers aria-hidden stroke={1.9} className="size-4" />
@@ -409,7 +409,7 @@ export function ChatView() {
                         className={`max-w-[85%] rounded-[16px] px-3.5 py-2 text-[13px] leading-snug break-words ${
                           message.mine
                             ? "rounded-br-[5px] bg-primary text-primary-foreground"
-                            : "rounded-bl-[5px] border border-foreground/15 bg-card/80 text-foreground"
+                            : "rounded-bl-[5px] border border-foreground/15 pane text-foreground"
                         }`}
                       >
                         {message.text}
@@ -426,8 +426,8 @@ export function ChatView() {
                         }}
                         className={`mt-1 flex w-[15rem] max-w-[85%] items-center gap-2 rounded-[2px] border p-1.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
                           message.mine
-                            ? "border-primary/40 bg-card"
-                            : "border-foreground/25 bg-card hover:bg-secondary"
+                            ? "border-primary/40 pane"
+                            : "border-foreground/25 pane hover:bg-secondary"
                         }`}
                       >
                         <span className="size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/15 bg-secondary">

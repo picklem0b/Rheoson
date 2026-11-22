@@ -8,7 +8,7 @@ import { useEffect, useState } from "react";
 import { SettingRow } from "@/components/settings/SettingRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { appSettings, settingsGroups } from "@/lib/appSettings";
-import { fontChoices, textSizes } from "@/lib/preferences";
+import { fontChoices, glassModes, textSizes } from "@/lib/preferences";
 import { themeLabel } from "@/lib/themes";
 
 export default function SettingsPage() {
@@ -54,26 +54,37 @@ export default function SettingsPage() {
           section just to remember what is on. */}
       <section
         aria-label="Current setup"
-        className="glass grid grid-cols-3 rounded-[18px] px-4 py-3"
+        className="glass grid grid-cols-2 gap-y-3 rounded-[18px] px-4 py-3 sm:grid-cols-4 sm:gap-y-0"
       >
-        <div className="border-r border-foreground/15 pr-3">
+        <div className="border-foreground/15 pr-3 sm:border-r">
           <p className="eyebrow text-[8px] text-muted-foreground">Stock</p>
           <p className="mt-1 truncate font-display text-[18px] leading-none">
             {themeLabel(mounted ? theme : undefined)}
           </p>
         </div>
-        <div className="border-r border-foreground/15 px-3">
+        <div className="border-foreground/15 px-0 sm:border-r sm:px-3">
           <p className="eyebrow text-[8px] text-muted-foreground">Type</p>
           <p className="mt-1 truncate font-display text-[18px] leading-none">
             {font?.label ?? "Instrument"}
           </p>
         </div>
-        <div className="pl-3">
+        <div className="border-foreground/15 pr-3 sm:border-r sm:px-3">
           <p className="eyebrow text-[8px] text-muted-foreground">Size</p>
           <p className="mt-1 truncate font-display text-[18px] leading-none">
             {size?.label ?? "Medium"}
           </p>
         </div>
+        <Link href="/settings/appearance" className="group min-w-0 pl-0 outline-none sm:pl-3">
+          <p className="eyebrow text-[8px] text-muted-foreground">Glass</p>
+          <p className="mt-1 flex items-center gap-1 truncate font-display text-[18px] leading-none transition-colors group-hover:text-primary">
+            {glassModes.find((mode) => mode.id === preferences.glassMode)?.label ?? "Liquid glass"}
+            <IconArrowRight
+              aria-hidden
+              stroke={1.8}
+              className="size-3 shrink-0 text-muted-foreground transition-transform group-hover:translate-x-0.5"
+            />
+          </p>
+        </Link>
       </section>
 
       <Link
@@ -108,7 +119,7 @@ export default function SettingsPage() {
               </span>
             </div>
 
-            <ul className="flex flex-col overflow-hidden rounded-[18px] border border-foreground/15 bg-card/55">
+            <ul className="flex flex-col overflow-hidden rounded-[18px] border border-foreground/15 pane">
               {rows.map((item) => (
                 <SettingRow
                   key={item.id}

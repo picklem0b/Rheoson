@@ -11,7 +11,7 @@ export default function ShortcutsPage() {
             {group.label}
           </h2>
 
-          <ul className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/60">
+          <ul className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 pane">
             {group.rows.map((row) => (
               <li
                 key={`${group.label}-${row.action}`}

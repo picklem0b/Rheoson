@@ -159,7 +159,7 @@ export function PlayerPanels() {
         {track ? (
           <div className="flex flex-col gap-2 pb-4">
             {/* The sheet is the player's full control surface, not just a menu. */}
-            <div className="rounded-2xl border border-border/50 bg-card/50 p-2.5">
+            <div className="rounded-2xl border border-border/50 pane p-2.5">
               <div className="flex items-center gap-2">
                 <span className="size-9 shrink-0 overflow-hidden rounded-lg bg-secondary">
                   {track.artworkUrl ? (

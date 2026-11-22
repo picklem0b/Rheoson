@@ -160,7 +160,7 @@ export function ProfileView() {
         </p>
       </header>
 
-      <section className="overflow-hidden border border-foreground/30 bg-card">
+      <section className="overflow-hidden border border-foreground/30 pane">
         <div className="flex items-center gap-3.5 p-3.5">
           <span
             className={`grid size-16 shrink-0 place-items-center rounded-[2px] bg-gradient-to-br ${profileAccentGradient(
@@ -204,7 +204,7 @@ export function ProfileView() {
                 name="displayName"
                 autoComplete="off"
                 maxLength={40}
-                className="rounded-[2px] border border-border/60 bg-card px-2.5 py-1.5 text-base outline-none focus:border-primary"
+                className="rounded-[2px] border border-border/60 pane px-2.5 py-1.5 text-base outline-none focus:border-primary"
               />
             </label>
 
@@ -212,7 +212,7 @@ export function ProfileView() {
               <span className="text-[10px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">
                 Handle
               </span>
-              <div className="flex items-center gap-1 rounded-lg border border-border/60 bg-card/60 px-2.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25">
+              <div className="flex items-center gap-1 rounded-lg border border-border/60 pane px-2.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25">
                 <span className="text-sm text-muted-foreground">@</span>
                 <input
                   value={handle}
@@ -282,7 +282,7 @@ export function ProfileView() {
         ].map((stat) => (
           <div
             key={stat.label}
-            className="rounded-xl border border-border/60 bg-card/50 px-3 py-2.5 text-center"
+            className="rounded-xl border border-border/60 pane px-3 py-2.5 text-center"
           >
             <p className="text-lg leading-tight font-semibold tabular-nums">{stat.value}</p>
             <p className="text-[10px] font-medium tracking-wide text-muted-foreground uppercase">
@@ -293,7 +293,7 @@ export function ProfileView() {
       </section>
 
       {preferences.showListeningStats ? (
-        <section className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-border/60 bg-card/60 p-3.5">
+        <section className="flex flex-col gap-3 overflow-hidden rounded-2xl border border-border/60 pane p-3.5">
           <div className="flex items-center gap-2.5">
             <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-secondary text-foreground">
               <IconChartBar aria-hidden stroke={1.8} className="size-4" />
@@ -470,7 +470,7 @@ export function ProfileView() {
 
                     {item.id === "devices" ? (
                       <div className="space-y-2">
-                        <div className="flex items-center gap-2 rounded-lg border border-border/50 bg-card/50 px-2.5 py-2">
+                        <div className="flex items-center gap-2 rounded-lg border border-border/50 pane px-2.5 py-2">
                           <IconDevices
                             aria-hidden
                             stroke={1.8}

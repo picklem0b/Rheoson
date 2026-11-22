@@ -40,7 +40,7 @@ export default function ConnectionsPage() {
         {connections.map((connection) => (
           <li
             key={connection.id}
-            className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5"
+            className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5"
           >
             <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-secondary text-foreground">
               <connection.icon aria-hidden stroke={1.6} className="size-[18px]" />

@@ -177,7 +177,7 @@ export function NowPlayingView() {
       ) : null}
 
       <header
-        className="fixed inset-x-0 top-0 z-30 border-b border-foreground/55 bg-background/95 backdrop-blur"
+        className="glass fixed inset-x-0 top-0 z-30 rounded-none border-b border-foreground/25"
         style={{ paddingTop: "env(safe-area-inset-top)" }}
       >
         <div className="relative mx-auto flex min-h-16 w-full max-w-md items-center gap-3 px-3 py-1.5 lg:max-w-6xl lg:px-8">

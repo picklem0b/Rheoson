@@ -267,7 +267,7 @@ export function SearchView() {
                   <button
                     type="button"
                     onClick={() => runSearch(category.query, true)}
-                    className="group flex h-[4.75rem] w-full flex-col justify-between rounded-[2px] border border-foreground/25 bg-card px-3 py-2 text-left outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+                    className="group flex h-[4.75rem] w-full flex-col justify-between rounded-[2px] border border-foreground/25 pane px-3 py-2 text-left outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
                   >
                     <span className="flex w-full items-center justify-end">
                       <IconArrowUpRight
@@ -329,7 +329,7 @@ export function SearchView() {
             {[0, 1, 2, 3].map((row) => (
               <li
                 key={row}
-                className="flex items-center gap-3 rounded-xl border border-border/40 bg-card/30 p-2"
+                className="flex items-center gap-3 rounded-xl border border-border/40 pane p-2"
               >
                 <span className="size-12 shrink-0 animate-pulse rounded-xl bg-secondary" />
                 <span className="flex-1 space-y-2">

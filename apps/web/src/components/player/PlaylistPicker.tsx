@@ -93,7 +93,7 @@ export function PlaylistPicker({ track, onAdded }: PlaylistPickerProps) {
 
       <form
         onSubmit={handleCreate}
-        className="mt-1 flex items-center gap-2 rounded-xl border border-border/60 bg-card/60 px-2.5 py-1.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25"
+        className="mt-1 flex items-center gap-2 rounded-xl border border-border/60 pane px-2.5 py-1.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25"
       >
         <IconPlaylist aria-hidden stroke={1.7} className="size-4 shrink-0 text-muted-foreground" />
         <input

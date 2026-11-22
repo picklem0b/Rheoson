@@ -28,7 +28,7 @@ export default function DiscoveryPage() {
                   aria-pressed={selected}
                   className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-2 py-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
                     selected
-                      ? "border-primary/50 bg-card text-foreground"
+                      ? "border-primary/50 pane text-foreground"
                       : "border-border/60 bg-card/60 text-muted-foreground hover:border-border hover:bg-card"
                   }`}
                 >

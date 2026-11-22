@@ -313,7 +313,7 @@ export function HomeView() {
           tracks={recents}
           layout="grid"
           empty={
-            <div className="flex items-center gap-3 rounded-[3px] border border-dashed border-foreground/25 bg-card/60 px-3 py-4">
+            <div className="flex items-center gap-3 rounded-[3px] border border-dashed border-foreground/25 pane px-3 py-4">
               <IconDisc
                 aria-hidden
                 stroke={1.6}

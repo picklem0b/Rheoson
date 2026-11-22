@@ -44,6 +44,11 @@ export const glassModes = [
     label: "Frosted",
     note: "A plain even blur with a translucent tint — lighter on older devices.",
   },
+  {
+    id: "solid",
+    label: "Solid",
+    note: "No translucency at all: every panel returns to plain card stock.",
+  },
 ] as const;
 
 export type GlassMode = (typeof glassModes)[number]["id"];

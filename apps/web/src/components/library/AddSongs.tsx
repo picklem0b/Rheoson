@@ -60,7 +60,7 @@ export function AddSongs({ existing, onAdd }: AddSongsProps) {
   const inList = new Set([...existing.map((track) => track.id), ...added]);
 
   return (
-    <div className="flex flex-col gap-2 rounded-2xl border border-border/60 bg-card/50 p-2.5">
+    <div className="flex flex-col gap-2 rounded-2xl border border-border/60 pane p-2.5">
       <label className="flex items-center gap-2 rounded-lg border border-border/60 bg-background/40 px-2.5 py-1.5 focus-within:border-primary/40 focus-within:ring-1 focus-within:ring-primary/25">
         <IconSearch aria-hidden stroke={1.8} className="size-4 shrink-0 text-muted-foreground" />
         <input

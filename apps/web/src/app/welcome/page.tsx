@@ -126,7 +126,7 @@ export default function WelcomePage() {
           </div>
 
           {/* The issue's contents, in the shape the dock uses. */}
-          <aside className="border border-foreground/30 bg-card p-3">
+          <aside className="border border-foreground/30 pane p-3">
             <div className="flex items-baseline justify-between gap-3 border-b border-foreground/30 pb-2">
               <p className="eyebrow">In this issue</p>
               <span className="eyebrow font-mono text-muted-foreground">v{APP_VERSION}</span>

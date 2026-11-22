@@ -244,7 +244,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
           {blend.members.map((member) => (
             <span
               key={member.id}
-              className="inline-flex items-center gap-1 rounded-full border border-border/60 bg-card/50 px-2 py-1 text-[11px] font-medium"
+              className="inline-flex items-center gap-1 rounded-full border border-border/60 pane px-2 py-1 text-[11px] font-medium"
             >
               <span
                 aria-hidden
@@ -270,7 +270,7 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
               await blends.rename(blend.id, draftName);
               setRenaming(false);
             }}
-            className="-mt-3 flex items-center gap-2 rounded-xl border border-primary/40 bg-card/60 px-2.5 py-1.5 ring-1 ring-primary/20"
+            className="-mt-3 flex items-center gap-2 rounded-xl border border-primary/40 pane px-2.5 py-1.5 ring-1 ring-primary/20"
           >
             <IconUsersGroup
               aria-hidden

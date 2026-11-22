@@ -96,7 +96,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
           </p>
         </section>
 
-        <section className="flex flex-col gap-3 border border-foreground/30 bg-card p-4 lg:sticky lg:top-6">
+        <section className="flex flex-col gap-3 border border-foreground/30 pane p-4 lg:sticky lg:top-6">
           <div className="border-b border-foreground/30 pb-2">
             <p className="eyebrow">{signingIn ? "Sign in" : "Create account"}</p>
           </div>

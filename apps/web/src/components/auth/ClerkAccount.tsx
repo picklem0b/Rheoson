@@ -10,7 +10,7 @@ export function ClerkAccount() {
 
   return (
     <div className="space-y-2">
-      <div className="rounded-lg border border-border/50 bg-card/50 px-2.5 py-2">
+      <div className="rounded-lg border border-border/50 pane px-2.5 py-2">
         <p className="text-[12px] font-medium text-foreground">
           {isLoaded ? (user?.fullName ?? user?.username ?? "Signed in") : "Loading account…"}
         </p>

@@ -76,7 +76,7 @@ export function AuthDialog() {
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={descriptionId}
-        className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-border/70 bg-popover p-4 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.8)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
+        className="relative w-full max-w-sm overflow-hidden rounded-2xl border border-border/70 pane p-4 shadow-[0_30px_70px_-24px_rgba(0,0,0,0.8)] motion-safe:animate-in motion-safe:fade-in motion-safe:zoom-in-95 motion-safe:duration-200"
       >
         <span
           aria-hidden

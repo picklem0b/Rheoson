@@ -139,7 +139,7 @@ export function ActivitySettings() {
         />
       </section>
 
-      <p className="flex items-start gap-2 rounded-xl border border-border/60 bg-card/40 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
+      <p className="flex items-start gap-2 rounded-xl border border-border/60 pane px-3 py-3 text-xs leading-relaxed text-muted-foreground">
         <IconMoon aria-hidden stroke={1.7} className="-mt-0.5 size-3.5 shrink-0" />
         The per-row switches keep their value while the audience is “Just me” or activity is paused:
         when you open up again, everything you left on comes back.

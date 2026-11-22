@@ -14,7 +14,7 @@ const facts = [
 export default function AdvancedPage() {
   return (
     <div className="settings-page flex flex-col gap-6">
-      <dl className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 bg-card/60">
+      <dl className="divide-y divide-border/60 overflow-hidden rounded-xl border border-border/60 pane">
         {facts.map((fact) => (
           <div key={fact.label} className="flex items-center justify-between gap-4 px-3 py-3">
             <dt className="text-sm text-muted-foreground">{fact.label}</dt>

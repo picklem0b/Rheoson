@@ -9,7 +9,7 @@ type ToggleRowProps = {
 
 export function ToggleRow({ title, note, checked, onChange }: ToggleRowProps) {
   return (
-    <li className="flex items-center gap-3 rounded-xl border border-border/60 bg-card/60 px-3 py-2.5">
+    <li className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5">
       <span className="min-w-0 flex-1">
         <span className="block text-sm font-medium">{title}</span>
         <span className="block text-xs text-muted-foreground">{note}</span>

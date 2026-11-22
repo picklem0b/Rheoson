@@ -703,10 +703,69 @@ html[data-glass="liquid"] .glass::after {
     mix-blend-mode: soft-light;
 }
 
+/* The general pane. Cards, popovers, menus, setting tiles and inline wells are
+   all cut from the same material as the chrome, so the glass setting reaches
+   the whole app instead of only the header and the player. */
+.pane {
+    background-color: color-mix(
+        in oklab,
+        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
+        transparent
+    );
+    backdrop-filter: blur(15px) saturate(135%);
+    -webkit-backdrop-filter: blur(15px) saturate(135%);
+}
+
+html[data-glass="liquid"] .pane {
+    background-image:
+        linear-gradient(155deg, #ffffff30 0%, #ffffff08 22%, transparent 52%),
+        radial-gradient(
+            120% 100% at 4% -18%,
+            color-mix(in oklab, var(--primary) 16%, transparent),
+            transparent 62%
+        );
+    backdrop-filter: blur(22px) saturate(180%) brightness(1.03);
+    -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.03);
+    box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, #ffffff 46%, transparent),
+        inset 0 -1px 0 0 color-mix(in oklab, var(--foreground) 10%, transparent);
+}
+
+/* The printed sheet used by the masthead cards gets the same lens. */
+html[data-glass="liquid"] .sheet {
+    background-color: color-mix(
+        in oklab,
+        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
+        transparent
+    );
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, #ffffff 40%, transparent),
+        var(--shadow-sheet);
+}
+
+/* Solid is the off switch: the same surfaces painted with card stock, no lens. */
+html[data-glass="solid"] .glass,
+html[data-glass="solid"] .pane,
+html[data-glass="solid"] .sheet {
+    background-image: none;
+    background-color: var(--card);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-color: color-mix(in oklab, var(--foreground) 18%, transparent);
+    box-shadow: var(--shadow-sheet);
+}
+
+html[data-glass="solid"] .glass::after {
+    display: none;
+}
+
 /* A pane with nothing to blur is just a tinted sheet; keep it readable rather
    than letting the page show through the type. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-    .glass {
+    .glass,
+    .pane {
         background-color: color-mix(
             in oklab,
             var(--card) calc(var(--glass-alpha, 0.85) * 100% + 12%),
