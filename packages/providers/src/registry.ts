@@ -1,16 +1,25 @@
 import { audiusProvider } from "./audius.provider";
+import { deezerProvider } from "./deezer.provider";
+import { itunesProvider } from "./itunes.provider";
+import { jamendoProvider } from "./jamendo.provider";
 import type { MusicProvider, ProviderId } from "./types";
 
-const providers: Record<ProviderId, MusicProvider> = {
+/**
+ * Every catalogue the app knows how to read. Audius stays the home feed; the
+ * preview catalogues widen search so a song that is not on Audius still turns
+ * up — and plays its 30-second preview — instead of returning nothing.
+ * Jamendo needs a free client id and is only present when one is configured.
+ */
+const providers: Partial<Record<ProviderId, MusicProvider>> = {
   audius: audiusProvider,
-  // Jamendo is declared in the type union but deliberately not wired yet:
-  // one catalogue keeps the free-tier request budget for the whole build.
-  jamendo: null as unknown as MusicProvider,
+  deezer: deezerProvider,
+  itunes: itunesProvider,
+  ...(process.env.JAMENDO_CLIENT_ID?.trim() ? { jamendo: jamendoProvider } : {}),
 };
 
 /**
- * The provider the feed and search read from. Switch this when Jamendo lands;
- * everything upstream goes through getProvider(), never the adapter directly.
+ * The provider the feed reads from. Search merges every registered provider;
+ * browse screens stay on this one so the layout keeps a single curation.
  */
 export const activeProviderId: ProviderId = "audius";
 
@@ -18,7 +27,7 @@ export function getProvider(id: ProviderId): MusicProvider {
   const provider = providers[id];
 
   if (!provider) {
-    throw new Error(`Provider "${id}" is declared but not implemented yet.`);
+    throw new Error(`Provider "${id}" is not configured.`);
   }
 
   return provider;
@@ -29,9 +38,7 @@ export function getProviderOrNull(id: string): MusicProvider | null {
     return null;
   }
 
-  const provider = providers[id as ProviderId];
-
-  return provider ?? null;
+  return providers[id as ProviderId] ?? null;
 }
 
 export function listProviders(): MusicProvider[] {

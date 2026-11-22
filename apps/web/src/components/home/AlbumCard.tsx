@@ -44,7 +44,7 @@ export function AlbumCard({ album }: { album: Album }) {
   return (
     <div className="group w-36 shrink-0">
       <Link
-        href={`/album/${album.id}`}
+        href={`/album/${album.id}?provider=${album.provider}`}
         className="block rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
       >
         {body}

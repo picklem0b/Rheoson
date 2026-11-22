@@ -33,6 +33,21 @@ export const navPositions = [
 
 export type NavPosition = (typeof navPositions)[number]["id"];
 
+export const uiStyles = [
+  {
+    id: "printed",
+    label: "Printed",
+    note: "The house look: paper stock, ink hairlines and the serif display face.",
+  },
+  {
+    id: "shadcn",
+    label: "Shadcn",
+    note: "Neutral stock, soft radii and flat cards — the shadcn/ui look.",
+  },
+] as const;
+
+export type UiStyle = (typeof uiStyles)[number]["id"];
+
 export const glassModes = [
   {
     id: "liquid",
@@ -177,6 +192,7 @@ export type Preferences = {
   saveHistory: boolean;
   personalisedPicks: boolean;
   accent: AccentPreset;
+  uiStyle: UiStyle;
   glassMode: GlassMode;
   glassOpacity: number;
   reduceMotion: boolean;
@@ -218,6 +234,7 @@ export const defaultPreferences: Preferences = {
   saveHistory: true,
   personalisedPicks: true,
   accent: "theme",
+  uiStyle: "printed",
   glassMode: "liquid",
   glassOpacity: 0.85,
   reduceMotion: false,
@@ -271,6 +288,10 @@ function isNavPosition(value: unknown): value is NavPosition {
 
 function isGlassMode(value: unknown): value is GlassMode {
   return glassModes.some((mode) => mode.id === value);
+}
+
+function isUiStyle(value: unknown): value is UiStyle {
+  return uiStyles.some((style) => style.id === value);
 }
 
 function isFontChoice(value: unknown): value is FontChoice {
@@ -347,6 +368,7 @@ export function parsePreferences(value: unknown): Preferences {
     saveHistory: readBoolean(parsed.saveHistory, defaultPreferences.saveHistory),
     personalisedPicks: readBoolean(parsed.personalisedPicks, defaultPreferences.personalisedPicks),
     accent: isAccent(parsed.accent) ? parsed.accent : defaultPreferences.accent,
+    uiStyle: isUiStyle(parsed.uiStyle) ? parsed.uiStyle : defaultPreferences.uiStyle,
     glassMode: isGlassMode(parsed.glassMode) ? parsed.glassMode : defaultPreferences.glassMode,
     glassOpacity: isGlassOpacity(parsed.glassOpacity)
       ? parsed.glassOpacity

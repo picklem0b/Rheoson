@@ -1,12 +1,16 @@
-import { activeProvider } from "@music/providers";
+import { activeProvider, getProviderOrNull } from "@music/providers";
 import { NextResponse } from "next/server";
 
 /** Resolves one track with a playable stream URL, which search results omit. */
-export async function GET(_request: Request, { params }: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
+  const providerParam = new URL(request.url).searchParams.get("provider") ?? "";
+  /* Every track names its catalogue, so a Deezer or iTunes row resolves in its
+     own adapter instead of being handed to Audius. */
+  const provider = getProviderOrNull(providerParam) ?? activeProvider();
 
   try {
-    const track = await activeProvider().getTrack(id);
+    const track = await provider.getTrack(id);
 
     if (!track) {
       return NextResponse.json(

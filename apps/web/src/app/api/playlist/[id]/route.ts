@@ -1,12 +1,14 @@
-import { activeProvider } from "@music/providers";
+import { activeProvider, getProviderOrNull } from "@music/providers";
 import { NextResponse } from "next/server";
 
 /** The tracks inside a public catalogue playlist, in the curator's order. */
-export async function GET(_request: Request, context: { params: Promise<{ id: string }> }) {
+export async function GET(request: Request, context: { params: Promise<{ id: string }> }) {
   const { id } = await context.params;
+  const providerParam = new URL(request.url).searchParams.get("provider") ?? "";
+  const provider = getProviderOrNull(providerParam) ?? activeProvider();
 
   try {
-    const tracks = await activeProvider().getPlaylistTracks(id);
+    const tracks = await provider.getPlaylistTracks(id);
 
     return NextResponse.json({ tracks });
   } catch {

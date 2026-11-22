@@ -1,4 +1,7 @@
 export { audiusProvider } from "./audius.provider";
+export { deezerProvider } from "./deezer.provider";
+export { itunesProvider } from "./itunes.provider";
+export { jamendoProvider } from "./jamendo.provider";
 export {
   activeProvider,
   activeProviderId,

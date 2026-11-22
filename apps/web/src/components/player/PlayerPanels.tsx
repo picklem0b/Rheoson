@@ -315,7 +315,7 @@ export function PlayerPanels() {
               {track.artistId ? (
                 <li>
                   <Link
-                    href={`/artist/${track.artistId}`}
+                    href={`/artist/${track.artistId}?provider=${track.provider}`}
                     onClick={closePlayerPanel}
                     className={row}
                   >

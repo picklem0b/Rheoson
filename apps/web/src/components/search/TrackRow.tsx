@@ -221,6 +221,14 @@ export function TrackRow({
             >
               {format.label}
             </span>
+            {track.previewSeconds ? (
+              <span
+                title="This catalogue only offers a short preview"
+                className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] text-primary uppercase"
+              >
+                {track.previewSeconds}s
+              </span>
+            ) : null}
           </span>
         </span>
       </button>

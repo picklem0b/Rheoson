@@ -21,6 +21,7 @@ import {
   navPositions,
   navStyles,
   textSizes,
+  uiStyles,
 } from "@/lib/preferences";
 import {
   defaultTheme,
@@ -125,6 +126,28 @@ export default function AppearancePage() {
           ),
         }))}
       />
+
+      <section className="flex flex-col gap-2">
+        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
+          Interface
+        </h2>
+        <OptionGroup
+          title="Look"
+          options={uiStyles.map(({ id, label, note }) => ({ value: id, label, note }))}
+          value={preferences.uiStyle}
+          onChange={(value) => update("uiStyle", value)}
+          note="Printed is the app's own newspaper look. Shadcn swaps in a neutral palette, soft radii, flat cards and plain sentence-case labels. Nothing is lost — switch back whenever you like."
+        />
+        {preferences.uiStyle === "shadcn" ? (
+          <button
+            type="button"
+            onClick={() => update("uiStyle", "printed")}
+            className="self-start rounded-full border border-border px-3 py-1.5 text-xs font-medium text-muted-foreground outline-none transition-colors hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            Revert to the printed look
+          </button>
+        ) : null}
+      </section>
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

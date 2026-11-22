@@ -23,6 +23,7 @@ import { usePreferences } from "@/hooks/usePreferences";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { openPlayerPanel, togglePlayerPanel } from "@/lib/playerPanels";
 import { seekTo, setSleepTimer, sleepLengths } from "@/lib/previewPlayer";
+import { providerLabel } from "@/lib/providers";
 import { shareTrack } from "@/lib/shareTrack";
 
 import { LyricsPreview } from "./LyricsPreview";
@@ -193,7 +194,8 @@ export function NowPlayingView() {
           <div className="min-w-0 flex-1">
             <p className="eyebrow flex items-center gap-1.5 text-[8px]">
               <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-              Now playing · {track.provider === "audius" ? "Audius" : "Catalogue"}
+              Now playing · {providerLabel(track.provider)}
+              {track.previewSeconds ? ` · ${track.previewSeconds}s preview` : ""}
             </p>
             <p className="mt-1 truncate font-display text-[19px] leading-none tracking-[-0.01em]">
               {track.title}
@@ -325,7 +327,7 @@ export function NowPlayingView() {
 
               {track.releaseId ? (
                 <Link
-                  href={`/album/${track.releaseId}`}
+                  href={`/album/${track.releaseId}?provider=${track.provider}`}
                   className="eyebrow inline-flex items-center gap-1.5 border border-foreground/25 px-2 py-1.5 text-[8px] text-muted-foreground outline-none transition-colors hover:border-foreground/60 hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
                   <IconDisc aria-hidden stroke={1.7} className="size-3.5" />

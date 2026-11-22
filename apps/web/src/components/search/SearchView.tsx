@@ -427,7 +427,7 @@ export function SearchView() {
                   {results.playlists.map((playlist) => (
                     <li key={playlist.id} className="min-w-0">
                       <Link
-                        href={`/playlist/${playlist.id}`}
+                        href={`/playlist/${playlist.id}?provider=${playlist.provider}`}
                         className="group flex flex-col gap-2 rounded-xl outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                       >
                         <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary shadow-[3px_3px_0_0_var(--border)]">
@@ -477,7 +477,7 @@ export function SearchView() {
                   {results.albums.map((album) => (
                     <li key={album.id} className="min-w-0">
                       <Link
-                        href={`/album/${album.id}`}
+                        href={`/album/${album.id}?provider=${album.provider}`}
                         className="group flex flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                       >
                         <span className="relative grid aspect-square w-full place-items-center overflow-hidden rounded-[2px] border border-foreground/25 bg-secondary">
@@ -532,7 +532,7 @@ export function SearchView() {
                   {results.artists.map((artist) => (
                     <li key={artist.id} className="min-w-0">
                       <Link
-                        href={`/artist/${artist.id}`}
+                        href={`/artist/${artist.id}?provider=${artist.provider}`}
                         className="group flex flex-col items-center gap-1.5 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
                       >
                         <span className="grid aspect-square size-full max-w-[6.5rem] place-items-center overflow-hidden rounded-full border border-foreground/25 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">

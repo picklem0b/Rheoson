@@ -1,4 +1,4 @@
-export type ProviderId = "audius" | "jamendo";
+export type ProviderId = "audius" | "jamendo" | "deezer" | "itunes";
 
 export type Track = {
   id: string;
@@ -12,6 +12,8 @@ export type Track = {
   durationSeconds: number;
   /** Direct audio URL the browser can play. */
   streamUrl: string | null;
+  /** Set when the catalogue only offers a preview (Deezer, iTunes are 30s). */
+  previewSeconds?: number;
   /** Human-facing page on the provider's site, when one exists. */
   permalinkUrl: string | null;
   /** The catalogue's own genre label, used for playlist and blend labels. */

@@ -1,19 +1,30 @@
 import { NextResponse } from "next/server";
 
 /**
- * Lyrics come from the two key-less lyric services that still answer, best
- * first: LRCLIB (plain and time-synced, crowdsourced) then lyrics.ovh (plain).
- * Genius and Musixmatch are neither free nor key-less, and ChartLyrics has been
- * offline since 2025. The browser must not call either service directly —
- * LRCLIB wants a User-Agent the app owns — and the answer is cached here so a
- * repeat of the same track costs nothing.
+ * Lyrics come from every key-less service that still answers, best first:
+ * LRCLIB (plain and time-synced, crowdsourced), NetEase Cloud Music (plain and
+ * time-synced, very wide catalogue) and lyrics.ovh (plain, mostly Western pop).
+ *
+ * Everything else needs a key, a paid tier or is gone: Genius only exposes
+ * metadata without an OAuth token, Musixmatch has no free tier, ChartLyrics has
+ * been offline since 2025, and Lyrist rate-limits shared hosts into a 429. The
+ * browser never calls these services directly — LRCLIB wants a User-Agent the
+ * app owns — and answers are cached here so a repeat costs nothing.
  */
 const LRCLIB = "https://lrclib.net/api";
+const NETEASE = "https://music.163.com/api";
 const OVH = "https://api.lyrics.ovh/v1";
 
 const HEADERS = {
   accept: "application/json",
   "user-agent": "Rheoson/0.1 (https://rheoson.app)",
+};
+
+const NETEASE_HEADERS = {
+  accept: "application/json",
+  "user-agent": "Mozilla/5.0 (compatible; Rheoson/0.1)",
+  referer: "https://music.163.com",
+  origin: "https://music.163.com",
 };
 
 type LrclibTrack = {
@@ -22,19 +33,31 @@ type LrclibTrack = {
   instrumental?: boolean;
 };
 
+type NeteaseSong = { id?: number; name?: string; artists?: { name?: string }[] };
+type NeteaseSearch = { result?: { songs?: NeteaseSong[] } };
+type NeteaseLyric = { lrc?: { lyric?: string }; tlyric?: { lyric?: string } };
+
+export type LyricsSource = "LRCLIB" | "NetEase" | "lyrics.ovh";
+
 export type LyricsPayload = {
   plain: string | null;
   synced: string | null;
   instrumental: boolean;
   /** Which service answered, so the panel can credit it. */
-  source: "LRCLIB" | "lyrics.ovh";
+  source: LyricsSource;
 };
+
+const STAMP = /\[\d{1,2}:\d{2}(?:[.:]\d{1,3})?\]/g;
 
 function cacheOption(bypassCache: boolean) {
   return bypassCache ? { cache: "no-store" as const } : { next: { revalidate: 86_400 } };
 }
 
-async function fetchWithTimeout(url: string, bypassCache: boolean, headers = HEADERS) {
+async function fetchWithTimeout(
+  url: string,
+  bypassCache: boolean,
+  headers: Record<string, string> = HEADERS,
+) {
   return fetch(url, {
     headers,
     signal: AbortSignal.timeout(6000),
@@ -92,6 +115,71 @@ async function fromLrclib(
   return null;
 }
 
+/**
+ * NetEase answers in LRC and covers a much wider catalogue than any Western
+ * free service. The search picks the closest of the first few hits, and the
+ * translated line is appended when one exists so non-native listeners get both.
+ */
+async function fromNetease(
+  artist: string,
+  title: string,
+  bypassCache: boolean,
+): Promise<LyricsPayload | null> {
+  const searchUrl = `${NETEASE}/search/get?s=${encodeURIComponent(
+    `${title} ${artist}`,
+  )}&type=1&limit=5`;
+
+  const found = await fetchWithTimeout(searchUrl, bypassCache, NETEASE_HEADERS)
+    .then((response) => (response.ok ? response.json() : null))
+    .catch(() => null);
+
+  const songs = Array.isArray((found as NeteaseSearch | null)?.result?.songs)
+    ? ((found as NeteaseSearch).result?.songs ?? [])
+    : [];
+
+  for (const song of songs.slice(0, 4)) {
+    if (typeof song.id !== "number") {
+      continue;
+    }
+
+    const body = await fetchWithTimeout(
+      `${NETEASE}/song/lyric?id=${song.id}&lv=1&kv=1&tv=-1`,
+      bypassCache,
+      NETEASE_HEADERS,
+    )
+      .then((response) => (response.ok ? response.json() : null))
+      .catch(() => null);
+
+    const raw = (body as NeteaseLyric | null)?.lrc?.lyric ?? "";
+    const translated = (body as NeteaseLyric | null)?.tlyric?.lyric ?? "";
+
+    if (!raw.trim()) {
+      continue;
+    }
+
+    const synced = /\[\d{1,2}:\d{2}/.test(raw) ? raw : null;
+    const plain =
+      raw
+        .replace(STAMP, "")
+        .replace(/^\[[a-z]+:.*\]$/gim, "")
+        .trim() || null;
+    const translation = translated.replace(STAMP, "").trim();
+
+    if (!plain && !synced) {
+      continue;
+    }
+
+    return {
+      plain: translation ? `${plain}\n\n${translation}` : plain,
+      synced,
+      instrumental: /纯音乐|純音樂|instrumental/i.test(raw),
+      source: "NetEase",
+    };
+  }
+
+  return null;
+}
+
 /** lyrics.ovh returns a single plain-text body, sometimes with a printed header. */
 async function fromLyricsOvh(
   artist: string,
@@ -132,6 +220,7 @@ export async function GET(request: Request) {
        to the next one instead of failing the panel. */
     const providers = [
       () => fromLrclib(artist, title, retry),
+      () => fromNetease(artist, title, retry),
       () => fromLyricsOvh(artist, title, retry),
     ];
 

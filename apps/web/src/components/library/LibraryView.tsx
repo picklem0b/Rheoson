@@ -1055,7 +1055,7 @@ export function LibraryView() {
           {artists.map((track) => (
             <li key={track.artistId} className="shrink-0">
               <Link
-                href={`/artist/${track.artistId}`}
+                href={`/artist/${track.artistId}?provider=${track.provider}`}
                 className="group flex w-[5.5rem] flex-col items-center gap-1.5 text-center outline-none focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <span className="size-[4.25rem] overflow-hidden rounded-full border border-foreground/25 bg-secondary transition-transform duration-300 group-hover:scale-[1.04]">

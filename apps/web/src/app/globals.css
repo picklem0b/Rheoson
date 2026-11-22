@@ -761,6 +761,133 @@ html[data-glass="solid"] .glass::after {
     display: none;
 }
 
+/* ── Shadcn skin ──────────────────────────────────────────────────────────
+   A revertable alternative to the printed look. It neutralises the palette
+   (zinc in both modes), removes the paper texture, softens every heavy rule to
+   a hairline and turns cards, menus and panels into flat shadcn surfaces. The
+   printed look is untouched: deleting the data-ui attribute restores it. */
+html[data-ui="shadcn"] {
+    color-scheme: light;
+    --radius: 0.625rem;
+    --background: oklch(1 0 0);
+    --foreground: oklch(0.145 0 0);
+    --card: oklch(1 0 0);
+    --card-foreground: oklch(0.145 0 0);
+    --popover: oklch(1 0 0);
+    --popover-foreground: oklch(0.145 0 0);
+    --primary: oklch(0.205 0 0);
+    --primary-foreground: oklch(0.985 0 0);
+    --secondary: oklch(0.97 0 0);
+    --secondary-foreground: oklch(0.205 0 0);
+    --muted: oklch(0.97 0 0);
+    --muted-foreground: oklch(0.556 0 0);
+    --accent: oklch(0.97 0 0);
+    --accent-foreground: oklch(0.205 0 0);
+    --destructive: oklch(0.577 0.245 27.3);
+    --border: oklch(0.922 0 0);
+    --input: oklch(0.922 0 0);
+    --ring: oklch(0.708 0 0);
+    --chart-1: oklch(0.646 0.222 41.1);
+    --chart-2: oklch(0.6 0.118 184.7);
+    --chart-3: oklch(0.398 0.07 227.4);
+    --chart-4: oklch(0.828 0.189 84.4);
+    --chart-5: oklch(0.769 0.188 70.1);
+    --sidebar: oklch(0.985 0 0);
+    --sidebar-foreground: oklch(0.145 0 0);
+    --sidebar-primary: oklch(0.205 0 0);
+    --sidebar-primary-foreground: oklch(0.985 0 0);
+    --sidebar-accent: oklch(0.97 0 0);
+    --sidebar-accent-foreground: oklch(0.205 0 0);
+    --sidebar-border: oklch(0.922 0 0);
+    --sidebar-ring: oklch(0.708 0 0);
+    --shadow-sheet: 0 1px 2px rgba(0, 0, 0, 0.05);
+    --shadow-lift: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+html[data-ui="shadcn"].theme-midnight,
+html[data-ui="shadcn"].theme-ember {
+    color-scheme: dark;
+    --background: oklch(0.145 0 0);
+    --foreground: oklch(0.985 0 0);
+    --card: oklch(0.205 0 0);
+    --card-foreground: oklch(0.985 0 0);
+    --popover: oklch(0.205 0 0);
+    --popover-foreground: oklch(0.985 0 0);
+    --primary: oklch(0.985 0 0);
+    --primary-foreground: oklch(0.205 0 0);
+    --secondary: oklch(0.269 0 0);
+    --secondary-foreground: oklch(0.985 0 0);
+    --muted: oklch(0.269 0 0);
+    --muted-foreground: oklch(0.708 0 0);
+    --accent: oklch(0.269 0 0);
+    --accent-foreground: oklch(0.985 0 0);
+    --destructive: oklch(0.704 0.191 22.2);
+    --border: oklch(1 0 0 / 12%);
+    --input: oklch(1 0 0 / 15%);
+    --ring: oklch(0.556 0 0);
+    --sidebar: oklch(0.205 0 0);
+    --sidebar-foreground: oklch(0.985 0 0);
+    --sidebar-primary: oklch(0.985 0 0);
+    --sidebar-primary-foreground: oklch(0.205 0 0);
+    --sidebar-accent: oklch(0.269 0 0);
+    --sidebar-accent-foreground: oklch(0.985 0 0);
+    --sidebar-border: oklch(1 0 0 / 12%);
+    --sidebar-ring: oklch(0.556 0 0);
+}
+
+/* No paper grain in the shadcn skin, and no serif display face: shadcn's
+   headings are the same sans as its body. */
+html[data-ui="shadcn"] body {
+    background-image: none;
+}
+
+html[data-ui="shadcn"] .font-display {
+    font-family: var(--app-font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+}
+
+/* Micro-labels become plain small text instead of tracked uppercase mono. */
+html[data-ui="shadcn"] .eyebrow {
+    font-family: var(--app-font-sans);
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0;
+    text-transform: none;
+}
+
+/* Flat surfaces: the shadcn card, menu and dialog are opaque, bordered, softly
+   shadowed and never blurred. */
+html[data-ui="shadcn"] .glass,
+html[data-ui="shadcn"] .pane,
+html[data-ui="shadcn"] .sheet {
+    background-image: none;
+    background-color: var(--card);
+    border: 1px solid var(--border);
+    box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+}
+
+html[data-ui="shadcn"] .glass::after {
+    display: none;
+}
+
+/* The printed rules are the loudest part of the house style; in this skin they
+   all become the one shadcn border weight. */
+html[data-ui="shadcn"] [class~="border-b-2"],
+html[data-ui="shadcn"] [class~="border-t-2"],
+html[data-ui="shadcn"] [class~="border-y-2"],
+html[data-ui="shadcn"] [class~="border-l-2"],
+html[data-ui="shadcn"] [class~="border-r-2"] {
+    border-width: 1px;
+    border-color: var(--border);
+}
+
+html[data-ui="shadcn"] .rule-ink {
+    border-color: var(--border);
+}
+
 /* A pane with nothing to blur is just a tinted sheet; keep it readable rather
    than letting the page show through the type. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

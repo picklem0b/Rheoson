@@ -183,7 +183,11 @@ export function TrackMenu({ track, size = "md" }: TrackMenuProps) {
 
             {track.artistId ? (
               <li>
-                <Link href={`/artist/${track.artistId}`} onClick={close} className={row}>
+                <Link
+                  href={`/artist/${track.artistId}?provider=${track.provider}`}
+                  onClick={close}
+                  className={row}
+                >
                   <IconUserCircle
                     aria-hidden
                     stroke={1.8}

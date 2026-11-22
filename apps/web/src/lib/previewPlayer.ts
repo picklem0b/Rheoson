@@ -70,7 +70,10 @@ function isStoredTrack(value: unknown): value is Track {
     typeof track.title === "string" &&
     typeof track.artist === "string" &&
     typeof track.durationSeconds === "number" &&
-    (track.provider === "audius" || track.provider === "jamendo")
+    (track.provider === "audius" ||
+      track.provider === "jamendo" ||
+      track.provider === "deezer" ||
+      track.provider === "itunes")
   );
 }
 
@@ -306,7 +309,7 @@ async function resolveStreamUrl(track: Track): Promise<string | null> {
     return track.streamUrl;
   }
 
-  const response = await fetch(`/api/track/${track.id}`);
+  const response = await fetch(`/api/track/${track.id}?provider=${track.provider}`);
 
   if (!response.ok) {
     return null;

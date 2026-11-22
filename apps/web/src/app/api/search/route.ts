@@ -2,6 +2,8 @@ import {
   type Album,
   type Artist,
   activeProvider,
+  activeProviderId,
+  listProviders,
   type PublicPlaylist,
   type Track,
 } from "@music/providers";
@@ -16,11 +18,56 @@ type SearchPayload = {
 
 const emptyPayload: SearchPayload = { tracks: [], artists: [], albums: [], playlists: [] };
 
+/** Case, punctuation and spacing should not make the same song appear twice. */
+function key(...parts: (string | null | undefined)[]): string {
+  return parts
+    .filter(Boolean)
+    .join(" ")
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim();
+}
+
 /**
- * One query, four shelves. The results are independent, so a weak users index
- * must never take the track results down with it: each search settles alone and
- * a total failure is the only 502.
+ * Round-robin merge: the active catalogue leads, the preview catalogues fill
+ * the gaps, and an identical song is only kept once — the first copy, which is
+ * the one that can play in full.
  */
+function merge<T>(groups: T[][], limit: number, identify: (item: T) => string): T[] {
+  const seen = new Set<string>();
+  const merged: T[] = [];
+  const longest = groups.reduce((max, group) => Math.max(max, group.length), 0);
+
+  for (let index = 0; index < longest && merged.length < limit; index += 1) {
+    for (const group of groups) {
+      const item = group[index];
+
+      if (!item) {
+        continue;
+      }
+
+      const id = identify(item);
+
+      if (seen.has(id)) {
+        continue;
+      }
+
+      seen.add(id);
+      merged.push(item);
+
+      if (merged.length >= limit) {
+        break;
+      }
+    }
+  }
+
+  return merged;
+}
+
+async function settle<T>(work: Promise<T[]>): Promise<T[]> {
+  return work.then((rows) => rows).catch(() => []);
+}
+
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
   const query = params.get("q")?.trim() ?? "";
@@ -30,39 +77,44 @@ export async function GET(request: Request) {
     return NextResponse.json(emptyPayload);
   }
 
-  const provider = activeProvider();
+  const home = activeProvider();
+  const providers = [home, ...listProviders().filter((item) => item.id !== activeProviderId)];
   const wants = (kind: keyof SearchPayload) => type === "all" || type === kind;
 
-  const [tracks, artists, albums, playlists] = await Promise.allSettled([
-    wants("tracks") ? provider.searchTracks(query, { limit: 20 }) : Promise.resolve([] as Track[]),
-    wants("artists")
-      ? provider.searchArtists(query, { limit: 8 })
-      : Promise.resolve([] as Artist[]),
-    wants("albums") ? provider.searchAlbums(query, { limit: 8 }) : Promise.resolve([] as Album[]),
-    wants("playlists")
-      ? provider.searchPlaylists(query, { limit: 8 })
-      : Promise.resolve([] as PublicPlaylist[]),
-  ]);
+  try {
+    const [trackGroups, artistGroups, albumGroups, playlistGroups] = await Promise.all([
+      wants("tracks")
+        ? Promise.all(
+            providers.map((provider) => settle(provider.searchTracks(query, { limit: 12 }))),
+          )
+        : Promise.resolve([] as Track[][]),
+      wants("artists")
+        ? Promise.all(
+            providers.map((provider) => settle(provider.searchArtists(query, { limit: 5 }))),
+          )
+        : Promise.resolve([] as Artist[][]),
+      wants("albums")
+        ? Promise.all(
+            providers.map((provider) => settle(provider.searchAlbums(query, { limit: 5 }))),
+          )
+        : Promise.resolve([] as Album[][]),
+      wants("playlists")
+        ? Promise.all(
+            providers.map((provider) => settle(provider.searchPlaylists(query, { limit: 5 }))),
+          )
+        : Promise.resolve([] as PublicPlaylist[][]),
+    ]);
 
-  const payload: SearchPayload = {
-    tracks: tracks.status === "fulfilled" ? tracks.value : [],
-    artists: artists.status === "fulfilled" ? artists.value : [],
-    albums: albums.status === "fulfilled" ? albums.value : [],
-    playlists: playlists.status === "fulfilled" ? playlists.value : [],
-  };
-
-  const everythingFailed =
-    tracks.status === "rejected" &&
-    artists.status === "rejected" &&
-    albums.status === "rejected" &&
-    playlists.status === "rejected";
-
-  if (everythingFailed) {
+    return NextResponse.json({
+      tracks: merge(trackGroups, 24, (track) => key(track.title, track.artist)),
+      artists: merge(artistGroups, 10, (artist) => key(artist.name)),
+      albums: merge(albumGroups, 10, (album) => key(album.title, album.artist)),
+      playlists: merge(playlistGroups, 10, (playlist) => key(playlist.title, playlist.artist)),
+    } satisfies SearchPayload);
+  } catch {
     return NextResponse.json(
-      { error: "The catalogue did not answer. Give it a moment and try again." },
+      { error: "The catalogues did not answer. Give it a moment and try again." },
       { status: 502 },
     );
   }
-
-  return NextResponse.json(payload);
 }

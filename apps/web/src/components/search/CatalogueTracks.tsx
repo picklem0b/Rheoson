@@ -13,10 +13,12 @@ import { playQueue } from "@/lib/previewPlayer";
 type CatalogueTracksProps = {
   id: string;
   kind: "album" | "playlist";
+  /** The catalogue the collection belongs to; Audius when absent. */
+  provider?: string;
 };
 
 /** A public catalogue collection: an album or someone else's playlist. */
-export function CatalogueTracks({ id, kind }: CatalogueTracksProps) {
+export function CatalogueTracks({ id, kind, provider }: CatalogueTracksProps) {
   const [tracks, setTracks] = useState<Track[]>([]);
   const [status, setStatus] = useState<"loading" | "ready" | "error">("loading");
   const { hidden } = useHiddenTracks();
@@ -24,7 +26,9 @@ export function CatalogueTracks({ id, kind }: CatalogueTracksProps) {
   useEffect(() => {
     const controller = new AbortController();
 
-    fetch(`/api/playlist/${id}`, { signal: controller.signal })
+    const query = provider ? `?provider=${encodeURIComponent(provider)}` : "";
+
+    fetch(`/api/playlist/${id}${query}`, { signal: controller.signal })
       .then(async (response) => {
         const payload = (await response.json().catch(() => null)) as { tracks?: Track[] } | null;
 
@@ -42,7 +46,7 @@ export function CatalogueTracks({ id, kind }: CatalogueTracksProps) {
       });
 
     return () => controller.abort();
-  }, [id]);
+  }, [id, provider]);
 
   const visible = tracks;
   const playable = tracks.filter((track) => !hidden.includes(track.id));

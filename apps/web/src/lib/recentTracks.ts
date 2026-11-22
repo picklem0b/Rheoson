@@ -19,7 +19,10 @@ function isTrack(value: unknown): value is Track {
     typeof track.title === "string" &&
     typeof track.artist === "string" &&
     typeof track.durationSeconds === "number" &&
-    (track.provider === "audius" || track.provider === "jamendo")
+    (track.provider === "audius" ||
+      track.provider === "jamendo" ||
+      track.provider === "deezer" ||
+      track.provider === "itunes")
   );
 }
 

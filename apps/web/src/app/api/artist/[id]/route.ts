@@ -1,11 +1,12 @@
-import { activeProvider, type PublicPlaylist } from "@music/providers";
+import { activeProvider, getProviderOrNull, type PublicPlaylist } from "@music/providers";
 import { NextResponse } from "next/server";
 
 /** Everything the artist screen needs, in one request. */
 export async function GET(request: Request, { params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  const provider = activeProvider();
-  const about = new URL(request.url).searchParams.get("about") === "1";
+  const searchParams = new URL(request.url).searchParams;
+  const provider = getProviderOrNull(searchParams.get("provider") ?? "") ?? activeProvider();
+  const about = searchParams.get("about") === "1";
   /* The adapter may not offer artist playlists at all; a missing shelf is an
      empty shelf, not a failed page. */
   const playlistsFor = (limit: number): Promise<PublicPlaylist[]> =>
@@ -54,7 +55,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
         name: tracks[0]?.artist ?? "Unknown artist",
         handle: null,
         artworkUrl: tracks[0]?.artworkUrl ?? null,
-        permalinkUrl: tracks[0]?.permalinkUrl ?? null,
+        permalinkUrl: null,
       },
       tracks,
       albums,

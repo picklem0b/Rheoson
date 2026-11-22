@@ -1,4 +1,4 @@
-export type LyricsSource = "LRCLIB" | "lyrics.ovh";
+export type LyricsSource = "LRCLIB" | "NetEase" | "lyrics.ovh";
 
 export type Lyrics = {
   plain: string | null;

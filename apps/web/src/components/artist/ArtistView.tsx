@@ -53,7 +53,7 @@ function compact(value: number | undefined): string | null {
 function PlaylistCard({ playlist }: { playlist: PublicPlaylist }) {
   return (
     <Link
-      href={`/playlist/${playlist.id}`}
+      href={`/playlist/${playlist.id}?provider=${playlist.provider}`}
       className="group flex w-36 shrink-0 flex-col gap-2 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
     >
       <span className="relative grid aspect-square place-items-center overflow-hidden rounded-[3px] border border-foreground/20 bg-secondary shadow-[var(--shadow-sheet)] transition-transform duration-500 group-hover:-translate-y-1">
@@ -83,7 +83,7 @@ function PlaylistCard({ playlist }: { playlist: PublicPlaylist }) {
   );
 }
 
-export function ArtistView({ artistId }: { artistId: string }) {
+export function ArtistView({ artistId, provider }: { artistId: string; provider?: string }) {
   const { shuffle } = usePreviewPlayer();
   const { isFollowing, toggle } = useFollows();
   const following = isFollowing(artistId);
@@ -98,9 +98,19 @@ export function ArtistView({ artistId }: { artistId: string }) {
 
     setStatus("loading");
 
-    const query = attempt > 0 ? `?retry=${attempt}` : "";
+    const query = new URLSearchParams();
 
-    fetch(`/api/artist/${encodeURIComponent(artistId)}${query}`, { signal: controller.signal })
+    if (provider) {
+      query.set("provider", provider);
+    }
+
+    if (attempt > 0) {
+      query.set("retry", String(attempt));
+    }
+
+    const suffix = query.size > 0 ? `?${query.toString()}` : "";
+
+    fetch(`/api/artist/${encodeURIComponent(artistId)}${suffix}`, { signal: controller.signal })
       .then(async (response) => {
         const body = (await response.json().catch(() => null)) as ArtistPayload | null;
 
@@ -123,7 +133,7 @@ export function ArtistView({ artistId }: { artistId: string }) {
       });
 
     return () => controller.abort();
-  }, [artistId, attempt]);
+  }, [artistId, attempt, provider]);
 
   const artist = payload.artist;
   const tracks = payload.tracks ?? [];
