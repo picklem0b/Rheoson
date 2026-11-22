@@ -19,7 +19,12 @@ type OptionGroupProps<Value extends string | number> = {
   layout?: "list" | "grid";
 };
 
-/** A single-choice group: the same control used by every settings page. */
+/**
+ * A single-choice group: the same control used by every settings page. The
+ * swatch keeps its own fixed box so a circle, a letter and a swatch of paint
+ * all start the label on the same line, and the tick always sits in the same
+ * corner instead of landing wherever the note wraps.
+ */
 export function OptionGroup<Value extends string | number>({
   title,
   note,
@@ -43,27 +48,57 @@ export function OptionGroup<Value extends string | number>({
           const selected = option.value === value;
 
           return (
-            <li key={String(option.value)}>
+            <li key={String(option.value)} className={layout === "grid" ? "h-full" : undefined}>
               <button
                 type="button"
                 onClick={() => onChange(option.value)}
                 aria-pressed={selected}
-                className={`flex w-full items-center gap-3 rounded-xl border px-3 py-2.5 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                  selected ? "border-primary/50 pane" : "border-border/60 pane hover:border-border"
+                className={`flex h-full w-full rounded-xl border p-3 text-left outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
+                  layout === "grid" ? "flex-col gap-2.5" : "items-center gap-3 py-2.5"
+                } ${
+                  selected
+                    ? "border-primary/60 bg-primary/[0.06] ring-1 ring-primary/25"
+                    : "border-border/60 pane hover:border-border"
                 }`}
               >
-                {option.swatch}
-                <span className="min-w-0 flex-1">
-                  <span className="block text-sm font-medium">{option.label}</span>
-                  {option.note ? (
-                    <span className="block text-xs leading-relaxed text-muted-foreground">
-                      {option.note}
+                {layout === "grid" ? (
+                  <>
+                    <span className="flex w-full items-start justify-between gap-2">
+                      <span className="grid size-9 shrink-0 place-items-center rounded-lg text-foreground">
+                        {option.swatch ?? null}
+                      </span>
+                      <Tick selected={selected} />
                     </span>
-                  ) : null}
-                </span>
-                {selected ? (
-                  <IconCheck aria-hidden stroke={2.4} className="size-4 shrink-0 text-primary" />
-                ) : null}
+
+                    <span className="min-w-0">
+                      <span className="block text-sm leading-snug font-medium">{option.label}</span>
+                      {option.note ? (
+                        <span className="mt-1 block text-[11.5px] leading-snug text-muted-foreground">
+                          {option.note}
+                        </span>
+                      ) : null}
+                    </span>
+                  </>
+                ) : (
+                  <>
+                    {option.swatch ? (
+                      <span className="grid size-9 shrink-0 place-items-center text-foreground">
+                        {option.swatch}
+                      </span>
+                    ) : null}
+
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-medium">{option.label}</span>
+                      {option.note ? (
+                        <span className="block text-xs leading-relaxed text-muted-foreground">
+                          {option.note}
+                        </span>
+                      ) : null}
+                    </span>
+
+                    <Tick selected={selected} />
+                  </>
+                )}
               </button>
             </li>
           );
@@ -72,5 +107,21 @@ export function OptionGroup<Value extends string | number>({
 
       {note ? <p className="px-1 text-xs text-muted-foreground/80">{note}</p> : null}
     </section>
+  );
+}
+
+/** The tick has a permanent footprint, so selecting a card never shifts the row. */
+function Tick({ selected }: { selected: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`grid size-5 shrink-0 place-items-center rounded-full border transition-colors ${
+        selected
+          ? "border-primary bg-primary text-primary-foreground"
+          : "border-border/70 text-transparent"
+      }`}
+    >
+      <IconCheck stroke={2.6} className="size-3" />
+    </span>
   );
 }

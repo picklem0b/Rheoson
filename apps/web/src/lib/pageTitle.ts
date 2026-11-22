@@ -44,6 +44,18 @@ export function pageTitle(pathname: string): string {
     return "Playlist";
   }
 
+  if (pathname === "/privacy") {
+    return "Privacy";
+  }
+
+  if (pathname === "/terms") {
+    return "Terms";
+  }
+
+  if (pathname === "/licence") {
+    return "Licence";
+  }
+
   const tab = primaryNav.find((item) => isActivePath(pathname, item.href));
 
   if (tab) {

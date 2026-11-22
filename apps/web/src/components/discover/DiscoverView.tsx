@@ -3,7 +3,6 @@
 import type { Track } from "@music/providers";
 import { formatDuration } from "@music/shared";
 import {
-  IconArrowDown,
   IconBookmark,
   IconBookmarkFilled,
   IconLoader2,
@@ -30,6 +29,7 @@ import { openPlayerPanel } from "@/lib/playerPanels";
 import { playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { readRecentTracks } from "@/lib/recentTracks";
+import { trackKind } from "@/lib/trackKind";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 type Reel = { track: Track; label: string };
@@ -294,6 +294,11 @@ export function DiscoverView() {
   const playingReel = reels.find((reel) => reel.track.id === playingId);
   /* Only promise an "up next" when the queue actually has one. */
   const hasUpcoming = queue.length > index + 1;
+  /* A playing track adds the mini player to the floor, so the reel gives up
+     that height instead of ending underneath the bar. */
+  const reelBox = currentTrack
+    ? "h-[calc(100svh-17.5rem)] max-h-[54rem] min-h-[24rem]"
+    : "h-[calc(100svh-14.5rem)] max-h-[54rem] min-h-[24rem]";
 
   return (
     <div className="flex flex-col gap-3">
@@ -322,10 +327,7 @@ export function DiscoverView() {
       </div>
 
       {status === "loading" ? (
-        <div
-          aria-hidden
-          className="h-[calc(100svh-13.5rem)] max-h-[54rem] min-h-[26rem] overflow-hidden rounded-xl"
-        >
+        <div aria-hidden className={`${reelBox} overflow-hidden rounded-xl`}>
           <ReelSkeleton />
         </div>
       ) : null}
@@ -358,7 +360,7 @@ export function DiscoverView() {
             onScroll={handleScroll}
             onKeyDown={handleKeys}
             aria-label="Discover reels"
-            className="h-[calc(100svh-13.5rem)] max-h-[54rem] min-h-[26rem] touch-pan-y overflow-y-auto overscroll-contain rounded-xl outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
+            className={`${reelBox} snap-y snap-mandatory touch-pan-y overflow-y-auto overscroll-contain rounded-xl outline-none [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden`}
           >
             {reels.map((reel, index) => {
               const { track } = reel;
@@ -366,6 +368,7 @@ export function DiscoverView() {
               const playing = playingId === track.id;
               const loading = loadingId === track.id;
               const saved = isSaved(track.id);
+              const kind = trackKind(track);
               const progress =
                 isCurrent && duration > 0 ? Math.min(100, (position / duration) * 100) : 0;
 
@@ -374,7 +377,7 @@ export function DiscoverView() {
                   key={`${track.provider}-${track.id}`}
                   aria-roledescription="reel"
                   aria-label={`${index + 1} of ${reels.length}: ${displayTitle(track)} by ${displayArtist(track)}`}
-                  className="relative flex h-full w-full flex-col overflow-hidden rounded-xl border border-border/50 bg-card"
+                  className="relative flex h-full w-full snap-start flex-col overflow-hidden rounded-xl border border-border/50 bg-card"
                 >
                   {track.artworkUrl ? (
                     // biome-ignore lint/performance/noImgElement: catalogue artwork rotates between CDN hosts
@@ -412,13 +415,13 @@ export function DiscoverView() {
                       </Badge>
                     </div>
 
-                    <div className="flex min-h-0 flex-1 items-center justify-center py-3">
+                    <div className="flex min-h-0 flex-1 items-center justify-center py-2">
                       <div
                         className={`relative flex h-full items-center justify-center transition-transform duration-700 ${
                           playing ? "scale-[1.015]" : "scale-100"
                         }`}
                       >
-                        <div className="aspect-square h-full max-h-[19rem] overflow-hidden rounded-lg border border-white/15 bg-secondary shadow-[0_28px_70px_-28px_rgba(0,0,0,0.95)]">
+                        <div className="aspect-square h-full max-h-[min(21rem,46svh)] w-auto max-w-full overflow-hidden rounded-lg border border-white/15 bg-secondary shadow-[0_28px_70px_-28px_rgba(0,0,0,0.95)]">
                           <TrackArtwork
                             track={track}
                             className="size-full"
@@ -455,6 +458,10 @@ export function DiscoverView() {
                         <p className="truncate text-[13px] text-white/75">{displayArtist(track)}</p>
                       )}
 
+                      {track.releaseTitle && track.releaseTitle !== displayTitle(track) ? (
+                        <p className="truncate text-[11px] text-white/50">{track.releaseTitle}</p>
+                      ) : null}
+
                       <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-white/55 tabular-nums">
                         <span>{formatDuration(track.durationSeconds)}</span>
                         <span aria-hidden>·</span>
@@ -469,6 +476,12 @@ export function DiscoverView() {
                             {track.genre}
                           </span>
                         ) : null}
+                        <span
+                          title={kind.reason}
+                          className="rounded-full border border-white/20 px-1.5 py-0.5 text-[9px] tracking-[0.04em] text-white/70"
+                        >
+                          {kind.label}
+                        </span>
                       </p>
                     </div>
 
@@ -551,16 +564,6 @@ export function DiscoverView() {
                         </Button>
                       ) : null}
                     </div>
-
-                    {index === 0 && reels.length > 1 ? (
-                      <span
-                        aria-hidden
-                        className="mt-2 inline-flex items-center justify-center gap-1 self-center text-[10px] font-medium text-white/50"
-                      >
-                        <IconArrowDown stroke={1.8} className="size-3 motion-safe:animate-bounce" />
-                        Swipe up
-                      </span>
-                    ) : null}
                   </div>
                 </article>
               );

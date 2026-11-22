@@ -1,6 +1,7 @@
 "use client";
 
-import { IconArrowUpRight, IconDownload, IconTrash, IconUpload } from "@tabler/icons-react";
+import { IconChevronRight, IconDownload, IconTrash, IconUpload } from "@tabler/icons-react";
+import Link from "next/link";
 import { type ChangeEvent, useEffect, useRef, useState } from "react";
 
 import { OptionGroup } from "@/components/settings/OptionGroup";
@@ -12,12 +13,10 @@ import { resetFriendIdentity } from "@/lib/friends/client";
 import { recentSearchLimits } from "@/lib/preferences";
 import { clearSearchHistory, readSearchHistory } from "@/lib/searchHistory";
 
-const DOCS = "https://github.com/picklem0b/Rheoson/blob/main/docs";
-
 const links = [
-  { label: "Privacy policy", href: `${DOCS}/PRIVACY.md` },
-  { label: "Terms of service", href: `${DOCS}/TERMS.md` },
-  { label: "Open source licence", href: "https://github.com/picklem0b/Rheoson/blob/main/LICENSE" },
+  { label: "Privacy policy", href: "/privacy" },
+  { label: "Terms of service", href: "/terms" },
+  { label: "Open source licence", href: "/licence" },
 ];
 
 /**
@@ -265,19 +264,17 @@ export function PrivacySettings() {
         <ul className="flex flex-col gap-2">
           {links.map((link) => (
             <li key={link.label}>
-              <a
+              <Link
                 href={link.href}
-                target="_blank"
-                rel="noreferrer"
                 className="flex items-center gap-3 rounded-xl border border-border/60 pane px-3 py-2.5 text-sm font-medium outline-none transition-colors hover:border-border hover:bg-card focus-visible:ring-2 focus-visible:ring-ring/60"
               >
                 <span className="min-w-0 flex-1">{link.label}</span>
-                <IconArrowUpRight
+                <IconChevronRight
                   aria-hidden
                   stroke={1.8}
                   className="size-4 text-muted-foreground"
                 />
-              </a>
+              </Link>
             </li>
           ))}
         </ul>

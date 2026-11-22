@@ -1,51 +1,33 @@
 "use client";
 
-import { IconCheck } from "@tabler/icons-react";
-
+import { OptionGroup } from "@/components/settings/OptionGroup";
 import { ToggleRow } from "@/components/settings/ToggleRow";
 import { usePreferences } from "@/hooks/usePreferences";
 import { previewLengths } from "@/lib/preferences";
+
+const previewNotes: Record<(typeof previewLengths)[number], string> = {
+  15: "A short hook.",
+  30: "The hook, start to finish.",
+  45: "Hook plus a verse.",
+};
 
 export default function DiscoveryPage() {
   const { preferences, update } = usePreferences();
 
   return (
     <div className="settings-page flex flex-col gap-6">
-      <section className="flex flex-col gap-2">
-        <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">
-          Preview length
-        </h2>
-
-        <ul className="grid grid-cols-3 gap-2">
-          {previewLengths.map((length) => {
-            const selected = preferences.previewLength === length;
-
-            return (
-              <li key={length}>
-                <button
-                  type="button"
-                  onClick={() => update("previewLength", length)}
-                  aria-pressed={selected}
-                  className={`flex w-full items-center justify-center gap-1.5 rounded-xl border px-2 py-3 text-sm font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/60 ${
-                    selected
-                      ? "border-primary/50 pane text-foreground"
-                      : "border-border/60 bg-card/60 text-muted-foreground hover:border-border hover:bg-card"
-                  }`}
-                >
-                  {selected ? (
-                    <IconCheck aria-hidden stroke={2.4} className="size-3.5 text-primary" />
-                  ) : null}
-                  {length}s
-                </button>
-              </li>
-            );
-          })}
-        </ul>
-
-        <p className="px-1 text-xs text-muted-foreground/80">
-          Short previews keep the free-tier catalogue budget low; 30s shows a full hook.
-        </p>
-      </section>
+      <OptionGroup
+        title="Preview length"
+        options={previewLengths.map((length) => ({
+          value: length,
+          label: `${length} seconds`,
+          note: previewNotes[length],
+        }))}
+        value={preferences.previewLength}
+        onChange={(value) => update("previewLength", value)}
+        layout="grid"
+        note="Short previews keep the free-tier catalogue budget low; 30 seconds plays a full hook."
+      />
 
       <section className="flex flex-col gap-2">
         <h2 className="px-1 text-[13px] font-semibold tracking-[0.12em] text-muted-foreground uppercase">

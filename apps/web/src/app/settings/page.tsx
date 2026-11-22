@@ -136,6 +136,22 @@ export default function SettingsPage() {
         );
       })}
 
+      <nav aria-label="Legal" className="flex flex-wrap gap-2">
+        {[
+          { label: "Privacy policy", href: "/privacy" },
+          { label: "Terms of service", href: "/terms" },
+          { label: "Open source licence", href: "/licence" },
+        ].map((item) => (
+          <Link
+            key={item.href}
+            href={item.href}
+            className="rounded-full border border-border/70 px-3 py-1.5 text-[12px] font-medium text-muted-foreground outline-none transition-colors hover:border-border hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/50"
+          >
+            {item.label}
+          </Link>
+        ))}
+      </nav>
+
       <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-[8px] leading-relaxed tracking-[0.14em] text-muted-foreground">
         Saved on this device.
         <Link
