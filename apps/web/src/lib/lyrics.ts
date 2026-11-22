@@ -1,7 +1,11 @@
+export type LyricsSource = "LRCLIB" | "lyrics.ovh";
+
 export type Lyrics = {
   plain: string | null;
   synced: string | null;
   instrumental: boolean;
+  /** The service that answered, shown at the foot of the panel. */
+  source?: LyricsSource;
 };
 
 export type LyricLine = { time: number; text: string };

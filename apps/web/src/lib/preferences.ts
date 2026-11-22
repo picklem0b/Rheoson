@@ -80,12 +80,12 @@ export const navLabelModes = [
   {
     id: "always",
     label: "Always",
-    note: "Every tab keeps its label in the top tab bar; the bottom dock is icons only.",
+    note: "Every tab keeps its label, in the bottom dock and the top tab bar.",
   },
   {
     id: "active",
     label: "Active only",
-    note: "Only the current tab is named in the top tab bar; the bottom dock is icons only.",
+    note: "Only the current tab is named, in the bottom dock and the top tab bar.",
   },
 ] as const;
 

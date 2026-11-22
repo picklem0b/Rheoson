@@ -17,9 +17,9 @@ type BottomNavProps = {
 const spring = "duration-300 ease-[cubic-bezier(0.22,1.2,0.36,1)]";
 
 /**
- * The bottom dock is iOS-shaped: one capsule of evenly spaced icons, no words,
- * and a raised tile behind the tab you are on. The top placement keeps the
- * printed tab bar with its labels, which is where the label setting applies.
+ * The bottom dock is iOS-shaped: one capsule of evenly spaced tabs, each icon
+ * over its label, and a raised tile behind the tab you are on. The top
+ * placement is the same tab bar with the printed rule above the active one.
  */
 export function BottomNav({ placement, children }: BottomNavProps) {
   const pathname = usePathname();
@@ -33,7 +33,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
   const docked = placement === "bottom";
   /* Minimal drops the words as well as the shadow; every other style follows
      the label setting. */
-  const labelled = !docked && style !== "minimal" && preferences.navLabelMode === "always";
+  const labelled = style !== "minimal" && preferences.navLabelMode === "always";
 
   return (
     <nav
@@ -73,7 +73,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
           >
             {primaryNav.map((item) => {
               const active = isActivePath(pathname, item.href);
-              const showLabel = labelled || (!docked && active);
+              const showLabel = labelled || (style !== "minimal" && active);
 
               return (
                 <li key={item.href} className="min-w-0 flex-1">
@@ -84,7 +84,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
                     title={showLabel ? undefined : item.label}
                     className={`group relative flex flex-col items-center justify-center outline-none transition-[background-color,color,box-shadow,transform] ${spring} focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95 ${
                       docked
-                        ? `min-h-11 rounded-[12px] ${
+                        ? `min-h-[52px] gap-0.5 rounded-[12px] px-0.5 py-1.5 ${
                             active
                               ? "bg-card text-primary shadow-[0_1px_3px_rgba(34,24,14,0.16)] ring-1 ring-foreground/10 ring-inset"
                               : "text-muted-foreground hover:bg-card/50 hover:text-foreground"
@@ -122,15 +122,15 @@ export function BottomNav({ placement, children }: BottomNavProps) {
                       <item.icon
                         aria-hidden
                         stroke={active ? 2 : 1.6}
-                        className={docked ? "size-[22px] shrink-0" : "size-[20px] shrink-0"}
+                        className={docked ? "size-[19px] shrink-0" : "size-[20px] shrink-0"}
                       />
                     )}
 
                     {showLabel ? (
                       <span
-                        className={`eyebrow max-w-full truncate px-0.5 text-center text-[8.5px] tracking-[0.14em] ${
-                          active ? "text-primary" : "text-muted-foreground"
-                        }`}
+                        className={`eyebrow max-w-full truncate px-0.5 text-center tracking-[0.1em] ${
+                          docked ? "text-[7.5px]" : "text-[8.5px]"
+                        } ${active ? "text-primary" : "text-muted-foreground"}`}
                       >
                         {item.label}
                       </span>

@@ -131,7 +131,7 @@ export function ModeToggle() {
         onClick={handleClick}
         aria-label={label}
         title={label}
-        className="group grid size-9 place-items-center rounded-lg text-muted-foreground outline-none transition-colors duration-300 hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
+        className="group grid size-9 place-items-center rounded-full text-muted-foreground outline-none transition-colors duration-300 hover:bg-secondary hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60 active:scale-95"
       >
         <span className="relative grid size-[18px] place-items-center">
           <IconSun

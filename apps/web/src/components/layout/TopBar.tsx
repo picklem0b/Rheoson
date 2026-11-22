@@ -14,7 +14,16 @@ import { ModeToggle } from "./ModeToggle";
 const spring = "duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]";
 
 const iconButton =
-  "relative grid size-10 place-items-center rounded-[3px] outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95";
+  "relative grid size-9 place-items-center rounded-full outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-95";
+
+/* The three house controls sit in one hairline capsule, the same language as
+   the dock at the foot of the page. */
+const actionCapsule =
+  "flex shrink-0 items-center gap-0.5 rounded-full border border-foreground/15 bg-card/70 p-1 shadow-[var(--shadow-sheet)]";
+
+/* A printed rule is drawn twice: a heavy line with a hairline beneath it. */
+const doubleRule =
+  "pointer-events-none absolute inset-x-0 top-full h-[3px] border-b border-foreground/30";
 
 function iconTone(active: boolean) {
   return active ? "text-foreground" : "text-muted-foreground hover:text-foreground";
@@ -112,34 +121,46 @@ export function TopBar() {
       {sectionBar ? (
         /* A ruled section masthead: the parent page above, the section name
            set in the display face, and the folio on the right. */
-        <header className="sticky top-0 z-30 border-b-2 border-foreground/70 bg-background lg:hidden">
-          <div className={`relative mx-auto flex min-h-16 w-full items-center gap-3 px-3 ${width}`}>
+        <header className="sticky top-0 z-30 border-b-2 border-foreground/70 bg-background/95 backdrop-blur lg:hidden">
+          <div
+            className={`relative mx-auto flex min-h-[4.25rem] w-full items-center gap-3 px-4 ${width}`}
+          >
             <button
               type="button"
               onClick={goBack}
               aria-label={`Back to ${pageTitle(backFallback)}`}
-              className="grid size-9 shrink-0 place-items-center rounded-[2px] border border-foreground/25 text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90"
+              className="grid size-9 shrink-0 place-items-center rounded-full border border-foreground/25 text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50 active:scale-90"
             >
               <IconChevronLeft aria-hidden stroke={2} className="size-[18px]" />
             </button>
 
-            <div className="min-w-0 flex-1 py-2">
-              <p className="eyebrow truncate text-[8px] text-muted-foreground">{crumb}</p>
-              <h1 className="mt-1 truncate font-display text-[22px] leading-none tracking-[-0.01em]">
+            <div className="min-w-0 flex-1 py-2.5">
+              <p className="eyebrow flex items-center gap-1.5 truncate text-[7.5px] tracking-[0.2em] text-muted-foreground">
+                <span aria-hidden className="size-1 shrink-0 rounded-full bg-primary" />
+                {crumb}
+              </p>
+              <h1 className="mt-1.5 truncate font-display text-[23px] leading-none tracking-[-0.015em]">
                 {title}
               </h1>
             </div>
 
-            <span aria-hidden className="eyebrow shrink-0 font-mono text-[8px] text-primary">
+            <span
+              aria-hidden
+              className="eyebrow shrink-0 rounded-[3px] border border-foreground/20 px-1.5 py-1 font-mono text-[7.5px] tracking-[0.16em] text-primary"
+            >
               RHS
             </span>
           </div>
+
+          <span aria-hidden className={doubleRule} />
         </header>
       ) : (
-        <header className="sticky top-0 z-30 border-b border-foreground/55 bg-background lg:hidden">
-          <div className={`relative mx-auto flex h-14 w-full items-center px-4 ${width}`}>
+        <header className="sticky top-0 z-30 border-b-2 border-foreground/70 bg-background/95 backdrop-blur lg:hidden">
+          <div
+            className={`relative mx-auto flex h-[4.25rem] w-full items-center gap-2 px-4 ${width}`}
+          >
             <div
-              className={`flex w-full items-center gap-1 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
+              className={`flex w-full items-center gap-2 transition-[background-color,border-color,color,box-shadow,opacity,transform] ${spring} ${
                 collapsed
                   ? "pointer-events-none -translate-y-1 opacity-0"
                   : "translate-y-0 opacity-100"
@@ -148,35 +169,40 @@ export function TopBar() {
               <Link
                 href="/"
                 aria-label={`${APP_NAME} home`}
-                className="group mr-auto flex items-baseline gap-2 rounded-[3px] py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+                className="group mr-auto flex flex-col justify-center rounded-[3px] py-1 outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
               >
-                <span className="font-display text-[24px] leading-none tracking-[-0.015em]">
-                  {APP_NAME}
+                <span className="flex items-center gap-1.5 leading-none">
+                  <span className="font-display text-[25px] leading-none tracking-[-0.025em]">
+                    {APP_NAME}
+                  </span>
+                  <span aria-hidden className="size-1.5 rounded-full bg-primary" />
                 </span>
-                <span className="eyebrow hidden leading-none text-primary min-[380px]:inline">
+                <span className="eyebrow mt-1.5 leading-none text-[7px] tracking-[0.28em] text-muted-foreground">
                   open radio
                 </span>
               </Link>
 
-              <ModeToggle />
+              <div className={actionCapsule}>
+                <ModeToggle />
 
-              <Link
-                href="/search"
-                aria-label="Search"
-                aria-current={searchActive ? "page" : undefined}
-                className={`${iconButton} ${iconTone(searchActive)}`}
-              >
-                <IconSearch aria-hidden stroke={1.7} className="size-[18px]" />
-              </Link>
+                <Link
+                  href="/search"
+                  aria-label="Search"
+                  aria-current={searchActive ? "page" : undefined}
+                  className={`${iconButton} ${iconTone(searchActive)}`}
+                >
+                  <IconSearch aria-hidden stroke={1.7} className="size-[17px]" />
+                </Link>
 
-              <Link
-                href="/settings"
-                aria-label="Settings"
-                aria-current={settingsActive ? "page" : undefined}
-                className={`${iconButton} ${iconTone(settingsActive)}`}
-              >
-                <IconSettings aria-hidden stroke={1.7} className="size-[18px]" />
-              </Link>
+                <Link
+                  href="/settings"
+                  aria-label="Settings"
+                  aria-current={settingsActive ? "page" : undefined}
+                  className={`${iconButton} ${iconTone(settingsActive)}`}
+                >
+                  <IconSettings aria-hidden stroke={1.7} className="size-[17px]" />
+                </Link>
+              </div>
             </div>
 
             {/* The masthead leaves; the section name sits in the same ruled strip. */}
@@ -186,27 +212,32 @@ export function TopBar() {
                 collapsed ? "translate-y-0 opacity-100" : "-translate-y-1 opacity-0"
               }`}
             >
-              <span className="size-1.5 rounded-full bg-primary" />
-              <span className="eyebrow tracking-[0.2em] text-foreground">{title}</span>
+              <span aria-hidden className="size-1.5 rounded-full bg-primary" />
+              <span className="font-display text-[19px] leading-none tracking-[-0.01em]">
+                {title}
+              </span>
             </p>
           </div>
+
+          <span aria-hidden className={doubleRule} />
         </header>
       )}
 
       {/* Desktop running head: the rail already names the app, so this strip
           carries the page name and the three house controls. */}
-      <header className="sticky top-0 z-30 hidden border-b border-foreground/55 bg-background/95 backdrop-blur lg:block">
-        <div className={`mx-auto flex h-16 w-full items-center gap-4 px-8 ${width}`}>
+      <header className="sticky top-0 z-30 hidden border-b-2 border-foreground/70 bg-background/95 backdrop-blur lg:block">
+        <div className={`mx-auto flex h-[4.5rem] w-full items-center gap-4 px-8 ${width}`}>
           <div className="min-w-0 flex-1">
-            <p className="eyebrow truncate text-[8px] text-muted-foreground">
+            <p className="eyebrow flex items-center gap-1.5 truncate text-[7.5px] tracking-[0.2em] text-muted-foreground">
+              <span aria-hidden className="size-1 shrink-0 rounded-full bg-primary" />
               {crumb} · printed locally
             </p>
-            <p className="mt-1 truncate font-display text-[24px] leading-none tracking-[-0.015em]">
+            <p className="mt-1.5 truncate font-display text-[26px] leading-none tracking-[-0.02em]">
               {title}
             </p>
           </div>
 
-          <div className="flex shrink-0 items-center gap-1">
+          <div className={actionCapsule}>
             <ModeToggle />
 
             <Link
@@ -228,6 +259,8 @@ export function TopBar() {
             </Link>
           </div>
         </div>
+
+        <span aria-hidden className={doubleRule} />
       </header>
     </>
   );

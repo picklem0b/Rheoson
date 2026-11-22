@@ -52,7 +52,7 @@ export function PlayerSheet({ open, title, subtitle, onClose, children }: Player
   }
 
   return createPortal(
-    <div className="fixed inset-0 z-[90] flex flex-col justify-end">
+    <div className="fixed inset-0 z-[90] flex flex-col justify-end sm:items-center sm:px-6 sm:pb-6">
       <button
         type="button"
         aria-label="Close panel"
@@ -64,14 +64,15 @@ export function PlayerSheet({ open, title, subtitle, onClose, children }: Player
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative flex max-h-[78svh] flex-col overflow-hidden rounded-t-[1.75rem] border-t border-border/70 bg-popover/95 shadow-[0_-20px_60px_-24px_rgba(0,0,0,0.6)] backdrop-blur-2xl motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-300"
+        className="relative flex max-h-[78svh] w-full flex-col overflow-hidden rounded-t-[1.75rem] border-t border-border/70 bg-popover/95 shadow-[0_-20px_60px_-24px_rgba(0,0,0,0.6)] backdrop-blur-2xl motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-300 sm:max-w-3xl sm:rounded-[1.75rem] sm:border sm:border-border/70"
         style={{
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
       >
+        {/* The grab handle only makes sense while the sheet is a bottom sheet. */}
         <span
           aria-hidden
-          className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-foreground/20"
+          className="mx-auto mt-2.5 h-1 w-10 shrink-0 rounded-full bg-foreground/20 sm:hidden"
         />
 
         <header className="flex shrink-0 items-center gap-3 px-4 pt-2 pb-3">
