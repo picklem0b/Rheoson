@@ -5,7 +5,14 @@ import { IconAlbum } from "@tabler/icons-react";
 import { useState } from "react";
 
 /** One release: a printed square sleeve, with every word kept below the cover. */
-export function AlbumCard({ album }: { album: Album }) {
+export function AlbumCard({
+  album,
+  className = "w-36 shrink-0",
+}: {
+  album: Album;
+  /** The rails want a fixed width; a grid wants the cell. */
+  className?: string;
+}) {
   /* Audius rotates artwork between CDN hosts and some of them expire, so a
      dead URL should leave the sleeve, not a broken-image glyph. */
   const [failed, setFailed] = useState(false);
@@ -41,7 +48,7 @@ export function AlbumCard({ album }: { album: Album }) {
   );
 
   return (
-    <div className="group w-36 shrink-0">
+    <div className={`group ${className}`}>
       {album.permalinkUrl ? (
         <a
           href={album.permalinkUrl}
