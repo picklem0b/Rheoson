@@ -64,6 +64,41 @@ function merge<T>(groups: T[][], limit: number, identify: (item: T) => string): 
   return merged;
 }
 
+/** A term in the artist line counts for more than one in the title. */
+function relevance(track: Track, terms: string[], query: string): number {
+  const title = track.title.toLowerCase();
+  const artist = track.artist.toLowerCase();
+  let score = title === query ? 6 : 0;
+
+  for (const term of terms) {
+    if (artist.includes(term)) {
+      score += 3;
+    } else if (title.includes(term)) {
+      score += 2;
+    }
+  }
+
+  return score;
+}
+
+/** The best answers first, whoever supplied them; provider order breaks ties. */
+function byRelevance(tracks: Track[], query: string): Track[] {
+  const terms = query
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter((term) => term.length > 1);
+  const wanted = query.trim().toLowerCase();
+
+  if (terms.length === 0) {
+    return tracks;
+  }
+
+  return tracks
+    .map((track, index) => ({ track, index, score: relevance(track, terms, wanted) }))
+    .sort((a, b) => b.score - a.score || a.index - b.index)
+    .map((entry) => entry.track);
+}
+
 async function settle<T>(work: Promise<T[]>): Promise<T[]> {
   return work.then((rows) => rows).catch(() => []);
 }
@@ -106,15 +141,15 @@ export async function GET(request: Request) {
     ]);
 
     return NextResponse.json({
-      tracks: merge(trackGroups, 24, (track) => key(track.title, track.artist)),
+      tracks: byRelevance(
+        merge(trackGroups, 24, (track) => key(track.title, track.artist)),
+        query,
+      ),
       artists: merge(artistGroups, 10, (artist) => key(artist.name)),
       albums: merge(albumGroups, 10, (album) => key(album.title, album.artist)),
       playlists: merge(playlistGroups, 10, (playlist) => key(playlist.title, playlist.artist)),
     } satisfies SearchPayload);
   } catch {
-    return NextResponse.json(
-      { error: "The catalogues did not answer. Give it a moment and try again." },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: "Search is unavailable right now." }, { status: 502 });
   }
 }

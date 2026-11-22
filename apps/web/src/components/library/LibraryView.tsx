@@ -682,8 +682,8 @@ export function LibraryView() {
                     className="font-medium text-primary underline-offset-2 hover:underline"
                   >
                     Send a friends link
-                  </Link>{" "}
-                  and they can add songs here too.
+                  </Link>
+                  .
                 </p>
               )}
             </div>
@@ -945,9 +945,7 @@ export function LibraryView() {
           )
         ) : (
           <p className="border border-dashed border-foreground/25 px-3 py-5 text-center text-[11px] text-muted-foreground">
-            {needle.length > 0
-              ? `No blend matches “${query.trim()}”.`
-              : "No blends yet. Pick friends and songs with the Blend button and everyone you chose can add more."}
+            {needle.length > 0 ? `No blend matches “${query.trim()}”.` : "No blends yet."}
           </p>
         )}
 
@@ -999,9 +997,7 @@ export function LibraryView() {
           )
         ) : (
           <p className="border border-dashed border-foreground/25 px-3 py-5 text-center text-[11px] text-muted-foreground">
-            {needle.length > 0
-              ? `No playlist matches “${query.trim()}”.`
-              : "No playlists yet. Make one with the Playlist button and search for its first songs."}
+            {needle.length > 0 ? `No playlist matches “${query.trim()}”.` : "No playlists yet."}
           </p>
         )}
 

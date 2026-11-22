@@ -192,7 +192,7 @@ export function HomeView() {
         const body = (await response.json().catch(() => null)) as HomePayload | null;
 
         if (!response.ok) {
-          throw new Error(body?.error ?? "The catalogue did not answer.");
+          throw new Error(body?.error ?? "The home feed is unavailable right now.");
         }
 
         setPayload(body ?? {});
@@ -204,7 +204,7 @@ export function HomeView() {
         }
 
         setPayload({
-          error: cause instanceof Error ? cause.message : "The catalogue did not answer.",
+          error: cause instanceof Error ? cause.message : "The home feed is unavailable right now.",
         });
         setStatus("error");
       });
@@ -320,7 +320,7 @@ export function HomeView() {
                 className="size-6 shrink-0 text-muted-foreground"
               />
               <p className="text-[11px] leading-relaxed text-muted-foreground">
-                Nothing played yet. The first record lands here.
+                Nothing played yet.
               </p>
               <Link
                 href="/search"

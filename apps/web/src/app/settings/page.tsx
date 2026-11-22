@@ -137,7 +137,7 @@ export default function SettingsPage() {
       })}
 
       <p className="eyebrow flex flex-wrap items-center gap-x-3 gap-y-1 text-[8px] leading-relaxed tracking-[0.14em] text-muted-foreground">
-        Nothing here is an account setting, and nothing here leaves the device.
+        Saved on this device.
         <Link
           href="/welcome"
           className="ml-auto border-b border-foreground/40 pb-0.5 text-foreground outline-none transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"

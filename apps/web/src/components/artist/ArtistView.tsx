@@ -283,16 +283,14 @@ export function ArtistView({ artistId, provider }: { artistId: string; provider?
 
       {status === "error" ? (
         <div className="flex flex-col items-start gap-1.5 border-l-2 border-destructive pl-3">
-          <p className="font-display text-[19px] leading-tight">
-            The catalogue is having a moment.
-          </p>
+          <p className="font-display text-[19px] leading-tight">Couldn't load this artist</p>
           <p className="text-[11px] leading-relaxed text-muted-foreground">{payload.error}</p>
           <button
             type="button"
             onClick={() => setAttempt((value) => value + 1)}
             className="eyebrow mt-1 border-b border-foreground/40 pb-0.5 text-foreground outline-none transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
           >
-            Try the line again
+            Try again
           </button>
         </div>
       ) : null}

@@ -62,9 +62,6 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       playlists,
     });
   } catch {
-    return NextResponse.json(
-      { error: "The catalogue did not answer. Give it a moment and try again." },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: "This artist is unavailable right now." }, { status: 502 });
   }
 }

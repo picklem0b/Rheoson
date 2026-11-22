@@ -212,7 +212,7 @@ export async function GET(request: Request) {
   const retry = params.has("retry");
 
   if (!artist || !title) {
-    return NextResponse.json({ error: "A track title and artist are required." }, { status: 400 });
+    return NextResponse.json({ error: "Missing track title or artist." }, { status: 400 });
   }
 
   try {
@@ -235,7 +235,7 @@ export async function GET(request: Request) {
     return NextResponse.json({ lyrics: null });
   } catch {
     return NextResponse.json(
-      { lyrics: null, error: "The lyrics services did not answer." },
+      { lyrics: null, error: "Lyrics are unavailable right now." },
       { status: 502 },
     );
   }

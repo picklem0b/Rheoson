@@ -81,9 +81,6 @@ export async function GET(request: Request) {
       albumArtist: albums[0]?.artist ?? "",
     });
   } catch {
-    return NextResponse.json(
-      { error: "The catalogue did not answer. Give it a moment and try again." },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: "The home feed is unavailable right now." }, { status: 502 });
   }
 }

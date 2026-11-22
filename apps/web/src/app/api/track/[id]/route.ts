@@ -13,14 +13,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
     const track = await provider.getTrack(id);
 
     if (!track) {
-      return NextResponse.json(
-        { error: "That track is no longer in the catalogue." },
-        { status: 404 },
-      );
+      return NextResponse.json({ error: "This track is no longer available." }, { status: 404 });
     }
 
     return NextResponse.json({ track });
   } catch {
-    return NextResponse.json({ error: "The catalogue did not answer." }, { status: 502 });
+    return NextResponse.json({ error: "This track is unavailable right now." }, { status: 502 });
   }
 }

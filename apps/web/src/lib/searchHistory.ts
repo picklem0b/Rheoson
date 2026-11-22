@@ -61,6 +61,14 @@ export function rememberSearch(query: string): string[] {
   return next;
 }
 
+export function forgetSearch(query: string): string[] {
+  const next = readSearchHistory().filter((entry) => entry.toLowerCase() !== query.toLowerCase());
+
+  save(next);
+
+  return next;
+}
+
 export function clearSearchHistory(): void {
   if (typeof window === "undefined") {
     return;

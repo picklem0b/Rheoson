@@ -208,7 +208,7 @@ export function DiscoverView() {
         const body = (await response.json().catch(() => null)) as Payload | null;
 
         if (!response.ok) {
-          throw new Error(body?.error ?? "The catalogue did not answer.");
+          throw new Error(body?.error ?? "Discover is unavailable right now.");
         }
 
         setReels(body?.reels ?? []);
@@ -219,7 +219,7 @@ export function DiscoverView() {
           return;
         }
 
-        setError(cause instanceof Error ? cause.message : "The catalogue did not answer.");
+        setError(cause instanceof Error ? cause.message : "Discover is unavailable right now.");
         setStatus("error");
       });
 
@@ -289,7 +289,7 @@ export function DiscoverView() {
           role="alert"
           className="flex flex-col items-start gap-2 rounded-[18px] border border-destructive/30 bg-destructive/[0.06] px-4 py-6"
         >
-          <p className="font-display text-[19px] leading-tight">Discover needs the catalogue</p>
+          <p className="font-display text-[19px] leading-tight">Couldn't load Discover</p>
           <p className="text-[11.5px] leading-relaxed text-muted-foreground">{error}</p>
           <button
             type="button"
@@ -304,10 +304,7 @@ export function DiscoverView() {
       {status === "ready" && reels.length === 0 ? (
         <div className="flex flex-col items-center gap-2 rounded-[18px] border border-dashed border-foreground/25 px-5 py-12 text-center">
           <IconMusic aria-hidden stroke={1.5} className="size-7 text-muted-foreground" />
-          <p className="font-display text-[21px] leading-tight">Nothing to surface right now</p>
-          <p className="max-w-xs text-[11.5px] leading-relaxed text-muted-foreground">
-            The catalogue had nothing to give. Shuffle the picks in a moment.
-          </p>
+          <p className="font-display text-[21px] leading-tight">No picks right now</p>
         </div>
       ) : null}
 

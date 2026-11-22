@@ -14,6 +14,7 @@ import {
 import { TrackMenu } from "@/components/player/TrackMenu";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
+import { providerLabel } from "@/lib/providers";
 import { trackKind } from "@/lib/trackKind";
 
 type TrackRowProps = {
@@ -223,10 +224,10 @@ export function TrackRow({
             </span>
             {track.previewSeconds ? (
               <span
-                title="This catalogue only offers a short preview"
+                title={`${providerLabel(track.provider)} offers a short preview`}
                 className="shrink-0 rounded-full bg-primary/15 px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] text-primary uppercase"
               >
-                {track.previewSeconds}s
+                {providerLabel(track.provider)} · {track.previewSeconds}s
               </span>
             ) : null}
           </span>

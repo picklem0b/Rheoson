@@ -24,8 +24,8 @@ const catalogues = [
   {
     id: "jamendo",
     title: "Jamendo",
-    note: "Creative Commons catalogue with full-length audio. Registered automatically when JAMENDO_CLIENT_ID is set.",
-    status: "Needs key",
+    note: "Creative Commons catalogue with full-length audio.",
+    status: "Off",
   },
 ];
 
@@ -33,17 +33,17 @@ const lyrics = [
   {
     id: "lrclib",
     title: "LRCLIB",
-    note: "Plain and time-synced lyrics, crowdsourced — the first service tried.",
+    note: "Plain and time-synced lyrics, crowdsourced.",
   },
   {
     id: "netease",
     title: "NetEase Cloud Music",
-    note: "Wide international catalogue with synced lyrics and a translation line when one exists.",
+    note: "Wide catalogue with synced lyrics and translations.",
   },
   {
     id: "ovh",
     title: "lyrics.ovh",
-    note: "Plain-text fallback for the tracks the other two miss.",
+    note: "Plain-text fallback.",
   },
 ];
 
@@ -85,8 +85,7 @@ export default function ConnectionsPage() {
         </ul>
 
         <p className="rounded-xl border border-dashed border-border/60 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
-          Search asks every catalogue at once and keeps the first copy of a song, so Audius audio
-          wins when it has the track and a preview fills the gap when it does not.
+          Search asks every catalogue at once and keeps the first copy of a song.
         </p>
       </section>
 
@@ -121,7 +120,7 @@ export default function ConnectionsPage() {
 
       <p className="flex items-start gap-2 rounded-xl border border-dashed border-border/60 px-3 py-3 text-xs leading-relaxed text-muted-foreground">
         <IconBrush aria-hidden stroke={1.6} className="mt-0.5 size-4 shrink-0" />
-        Artwork is always served by the catalogue&apos;s own CDN and never re-hosted here.
+        Artwork comes from each catalogue&apos;s own CDN.
       </p>
     </div>
   );

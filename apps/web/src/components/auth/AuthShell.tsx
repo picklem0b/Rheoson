@@ -104,7 +104,7 @@ export function AuthShell({ mode, children }: AuthShellProps) {
           {children}
 
           <p className="border-t border-foreground/20 pt-2 text-[10px] leading-relaxed text-muted-foreground">
-            Guest listening stays exactly as it is. Nothing is deleted when you sign in.
+            Signing in keeps your guest listening.
           </p>
         </section>
       </main>

@@ -167,9 +167,9 @@ export function PlaylistView({ playlistId }: { playlistId: string }) {
           </ul>
         ) : (
           <div className="flex flex-col items-center gap-2 rounded-2xl border border-dashed border-border/60 px-5 py-10 text-center">
-            <p className="text-sm font-medium">Nothing here yet</p>
+            <p className="text-sm font-medium">No tracks yet</p>
             <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
-              Search above and tap a track to put it in this playlist.
+              Add tracks from search.
             </p>
           </div>
         )}

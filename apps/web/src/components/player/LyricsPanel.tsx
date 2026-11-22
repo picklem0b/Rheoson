@@ -169,16 +169,13 @@ export function LyricsPanel({ track }: { track: Track }) {
   if (status === "error") {
     return (
       <div className="flex flex-col items-start gap-2 px-2 py-8">
-        <p className="font-display text-[19px] leading-tight">The lyrics services are quiet</p>
-        <p className="text-[12px] leading-relaxed text-muted-foreground">
-          LRCLIB and lyrics.ovh both missed this one. A retry often finds it.
-        </p>
+        <p className="font-display text-[19px] leading-tight">Lyrics unavailable</p>
         <button
           type="button"
           onClick={retry}
           className="eyebrow mt-1 border-b border-foreground/40 pb-0.5 text-foreground outline-none transition-colors hover:border-primary hover:text-primary focus-visible:ring-2 focus-visible:ring-ring/50"
         >
-          Try the line again
+          Try again
         </button>
       </div>
     );
@@ -188,10 +185,9 @@ export function LyricsPanel({ track }: { track: Track }) {
     return (
       <div className="flex flex-col items-start gap-2 px-2 py-8">
         <IconMicrophone2 aria-hidden stroke={1.5} className="size-7 text-muted-foreground" />
-        <p className="font-display text-[19px] leading-tight">No lyrics for this one</p>
+        <p className="font-display text-[19px] leading-tight">No lyrics found</p>
         <p className="max-w-[22rem] text-[12px] leading-relaxed text-muted-foreground">
-          {track.title} by {track.artist} is not in any of the key-less databases. Instrumental
-          tracks usually are not listed at all.
+          Not listed in LRCLIB, NetEase or lyrics.ovh.
         </p>
       </div>
     );

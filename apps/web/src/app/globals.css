@@ -888,6 +888,15 @@ html[data-ui="shadcn"] .rule-ink {
     border-color: var(--border);
 }
 
+/* Search's browse tiles: a pale wash of one hue per mood, deeper on hover. */
+.moodTile {
+    background-color: color-mix(in oklab, var(--secondary) 78%, oklch(0.72 0.13 var(--tile-hue)));
+}
+
+.moodTile:hover {
+    background-color: color-mix(in oklab, var(--secondary) 60%, oklch(0.72 0.14 var(--tile-hue)));
+}
+
 /* A pane with nothing to blur is just a tinted sheet; keep it readable rather
    than letting the page show through the type. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {

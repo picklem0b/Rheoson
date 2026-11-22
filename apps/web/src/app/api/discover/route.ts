@@ -84,9 +84,6 @@ export async function GET(request: Request) {
 
     return NextResponse.json({ reels: reels.slice(0, 20) });
   } catch {
-    return NextResponse.json(
-      { error: "The catalogue did not answer. Give it a moment and try again." },
-      { status: 502 },
-    );
+    return NextResponse.json({ error: "Discover is unavailable right now." }, { status: 502 });
   }
 }

@@ -15,8 +15,8 @@ export function AccountSection() {
   return (
     <div className="space-y-2">
       <p>
-        Rheoson works without an account: play, search and build a queue as a guest. Sign in when
-        you want saved songs, playlists, follows and settings on every device.
+        Play, search and queue without an account. Sign in to sync saved songs, playlists and
+        settings.
       </p>
       <button
         type="button"

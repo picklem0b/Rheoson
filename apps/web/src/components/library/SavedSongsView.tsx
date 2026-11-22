@@ -68,7 +68,7 @@ export function SavedSongsView() {
           </span>
           <p className="font-display text-[24px] leading-tight">Nothing saved yet</p>
           <p className="max-w-xs text-[11.5px] leading-relaxed text-muted-foreground">
-            Tap the bookmark beside any song and it lands here — on this device, ready to play.
+            Bookmark a song and it lands here.
           </p>
           <Link
             href="/discover"

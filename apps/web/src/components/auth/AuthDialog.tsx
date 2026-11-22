@@ -90,13 +90,13 @@ export function AuthDialog() {
         </h2>
 
         <p id={descriptionId} className="mt-1.5 text-[12px] leading-relaxed text-muted-foreground">
-          Saved songs, playlists, follows and settings live in your account, so they are waiting on
-          every device you sign in to. Playing, searching and the catalogue stay open to guests.
+          Saved songs, playlists, follows and settings sync across your devices. Playing and
+          searching work without an account.
         </p>
 
         {configured ? null : (
           <p className="mt-2 rounded-lg border border-dashed border-border/60 px-2.5 py-2 text-[11px] leading-relaxed text-muted-foreground">
-            This deployment has no Clerk keys yet, so accounts are unavailable. Add{" "}
+            Accounts aren't configured on this deployment. Add{" "}
             <code className="text-foreground">NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY</code> and{" "}
             <code className="text-foreground">CLERK_SECRET_KEY</code> to switch it on.
           </p>

@@ -224,7 +224,7 @@ export default function WelcomePage() {
         </section>
 
         <section className="flex flex-wrap items-center gap-3 py-8">
-          <p className="font-display text-[22px] leading-tight">Ready when you are.</p>
+          <p className="font-display text-[22px] leading-tight">Start listening.</p>
           <Link
             href="/"
             className="eyebrow ml-auto rounded-[2px] bg-primary px-4 py-2.5 text-[9px] text-primary-foreground outline-none transition-transform active:scale-95 focus-visible:ring-2 focus-visible:ring-ring/60"

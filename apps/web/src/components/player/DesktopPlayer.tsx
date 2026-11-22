@@ -18,6 +18,7 @@ import {
 } from "@tabler/icons-react";
 import Link from "next/link";
 
+import { useLyrics } from "@/hooks/useLyrics";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { togglePlayerPanel } from "@/lib/playerPanels";
 import {
@@ -47,6 +48,11 @@ const control =
 export function DesktopPlayer() {
   const { track, playingId, loadingId, queue, shuffle, repeat, volume } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress(500);
+  /* Lyrics only exist for the track on the deck, so this is the one place the
+     app can say "lyrics available" without a request per row. */
+  const lyrics = useLyrics(track);
+  const hasLyrics =
+    lyrics.status === "ready" && lyrics.lyrics !== null && !lyrics.lyrics.instrumental;
 
   if (!track) {
     return null;
@@ -94,6 +100,14 @@ export function DesktopPlayer() {
                     >
                       {format.label}
                     </span>
+                    {hasLyrics ? (
+                      <span
+                        title="Lyrics available"
+                        className="shrink-0 rounded-full border border-foreground/20 px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.08em] text-muted-foreground uppercase"
+                      >
+                        Lyrics
+                      </span>
+                    ) : null}
                     <span className="eyebrow truncate text-[8px] tracking-[0.14em] text-muted-foreground">
                       {track.artist}
                     </span>

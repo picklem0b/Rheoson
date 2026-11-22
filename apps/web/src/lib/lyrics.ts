@@ -77,7 +77,7 @@ export async function fetchLyrics(
   const response = await fetch(`/api/lyrics?${query.toString()}`, { signal: options.signal });
 
   if (!response.ok) {
-    throw new Error("The lyrics service did not answer.");
+    throw new Error("Lyrics are unavailable right now.");
   }
 
   const payload = (await response.json().catch(() => null)) as { lyrics?: Lyrics | null } | null;
