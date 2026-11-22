@@ -16,6 +16,7 @@ import { useLyrics } from "@/hooks/useLyrics";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { activeLineIndex } from "@/lib/lyrics";
 import { nextTrack, previousTrack, seekTo, setVolume, togglePlayback } from "@/lib/previewPlayer";
+import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { TrackArtwork } from "./TrackArtwork";
@@ -36,7 +37,7 @@ export function LyricsPanel({ track }: { track: Track }) {
 
   const activeIndex = activeLineIndex(lines, position);
   const playing = playingId === track.id;
-  const total = duration > 0 ? duration : track.durationSeconds;
+  const total = duration > 0 ? duration : playableSeconds(track);
   const percent = total > 0 ? Math.min(100, Math.max(0, (position / total) * 100)) : 0;
 
   /* The sung line stays in the middle of the column, not at its edge. */

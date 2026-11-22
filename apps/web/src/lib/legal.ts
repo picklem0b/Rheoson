@@ -1,8 +1,7 @@
 /**
- * The three legal documents, in one place so the text and the screens that
- * link to them cannot disagree. Each entry is written for this app: the
- * storage keys, catalogues and processors named here are the ones the code
- * actually uses.
+ * The three legal documents as plain text properties. One module keeps the
+ * wording in one place: the Legal screen in Privacy & security renders these
+ * sections, and nothing about the text depends on a route or a layout.
  */
 
 export type LegalBlock =
@@ -32,169 +31,286 @@ export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
   eyebrow: "What is collected",
   summary:
-    "Rheoson keeps listening on this device. There is no advertising profile, no tracking pixel and no sale of personal data.",
+    "Listening stays on this device unless you sign in. No advertising profile, no tracking pixel, no sale of personal data.",
   updated: legalUpdated,
   sections: [
     {
-      id: "short-version",
-      title: "The short version",
+      id: "scope",
+      title: "1. Scope and who is responsible",
       blocks: [
         {
           kind: "text",
-          text: "Rheoson is a free player for open music catalogues. Settings, saved music and listening history are stored in this browser unless you sign in. When you sign in, an account record and the library you choose to sync are stored on the server. Playback requests go to the catalogue that owns the audio. Product analytics run only when the operator of this instance has configured them.",
+          text: "This policy explains what Rheoson collects, why, where it is kept and how to remove it. It covers the hosted site at this address and every screen in it. The Rheoson project is the controller of the data described here. The code is open source under the Apache-2.0 licence, so a copy run by someone else is that operator's responsibility, not this one's.",
+        },
+        {
+          kind: "text",
+          text: "Privacy questions, access requests and deletion requests can be opened at github.com/picklem0b/Rheoson/issues. This build has no support inbox; the issue tracker is the contact channel.",
         },
       ],
     },
     {
-      id: "operator",
-      title: "Who runs this instance",
+      id: "summary",
+      title: "2. The short version",
       blocks: [
         {
-          kind: "text",
-          text: "The hosted site at this address is operated by the Rheoson project. The source code is published under the Apache-2.0 licence, so anyone can run another copy under different terms. This policy describes this instance only.",
-        },
-        {
-          kind: "text",
-          text: "Privacy questions and deletion requests can be opened at github.com/picklem0b/Rheoson/issues.",
+          kind: "list",
+          items: [
+            "Guest listening keeps everything in this browser. Nothing is stored on the server.",
+            "Playback requests go straight to the catalogue that hosts the audio, so it sees your IP address and the track you asked for.",
+            "Signing in is optional. If you do, Clerk holds the sign-in and the app's database holds the library you sync.",
+            "Product analytics run only when the operator has configured a PostHog key. They are page and player events, not session recordings.",
+            "There are no advertising cookies, no data brokers and no sale of personal data.",
+            "You can export a backup and clear everything this browser holds from Privacy & security.",
+          ],
         },
       ],
     },
     {
-      id: "this-device",
-      title: "What stays in this browser",
+      id: "device",
+      title: "3. What stays in this browser",
       blocks: [
         {
           kind: "text",
-          text: "These values live in localStorage. They are not sent anywhere unless you sign in and sync your library, or you export a backup yourself.",
+          text: "The app uses localStorage, not a database, for a guest. These keys are readable by this site only and are removed when you clear site data, reset the app from Storage settings, or use a private window.",
         },
         {
           kind: "rows",
           rows: [
-            { label: "rheoson-preferences", value: "Appearance, playback and privacy settings" },
-            { label: "rheoson-theme", value: "The theme you selected" },
-            { label: "rheoson-library", value: "Saved songs and playlists" },
-            { label: "rheoson-follows", value: "Artists you follow" },
-            { label: "rheoson-recents", value: "Recently played tracks" },
-            { label: "rheoson-listening-plays", value: "Play counts used by your listening stats" },
-            { label: "rheoson-search-history", value: "Recent searches, when history is on" },
-            { label: "rheoson-queue, rheoson-volume", value: "The current queue and volume" },
-            { label: "rheoson-hidden-tracks", value: "Tracks you disabled" },
-            { label: "rheoson-profile", value: "Display name, handle and avatar colour" },
             {
-              label: "rheoson-friend-id",
-              value: "The anonymous identity the friends feature uses",
+              label: "rheoson-preferences",
+              value:
+                "Every device setting: theme, type size, playback, discovery, privacy switches",
             },
+            { label: "rheoson-theme", value: "The selected theme class" },
+            { label: "rheoson-library", value: "Saved songs and the playlists you made" },
+            { label: "rheoson-follows", value: "Artists you follow" },
+            { label: "rheoson-recents", value: "Recently played tracks and the time they played" },
+            { label: "rheoson-listening-plays", value: "Play counts behind your listening stats" },
+            {
+              label: "rheoson-search-history",
+              value: "Recent searches, capped by your chosen limit",
+            },
+            {
+              label: "rheoson-queue, rheoson-volume",
+              value: "The current queue and the volume level",
+            },
+            { label: "rheoson-hidden-tracks", value: "Tracks you disabled so they cannot play" },
+            { label: "rheoson-profile", value: "Display name, handle and avatar colour you chose" },
+            { label: "rheoson-friend-id", value: "The anonymous id the friends feature uses" },
           ],
         },
         {
           kind: "text",
-          text: "Clearing site data removes all of it. Privacy & security in the Profile tab exports a backup and clears search history. Storage settings can also wipe this device's data.",
+          text: "Saved songs, followed artists, profile details and settings are also written to the server when you are signed in and sync is on. Search history and listening history are not synced in this build.",
         },
       ],
     },
     {
       id: "catalogues",
-      title: "What reaches the music catalogues",
+      title: "4. Requests to the music catalogues",
       blocks: [
         {
           kind: "text",
-          text: "Audio and artwork are served by the catalogue that owns them — Audius for full tracks, Deezer and iTunes for previews, Jamendo where enabled. When you play a track, your browser requests that file directly, so the catalogue sees your IP address, browser and the track requested, the same as on any web player. Rheoson does not proxy or copy the audio.",
+          text: "Rheoson does not host audio. Full tracks come from Audius; Deezer and iTunes supply 30-second previews; Jamendo is used where it is enabled. When you press play, your browser requests the file or preview directly from the catalogue's own servers. That request necessarily reveals your IP address, browser and operating system, the track requested and the time, exactly as any web player does. Rheoson does not proxy, record or copy the audio.",
         },
         {
           kind: "text",
-          text: "Search terms are sent to the selected catalogues to return results. They are also kept in this browser's search history when that setting is on.",
+          text: "Search terms are sent to the selected catalogues so they can return results. Terms are also stored in this browser's search history when that switch is on. Artwork is loaded from the catalogue's CDN, which sees the same kind of request.",
+        },
+        {
+          kind: "text",
+          text: "Each catalogue has its own privacy policy, which governs what it does with those requests. Links to the source page of a track are shown in the track's Details panel.",
         },
       ],
     },
     {
       id: "accounts",
-      title: "When you sign in",
+      title: "5. If you sign in",
       blocks: [
         {
           kind: "text",
-          text: "Signing in is optional. Guest listening stores nothing on the server. If you create an account, three processors are involved:",
+          text: "Signing in is optional and only needed for sync. Guests are the default. When you create an account, these processors are involved:",
         },
         {
-          kind: "list",
-          items: [
-            "Clerk handles the sign-in flow and holds your email address, name and session. Clerk sets the cookies that keep you signed in.",
-            "The app's Postgres database stores your saved tracks, playlists, followed artists and synced settings, keyed to your Clerk user id.",
-            "The friends store keeps friend requests, messages and blends under the anonymous id this browser generated. That id is not linked to your Clerk account in this build.",
+          kind: "rows",
+          rows: [
+            {
+              label: "Clerk",
+              value:
+                "Sign-in flow, session cookies, and the email address and name attached to the account",
+            },
+            {
+              label: "Postgres (this app)",
+              value:
+                "Saved tracks, playlists, followed artists and synced settings, keyed to your Clerk user id",
+            },
+            {
+              label: "Friends store",
+              value:
+                "Friend requests, messages and blends under this browser's anonymous id, not your Clerk id",
+            },
+            {
+              label: "PostHog",
+              value: "Product events, only when the operator configures a project key",
+            },
           ],
         },
         {
           kind: "text",
-          text: "Playback, search and listening history are not written to the server unless a feature you use — such as sync — needs them.",
+          text: "The server never receives your catalogue passwords because there are none: Rheoson plays public catalogue audio and does not connect to a streaming account.",
         },
       ],
     },
     {
       id: "analytics",
-      title: "Analytics",
+      title: "6. Analytics",
       blocks: [
         {
           kind: "text",
-          text: "This build sends nothing unless the operator sets a PostHog project key. When it is set, the events are page paths, a track being played, a track being saved, the sign-in gate opening and sign-in itself. Autocapture, session replay, advertising identifiers and person profiles for signed-out visitors are turned off. Analytics storage uses this browser's localStorage and can be cleared the same way as any other site data.",
+          text: "A fresh clone sends nothing. When the operator sets a PostHog project key, the events are limited to page paths, a track being played, a track being saved, the sign-in gate opening and sign-in itself. Autocapture, page-leave beacons, session replay, advertising identifiers and person profiles for signed-out visitors are disabled. Analytics persistence uses localStorage and can be cleared like any other site data.",
         },
-      ],
-    },
-    {
-      id: "sharing",
-      title: "Sharing and friends",
-      blocks: [
         {
           kind: "text",
-          text: "Share buttons either use your device's share sheet or copy a link. Quiet share links leave the track title and artist out of the copied text, so only the URL leaves the app. If you turn on profile sharing, your display name and avatar colour are shown to friends you accepted; your email is never shown.",
-        },
-      ],
-    },
-    {
-      id: "retention",
-      title: "How long data is kept",
-      blocks: [
-        {
-          kind: "text",
-          text: "Browser data stays until you clear it, reset the app or uninstall the browser. Server data stays while your account exists. To remove server-stored data, sign out and open an issue asking for account deletion; requests are handled by hand in this build, not through a self-serve button.",
+          text: "Analytics data is used to understand which screens and catalogues work, not to build advertising audiences. It is never sold or shared with advertisers.",
         },
       ],
     },
     {
       id: "cookies",
-      title: "Cookies",
+      title: "7. Cookies and similar storage",
+      blocks: [
+        {
+          kind: "rows",
+          rows: [
+            {
+              label: "Session cookies",
+              value: "Set by Clerk when you sign in. Strictly necessary to keep you signed in.",
+            },
+            {
+              label: "Theme and preferences",
+              value: "localStorage on this device. Not cookies, not sent with requests.",
+            },
+            {
+              label: "Analytics",
+              value: "localStorage from PostHog, only when analytics is enabled.",
+            },
+            {
+              label: "Advertising",
+              value: "None. Rheoson sets no advertising or cross-site tracking cookies.",
+            },
+          ],
+        },
+      ],
+    },
+    {
+      id: "bases",
+      title: "8. Why the data is processed",
       blocks: [
         {
           kind: "text",
-          text: "Rheoson sets no advertising or cross-site cookies. Clerk sets strictly necessary session cookies when you sign in. Preferences and history use localStorage, not cookies.",
+          text: "Where the GDPR or a similar law applies, the legal bases are: performance of a contract (providing playback, sync and the features you ask for), legitimate interests (keeping the service working, secure and free of abuse, and measuring product use), and consent where a switch asks for it (for example profile sharing with friends). You can withdraw consent by turning the switch off.",
+        },
+      ],
+    },
+    {
+      id: "rights",
+      title: "9. Your rights",
+      blocks: [
+        {
+          kind: "text",
+          text: "Depending on where you live, you may have the right to:",
+        },
+        {
+          kind: "list",
+          items: [
+            "know whether personal data is processed and receive a copy of it;",
+            "correct inaccurate data, such as your display name;",
+            "delete data — clear this browser, or ask for server-side deletion;",
+            "export your data in a portable format using the backup in Privacy & security;",
+            "object to processing based on legitimate interests, and opt out of analytics;",
+            "restrict processing while a complaint is investigated;",
+            "complain to your local data protection authority.",
+          ],
+        },
+        {
+          kind: "text",
+          text: "Guest data lives only in your browser, so clearing site data is the complete erasure. For account data, sign out, open an issue and state the email address on the account. Requests are handled by hand in this build and answered within 30 days.",
+        },
+      ],
+    },
+    {
+      id: "retention",
+      title: "10. How long data is kept",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "Browser data stays until you clear it, reset the app or remove the browser profile.",
+            "Account records stay while the account exists and are removed when a deletion request is completed.",
+            "Saved library rows are deleted with the account or when you remove them in the app.",
+            "Friend messages stay until deleted by the sender, the recipient or a deletion request.",
+            "Analytics events are retained according to the operator's PostHog plan and are not linked to signed-out visitors.",
+          ],
         },
       ],
     },
     {
       id: "security",
-      title: "Security",
+      title: "11. Security",
       blocks: [
         {
           kind: "text",
-          text: "Traffic is served over HTTPS. Account sessions are held by Clerk. No system is perfectly secure, so use a unique password for the email address you sign in with and keep a backup of anything you would not want to rebuild.",
+          text: "Traffic is served over HTTPS. Sign-in sessions are held by Clerk, and server data is stored in a managed Postgres database. Secrets stay in server-side environment variables and never reach the browser. No system is perfectly secure: use a unique password for the address you sign in with, and keep a backup of playlists you would not want to rebuild.",
+        },
+      ],
+    },
+    {
+      id: "transfers",
+      title: "12. International transfers",
+      blocks: [
+        {
+          kind: "text",
+          text: "The app's processors operate in several regions. Data may be stored or processed outside your country, including in the United States and the EU. Where required, transfers rely on the processors' standard contractual clauses and equivalent safeguards.",
         },
       ],
     },
     {
       id: "children",
-      title: "Children",
+      title: "13. Children",
       blocks: [
         {
           kind: "text",
-          text: "The service is not directed at children under 13, and accounts for children under 13 are not knowingly created. If you believe a child has created an account, open an issue so it can be removed.",
+          text: "Rheoson is not directed at children under 13, and accounts for children under 13 are not knowingly created. If you believe a child has created an account, open an issue so it can be removed.",
+        },
+      ],
+    },
+    {
+      id: "links",
+      title: "14. Other sites",
+      blocks: [
+        {
+          kind: "text",
+          text: "Track pages, artist pages and share links can lead to catalogue websites and other services with their own policies. Rheoson does not control those sites and is not responsible for their handling of your data.",
         },
       ],
     },
     {
       id: "changes",
-      title: "Changes to this policy",
+      title: "15. Changes to this policy",
       blocks: [
         {
           kind: "text",
-          text: "When the way data is handled changes, this page changes with it and the date at the top is updated. Continuing to use the app after a change means the new policy applies.",
+          text: "When the way data is handled changes, this text changes with it and the date at the top is updated. Material changes are noted in the repository's release notes. Continuing to use the app after a change means the new policy applies.",
+        },
+      ],
+    },
+    {
+      id: "contact",
+      title: "16. Contact",
+      blocks: [
+        {
+          kind: "text",
+          text: "Open an issue at github.com/picklem0b/Rheoson/issues for any privacy question, access request or deletion request. Do not include passwords or full card numbers in an issue.",
         },
       ],
     },
@@ -206,152 +322,253 @@ export const termsOfService: LegalDoc = {
   title: "Terms of service",
   eyebrow: "Using Rheoson",
   summary:
-    "A free player for open catalogues. Listen, save music and build playlists; do not attack the service or other people with it.",
+    "A free player for open catalogues. Listen, save music and build playlists; do not attack the service or use it against other people.",
   updated: legalUpdated,
   sections: [
     {
       id: "agreement",
-      title: "The agreement",
+      title: "1. Agreement and definitions",
       blocks: [
         {
           kind: "text",
-          text: "By using this site you agree to these terms. If you do not agree, do not use the service. The source code is free software under the Apache-2.0 licence; these terms cover this hosted instance, not copies run by other people.",
+          text: 'These terms are an agreement between you and the operator of this Rheoson instance ("we", "us"). By loading the site, you accept them. If you do not accept them, do not use the service.',
+        },
+        {
+          kind: "list",
+          items: [
+            '"Service" means this website, its player, search, library, discovery feed, chat and every related screen.',
+            '"Catalogue" means a third-party music service whose public API and audio the app reads, such as Audius, Deezer, iTunes or Jamendo.',
+            '"Content" means tracks, artwork, metadata, lyrics and other material supplied by a catalogue.',
+            '"Your content" means playlists, saved tracks, messages, profile details and anything else you create in the app.',
+          ],
         },
       ],
     },
     {
       id: "service",
-      title: "What the service is",
+      title: "2. What the service is",
       blocks: [
         {
           kind: "text",
-          text: "Rheoson is a free music player. It searches open catalogues and plays the audio from the catalogue that hosts it. It does not host, store or redistribute audio files, and it does not sell downloads. Some catalogues only offer a 30-second preview; those tracks stop when the preview ends.",
+          text: "Rheoson is a free music player for open catalogues. It searches those catalogues and plays audio directly from the catalogue that hosts it. It does not host, store, copy or redistribute audio files, and it does not sell downloads or subscriptions.",
         },
         {
           kind: "text",
-          text: "The catalogue, the available tracks and the features can change at any time. There is no paid tier, no advertising and no promise that a specific track stays available.",
+          text: "Some catalogues provide only a 30-second preview. Those tracks stop when the preview ends even though the catalogue reports a longer song. The player shows the length that actually plays, and the full length is listed separately in Details.",
+        },
+        {
+          kind: "text",
+          text: "There is no paid tier, no advertising and no promise that a particular track, artist or catalogue stays available. Catalogue terms and catalogue availability are outside our control.",
         },
       ],
     },
     {
-      id: "accounts",
-      title: "Accounts",
+      id: "eligibility",
+      title: "3. Eligibility and accounts",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "You may listen as a guest. Guest listening requires no account and stores data only in your browser.",
+            "To sign in you must be at least 13 years old and able to enter into this agreement.",
+            "Provide an email address you control and keep access to it.",
+            "You are responsible for activity under your account and for keeping your sign-in secure.",
+            "Do not share an account, sell it, or use another person's account without permission.",
+            "One person should not maintain duplicate accounts to evade a suspension.",
+          ],
+        },
+      ],
+    },
+    {
+      id: "licence",
+      title: "4. Your licence to use the service",
       blocks: [
         {
           kind: "text",
-          text: "You may listen as a guest. If you create an account, you must be at least 13 years old, provide an email address you control, and keep access to it. You are responsible for activity under your account and for keeping your sign-in method secure. One person should not use another person's account without permission.",
+          text: "We grant you a personal, worldwide, non-exclusive, non-transferable, revocable licence to use the service for listening and for the features it offers, subject to these terms. All rights not expressly granted are reserved.",
+        },
+        {
+          kind: "text",
+          text: "This licence does not give you any right to the catalogue content, to the Rheoson name or logo, or to the source code beyond the Apache-2.0 licence described in the licence notice.",
         },
       ],
     },
     {
       id: "acceptable-use",
-      title: "Acceptable use",
+      title: "5. Acceptable use",
       blocks: [
-        { kind: "text", text: "Do not use Rheoson to:" },
+        { kind: "text", text: "You must not use Rheoson to:" },
         {
           kind: "list",
           items: [
-            "break the law or infringe someone else's copyright or other rights;",
-            "upload, post or share content that is unlawful, threatening, hateful or invasive of another person's privacy;",
-            "probe, scan, overload or disrupt the service or the catalogues behind it;",
-            "scrape the service at a rate that interferes with other listeners, or work around catalogue limits;",
-            "access another person's account, data or messages, or attempt to;",
-            "impersonate the project, an artist or another listener.",
+            "break any law or regulation;",
+            "infringe copyright, trade marks, privacy or other rights;",
+            "upload or share content that is unlawful, defamatory, hateful, harassing, sexually exploitative or invasive of another person's privacy;",
+            "probe, scan, overload or disrupt the service, its server or the catalogues behind it;",
+            "scrape at a rate that degrades the service, or work around catalogue rate limits;",
+            "bypass authentication, access another person's data, messages or account, or attempt to;",
+            "distribute malware or use the service to send spam;",
+            "impersonate the project, an artist, another listener or a catalogue;",
+            "resell, sublicense or rebrand the hosted service as your own.",
           ],
         },
         {
           kind: "text",
-          text: "Accounts and devices that break these rules can be limited or removed. Where a problem can be fixed, it is reported first.",
+          text: "Accounts or devices that break these rules may be limited or removed. Where a problem can be resolved, we will say what needs to change first.",
         },
       ],
     },
     {
-      id: "music",
-      title: "Music, artwork and copyright",
+      id: "copyright",
+      title: "6. Catalogue content and copyright",
       blocks: [
         {
           kind: "text",
-          text: "Tracks, artwork and metadata belong to the artists and uploaders who published them. Rheoson claims no ownership of them. Playback is provided by the catalogue under that catalogue's own terms. If you believe something available through the app infringes your rights, contact the catalogue that hosts it and open an issue here so the listing can be hidden or reported.",
+          text: "Tracks, artwork, lyrics and metadata belong to the artists, labels and uploaders who published them. Rheoson claims no ownership of catalogue content and grants no licence to it. Playback is provided by the catalogue under that catalogue's own terms.",
+        },
+        {
+          kind: "text",
+          text: "If you believe something reachable through the app infringes your rights, contact the catalogue that hosts it first, because it controls the file. Then open an issue here with the track link so the listing can be hidden or reported. We will act on clear notices and may remove or hide the listing while a complaint is checked.",
+        },
+        {
+          kind: "text",
+          text: "Downloading, re-hosting or redistributing audio obtained through the catalogues may breach their terms and copyright law. Do not use Rheoson to do it.",
         },
       ],
     },
     {
       id: "your-content",
-      title: "Your playlists and messages",
+      title: "7. Your content",
       blocks: [
         {
           kind: "text",
-          text: "Playlists, saved tracks, messages and blends you create remain yours. You give the operator only the permission needed to store them and show them back to you and to the people you choose to share them with. Do not share content you do not have the right to share.",
+          text: "Your content remains yours. You grant the operator a non-exclusive, royalty-free licence to store, copy and display it only as needed to run the service and show it back to you and to the people you share it with. That licence ends when you delete the content or your account, except for copies in backups that expire on their normal cycle.",
+        },
+        {
+          kind: "text",
+          text: "You confirm you have the right to share anything you add, including names, images and messages, and that your content does not break these terms or the law.",
         },
       ],
     },
     {
-      id: "privacy",
-      title: "Privacy",
+      id: "social",
+      title: "8. Friends, chat and sharing",
       blocks: [
         {
           kind: "text",
-          text: "The privacy policy explains what is stored in the browser, what is sent to catalogues and what is stored when you sign in. It forms part of these terms.",
+          text: "The friends feature carries an anonymous identity created by this browser. Messages, friend requests and blends are visible to the people involved. Treat other listeners with respect: no harassment, hate speech, doxxing, spam or unsolicited advertising. Messages and friend links can be reported through the issue tracker.",
+        },
+        {
+          kind: "text",
+          text: "Share links may reveal the track you were listening to. Quiet share links leave the title and artist out of the copied text; use them if that matters to you.",
+        },
+      ],
+    },
+    {
+      id: "third-parties",
+      title: "9. Third-party services",
+      blocks: [
+        {
+          kind: "text",
+          text: "The service depends on catalogue APIs, Clerk for sign-in and hosting providers for delivery. Their terms apply alongside these terms. We are not responsible for their availability, content or acts, and a change to their terms or limits can change what the app can do.",
         },
       ],
     },
     {
       id: "availability",
-      title: "Availability and changes",
+      title: "10. Availability and changes",
       blocks: [
         {
           kind: "text",
-          text: "The service is offered as it is and may be unavailable during maintenance, catalogue outages or hosting limits. Features may be added, changed or removed. Data on this device remains yours to export from Privacy & security, and a backup is recommended before relying on it.",
+          text: "The service is provided free of charge and may be unavailable during maintenance, catalogue outages, hosting limits or abuse mitigation. Features may be added, changed or removed without notice. We may impose reasonable limits to keep the service usable for everyone.",
+        },
+        {
+          kind: "text",
+          text: "Export a backup from Privacy & security before relying on this device's data. Guest data can disappear if the browser clears storage.",
         },
       ],
     },
     {
       id: "warranty",
-      title: "No warranty",
+      title: "11. No warranty",
       blocks: [
         {
           kind: "text",
-          text: "To the extent permitted by law, the service is provided without warranties of any kind, express or implied, including fitness for a particular purpose, availability and non-infringement. Playback quality and catalogue availability depend on third parties and are not guaranteed.",
+          text: 'To the fullest extent permitted by law, the service is provided "as is" and "as available", without warranties of any kind, express or implied, including merchantability, fitness for a particular purpose, non-infringement, accuracy of metadata and uninterrupted availability. Nothing in these terms excludes a warranty that cannot be excluded by law, including mandatory consumer rights.',
         },
       ],
     },
     {
       id: "liability",
-      title: "Limitation of liability",
+      title: "12. Limitation of liability",
       blocks: [
         {
           kind: "text",
-          text: "To the extent permitted by law, the operator is not liable for indirect, incidental or consequential loss, or for lost data, lost playlists, interrupted playback or damage arising from use of the service. Nothing here limits liability that cannot be limited by law.",
+          text: "To the fullest extent permitted by law, the operator is not liable for indirect, incidental, special, consequential or punitive loss, or for lost data, lost playlists, lost profits, interrupted playback or damage arising from use of or inability to use the service, however caused and whatever the theory of liability.",
+        },
+        {
+          kind: "text",
+          text: "Where liability cannot be excluded, the operator's total liability for all claims relating to the service is limited to the greater of the amount you paid for the service (which is zero) and the minimum amount required by applicable law. These limits do not apply to fraud, wilful misconduct or liability that law does not allow to be limited.",
+        },
+      ],
+    },
+    {
+      id: "indemnity",
+      title: "13. Indemnity",
+      blocks: [
+        {
+          kind: "text",
+          text: "You agree to indemnify the operator against claims, losses and reasonable costs arising from your content, your misuse of the service, or your breach of these terms or of another person's rights. This does not apply to the extent a claim is caused by the operator's own conduct.",
         },
       ],
     },
     {
       id: "termination",
-      title: "Ending use",
+      title: "14. Suspension and termination",
       blocks: [
         {
           kind: "text",
-          text: "You can stop using the service at any time and clear this device's data from Storage settings. Access may be suspended for abuse or where required by law. Sections that by their nature should survive — ownership, warranty, liability — survive termination.",
+          text: "You may stop using the service at any time and clear this device's data from Storage settings. We may suspend or terminate access where these terms are broken, where required by law, or where the service is withdrawn. Sections on catalogue content, your content licence, disclaimers, liability, indemnity and governing law survive termination.",
         },
       ],
     },
     {
-      id: "changes",
-      title: "Changes to these terms",
+      id: "law",
+      title: "15. Governing law and disputes",
       blocks: [
         {
           kind: "text",
-          text: "These terms may change as the service changes. The date at the top shows the current version. Continuing to use the app after a change means the new terms apply.",
+          text: "These terms are governed by the laws of the country in which the operator of this instance is established, without regard to conflict-of-law rules. Mandatory consumer protections in your country of residence continue to apply and are not displaced by this clause.",
+        },
+        {
+          kind: "text",
+          text: "Before starting formal proceedings, raise the dispute through the issue tracker so it can be resolved directly. Courts with jurisdiction over the operator's establishment have exclusive jurisdiction, except where local law gives you the right to sue in your own courts.",
+        },
+      ],
+    },
+    {
+      id: "general",
+      title: "16. General",
+      blocks: [
+        {
+          kind: "list",
+          items: [
+            "If a provision is found unenforceable, the rest of these terms remains in force.",
+            "A failure to enforce a provision is not a waiver of it.",
+            "You may not assign your rights under these terms; the operator may assign them with the service.",
+            "These terms, the privacy policy and the licence notice are the entire agreement about the hosted service.",
+            "We may revise these terms; the date at the top shows the current version. Continuing to use the service after a revision means the new terms apply.",
+          ],
         },
       ],
     },
     {
       id: "contact",
-      title: "Contact",
+      title: "17. Contact",
       blocks: [
         {
           kind: "text",
-          text: "Questions about these terms can be opened at github.com/picklem0b/Rheoson/issues.",
+          text: "Questions about these terms, copyright notices and reports of abuse can be opened at github.com/picklem0b/Rheoson/issues.",
         },
       ],
     },
@@ -363,79 +580,104 @@ export const openSourceLicence: LegalDoc = {
   title: "Open source licence",
   eyebrow: "Code, music and credits",
   summary:
-    "Rheoson's own code is Apache-2.0. The music, the artwork and the third-party packages keep their own licences.",
+    "Rheoson's own code is Apache-2.0. The music, artwork, fonts and third-party packages keep their own licences.",
   updated: legalUpdated,
   sections: [
     {
-      id: "project",
-      title: "The project licence",
+      id: "summary",
+      title: "1. Summary",
       blocks: [
-        {
-          kind: "text",
-          text: "Rheoson's source code is released under the Apache License, Version 2.0. That covers the application code in this repository, not the music, the artwork, the catalogue metadata or the third-party packages listed below.",
-        },
         {
           kind: "rows",
           rows: [
-            { label: "Licence", value: "Apache License 2.0" },
+            { label: "Project licence", value: "Apache License, Version 2.0" },
             { label: "Copyright", value: "The Rheoson contributors" },
-            { label: "Full text", value: "apache.org/licenses/LICENSE-2.0" },
+            {
+              label: "Full text",
+              value: "apache.org/licenses/LICENSE-2.0 · also in the LICENSE file",
+            },
+            { label: "Covers", value: "The application source in this repository" },
+            {
+              label: "Does not cover",
+              value: "Music, artwork, metadata, fonts, third-party packages",
+            },
           ],
+        },
+        {
+          kind: "text",
+          text: "Apache-2.0 is a permissive licence with an explicit patent grant. It lets anyone use, modify and redistribute the code, including commercially, provided the notices are kept and changes are stated. It also includes a trademark carve-out and a patent retaliation clause.",
         },
       ],
     },
     {
       id: "permissions",
-      title: "What you may do",
+      title: "2. What you may do",
       blocks: [
         {
           kind: "list",
           items: [
-            "Use the code commercially or privately, and run your own instance.",
-            "Modify it and distribute modified versions.",
-            "Include it in a larger work under a different licence, as long as the Apache-2.0 terms are still met.",
-            "Patent use is granted by contributors for their contributions.",
+            "Run the code for any purpose, privately or commercially.",
+            "Modify it and publish or distribute modified versions.",
+            "Combine it with code under other licences and distribute the combined work, provided the Apache-2.0 obligations are met for the Apache-2.0 parts.",
+            "Use the patent claims the contributors hold in their contributions; that grant ends if you sue over the software.",
+            "Charge for a hosted instance, support or customisation.",
           ],
         },
       ],
     },
     {
       id: "conditions",
-      title: "What you must do",
+      title: "3. What you must do",
       blocks: [
         {
           kind: "list",
           items: [
-            "Keep the copyright, patent, trademark and attribution notices that come with the code.",
             "Give recipients a copy of the Apache-2.0 licence.",
-            "State clearly which files you changed when you redistribute a modified version.",
-            "Keep any NOTICE file's attribution text with the distribution.",
+            "Keep all copyright, patent, trademark and attribution notices that ship with the code.",
+            "State clearly, in modified files, that you changed them.",
+            "Keep the contents of any NOTICE file with the distribution.",
+            "Do not imply endorsement by the Rheoson project or its contributors.",
           ],
         },
       ],
     },
     {
-      id: "limits",
-      title: "What the licence does not cover",
+      id: "distribution",
+      title: "4. Modifications and distribution",
       blocks: [
         {
-          kind: "list",
-          items: [
-            "The Rheoson name and logo are not licensed for use as your own product branding.",
-            "Music, artwork and metadata remain with their artists and uploaders and are played from the catalogue that hosts them.",
-            "Third-party packages keep their own licences (listed below), and those terms win for those packages.",
-            "No warranty is given. The licence provides the software as is, without liability.",
-          ],
+          kind: "text",
+          text: "You may add your own terms to your modifications, provided they do not restrict the rights Apache-2.0 grants in the original code. If you run a modified instance, you are its operator: its privacy policy, terms and legal compliance are yours, not the Rheoson project's.",
+        },
+      ],
+    },
+    {
+      id: "trademarks",
+      title: "5. Name and marks",
+      blocks: [
+        {
+          kind: "text",
+          text: 'The Apache-2.0 licence does not grant rights to the Rheoson name, wordmark or logo. A fork should use its own name and branding so listeners can tell which instance they are using. Descriptive references such as "built on Rheoson" are fine.',
+        },
+      ],
+    },
+    {
+      id: "music",
+      title: "6. Music, artwork and metadata",
+      blocks: [
+        {
+          kind: "text",
+          text: "Audio, cover art, artist images, lyrics and metadata belong to their artists, labels and uploaders. They are not covered by the software licence. Rheoson streams them from public catalogues and claims no rights over them. Nothing in this repository grants a right to download, re-host or redistribute catalogue audio, and previews remain subject to the catalogue's terms.",
         },
       ],
     },
     {
       id: "third-party",
-      title: "Third-party software",
+      title: "7. Third-party software",
       blocks: [
         {
           kind: "text",
-          text: "The app is built on open-source packages. Each keeps its own licence and copyright, and the full texts ship with the packages in node_modules after install.",
+          text: "The app is built on open-source packages. Each keeps its own copyright and licence, and the full texts ship with the packages after install.",
         },
         {
           kind: "rows",
@@ -457,31 +699,46 @@ export const openSourceLicence: LegalDoc = {
     },
     {
       id: "fonts",
-      title: "Typefaces",
+      title: "8. Typefaces",
       blocks: [
         {
           kind: "text",
-          text: "Geist, Instrument Sans, Instrument Serif and Outfit are used under the SIL Open Font License 1.1, which allows embedding and redistribution with the software. The fonts are served by Next.js from this deployment.",
+          text: "Geist, Instrument Sans, Instrument Serif and Outfit are used under the SIL Open Font License 1.1, which permits embedding and redistribution with the software, including self-hosted web fonts. The fonts are served from this deployment; a fork should keep the OFL notice with them.",
         },
       ],
     },
     {
-      id: "audio",
-      title: "Audio and catalogue terms",
+      id: "data",
+      title: "9. Catalogue data and APIs",
       blocks: [
         {
           kind: "text",
-          text: "Audius, Deezer, iTunes and Jamendo provide the catalogue data and audio. Their APIs have their own terms, and preview clips are supplied for preview use. Rheoson does not grant any right to download, re-host or redistribute audio obtained through those catalogues.",
+          text: "Audius, Deezer, iTunes and Jamendo provide catalogue data under their own API terms. Those terms can limit caching, attribution, rate limits and commercial use. Running a public instance means complying with each catalogue's terms, including attribution requirements, and not using the app to bulk-copy a catalogue.",
         },
       ],
     },
     {
-      id: "contributing",
-      title: "Reusing and contributing",
+      id: "contributions",
+      title: "10. Contributing",
       blocks: [
         {
           kind: "text",
-          text: "Forks and self-hosted copies are welcome under the Apache-2.0 terms. If you send a change back, it is accepted under the same licence. Report security or licensing problems at github.com/picklem0b/Rheoson/issues.",
+          text: "By sending a change, you confirm you have the right to submit it and agree it may be distributed under the Apache-2.0 licence, with the same copyright and patent grant as the rest of the project. Report security or licensing problems privately through the issue tracker rather than in a public thread when they are sensitive.",
+        },
+      ],
+    },
+    {
+      id: "compliance",
+      title: "11. Where to find the full texts",
+      blocks: [
+        {
+          kind: "rows",
+          rows: [
+            { label: "Apache-2.0", value: "apache.org/licenses/LICENSE-2.0" },
+            { label: "MIT", value: "opensource.org/license/mit" },
+            { label: "SIL OFL 1.1", value: "openfontlicense.org" },
+            { label: "Repository copy", value: "LICENSE in the project root" },
+          ],
         },
       ],
     },

@@ -5,6 +5,7 @@ import { IconMusic, IconPlayerPlay } from "@tabler/icons-react";
 
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { jumpToQueueItem } from "@/lib/previewPlayer";
+import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 export function QueuePreview() {
@@ -62,7 +63,7 @@ export function QueuePreview() {
             </span>
 
             <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
-              {formatDuration(track.durationSeconds)}
+              {formatDuration(playableSeconds(track))}
             </span>
 
             <IconPlayerPlay

@@ -14,6 +14,7 @@ import { useRef, useState } from "react";
 
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { jumpToQueueItem, moveQueueItem, removeFromQueue } from "@/lib/previewPlayer";
+import { playableSeconds } from "@/lib/trackPlayback";
 
 const HOLD_MS = 420;
 
@@ -160,7 +161,7 @@ export function QueuePanel() {
                   </span>
                 ) : (
                   <span className="shrink-0 pr-1 text-[11px] text-muted-foreground tabular-nums">
-                    {formatDuration(track.durationSeconds)}
+                    {formatDuration(playableSeconds(track))}
                   </span>
                 )}
               </button>

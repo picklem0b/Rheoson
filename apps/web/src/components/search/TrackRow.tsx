@@ -17,6 +17,7 @@ import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { trackKind } from "@/lib/trackKind";
+import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 type TrackRowProps = {
@@ -241,8 +242,15 @@ export function TrackRow({
         </span>
       </button>
 
-      <span className="hidden shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums min-[380px]:inline">
-        {formatDuration(track.durationSeconds)}
+      <span
+        title={
+          track.previewSeconds
+            ? `${track.previewSeconds}-second preview of ${formatDuration(track.durationSeconds)}`
+            : undefined
+        }
+        className="hidden shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums min-[380px]:inline"
+      >
+        {formatDuration(playableSeconds(track))}
       </span>
 
       <TrackMenu track={track} />

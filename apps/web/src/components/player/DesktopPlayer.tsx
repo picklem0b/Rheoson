@@ -31,6 +31,7 @@ import {
   toggleShuffle,
 } from "@/lib/previewPlayer";
 import { trackKind } from "@/lib/trackKind";
+import { playableSeconds } from "@/lib/trackPlayback";
 
 import { ProgressSlider } from "./ProgressSlider";
 import { SaveButton } from "./SaveButton";
@@ -60,7 +61,7 @@ export function DesktopPlayer() {
 
   const playing = playingId === track.id;
   const loading = loadingId === track.id;
-  const total = duration > 0 ? duration : track.durationSeconds;
+  const total = duration > 0 ? duration : playableSeconds(track);
   const percent = total > 0 ? Math.min(100, (position / total) * 100) : 0;
   const format = trackKind(track);
 

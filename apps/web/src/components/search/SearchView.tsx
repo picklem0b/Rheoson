@@ -1,6 +1,6 @@
 "use client";
 
-import type { Album, Artist, PublicPlaylist, Track } from "@music/providers";
+import type { Album, Artist, ProviderId, PublicPlaylist, Track } from "@music/providers";
 import {
   IconAlignLeft,
   IconArrowUpRight,
@@ -280,6 +280,31 @@ function TopResult({ hero, queue }: { hero: Hero; queue: Track[] }) {
   );
 }
 
+function FilterChip({
+  active,
+  label,
+  onClick,
+}: {
+  active: boolean;
+  label: string;
+  onClick: () => void;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      aria-pressed={active}
+      className={`rounded-full border px-2.5 py-1 text-[11px] font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring/50 ${
+        active
+          ? "border-primary/50 bg-primary/10 text-foreground"
+          : "border-border/70 text-muted-foreground hover:border-border hover:text-foreground"
+      }`}
+    >
+      {label}
+    </button>
+  );
+}
+
 export function SearchView() {
   const inputRef = useRef<HTMLInputElement>(null);
   const { preferences } = usePreferences();
@@ -288,6 +313,10 @@ export function SearchView() {
   const [request, setRequest] = useState<SearchRequest | null>(null);
   const [rawResults, setRawResults] = useState<Results>(emptyResults);
   const [filter, setFilter] = useState<Filter>("all");
+  /* Per-search narrowing: one catalogue, or only the clips, without changing
+     the saved Advanced settings. */
+  const [source, setSource] = useState<ProviderId | "all">("all");
+  const [previewOnly, setPreviewOnly] = useState(false);
   const [status, setStatus] = useState<Status>("idle");
   const [error, setError] = useState<string | null>(null);
   const [history, setHistory] = useState<string[]>([]);
@@ -297,20 +326,29 @@ export function SearchView() {
   const activeTerm = request?.term ?? null;
   const loading = status === "loading";
 
-  /* Advanced settings own which catalogues and which song shapes are read. */
+  /* Advanced settings own which catalogues and which song shapes are read; the
+     chips on the results screen narrow that set for this search only. */
   const results = useMemo<Results>(() => {
     const byProvider = <T extends { provider: Track["provider"] }>(rows: T[]) =>
-      rows.filter((row) => allowsProvider(preferences, row.provider));
+      rows.filter(
+        (row) =>
+          allowsProvider(preferences, row.provider) &&
+          (source === "all" || row.provider === source),
+      );
 
     return {
-      tracks: byProvider(rawResults.tracks).filter((track) =>
-        allowsKind(preferences, trackKind(track).id),
+      tracks: byProvider(rawResults.tracks).filter(
+        (track) =>
+          allowsKind(preferences, trackKind(track).id) &&
+          (!previewOnly || Boolean(track.previewSeconds)),
       ),
-      artists: byProvider(rawResults.artists),
-      albums: byProvider(rawResults.albums),
-      playlists: byProvider(rawResults.playlists),
+      /* Artists, albums and playlists have no preview length, so a preview-only
+         search leaves them out rather than offering a clip that does not exist. */
+      artists: previewOnly ? [] : byProvider(rawResults.artists),
+      albums: previewOnly ? [] : byProvider(rawResults.albums),
+      playlists: previewOnly ? [] : byProvider(rawResults.playlists),
     };
-  }, [preferences, rawResults]);
+  }, [preferences, previewOnly, rawResults, source]);
 
   /* Only the catalogues chosen in Advanced settings are asked. */
   const providerParam = preferences.searchProviders.join(",");
@@ -486,6 +524,8 @@ export function SearchView() {
 
     setQuery(trimmed);
     setFilter("all");
+    setSource("all");
+    setPreviewOnly(false);
     setRequest((current) => ({ term: trimmed, nonce: (current?.nonce ?? 0) + 1 }));
 
     if (remember) {
@@ -523,6 +563,8 @@ export function SearchView() {
     setRequest(null);
     setRawResults(emptyResults);
     setFilter("all");
+    setSource("all");
+    setPreviewOnly(false);
     setError(null);
     setStatus("idle");
     setSuggesting(false);
@@ -544,15 +586,23 @@ export function SearchView() {
   const searching = status === "loading" || status === "ready";
   const nothingFound = status === "ready" && counts.all === 0;
   const hero = status === "ready" ? topResult(results, activeTerm ?? "") : null;
+  /* Catalogue chips list what actually answered, not every configured source. */
   const sources = [
     ...new Set([
-      ...results.tracks.map((entry) => entry.provider),
-      ...results.artists.map((entry) => entry.provider),
-      ...results.albums.map((entry) => entry.provider),
-      ...results.playlists.map((entry) => entry.provider),
+      ...rawResults.tracks.map((entry) => entry.provider),
+      ...rawResults.artists.map((entry) => entry.provider),
+      ...rawResults.albums.map((entry) => entry.provider),
+      ...rawResults.playlists.map((entry) => entry.provider),
     ]),
   ];
-  const showResults = searching && counts.all > 0;
+  const previews = rawResults.tracks.filter((track) => Boolean(track.previewSeconds)).length;
+  const filtering = source !== "all" || previewOnly;
+  const showResults = searching;
+
+  function resetFilters() {
+    setSource("all");
+    setPreviewOnly(false);
+  }
 
   return (
     <div className="flex flex-col gap-4">
@@ -765,6 +815,48 @@ export function SearchView() {
         </Tabs>
       ) : null}
 
+      {status === "ready" && (previews > 0 || sources.length > 1) ? (
+        <div className="-mt-1 flex flex-wrap items-center gap-1.5 px-1">
+          {previews > 0 ? (
+            <FilterChip
+              active={previewOnly}
+              onClick={() => setPreviewOnly((value) => !value)}
+              label={`30s previews ${previews}`}
+            />
+          ) : null}
+
+          {sources.length > 1 ? (
+            <>
+              <FilterChip
+                active={source === "all"}
+                onClick={() => setSource("all")}
+                label="Every catalogue"
+              />
+              {sources.map((provider) => (
+                <FilterChip
+                  key={provider}
+                  active={source === provider}
+                  onClick={() => setSource(provider)}
+                  label={providerLabel(provider)}
+                />
+              ))}
+            </>
+          ) : null}
+
+          {filtering ? (
+            <Button
+              type="button"
+              variant="ghost"
+              size="xs"
+              onClick={resetFilters}
+              className="rounded-full text-[11px] text-muted-foreground"
+            >
+              Reset
+            </Button>
+          ) : null}
+        </div>
+      ) : null}
+
       {playingTrack && playingId === playingTrack.id ? (
         <Link
           href="/nowplaying"
@@ -840,24 +932,41 @@ export function SearchView() {
       {status === "ready" && nothingFound ? (
         <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-foreground/20 px-4 py-8">
           <div>
-            <p className="text-sm font-medium">No results for “{activeTerm}”</p>
+            <p className="text-sm font-medium">
+              {filtering ? "Nothing under these filters" : `No results for “${activeTerm}”`}
+            </p>
             <p className="mt-1 text-[12px] text-muted-foreground">
-              Check the spelling, or start from a genre.
+              {filtering
+                ? "The catalogue answered, but nothing here matches the filters above."
+                : "Check the spelling, or start from a genre."}
             </p>
           </div>
-          <ul className="flex flex-wrap gap-1.5">
-            {categories.slice(0, 4).map((category) => (
-              <li key={category.label}>
-                <button
-                  type="button"
-                  onClick={() => runSearch(category.query, true)}
-                  className="rounded-full border border-foreground/20 px-3 py-1.5 text-[11.5px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
-                >
-                  {category.label}
-                </button>
-              </li>
-            ))}
-          </ul>
+
+          {filtering ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={resetFilters}
+              className="rounded-full text-[11.5px]"
+            >
+              Clear filters
+            </Button>
+          ) : (
+            <ul className="flex flex-wrap gap-1.5">
+              {categories.slice(0, 4).map((category) => (
+                <li key={category.label}>
+                  <button
+                    type="button"
+                    onClick={() => runSearch(category.query, true)}
+                    className="rounded-full border border-foreground/20 px-3 py-1.5 text-[11.5px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+                  >
+                    {category.label}
+                  </button>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       ) : null}
 

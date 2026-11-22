@@ -30,6 +30,7 @@ import { playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { readRecentTracks } from "@/lib/recentTracks";
 import { trackKind } from "@/lib/trackKind";
+import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 type Reel = { track: Track; label: string };
@@ -463,7 +464,7 @@ export function DiscoverView() {
                       ) : null}
 
                       <p className="flex flex-wrap items-center gap-x-1.5 text-[11px] text-white/55 tabular-nums">
-                        <span>{formatDuration(track.durationSeconds)}</span>
+                        <span>{formatDuration(playableSeconds(track))}</span>
                         <span aria-hidden>·</span>
                         <span>{providerLabel(track.provider)}</span>
                         {track.previewSeconds ? (
@@ -495,7 +496,7 @@ export function DiscoverView() {
                         </div>
                         <div className="mt-1 flex justify-between text-[10px] text-white/50 tabular-nums">
                           <span>{formatDuration(position)}</span>
-                          <span>{formatDuration(duration || track.durationSeconds)}</span>
+                          <span>{formatDuration(duration || playableSeconds(track))}</span>
                         </div>
                       </div>
                     ) : null}

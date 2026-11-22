@@ -86,7 +86,7 @@ export async function GET(request: Request) {
       home.trendingTracks({ limit: 14, period: "week" }).catch(() => [] as Track[]),
       home.trendingTracks({ limit: 14, period: "month" }).catch(() => [] as Track[]),
       ...previews.map((provider) =>
-        provider.trendingTracks({ limit: 10 }).catch(() => [] as Track[]),
+        provider.trendingTracks({ limit: 20 }).catch(() => [] as Track[]),
       ),
     ]);
 
@@ -137,7 +137,30 @@ export async function GET(request: Request) {
       push(track, `Because you played ${artist}`);
     });
 
-    return NextResponse.json({ reels: reels.slice(0, 20) });
+    /* Preview cards are the point of the feed, so they are never cut by the
+       cap: every 30-second card from every selected catalogue stays in, and the
+       full-length picks fill whatever room is left. */
+    const previewCount = reels.filter((reel) => Boolean(reel.track.previewSeconds)).length;
+    const cap = Math.max(20, previewCount + 10);
+    const keep = new Set<string>();
+
+    for (const reel of reels) {
+      if (reel.track.previewSeconds) {
+        keep.add(`${reel.track.provider}:${reel.track.id}`);
+      }
+    }
+
+    for (const reel of reels) {
+      if (keep.size >= cap) {
+        break;
+      }
+
+      keep.add(`${reel.track.provider}:${reel.track.id}`);
+    }
+
+    const feed = reels.filter((reel) => keep.has(`${reel.track.provider}:${reel.track.id}`));
+
+    return NextResponse.json({ reels: feed });
   } catch {
     return NextResponse.json({ error: "Discover is unavailable right now." }, { status: 502 });
   }

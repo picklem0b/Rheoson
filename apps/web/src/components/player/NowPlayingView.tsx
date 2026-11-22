@@ -34,6 +34,7 @@ import {
 import { providerLabel } from "@/lib/providers";
 import { shareTrack } from "@/lib/shareTrack";
 import { trackKind } from "@/lib/trackKind";
+import { fullSeconds, playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { ArtistAboutCard } from "./ArtistAboutCard";
@@ -118,7 +119,7 @@ export function NowPlayingView() {
     );
   }
 
-  const total = duration > 0 ? duration : track.durationSeconds;
+  const total = duration > 0 ? duration : playableSeconds(track);
   const showBackdrop = mounted && preferences.moodBackdrop;
   const title = displayTitle(track);
   const artistName = displayArtist(track);
@@ -387,7 +388,7 @@ export function NowPlayingView() {
                           </span>
                         </span>
                         <span className="shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
-                          {formatDuration(item.durationSeconds)}
+                          {formatDuration(playableSeconds(item))}
                         </span>
                       </button>
                     </li>
@@ -428,7 +429,10 @@ export function NowPlayingView() {
               <dl className="divide-y divide-border/70">
                 <DetailRow label="Type" value={format.label} />
                 <DetailRow label="Artist" value={artistName} />
-                <DetailRow label="Length" value={formatDuration(track.durationSeconds)} />
+                <DetailRow label="Plays" value={formatDuration(playableSeconds(track))} />
+                {fullSeconds(track) ? (
+                  <DetailRow label="Full length" value={formatDuration(fullSeconds(track) ?? 0)} />
+                ) : null}
                 <DetailRow label="Catalogue" value={providerLabel(track.provider)} />
                 <DetailRow
                   label="Stream"

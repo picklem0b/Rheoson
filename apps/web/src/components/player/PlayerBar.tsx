@@ -14,6 +14,7 @@ import Link from "next/link";
 import { usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { togglePlayerPanel } from "@/lib/playerPanels";
 import { nextTrack, previousTrack, seekTo, togglePlayback } from "@/lib/previewPlayer";
+import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 import { ProgressSlider } from "./ProgressSlider";
 import { SaveButton } from "./SaveButton";
@@ -42,7 +43,7 @@ export function PlayerProgress() {
     return null;
   }
 
-  const total = duration > 0 ? duration : track.durationSeconds;
+  const total = duration > 0 ? duration : playableSeconds(track);
 
   return (
     <div className="relative flex items-center gap-2 border-b border-foreground/25 px-2.5 py-1">
@@ -73,7 +74,7 @@ export function PlayerBar({ variant = "floating" }: PlayerBarProps) {
 
   const playing = playingId === track.id;
   const loading = loadingId === track.id;
-  const total = duration > 0 ? duration : track.durationSeconds;
+  const total = duration > 0 ? duration : playableSeconds(track);
   const docked = variant === "docked";
 
   const controls = (

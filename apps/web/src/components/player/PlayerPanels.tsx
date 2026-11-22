@@ -52,6 +52,7 @@ import {
 import { providerLabel } from "@/lib/providers";
 import { shareTrack } from "@/lib/shareTrack";
 import { trackKind } from "@/lib/trackKind";
+import { fullSeconds, playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { LyricsPanel } from "./LyricsPanel";
@@ -136,7 +137,7 @@ export function PlayerPanels() {
 
   const playing = Boolean(track) && playingId === track?.id;
   const loading = Boolean(track) && loadingId === track?.id;
-  const total = duration > 0 ? duration : (track?.durationSeconds ?? 0);
+  const total = duration > 0 ? duration : track ? playableSeconds(track) : 0;
   const repeatLabel = repeat === "one" ? "Track" : repeat === "all" ? "Queue" : "Off";
   const rateIndex = playbackRates.indexOf(rate as (typeof playbackRates)[number]);
   const nextRate = playbackRates[(rateIndex + 1) % playbackRates.length] ?? 1;
@@ -295,7 +296,10 @@ export function PlayerPanels() {
 
               <dl className="divide-y divide-border/60 px-3 pb-1.5">
                 {kind ? <DetailRow label="Type" value={`${kind.label} — ${kind.reason}`} /> : null}
-                <DetailRow label="Length" value={formatDuration(track.durationSeconds)} />
+                <DetailRow label="Plays" value={formatDuration(playableSeconds(track))} />
+                {fullSeconds(track) ? (
+                  <DetailRow label="Full length" value={formatDuration(fullSeconds(track) ?? 0)} />
+                ) : null}
                 <DetailRow label="Catalogue" value={providerLabel(track.provider)} />
                 <DetailRow
                   label="Stream"

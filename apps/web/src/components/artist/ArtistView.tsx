@@ -20,6 +20,7 @@ import { TrackRow } from "@/components/search/TrackRow";
 import { useFollows } from "@/hooks/useFollows";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { enqueueTracks, playQueue, toggleShuffle } from "@/lib/previewPlayer";
+import { providerLabels } from "@/lib/providers";
 
 import { VerifiedBadge } from "./VerifiedBadge";
 
@@ -89,6 +90,9 @@ export function ArtistView({ artistId, provider }: { artistId: string; provider?
   const following = isFollowing(artistId);
   const [payload, setPayload] = useState<ArtistPayload>({});
   const [status, setStatus] = useState<Status>("loading");
+  /* A catalogue that has no artist pages answers 404; that is a fact about the
+     provider, not a failure to retry. */
+  const [missingProfile, setMissingProfile] = useState(false);
   const [attempt, setAttempt] = useState(0);
   const [queued, setQueued] = useState(0);
   const [tab, setTab] = useState<Tab>("tracks");
@@ -97,6 +101,7 @@ export function ArtistView({ artistId, provider }: { artistId: string; provider?
     const controller = new AbortController();
 
     setStatus("loading");
+    setMissingProfile(false);
 
     const query = new URLSearchParams();
 
@@ -115,6 +120,10 @@ export function ArtistView({ artistId, provider }: { artistId: string; provider?
         const body = (await response.json().catch(() => null)) as ArtistPayload | null;
 
         if (!response.ok) {
+          if (response.status === 404) {
+            setMissingProfile(true);
+          }
+
           throw new Error(body?.error ?? "The catalogue did not answer.");
         }
 
@@ -134,6 +143,29 @@ export function ArtistView({ artistId, provider }: { artistId: string; provider?
 
     return () => controller.abort();
   }, [artistId, attempt, provider]);
+
+  /* A catalogue without artist pages gets the plain truth instead of an empty
+     shell and a shuffle button that leads nowhere. */
+  if (missingProfile) {
+    return (
+      <div className="flex flex-col items-start gap-2 rounded-2xl border border-border/60 pane px-4 py-5">
+        <p className="font-display text-[22px] leading-tight">No artist profile here</p>
+        <p className="max-w-prose text-[12.5px] leading-relaxed text-muted-foreground">
+          {provider
+            ? (providerLabels[provider as keyof typeof providerLabels] ?? "This catalogue")
+            : "This catalogue"}{" "}
+          does not publish artist profiles in this catalogue. The tracks are still playable from
+          search and the player.
+        </p>
+        <Link
+          href="/search"
+          className="mt-1 inline-flex items-center rounded-full border border-border px-3 py-1.5 text-[12px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          Back to search
+        </Link>
+      </div>
+    );
+  }
 
   const artist = payload.artist;
   const tracks = payload.tracks ?? [];
