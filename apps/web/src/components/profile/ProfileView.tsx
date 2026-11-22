@@ -424,7 +424,7 @@ export function ProfileView() {
         </div>
 
         <ul className="flex flex-col border-t border-foreground/25">
-          {sections.map((item, index) => {
+          {sections.map((item) => {
             const expanded = open === item.id;
 
             return (
@@ -435,10 +435,6 @@ export function ProfileView() {
                   aria-expanded={expanded}
                   className="flex w-full items-center gap-3 px-1 py-3 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
-                  <span className="w-5 shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-
                   <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-foreground/20 text-foreground">
                     <item.icon aria-hidden stroke={1.6} className="size-4" />
                   </span>

@@ -47,9 +47,7 @@ export function BottomNav({ placement, children }: BottomNavProps) {
       <div
         className={`relative mx-auto flex w-full flex-col overflow-hidden ${
           docked
-            ? `max-w-sm rounded-[22px] border border-foreground/15 bg-card/90 backdrop-blur-xl ${
-                style === "flat" ? "" : "shadow-[var(--shadow-lift)]"
-              }`
+            ? `glass max-w-sm rounded-[24px] ${style === "flat" ? "[--glass-shadow:none]" : ""}`
             : "max-w-md rounded-[10px] border border-foreground/20 bg-background shadow-[var(--shadow-sheet)]"
         }`}
       >

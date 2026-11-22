@@ -14,6 +14,7 @@ import {
 import { TrackMenu } from "@/components/player/TrackMenu";
 import { useHiddenTracks } from "@/hooks/useHiddenTracks";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
+import { trackKind } from "@/lib/trackKind";
 
 type TrackRowProps = {
   track: Track;
@@ -53,6 +54,7 @@ export function TrackRow({
   const { playingId, loadingId, toggle } = usePreviewPlayer();
   const { hidden, unhide } = useHiddenTracks();
   const isHidden = hidden.includes(track.id);
+  const format = trackKind(track);
   const playing = !isHidden && playingId === track.id;
   const loading = !isHidden && loadingId === track.id;
   const playableQueue = queue?.filter((item) => !hidden.includes(item.id));
@@ -123,7 +125,7 @@ export function TrackRow({
               {isHidden ? <HiddenBadge /> : null}
             </span>
             <span className="eyebrow mt-1 block truncate text-[8px] tracking-[0.14em]">
-              {track.artist}
+              {track.artist} · {format.label}
             </span>
           </span>
         </button>
@@ -211,8 +213,14 @@ export function TrackRow({
             <span className="truncate">{track.title}</span>
             {isHidden ? <HiddenBadge /> : null}
           </span>
-          <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
-            {track.artist}
+          <span className="mt-0.5 flex items-center gap-1.5 text-[11px] text-muted-foreground">
+            <span className="truncate">{track.artist}</span>
+            <span
+              title={format.reason}
+              className="shrink-0 rounded-full bg-foreground/[0.07] px-1.5 py-0.5 text-[8px] font-semibold tracking-[0.07em] uppercase"
+            >
+              {format.label}
+            </span>
           </span>
         </span>
       </button>

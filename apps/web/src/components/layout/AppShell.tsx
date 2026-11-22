@@ -37,11 +37,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     pathname.startsWith("/settings") ||
     nestedPrefixes.some((prefix) => pathname.startsWith(prefix));
 
-  /* A reel carries its own transport, so the mini player would sit on its
-     artwork and hide the actions underneath it. Chat owns its composer the
-     same way: the bar would cover the field the listener is typing in. */
-  const showPlayer =
-    Boolean(track) && !pathname.startsWith("/discover") && !pathname.startsWith("/chat");
+  /* Chat owns its composer: the bar would cover the field the listener is
+     typing in. Every other tab keeps the player. */
+  const showPlayer = Boolean(track) && !pathname.startsWith("/chat");
 
   const navOnTop = preferences.navPosition === "top";
   const showDock = !dockHidden;

@@ -97,11 +97,8 @@ export function AuthShell({ mode, children }: AuthShellProps) {
         </section>
 
         <section className="flex flex-col gap-3 border border-foreground/30 bg-card p-4 lg:sticky lg:top-6">
-          <div className="flex items-baseline justify-between gap-3 border-b border-foreground/30 pb-2">
+          <div className="border-b border-foreground/30 pb-2">
             <p className="eyebrow">{signingIn ? "Sign in" : "Create account"}</p>
-            <span className="eyebrow font-mono text-muted-foreground">
-              RHS-{signingIn ? "01" : "02"}
-            </span>
           </div>
 
           {children}
@@ -114,7 +111,6 @@ export function AuthShell({ mode, children }: AuthShellProps) {
 
       <footer className="border-t border-foreground/25">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-center gap-x-4 gap-y-1 px-4 py-3">
-          <p className="eyebrow text-[8px]">Printed in your browser</p>
           <Link
             href="/"
             className="eyebrow ml-auto text-[8px] underline-offset-4 outline-none hover:text-primary hover:underline focus-visible:ring-2 focus-visible:ring-ring/50"

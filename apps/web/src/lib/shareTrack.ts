@@ -2,12 +2,13 @@ import type { Track } from "@music/providers";
 
 import { readPreferences } from "./preferences";
 
+/**
+ * A share always lands inside Rheoson. Handing someone an Audius page for a
+ * track they were listening to here loses the player, the queue and the app, so
+ * the link opens the catalogue search for that song instead.
+ */
 export function trackShareUrl(track: Track): string {
-  if (track.permalinkUrl) {
-    return track.permalinkUrl;
-  }
-
-  const origin = typeof window === "undefined" ? "" : window.location.origin;
+  const origin = typeof window === "undefined" ? "https://rheoson.app" : window.location.origin;
 
   return `${origin}/search?q=${encodeURIComponent(`${track.title} ${track.artist}`)}`;
 }

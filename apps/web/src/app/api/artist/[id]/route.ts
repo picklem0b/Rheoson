@@ -1,4 +1,4 @@
-import { activeProvider } from "@music/providers";
+import { activeProvider, type PublicPlaylist } from "@music/providers";
 import { NextResponse } from "next/server";
 
 /** Everything the artist screen needs, in one request. */
@@ -6,6 +6,12 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   const { id } = await params;
   const provider = activeProvider();
   const about = new URL(request.url).searchParams.get("about") === "1";
+  /* The adapter may not offer artist playlists at all; a missing shelf is an
+     empty shelf, not a failed page. */
+  const playlistsFor = (limit: number): Promise<PublicPlaylist[]> =>
+    provider.getArtistPlaylists
+      ? provider.getArtistPlaylists(id, { limit }).catch(() => [])
+      : Promise.resolve([]);
 
   try {
     if (about) {
@@ -30,10 +36,11 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       });
     }
 
-    const [artist, tracks, albums] = await Promise.all([
+    const [artist, tracks, albums, playlists] = await Promise.all([
       provider.getArtist(id).catch(() => null),
       provider.getArtistTracks(id, { limit: 20 }).catch(() => []),
       provider.getArtistAlbums(id, { limit: 10 }).catch(() => []),
+      playlistsFor(10),
     ]);
 
     if (!artist && tracks.length === 0) {
@@ -51,6 +58,7 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
       },
       tracks,
       albums,
+      playlists,
     });
   } catch {
     return NextResponse.json(

@@ -381,6 +381,25 @@ export const audiusProvider: MusicProvider = {
     return rows.map(toAlbum).slice(0, options.limit ?? 20);
   },
 
+  async getArtistPlaylists(
+    artistId: string,
+    options: SearchOptions = {},
+  ): Promise<PublicPlaylist[]> {
+    /* Releases come back from the albums endpoint; this one is the artist's
+       own playlists, which is a different shelf on the profile. */
+    const payload = await requestJson<AudiusPlaylistResponse>(`/v1/users/${artistId}/playlists`, {
+      limit: Math.min(options.limit ?? 20, 100),
+      offset: options.offset ?? 0,
+    });
+
+    const rows = Array.isArray(payload.data) ? payload.data : [];
+
+    return rows
+      .filter((row) => !row.is_album)
+      .map(toPublicPlaylist)
+      .slice(0, options.limit ?? 20);
+  },
+
   async getArtist(artistId: string): Promise<Artist | null> {
     try {
       const payload = await requestJson<AudiusArtistResponse>(`/v1/users/${artistId}`);

@@ -345,7 +345,7 @@ export function NowPlayingView() {
 
               {nextUp.length > 0 ? (
                 <ul>
-                  {nextUp.map((item, position) => (
+                  {nextUp.map((item) => (
                     <li key={item.id} className="border-b border-border/70">
                       <button
                         type="button"
@@ -353,9 +353,6 @@ export function NowPlayingView() {
                         aria-label={`Play ${item.title} by ${item.artist}`}
                         className="flex w-full items-center gap-3 py-2 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
                       >
-                        <span className="w-4 shrink-0 font-mono text-[10px] text-muted-foreground tabular-nums">
-                          {String(position + 1).padStart(2, "0")}
-                        </span>
                         <span className="size-9 shrink-0 overflow-hidden rounded-[2px] border border-foreground/20 bg-secondary">
                           {item.artworkUrl ? (
                             // biome-ignore lint/performance/noImgElement: Audius artwork rotates between CDN hosts

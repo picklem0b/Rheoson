@@ -47,16 +47,13 @@ function useDateline() {
 
   useEffect(() => {
     const now = new Date();
-    const day = Math.floor(
-      (now.getTime() - new Date(now.getFullYear(), 0, 0).getTime()) / 86_400_000,
-    );
     const date = new Intl.DateTimeFormat(undefined, {
       weekday: "long",
       month: "long",
       day: "numeric",
     }).format(now);
 
-    setLine(`Edition ${String(day).padStart(3, "0")} · ${date}`);
+    setLine(date);
   }, []);
 
   return line;
@@ -68,14 +65,12 @@ function useDateline() {
  * short for someone who is only passing through.
  */
 function SongList({
-  index,
   title,
   tracks,
   loading = false,
   empty,
   layout = "rows",
 }: {
-  index: string;
   title: string;
   tracks: Track[];
   loading?: boolean;
@@ -91,9 +86,8 @@ function SongList({
   return (
     <section className="flex flex-col gap-3">
       <SectionHeading
-        index={index}
         title={title}
-        meta={visible.length > 0 ? String(visible.length).padStart(2, "0") : undefined}
+        meta={visible.length > 0 ? String(visible.length) : undefined}
       />
 
       {loading && tracks.length === 0 ? (
@@ -290,32 +284,17 @@ export function HomeView() {
           <p className="eyebrow mb-2 text-[8px] tracking-[0.18em]">In this issue</p>
           <ol className="flex flex-col gap-1.5">
             {[
-              ["01", "Recently listened"],
-              ["02", "Trending now"],
-              [
-                "03",
-                preferences.personalisedPicks ? "Recommended for you" : "Fresh from the catalogue",
-              ],
-            ].map(([folio, label]) => (
-              <li key={folio} className="flex items-baseline gap-2 text-[11px] leading-none">
-                <span className="font-mono text-[9px] tabular-nums text-primary">{folio}</span>
+              "Recently listened",
+              "Trending now",
+              preferences.personalisedPicks ? "Recommended for you" : "Fresh from the catalogue",
+            ].map((label) => (
+              <li key={label} className="flex items-baseline gap-2 text-[11px] leading-none">
+                <span aria-hidden className="size-1 shrink-0 rounded-full bg-primary" />
                 <span className="truncate text-muted-foreground">{label}</span>
-                <span
-                  aria-hidden
-                  className="mx-0.5 flex-1 border-b border-dotted border-foreground/30"
-                />
-                <span className="font-mono text-[9px] tabular-nums text-muted-foreground">
-                  {folio}
-                </span>
               </li>
             ))}
           </ol>
         </nav>
-
-        <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-1 border-t border-foreground/20 pt-2.5">
-          <p className="eyebrow text-[8px] tracking-[0.18em]">Set in Instrument</p>
-          <p className="eyebrow text-[8px] tracking-[0.18em]">Printed in your browser</p>
-        </div>
       </header>
 
       {/* The fold: one hairline between the issue and the programme. */}
@@ -330,7 +309,6 @@ export function HomeView() {
         ) : null}
 
         <SongList
-          index="01"
           title="Recently listened"
           tracks={recents}
           layout="grid"
@@ -371,22 +349,16 @@ export function HomeView() {
           </div>
         ) : null}
 
-        <SongList
-          index="02"
-          title="Trending now"
-          tracks={trending.slice(0, 12)}
-          loading={loading}
-        />
+        <SongList title="Trending now" tracks={trending.slice(0, 12)} loading={loading} />
 
         <SongList
-          index="03"
           title={preferences.personalisedPicks ? "Recommended for you" : "Fresh from the catalogue"}
           tracks={recommended.slice(0, 12)}
           loading={loading}
         />
 
         {albums.length > 0 && payload.albumArtist ? (
-          <HomeRow index="04" title={`More of ${payload.albumArtist}`}>
+          <HomeRow title={`More of ${payload.albumArtist}`}>
             {albums.map((album) => (
               <AlbumCard key={album.id} album={album} />
             ))}

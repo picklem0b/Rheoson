@@ -262,17 +262,14 @@ export function SearchView() {
               <span className="eyebrow">Index</span>
             </div>
             <ul className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
-              {categories.map((category, index) => (
+              {categories.map((category) => (
                 <li key={category.label}>
                   <button
                     type="button"
                     onClick={() => runSearch(category.query, true)}
                     className="group flex h-[4.75rem] w-full flex-col justify-between rounded-[2px] border border-foreground/25 bg-card px-3 py-2 text-left outline-none transition-colors hover:border-foreground/60 hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/50"
                   >
-                    <span className="flex w-full items-center justify-between">
-                      <span className="font-mono text-[9px] tabular-nums text-primary">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
+                    <span className="flex w-full items-center justify-end">
                       <IconArrowUpRight
                         aria-hidden
                         stroke={1.8}

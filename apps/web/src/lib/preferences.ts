@@ -35,14 +35,14 @@ export type NavPosition = (typeof navPositions)[number]["id"];
 
 export const glassModes = [
   {
-    id: "frosted",
-    label: "Frosted",
-    note: "Even blur with a translucent tint — the default.",
-  },
-  {
     id: "liquid",
     label: "Liquid glass",
-    note: "A tinted lens: specular rim, edge light and an accent pool that bends the content behind it.",
+    note: "A tinted lens: lit rim, specular sheen and accent pools that bend the content behind it.",
+  },
+  {
+    id: "frosted",
+    label: "Frosted",
+    note: "A plain even blur with a translucent tint — lighter on older devices.",
   },
 ] as const;
 
@@ -213,7 +213,7 @@ export const defaultPreferences: Preferences = {
   saveHistory: true,
   personalisedPicks: true,
   accent: "theme",
-  glassMode: "frosted",
+  glassMode: "liquid",
   glassOpacity: 0.85,
   reduceMotion: false,
   navStyle: "pill",

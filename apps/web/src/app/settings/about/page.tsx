@@ -61,19 +61,17 @@ export default function AboutPage() {
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between border-b border-foreground/55 pb-1.5">
           <h2 className="font-display text-[19px] leading-none">The setting</h2>
-          <span className="eyebrow font-mono">01</span>
         </div>
         <p className="max-w-prose py-1 text-[12px] leading-relaxed text-muted-foreground">
-          Rheoson is printed, not streamed: a masthead, folio numbers, ink hairlines and a vermilion
-          accent over four paper stocks. The catalogue underneath is real Audius audio, played
-          straight from the source — the page is only the sleeve.
+          Rheoson is a free player for the open catalogue: a masthead, ink hairlines and a vermilion
+          accent over four paper stocks. The audio is played straight from the source — the page is
+          only the sleeve.
         </p>
       </section>
 
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between border-b border-foreground/55 pb-1.5">
           <h2 className="font-display text-[19px] leading-none">Colophon</h2>
-          <span className="eyebrow font-mono">02</span>
         </div>
 
         <dl className="flex flex-col">
@@ -92,15 +90,12 @@ export default function AboutPage() {
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between border-b border-foreground/55 pb-1.5">
           <h2 className="font-display text-[19px] leading-none">What this build does</h2>
-          <span className="eyebrow font-mono">03</span>
         </div>
 
         <ul className="flex flex-col">
-          {canDo.map((line, index) => (
+          {canDo.map((line) => (
             <li key={line} className="flex items-start gap-3 border-b border-foreground/20 py-2">
-              <span className="w-4 shrink-0 font-mono text-[9px] text-primary tabular-nums">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+              <span aria-hidden className="mt-1.5 size-1 shrink-0 rounded-full bg-primary" />
               <span className="text-[12px] leading-relaxed">{line}</span>
             </li>
           ))}
@@ -110,7 +105,6 @@ export default function AboutPage() {
       <section className="flex flex-col gap-2">
         <div className="flex items-baseline justify-between border-b border-foreground/55 pb-1.5">
           <h2 className="font-display text-[19px] leading-none">Not here yet</h2>
-          <span className="eyebrow font-mono">04</span>
         </div>
 
         <ul className="flex flex-col">

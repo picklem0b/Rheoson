@@ -2,6 +2,7 @@
 
 import type { Album } from "@music/providers";
 import { IconAlbum } from "@tabler/icons-react";
+import Link from "next/link";
 import { useState } from "react";
 
 /** One release: a printed square sleeve, with every word kept below the cover. */
@@ -42,18 +43,12 @@ export function AlbumCard({ album }: { album: Album }) {
 
   return (
     <div className="group w-36 shrink-0">
-      {album.permalinkUrl ? (
-        <a
-          href={album.permalinkUrl}
-          target="_blank"
-          rel="noreferrer"
-          className="block rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
-        >
-          {body}
-        </a>
-      ) : (
-        body
-      )}
+      <Link
+        href={`/album/${album.id}`}
+        className="block rounded-[2px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+      >
+        {body}
+      </Link>
     </div>
   );
 }

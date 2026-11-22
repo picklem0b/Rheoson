@@ -62,12 +62,9 @@ export default function WelcomePage() {
     <div className="min-h-svh">
       <header className="border-b-2 border-foreground/70">
         <div className="mx-auto flex w-full max-w-5xl flex-wrap items-baseline justify-between gap-x-4 gap-y-1 px-4 py-3">
-          <div className="flex items-baseline gap-2">
-            <span className="font-display text-[26px] leading-none tracking-[-0.015em]">
-              {APP_NAME}
-            </span>
-            <span className="eyebrow text-primary">open radio</span>
-          </div>
+          <span className="font-display text-[26px] leading-none tracking-[-0.015em]">
+            {APP_NAME}
+          </span>
           <div className="flex items-baseline gap-3">
             <span className="eyebrow hidden text-[8px] text-muted-foreground sm:inline">
               Free edition · No card
@@ -88,7 +85,7 @@ export default function WelcomePage() {
           <div className="flex flex-col">
             <p className="eyebrow flex items-center gap-2">
               <span aria-hidden className="size-1.5 rounded-full bg-primary" />
-              Today&apos;s edition · Free · Printed in your browser
+              Free · No account needed
             </p>
 
             <h1 className="mt-4 max-w-2xl font-display text-[clamp(2.6rem,9vw,4.6rem)] leading-[0.9] tracking-[-0.03em] text-balance">
@@ -96,9 +93,9 @@ export default function WelcomePage() {
             </h1>
 
             <p className="mt-5 max-w-xl text-[14px] leading-relaxed text-muted-foreground">
-              A player set like a small printed radio paper: masthead, hairlines, folio numbers and
-              four stocks of ink. Play, search, keep a library, follow artists — without an account,
-              an advert or a paywall.
+              A player set like a small radio paper: masthead, hairlines and four stocks of ink.
+              Play, search, keep a library, follow artists — without an account, an advert or a
+              paywall.
             </p>
 
             <div className="mt-7 flex flex-wrap items-center gap-2">

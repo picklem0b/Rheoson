@@ -3,10 +3,8 @@
 import type { Track } from "@music/providers";
 import {
   IconArrowLeft,
-  IconBrandWhatsapp,
   IconCheck,
   IconChevronRight,
-  IconCopy,
   IconLink,
   IconLoader2,
   IconMessageCircle,
@@ -14,6 +12,7 @@ import {
   IconPlayerPause,
   IconPlayerPlay,
   IconSend,
+  IconShare,
   IconTrash,
   IconUsers,
 } from "@tabler/icons-react";
@@ -23,7 +22,7 @@ import { PlayerSheet } from "@/components/player/PlayerSheet";
 import { ConfirmDialog } from "@/components/ui/ConfirmDialog";
 import { useFriends } from "@/hooks/useFriends";
 import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
-import { friendInviteUrl, whatsappInviteUrl } from "@/lib/friends/client";
+import { friendInviteUrl } from "@/lib/friends/client";
 import type { FriendMessage, FriendView } from "@/lib/friends/types";
 import { toggleTrack } from "@/lib/previewPlayer";
 import { type ProfileAccent, profileAccentGradient } from "@/lib/profile";
@@ -196,8 +195,34 @@ export function ChatView() {
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1800);
     } catch {
-      setError("The clipboard is blocked here. Use the WhatsApp button instead.");
+      setError("The clipboard is blocked here. Select the link and copy it by hand.");
     }
+  }
+
+  /* One share action, not a pair of competing ones: the OS sheet picks the
+     app, and the clipboard is only the fallback when there is no sheet. */
+  async function shareLink() {
+    if (!inviteCode) {
+      return;
+    }
+
+    const url = friendInviteUrl(inviteCode);
+
+    if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
+      try {
+        await navigator.share({
+          title: "Rheoson friends link",
+          text: `${me?.name ?? "A friend"} sent you a Rheoson friends link. Tap it to accept and start swapping music.`,
+          url,
+        });
+
+        return;
+      } catch {
+        // A dismissed sheet is not a failure; fall back to copying.
+      }
+    }
+
+    await copyLink();
   }
 
   async function acceptInvite() {
@@ -307,7 +332,7 @@ export function ChatView() {
       ) : null}
 
       {active ? (
-        <div className="flex h-[calc(100svh-14rem)] min-h-[22rem] flex-col overflow-hidden border border-foreground/25 bg-card">
+        <div className="glass flex h-[calc(100svh-14rem)] min-h-[22rem] flex-col overflow-hidden rounded-[22px]">
           <div className="flex shrink-0 items-center gap-2 border-b border-border/70 px-2 py-2">
             <button
               type="button"
@@ -381,10 +406,10 @@ export function ChatView() {
                   >
                     {message.text ? (
                       <p
-                        className={`max-w-[85%] rounded-[2px] px-3 py-2 text-[13px] leading-snug break-words ${
+                        className={`max-w-[85%] rounded-[16px] px-3.5 py-2 text-[13px] leading-snug break-words ${
                           message.mine
-                            ? "bg-primary text-primary-foreground"
-                            : "border border-foreground/25 bg-card text-foreground"
+                            ? "rounded-br-[5px] bg-primary text-primary-foreground"
+                            : "rounded-bl-[5px] border border-foreground/15 bg-card/80 text-foreground"
                         }`}
                       >
                         {message.text}
@@ -465,7 +490,7 @@ export function ChatView() {
 
           <form
             onSubmit={handleSubmit}
-            className="flex shrink-0 items-center gap-1.5 border-t border-border/50 px-2 py-2"
+            className="flex shrink-0 items-center gap-1.5 border-t border-foreground/10 px-2.5 py-2.5"
           >
             {track ? (
               <button
@@ -488,7 +513,7 @@ export function ChatView() {
               autoComplete="off"
               aria-label={`Message ${active.name}`}
               maxLength={800}
-              className="min-w-0 flex-1 rounded-[2px] border border-foreground/30 bg-transparent px-3 py-2 text-base outline-none placeholder:text-muted-foreground/60 transition-colors focus:border-primary"
+              className="min-w-0 flex-1 rounded-full border border-foreground/15 bg-background/50 px-3.5 py-2 text-base outline-none placeholder:text-muted-foreground/60 transition-colors focus:border-primary"
             />
 
             <button
@@ -619,27 +644,17 @@ export function ChatView() {
               {friendInviteUrl(inviteCode)}
             </p>
 
-            <a
-              href={whatsappInviteUrl(inviteCode, me?.name ?? "A friend")}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#25D366] px-3 py-2 text-[13px] font-semibold text-white outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60"
-            >
-              <IconBrandWhatsapp aria-hidden stroke={2} className="size-4" />
-              Send on WhatsApp
-            </a>
-
             <button
               type="button"
-              onClick={() => void copyLink()}
-              className="inline-flex items-center justify-center gap-1.5 rounded-lg border border-border/60 px-3 py-2 text-[13px] font-medium outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
+              onClick={() => void shareLink()}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full bg-primary px-3 py-2.5 text-[13px] font-semibold text-primary-foreground outline-none transition-transform active:scale-[0.98] focus-visible:ring-2 focus-visible:ring-ring/60"
             >
               {copied ? (
-                <IconCheck aria-hidden stroke={2.4} className="size-4 text-primary" />
+                <IconCheck aria-hidden stroke={2.4} className="size-4" />
               ) : (
-                <IconCopy aria-hidden stroke={1.9} className="size-4" />
+                <IconShare aria-hidden stroke={1.9} className="size-4" />
               )}
-              {copied ? "Link copied" : "Copy link"}
+              {copied ? "Link copied" : "Share link"}
             </button>
 
             <p className="text-[11px] leading-relaxed text-muted-foreground">

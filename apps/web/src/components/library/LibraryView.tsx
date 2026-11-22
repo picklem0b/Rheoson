@@ -880,34 +880,47 @@ export function LibraryView() {
         </div>
       ) : null}
 
-      <section className="border border-foreground/25 bg-card p-3.5">
-        <div className="flex items-center gap-3">
-          <span className="grid size-14 shrink-0 place-items-center rounded-[2px] border border-foreground/25 bg-secondary text-primary">
+      <section className="glass flex items-center gap-2 rounded-[18px] p-3">
+        <Link
+          href="/library/saved"
+          className="group flex min-w-0 flex-1 items-center gap-3 rounded-[12px] outline-none focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          <span className="grid size-14 shrink-0 place-items-center rounded-[14px] bg-primary/15 text-primary">
             <IconBookmarkFilled aria-hidden stroke={1.5} className="size-6" />
           </span>
 
-          <div className="min-w-0 flex-1">
-            <p className="font-display text-[22px] leading-none tracking-[-0.01em]">Saved songs</p>
-            <p className="eyebrow mt-1.5">
-              {liked.length} {liked.length === 1 ? "track" : "tracks"} · {totalMinutes(liked)}
-            </p>
-          </div>
+          <span className="min-w-0 flex-1">
+            <span className="flex items-center gap-2">
+              <span className="truncate font-display text-[22px] leading-none tracking-[-0.01em]">
+                Saved songs
+              </span>
+              <IconChevronRight
+                aria-hidden
+                stroke={1.8}
+                className="size-4 shrink-0 text-muted-foreground transition-transform duration-200 group-hover:translate-x-0.5"
+              />
+            </span>
+            <span className="eyebrow mt-1.5 block truncate text-[8px] text-muted-foreground">
+              {liked.length === 0
+                ? "Nothing saved yet — open the list"
+                : `${liked.length} ${liked.length === 1 ? "track" : "tracks"} · ${totalMinutes(liked)}`}
+            </span>
+          </span>
+        </Link>
 
-          <button
-            type="button"
-            onClick={() => playQueue(liked.filter((track) => !hidden.includes(track.id)))}
-            disabled={liked.length === 0}
-            className="inline-flex shrink-0 items-center gap-1 rounded-[2px] bg-primary px-3 py-1.5 text-[11px] font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
-          >
-            <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />
-            Play
-          </button>
-        </div>
+        <button
+          type="button"
+          onClick={() => playQueue(liked.filter((track) => !hidden.includes(track.id)))}
+          disabled={liked.length === 0}
+          className="inline-flex shrink-0 items-center gap-1 rounded-full bg-primary px-3.5 py-2 text-[11px] font-semibold text-primary-foreground outline-none transition-transform active:scale-95 disabled:opacity-40 focus-visible:ring-2 focus-visible:ring-ring/50"
+        >
+          <IconPlayerPlay aria-hidden stroke={2} className="size-3.5" />
+          Play
+        </button>
       </section>
 
       <section className="flex flex-col gap-2.5">
         <SectionHeading
-          index="01"
           title="Blends"
           meta={blendStatus === "loading" ? "Syncing…" : `${visibleBlends.length}/${blends.length}`}
         />
@@ -948,7 +961,6 @@ export function LibraryView() {
 
       <section className="flex flex-col gap-2.5">
         <SectionHeading
-          index="02"
           title="Your playlists"
           meta={`${visiblePlaylists.length}/${playlists.length}`}
         />
@@ -1002,7 +1014,7 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <SectionHeading index="03" title="Saved tracks" meta={totalMinutes(visibleLiked)} />
+        <SectionHeading title="Saved tracks" meta={totalMinutes(visibleLiked)} />
 
         <ul className="flex flex-col gap-2">
           {shownLiked.map((track) => (
@@ -1020,7 +1032,7 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2">
-        <SectionHeading index="04" title="Recently played" meta={String(visibleRecents.length)} />
+        <SectionHeading title="Recently played" meta={String(visibleRecents.length)} />
 
         <ul className="flex flex-col gap-2">
           {shownRecents.map((track) => (
@@ -1037,7 +1049,7 @@ export function LibraryView() {
       </section>
 
       <section className="flex flex-col gap-2.5">
-        <SectionHeading index="05" title="Artists you play" />
+        <SectionHeading title="Artists you play" />
 
         <ul className="flex gap-2 overflow-x-auto pb-1">
           {artists.map((track) => (

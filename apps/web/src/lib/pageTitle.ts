@@ -28,6 +28,10 @@ export function pageTitle(pathname: string): string {
     return "Artist";
   }
 
+  if (pathname === "/library/saved") {
+    return "Saved songs";
+  }
+
   if (pathname.startsWith("/library/")) {
     return "Playlist";
   }

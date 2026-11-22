@@ -90,6 +90,8 @@ export interface MusicProvider {
   trendingTracks(options?: TrendingOptions): Promise<Track[]>;
   /** Albums (not singles) released by one artist. */
   getArtistAlbums(artistId: string, options?: SearchOptions): Promise<Album[]>;
+  /** Public playlists the artist curated, when the catalogue exposes them. */
+  getArtistPlaylists?(artistId: string, options?: SearchOptions): Promise<PublicPlaylist[]>;
   /** Profile of one artist, for the artist screen's header. */
   getArtist(artistId: string): Promise<Artist | null>;
   /** The artist's most played tracks. */

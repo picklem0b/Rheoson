@@ -64,7 +64,7 @@ export function PlayerSheet({ open, title, subtitle, onClose, children }: Player
         role="dialog"
         aria-modal="true"
         aria-label={title}
-        className="relative flex max-h-[78svh] w-full flex-col overflow-hidden rounded-t-[1.75rem] border-t border-border/70 bg-popover/95 shadow-[0_-20px_60px_-24px_rgba(0,0,0,0.6)] backdrop-blur-2xl motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-300 sm:max-w-3xl sm:rounded-[1.75rem] sm:border sm:border-border/70"
+        className="glass relative flex max-h-[78svh] w-full flex-col overflow-hidden rounded-t-[1.75rem] rounded-b-none motion-safe:animate-in motion-safe:slide-in-from-bottom-6 motion-safe:duration-300 sm:max-w-3xl sm:rounded-[24px]"
         style={{
           paddingBottom: "env(safe-area-inset-bottom)",
         }}
