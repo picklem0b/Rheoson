@@ -51,8 +51,8 @@ function chartLabel(track: Track, provider: ProviderId): string {
 /**
  * The Discover feed: every catalogue's chart interleaved so consecutive cards
  * do not look like the same list, plus a small run from the artist this device
- * played last. Preview catalogues are kept in the feed rather than filtered
- * out: a 30-second card is a full card that stops when the preview does.
+ * played last. Discover is the preview screen: only tracks that ship a
+ * 30-second clip become reels, so a card never promises more than it plays.
  */
 export async function GET(request: Request) {
   const params = new URL(request.url).searchParams;
@@ -137,28 +137,9 @@ export async function GET(request: Request) {
       push(track, `Because you played ${artist}`);
     });
 
-    /* Preview cards are the point of the feed, so they are never cut by the
-       cap: every 30-second card from every selected catalogue stays in, and the
-       full-length picks fill whatever room is left. */
-    const previewCount = reels.filter((reel) => Boolean(reel.track.previewSeconds)).length;
-    const cap = Math.max(20, previewCount + 10);
-    const keep = new Set<string>();
-
-    for (const reel of reels) {
-      if (reel.track.previewSeconds) {
-        keep.add(`${reel.track.provider}:${reel.track.id}`);
-      }
-    }
-
-    for (const reel of reels) {
-      if (keep.size >= cap) {
-        break;
-      }
-
-      keep.add(`${reel.track.provider}:${reel.track.id}`);
-    }
-
-    const feed = reels.filter((reel) => keep.has(`${reel.track.provider}:${reel.track.id}`));
+    /* Discover is previews only: a full-length track belongs in Home or Search,
+       where it can actually be heard end to end. */
+    const feed = reels.filter((reel) => Boolean(reel.track.previewSeconds));
 
     return NextResponse.json({ reels: feed });
   } catch {

@@ -340,7 +340,7 @@ export function SearchView() {
       tracks: byProvider(rawResults.tracks).filter(
         (track) =>
           allowsKind(preferences, trackKind(track).id) &&
-          (!previewOnly || Boolean(track.previewSeconds)),
+          (previewOnly ? Boolean(track.previewSeconds) : !track.previewSeconds),
       ),
       /* Artists, albums and playlists have no preview length, so a preview-only
          search leaves them out rather than offering a clip that does not exist. */
@@ -595,7 +595,14 @@ export function SearchView() {
       ...rawResults.playlists.map((entry) => entry.provider),
     ]),
   ];
-  const previews = rawResults.tracks.filter((track) => Boolean(track.previewSeconds)).length;
+  /* A search shows the tracks that play in full. The 30-second clips are a
+     shelf of their own, behind the previews chip — Discover is their screen. */
+  const previews = rawResults.tracks.filter(
+    (track) =>
+      Boolean(track.previewSeconds) &&
+      allowsProvider(preferences, track.provider) &&
+      allowsKind(preferences, trackKind(track).id),
+  ).length;
   const filtering = source !== "all" || previewOnly;
   const showResults = searching;
 
@@ -893,6 +900,9 @@ export function SearchView() {
           {sources.length > 0
             ? ` · ${sources.map((source) => providerLabel(source)).join(" · ")}`
             : ""}
+          {!previewOnly && previews > 0
+            ? ` · ${previews} 30s ${previews === 1 ? "preview" : "previews"} hidden`
+            : ""}
         </p>
       ) : null}
 
@@ -933,12 +943,18 @@ export function SearchView() {
         <div className="flex flex-col items-start gap-3 rounded-xl border border-dashed border-foreground/20 px-4 py-8">
           <div>
             <p className="text-sm font-medium">
-              {filtering ? "Nothing under these filters" : `No results for “${activeTerm}”`}
+              {filtering
+                ? "Nothing under these filters"
+                : previews > 0
+                  ? "Only 30-second previews matched"
+                  : `No results for “${activeTerm}”`}
             </p>
             <p className="mt-1 text-[12px] text-muted-foreground">
               {filtering
                 ? "The catalogue answered, but nothing here matches the filters above."
-                : "Check the spelling, or start from a genre."}
+                : previews > 0
+                  ? "Search plays full tracks. The clips are behind the previews chip, and Discover is their screen."
+                  : "Check the spelling, or start from a genre."}
             </p>
           </div>
 
@@ -951,6 +967,16 @@ export function SearchView() {
               className="rounded-full text-[11.5px]"
             >
               Clear filters
+            </Button>
+          ) : previews > 0 ? (
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              onClick={() => setPreviewOnly(true)}
+              className="rounded-full text-[11.5px]"
+            >
+              Show {previews} 30s {previews === 1 ? "preview" : "previews"}
             </Button>
           ) : (
             <ul className="flex flex-wrap gap-1.5">

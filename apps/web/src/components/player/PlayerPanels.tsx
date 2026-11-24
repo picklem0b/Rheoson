@@ -3,11 +3,8 @@
 import { formatDuration } from "@music/shared";
 import {
   IconArrowsShuffle,
-  IconArrowUpRight,
-  IconChevronDown,
   IconChevronRight,
   IconGauge,
-  IconInfoCircle,
   IconLoader2,
   IconMicrophone2,
   IconMoon,
@@ -49,10 +46,8 @@ import {
   togglePlayback,
   toggleShuffle,
 } from "@/lib/previewPlayer";
-import { providerLabel } from "@/lib/providers";
 import { shareTrack } from "@/lib/shareTrack";
-import { trackKind } from "@/lib/trackKind";
-import { fullSeconds, playableSeconds } from "@/lib/trackPlayback";
+import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { LyricsPanel } from "./LyricsPanel";
@@ -60,6 +55,7 @@ import { PlayerSheet } from "./PlayerSheet";
 import { PlaylistPicker } from "./PlaylistPicker";
 import { ProgressSlider } from "./ProgressSlider";
 import { QueuePanel } from "./QueuePanel";
+import { TrackDetails } from "./TrackDetails";
 
 const row =
   "flex w-full items-center gap-3 rounded-xl px-2.5 py-2 text-left outline-none transition-colors hover:bg-secondary/70 focus-visible:ring-2 focus-visible:ring-ring/60";
@@ -74,15 +70,6 @@ type ItemProps = {
   active?: boolean;
   onClick: () => void;
 };
-
-function DetailRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-baseline justify-between gap-3 py-2">
-      <dt className="shrink-0 text-[11px] text-muted-foreground">{label}</dt>
-      <dd className="min-w-0 truncate text-right text-[12px] font-medium">{value}</dd>
-    </div>
-  );
-}
 
 function MenuItem({ icon: Icon, label, value, active = false, onClick }: ItemProps) {
   return (
@@ -149,7 +136,6 @@ export function PlayerPanels() {
   const sleepRemaining =
     sleepAt === null ? 0 : Math.max(0, Math.ceil((sleepAt - Date.now()) / 60_000));
   const sleepLabel = sleepMinutes === null ? "Off" : `${sleepRemaining} min`;
-  const kind = track ? trackKind(track) : null;
 
   async function share() {
     if (!track) {
@@ -276,56 +262,7 @@ export function PlayerPanels() {
             </div>
 
             {/* The sheet carries the facts behind the sound, not just the transport. */}
-            <details className="group rounded-2xl border border-border/50 pane">
-              <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-medium outline-none transition-colors hover:bg-secondary/50 focus-visible:ring-2 focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
-                <IconInfoCircle
-                  aria-hidden
-                  stroke={1.8}
-                  className="size-[18px] shrink-0 text-muted-foreground"
-                />
-                <span className="flex-1">Details</span>
-                <span className="text-[11px] text-muted-foreground">
-                  {kind ? kind.label : "Track"}
-                </span>
-                <IconChevronDown
-                  aria-hidden
-                  stroke={1.8}
-                  className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-                />
-              </summary>
-
-              <dl className="divide-y divide-border/60 px-3 pb-1.5">
-                {kind ? <DetailRow label="Type" value={`${kind.label} — ${kind.reason}`} /> : null}
-                <DetailRow label="Plays" value={formatDuration(playableSeconds(track))} />
-                {fullSeconds(track) ? (
-                  <DetailRow label="Full length" value={formatDuration(fullSeconds(track) ?? 0)} />
-                ) : null}
-                <DetailRow label="Catalogue" value={providerLabel(track.provider)} />
-                <DetailRow
-                  label="Stream"
-                  value={
-                    track.previewSeconds ? `${track.previewSeconds}-second preview` : "Full track"
-                  }
-                />
-                {track.releaseTitle ? (
-                  <DetailRow label="Release" value={track.releaseTitle} />
-                ) : null}
-                {track.genre ? <DetailRow label="Genre" value={track.genre} /> : null}
-                <DetailRow label="Artist" value={displayArtist(track)} />
-              </dl>
-
-              {track.permalinkUrl ? (
-                <a
-                  href={track.permalinkUrl}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="mx-3 mb-2 inline-flex items-center gap-1 rounded-lg py-1 text-[11px] font-medium text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring/60"
-                >
-                  Open on {providerLabel(track.provider)}
-                  <IconArrowUpRight aria-hidden stroke={1.8} className="size-3.5" />
-                </a>
-              ) : null}
-            </details>
+            <TrackDetails track={track} />
 
             <ul className="flex flex-col gap-0.5">
               <MenuItem

@@ -20,6 +20,7 @@ import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
 
 import { TrackArtwork } from "./TrackArtwork";
+import { TrackDetails } from "./TrackDetails";
 
 /**
  * The lyrics panel is a listening spread: the sleeve and its transport on the
@@ -210,6 +211,7 @@ export function LyricsPanel({ track }: { track: Track }) {
         <div className="order-last flex w-full flex-col items-start gap-2 sm:order-none">
           {transport}
           {volumeRow}
+          <TrackDetails track={track} className="w-full" />
         </div>
       </aside>
 

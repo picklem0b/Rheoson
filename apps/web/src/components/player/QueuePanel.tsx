@@ -16,10 +16,12 @@ import { usePreviewPlayer } from "@/hooks/usePreviewPlayer";
 import { jumpToQueueItem, moveQueueItem, removeFromQueue } from "@/lib/previewPlayer";
 import { playableSeconds } from "@/lib/trackPlayback";
 
+import { TrackDetails } from "./TrackDetails";
+
 const HOLD_MS = 420;
 
 export function QueuePanel() {
-  const { queue, index, playingId } = usePreviewPlayer();
+  const { queue, index, playingId, track } = usePreviewPlayer();
   const [arranging, setArranging] = useState<number | null>(null);
   const holdTimer = useRef<number | null>(null);
   const held = useRef(false);
@@ -54,6 +56,8 @@ export function QueuePanel() {
 
   return (
     <div className="flex flex-col gap-1 pb-2">
+      {track ? <TrackDetails track={track} className="mb-1" /> : null}
+
       <p className="px-2 pb-1 text-[10px] font-medium tracking-wide text-muted-foreground/80">
         {arranging === null
           ? "Hold a track to move it in the queue."

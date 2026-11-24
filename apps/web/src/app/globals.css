@@ -55,157 +55,157 @@
 :root,
 .theme-midnight {
     color-scheme: dark;
-    --background: oklch(0.19 0.008 60);
-    --foreground: oklch(0.94 0.012 84);
-    --card: oklch(0.235 0.01 60);
-    --card-foreground: oklch(0.94 0.012 84);
-    --popover: oklch(0.25 0.012 60);
-    --popover-foreground: oklch(0.94 0.012 84);
-    --primary: oklch(0.71 0.17 38);
-    --primary-lightness: 0.71;
-    --primary-chroma: 0.17;
-    --primary-foreground: oklch(0.19 0.02 40);
-    --secondary: oklch(0.28 0.012 60);
+    --background: oklch(0.172 0.009 58);
+    --foreground: oklch(0.955 0.012 84);
+    --card: oklch(0.225 0.012 58);
+    --card-foreground: oklch(0.955 0.012 84);
+    --popover: oklch(0.245 0.013 58);
+    --popover-foreground: oklch(0.955 0.012 84);
+    --primary: oklch(0.73 0.185 44);
+    --primary-lightness: 0.73;
+    --primary-chroma: 0.185;
+    --primary-foreground: oklch(0.18 0.03 42);
+    --secondary: oklch(0.265 0.014 58);
     --secondary-foreground: oklch(0.94 0.012 84);
     --muted: oklch(0.27 0.01 60);
-    --muted-foreground: oklch(0.75 0.016 76);
-    --accent: oklch(0.33 0.03 50);
-    --accent-foreground: oklch(0.95 0.014 84);
+    --muted-foreground: oklch(0.778 0.018 78);
+    --accent: oklch(0.315 0.038 52);
+    --accent-foreground: oklch(0.96 0.014 84);
     --destructive: oklch(0.66 0.19 25);
-    --border: oklch(0.94 0.012 84 / 14%);
-    --input: oklch(0.94 0.012 84 / 20%);
-    --ring: oklch(0.71 0.17 38 / 55%);
+    --border: oklch(0.955 0.012 84 / 13%);
+    --input: oklch(0.955 0.012 84 / 20%);
+    --ring: oklch(0.73 0.185 44 / 55%);
     --chart-1: oklch(0.71 0.17 38);
     --chart-2: oklch(0.78 0.12 82);
     --chart-3: oklch(0.68 0.08 200);
     --chart-4: oklch(0.75 0.1 130);
     --chart-5: oklch(0.72 0.14 20);
     --radius: 0.35rem;
-    --sidebar: oklch(0.21 0.01 60);
-    --sidebar-foreground: oklch(0.94 0.012 84);
-    --sidebar-primary: oklch(0.71 0.17 38);
-    --sidebar-primary-foreground: oklch(0.19 0.02 40);
-    --sidebar-accent: oklch(0.28 0.012 60);
-    --sidebar-accent-foreground: oklch(0.94 0.012 84);
-    --sidebar-border: oklch(0.94 0.012 84 / 14%);
-    --sidebar-ring: oklch(0.71 0.17 38 / 55%);
+    --sidebar: oklch(0.193 0.011 58);
+    --sidebar-foreground: oklch(0.955 0.012 84);
+    --sidebar-primary: oklch(0.73 0.185 44);
+    --sidebar-primary-foreground: oklch(0.18 0.03 42);
+    --sidebar-accent: oklch(0.265 0.014 58);
+    --sidebar-accent-foreground: oklch(0.955 0.012 84);
+    --sidebar-border: oklch(0.955 0.012 84 / 13%);
+    --sidebar-ring: oklch(0.73 0.185 44 / 55%);
 }
 
 /* 2 — Ember: oxblood stock with a gold rule. */
 .theme-ember {
     color-scheme: dark;
-    --background: oklch(0.2 0.03 22);
-    --foreground: oklch(0.95 0.014 80);
-    --card: oklch(0.245 0.032 22);
-    --card-foreground: oklch(0.95 0.014 80);
-    --popover: oklch(0.26 0.034 22);
-    --popover-foreground: oklch(0.95 0.014 80);
-    --primary: oklch(0.8 0.12 82);
-    --primary-lightness: 0.8;
-    --primary-chroma: 0.12;
-    --primary-foreground: oklch(0.22 0.03 40);
-    --secondary: oklch(0.295 0.03 22);
+    --background: oklch(0.184 0.034 22);
+    --foreground: oklch(0.96 0.014 80);
+    --card: oklch(0.235 0.036 22);
+    --card-foreground: oklch(0.96 0.014 80);
+    --popover: oklch(0.25 0.038 22);
+    --popover-foreground: oklch(0.96 0.014 80);
+    --primary: oklch(0.822 0.137 84);
+    --primary-lightness: 0.822;
+    --primary-chroma: 0.137;
+    --primary-foreground: oklch(0.21 0.032 45);
+    --secondary: oklch(0.285 0.034 22);
     --secondary-foreground: oklch(0.95 0.014 80);
     --muted: oklch(0.285 0.028 22);
-    --muted-foreground: oklch(0.77 0.022 72);
-    --accent: oklch(0.35 0.05 30);
-    --accent-foreground: oklch(0.95 0.014 80);
+    --muted-foreground: oklch(0.79 0.026 74);
+    --accent: oklch(0.335 0.055 30);
+    --accent-foreground: oklch(0.96 0.014 80);
     --destructive: oklch(0.66 0.2 25);
-    --border: oklch(0.95 0.014 80 / 14%);
-    --input: oklch(0.95 0.014 80 / 20%);
-    --ring: oklch(0.8 0.12 82 / 55%);
+    --border: oklch(0.96 0.014 80 / 13%);
+    --input: oklch(0.96 0.014 80 / 20%);
+    --ring: oklch(0.822 0.137 84 / 55%);
     --chart-1: oklch(0.8 0.12 82);
     --chart-2: oklch(0.7 0.15 30);
     --chart-3: oklch(0.72 0.08 200);
     --chart-4: oklch(0.85 0.11 95);
     --chart-5: oklch(0.68 0.14 350);
     --radius: 0.35rem;
-    --sidebar: oklch(0.22 0.03 22);
-    --sidebar-foreground: oklch(0.95 0.014 80);
-    --sidebar-primary: oklch(0.8 0.12 82);
-    --sidebar-primary-foreground: oklch(0.22 0.03 40);
-    --sidebar-accent: oklch(0.295 0.03 22);
-    --sidebar-accent-foreground: oklch(0.95 0.014 80);
-    --sidebar-border: oklch(0.95 0.014 80 / 14%);
-    --sidebar-ring: oklch(0.8 0.12 82 / 55%);
+    --sidebar: oklch(0.205 0.034 22);
+    --sidebar-foreground: oklch(0.96 0.014 80);
+    --sidebar-primary: oklch(0.822 0.137 84);
+    --sidebar-primary-foreground: oklch(0.21 0.032 45);
+    --sidebar-accent: oklch(0.285 0.034 22);
+    --sidebar-accent-foreground: oklch(0.96 0.014 80);
+    --sidebar-border: oklch(0.96 0.014 80 / 13%);
+    --sidebar-ring: oklch(0.822 0.137 84 / 55%);
 }
 
 /* 3 — Paper (default): warm newsprint, ink type and a vermilion rule. */
 .theme-frost {
     color-scheme: light;
-    --background: oklch(0.955 0.014 84);
-    --foreground: oklch(0.21 0.016 60);
-    --card: oklch(0.982 0.009 84);
-    --card-foreground: oklch(0.21 0.016 60);
-    --popover: oklch(0.99 0.006 84);
-    --popover-foreground: oklch(0.21 0.016 60);
-    --primary: oklch(0.55 0.19 33);
-    --primary-lightness: 0.55;
-    --primary-chroma: 0.19;
-    --primary-foreground: oklch(0.985 0.01 80);
-    --secondary: oklch(0.925 0.016 82);
-    --secondary-foreground: oklch(0.24 0.016 60);
-    --muted: oklch(0.925 0.014 82);
-    --muted-foreground: oklch(0.47 0.02 62);
+    --background: oklch(0.968 0.014 86);
+    --foreground: oklch(0.2 0.017 58);
+    --card: oklch(0.995 0.006 86);
+    --card-foreground: oklch(0.2 0.017 58);
+    --popover: oklch(0.997 0.004 86);
+    --popover-foreground: oklch(0.2 0.017 58);
+    --primary: oklch(0.535 0.205 33);
+    --primary-lightness: 0.535;
+    --primary-chroma: 0.205;
+    --primary-foreground: oklch(0.99 0.008 80);
+    --secondary: oklch(0.932 0.017 82);
+    --secondary-foreground: oklch(0.23 0.017 58);
+    --muted: oklch(0.932 0.015 82);
+    --muted-foreground: oklch(0.45 0.022 62);
     --accent: oklch(0.9 0.03 70);
     --accent-foreground: oklch(0.32 0.05 40);
     --destructive: oklch(0.52 0.2 27);
-    --border: oklch(0.21 0.016 60 / 18%);
-    --input: oklch(0.21 0.016 60 / 24%);
-    --ring: oklch(0.55 0.19 33 / 45%);
-    --chart-1: oklch(0.55 0.19 33);
+    --border: oklch(0.2 0.017 58 / 17%);
+    --input: oklch(0.2 0.017 58 / 24%);
+    --ring: oklch(0.535 0.205 33 / 45%);
+    --chart-1: oklch(0.535 0.205 33);
     --chart-2: oklch(0.62 0.13 60);
     --chart-3: oklch(0.5 0.09 205);
     --chart-4: oklch(0.66 0.11 120);
     --chart-5: oklch(0.58 0.15 340);
     --radius: 0.35rem;
-    --sidebar: oklch(0.94 0.014 84);
-    --sidebar-foreground: oklch(0.21 0.016 60);
-    --sidebar-primary: oklch(0.55 0.19 33);
-    --sidebar-primary-foreground: oklch(0.985 0.01 80);
-    --sidebar-accent: oklch(0.925 0.016 82);
-    --sidebar-accent-foreground: oklch(0.24 0.016 60);
-    --sidebar-border: oklch(0.21 0.016 60 / 18%);
-    --sidebar-ring: oklch(0.55 0.19 33 / 45%);
+    --sidebar: oklch(0.952 0.015 86);
+    --sidebar-foreground: oklch(0.2 0.017 58);
+    --sidebar-primary: oklch(0.535 0.205 33);
+    --sidebar-primary-foreground: oklch(0.99 0.008 80);
+    --sidebar-accent: oklch(0.932 0.017 82);
+    --sidebar-accent-foreground: oklch(0.23 0.017 58);
+    --sidebar-border: oklch(0.2 0.017 58 / 17%);
+    --sidebar-ring: oklch(0.535 0.205 33 / 45%);
 }
 
 /* 4 — Archive: cool stock with prussian ink. */
 .theme-clay {
     color-scheme: light;
-    --background: oklch(0.945 0.008 240);
-    --foreground: oklch(0.22 0.02 255);
-    --card: oklch(0.985 0.004 240);
-    --card-foreground: oklch(0.22 0.02 255);
-    --popover: oklch(0.99 0.003 240);
-    --popover-foreground: oklch(0.22 0.02 255);
-    --primary: oklch(0.45 0.12 255);
-    --primary-lightness: 0.45;
-    --primary-chroma: 0.12;
-    --primary-foreground: oklch(0.985 0.004 240);
-    --secondary: oklch(0.915 0.01 240);
-    --secondary-foreground: oklch(0.26 0.02 255);
-    --muted: oklch(0.915 0.009 240);
-    --muted-foreground: oklch(0.46 0.02 255);
-    --accent: oklch(0.89 0.02 245);
+    --background: oklch(0.958 0.011 238);
+    --foreground: oklch(0.2 0.023 258);
+    --card: oklch(0.997 0.004 240);
+    --card-foreground: oklch(0.2 0.023 258);
+    --popover: oklch(1 0.002 240);
+    --popover-foreground: oklch(0.2 0.023 258);
+    --primary: oklch(0.435 0.14 258);
+    --primary-lightness: 0.435;
+    --primary-chroma: 0.14;
+    --primary-foreground: oklch(0.99 0.004 240);
+    --secondary: oklch(0.925 0.012 240);
+    --secondary-foreground: oklch(0.25 0.023 258);
+    --muted: oklch(0.925 0.011 240);
+    --muted-foreground: oklch(0.44 0.023 256);
+    --accent: oklch(0.9 0.024 245);
     --accent-foreground: oklch(0.3 0.06 250);
     --destructive: oklch(0.54 0.2 27);
-    --border: oklch(0.22 0.02 255 / 18%);
-    --input: oklch(0.22 0.02 255 / 24%);
-    --ring: oklch(0.45 0.12 255 / 45%);
-    --chart-1: oklch(0.45 0.12 255);
+    --border: oklch(0.2 0.023 258 / 17%);
+    --input: oklch(0.2 0.023 258 / 24%);
+    --ring: oklch(0.435 0.14 258 / 45%);
+    --chart-1: oklch(0.435 0.14 258);
     --chart-2: oklch(0.56 0.13 285);
     --chart-3: oklch(0.55 0.1 195);
     --chart-4: oklch(0.68 0.11 90);
     --chart-5: oklch(0.56 0.15 20);
     --radius: 0.35rem;
-    --sidebar: oklch(0.93 0.008 240);
-    --sidebar-foreground: oklch(0.22 0.02 255);
-    --sidebar-primary: oklch(0.45 0.12 255);
-    --sidebar-primary-foreground: oklch(0.985 0.004 240);
-    --sidebar-accent: oklch(0.915 0.01 240);
-    --sidebar-accent-foreground: oklch(0.26 0.02 255);
-    --sidebar-border: oklch(0.22 0.02 255 / 18%);
-    --sidebar-ring: oklch(0.45 0.12 255 / 45%);
+    --sidebar: oklch(0.944 0.011 238);
+    --sidebar-foreground: oklch(0.2 0.023 258);
+    --sidebar-primary: oklch(0.435 0.14 258);
+    --sidebar-primary-foreground: oklch(0.99 0.004 240);
+    --sidebar-accent: oklch(0.925 0.012 240);
+    --sidebar-accent-foreground: oklch(0.25 0.023 258);
+    --sidebar-border: oklch(0.2 0.023 258 / 17%);
+    --sidebar-ring: oklch(0.435 0.14 258 / 45%);
 }
 
 /* The base font stack. `PreferencesEffects` overrides --app-font-sans on <html>
@@ -322,8 +322,40 @@ html[data-density="compact"] .settings-page li {
         @apply font-sans;
         -webkit-tap-highlight-color: transparent;
         scrollbar-width: thin;
-        scrollbar-color: color-mix(in oklab, var(--foreground) 22%, transparent) transparent;
+        scrollbar-color: color-mix(in oklab, var(--foreground) 26%, transparent) transparent;
     }
+
+    /* The house scroll rail: a slim inset pill that warms to the accent under
+       the pointer. Firefox gets the two-colour API above; WebKit and Blink get
+       the pill itself, with a transparent track so the stock shows through. */
+    ::-webkit-scrollbar {
+        width: 11px;
+        height: 11px;
+    }
+
+    ::-webkit-scrollbar-track {
+        background: transparent;
+    }
+
+    ::-webkit-scrollbar-thumb {
+        border: 3px solid transparent;
+        border-radius: 999px;
+        background-color: color-mix(in oklab, var(--foreground) 26%, transparent);
+        background-clip: content-box;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+        background-color: color-mix(in oklab, var(--primary) 72%, var(--foreground));
+    }
+
+    ::-webkit-scrollbar-thumb:active {
+        background-color: var(--primary);
+    }
+
+    ::-webkit-scrollbar-corner {
+        background: transparent;
+    }
+
     ::selection {
         background-color: color-mix(in oklab, var(--primary) 24%, transparent);
         color: var(--foreground);
@@ -341,11 +373,17 @@ html[data-density="compact"] .settings-page li {
                 120% 70% at 50% -12%,
                 color-mix(in oklab, var(--foreground) 5%, transparent),
                 transparent 70%
+            ),
+            radial-gradient(
+                90% 65% at 106% 104%,
+                color-mix(in oklab, var(--primary) 10%, transparent),
+                transparent 68%
             );
         background-size:
             4px 4px,
+            100% 100%,
             100% 100%;
-        background-repeat: repeat, no-repeat;
+        background-repeat: repeat, no-repeat, no-repeat;
         text-rendering: optimizeLegibility;
         transition:
             background-color 520ms cubic-bezier(0.22, 1, 0.36, 1),
@@ -874,14 +912,36 @@ html[data-ui="shadcn"] .glass::after {
 }
 
 /* The printed rules are the loudest part of the house style; in this skin they
-   all become the one shadcn border weight. */
+   all become the one shadcn border weight. Each rule keeps its own side: the
+   old blanket `border-width: 1px` drew a box around anything that only asked
+   for a top and bottom rule, which is what turned the home masthead into a
+   rigid square. */
 html[data-ui="shadcn"] [class~="border-b-2"],
 html[data-ui="shadcn"] [class~="border-t-2"],
 html[data-ui="shadcn"] [class~="border-y-2"],
 html[data-ui="shadcn"] [class~="border-l-2"],
 html[data-ui="shadcn"] [class~="border-r-2"] {
-    border-width: 1px;
     border-color: var(--border);
+}
+
+html[data-ui="shadcn"] [class~="border-b-2"] {
+    border-bottom-width: 1px;
+}
+
+html[data-ui="shadcn"] [class~="border-t-2"] {
+    border-top-width: 1px;
+}
+
+html[data-ui="shadcn"] [class~="border-y-2"] {
+    border-block-width: 1px;
+}
+
+html[data-ui="shadcn"] [class~="border-l-2"] {
+    border-left-width: 1px;
+}
+
+html[data-ui="shadcn"] [class~="border-r-2"] {
+    border-right-width: 1px;
 }
 
 html[data-ui="shadcn"] .rule-ink {
@@ -929,5 +989,95 @@ html[data-ui="shadcn"] .rounded-none {
             transparent
         );
     }
+}
+
+/* Frosted is the lighter finish, and it has to survive the shadcn skin too:
+   without this, the Glass setting would read as "solid" in the default look. */
+html[data-glass="frosted"] .glass,
+html[data-glass="frosted"] .pane,
+html[data-glass="frosted"] .sheet {
+    background-color: color-mix(
+        in oklab,
+        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
+        transparent
+    );
+    border-color: color-mix(in oklab, var(--foreground) 14%, transparent);
+    box-shadow: var(--glass-shadow, var(--shadow-lift));
+    backdrop-filter: blur(16px) saturate(145%);
+    -webkit-backdrop-filter: blur(16px) saturate(145%);
+}
+
+/* ── Liquid glass, second pour ────────────────────────────────────────────
+   The lens now survives every look, including the shadcn skin that used to
+   flatten it, and it reads as glass instead of fog: a specular highlight on
+   the lit edge, a rim lit from inside the border, an accent pool in the corner
+   the light leaves, and a slower, deeper backdrop. Declared after the skin and
+   the solid switch so those cannot swallow it. */
+html[data-glass="liquid"] .glass {
+    background-color: color-mix(
+        in oklab,
+        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
+        transparent
+    );
+    background-image:
+        linear-gradient(157deg, #ffffff3d 0%, #ffffff0d 20%, transparent 46%),
+        radial-gradient(
+            120% 90% at 8% -14%,
+            color-mix(in oklab, var(--primary) 30%, transparent),
+            transparent 62%
+        ),
+        radial-gradient(
+            95% 75% at 102% 116%,
+            color-mix(in oklab, var(--primary) 18%, transparent),
+            transparent 60%
+        );
+    border-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+    backdrop-filter: blur(28px) saturate(195%) brightness(1.035);
+    -webkit-backdrop-filter: blur(28px) saturate(195%) brightness(1.035);
+    box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, #ffffff 58%, transparent),
+        inset 0 0 0 1px color-mix(in oklab, #ffffff 12%, transparent),
+        inset 0 -18px 34px -24px color-mix(in oklab, var(--primary) 60%, transparent),
+        var(--glass-shadow, var(--shadow-lift));
+}
+
+html[data-glass="liquid"] .glass::after {
+    content: "";
+    display: block;
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    pointer-events: none;
+    background:
+        radial-gradient(58% 40% at 20% -2%, #ffffff66, transparent 74%),
+        conic-gradient(
+            from 210deg at 60% 120%,
+            transparent,
+            color-mix(in oklab, var(--primary) 26%, transparent) 32%,
+            transparent 62%
+        );
+    mix-blend-mode: soft-light;
+}
+
+html[data-glass="liquid"] .pane,
+html[data-glass="liquid"] .sheet {
+    background-color: color-mix(
+        in oklab,
+        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
+        transparent
+    );
+    background-image:
+        linear-gradient(157deg, #ffffff30 0%, #ffffff08 22%, transparent 54%),
+        radial-gradient(
+            120% 100% at 4% -18%,
+            color-mix(in oklab, var(--primary) 17%, transparent),
+            transparent 60%
+        );
+    backdrop-filter: blur(22px) saturate(175%) brightness(1.02);
+    -webkit-backdrop-filter: blur(22px) saturate(175%) brightness(1.02);
+    box-shadow:
+        inset 0 1px 0 0 color-mix(in oklab, #ffffff 42%, transparent),
+        var(--shadow-sheet);
 }
 

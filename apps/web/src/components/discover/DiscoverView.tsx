@@ -350,7 +350,11 @@ export function DiscoverView() {
       {status === "ready" && reels.length === 0 ? (
         <div className="flex min-h-[50svh] flex-col items-center justify-center gap-2 rounded-xl border border-dashed border-border/60 px-5 text-center">
           <IconMusic aria-hidden stroke={1.5} className="size-8 text-muted-foreground" />
-          <p className="text-sm font-medium">No picks right now</p>
+          <p className="text-sm font-medium">No previews right now</p>
+          <p className="max-w-xs text-xs leading-relaxed text-muted-foreground">
+            Discover plays 30-second previews only. Turn on a preview catalogue in Advanced settings
+            and refresh.
+          </p>
         </div>
       ) : null}
 
