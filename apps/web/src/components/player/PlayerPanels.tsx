@@ -2,6 +2,7 @@
 
 import { formatDuration } from "@music/shared";
 import {
+  IconAdjustmentsHorizontal,
   IconArrowsShuffle,
   IconChevronRight,
   IconGauge,
@@ -49,7 +50,7 @@ import {
 import { shareTrack } from "@/lib/shareTrack";
 import { playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist, displayTitle } from "@/lib/trackTitle";
-
+import { Disclosure } from "./Disclosure";
 import { LyricsPanel } from "./LyricsPanel";
 import { PlayerSheet } from "./PlayerSheet";
 import { PlaylistPicker } from "./PlaylistPicker";
@@ -136,6 +137,16 @@ export function PlayerPanels() {
   const sleepRemaining =
     sleepAt === null ? 0 : Math.max(0, Math.ceil((sleepAt - Date.now()) / 60_000));
   const sleepLabel = sleepMinutes === null ? "Off" : `${sleepRemaining} min`;
+
+  /* What the folded Controls row says: only the switches that are not at their
+     default, so an untouched menu reads "Default". */
+  const controlParts = [
+    shuffle ? "Shuffle" : null,
+    repeat !== "off" ? `Repeat ${repeatLabel.toLowerCase()}` : null,
+    rate !== 1 ? `${rate}×` : null,
+    sleepMinutes !== null ? `Sleep ${sleepLabel}` : null,
+  ].filter((part): part is string => Boolean(part));
+  const controlsSummary = controlParts.length > 0 ? controlParts.join(" · ") : "Default";
 
   async function share() {
     if (!track) {
@@ -264,111 +275,120 @@ export function PlayerPanels() {
             {/* The sheet carries the facts behind the sound, not just the transport. */}
             <TrackDetails track={track} />
 
-            <ul className="flex flex-col gap-0.5">
-              <MenuItem
-                icon={IconArrowsShuffle}
-                label="Shuffle"
-                value={shuffle ? "On" : "Off"}
-                active={shuffle}
-                onClick={toggleShuffle}
-              />
+            <Disclosure
+              icon={IconAdjustmentsHorizontal}
+              label="Controls"
+              value={controlsSummary}
+              active={controlParts.length > 0}
+            >
+              <ul className="flex flex-col gap-0.5 px-1.5 pb-1.5">
+                <MenuItem
+                  icon={IconArrowsShuffle}
+                  label="Shuffle"
+                  value={shuffle ? "On" : "Off"}
+                  active={shuffle}
+                  onClick={toggleShuffle}
+                />
 
-              <MenuItem
-                icon={repeat === "one" ? IconRepeatOnce : IconRepeat}
-                label="Repeat"
-                value={repeatLabel}
-                active={repeat !== "off"}
-                onClick={cycleRepeat}
-              />
+                <MenuItem
+                  icon={repeat === "one" ? IconRepeatOnce : IconRepeat}
+                  label="Repeat"
+                  value={repeatLabel}
+                  active={repeat !== "off"}
+                  onClick={cycleRepeat}
+                />
 
-              <MenuItem
-                icon={IconGauge}
-                label="Playback speed"
-                value={`${rate}×`}
-                active={rate !== 1}
-                onClick={() => setPlaybackRate(nextRate)}
-              />
+                <MenuItem
+                  icon={IconGauge}
+                  label="Playback speed"
+                  value={`${rate}×`}
+                  active={rate !== 1}
+                  onClick={() => setPlaybackRate(nextRate)}
+                />
 
-              <MenuItem
-                icon={IconMoon}
-                label="Sleep timer"
-                value={sleepLabel}
-                active={sleepMinutes !== null}
-                onClick={() => setSleepTimer(nextSleep ?? null)}
-              />
+                <MenuItem
+                  icon={IconMoon}
+                  label="Sleep timer"
+                  value={sleepLabel}
+                  active={sleepMinutes !== null}
+                  onClick={() => setSleepTimer(nextSleep ?? null)}
+                />
 
-              <MenuItem
-                icon={IconPlaylist}
-                label="Queue"
-                value={`${queue.length}`}
-                onClick={() => openPlayerPanel("queue")}
-              />
-
-              <MenuItem
-                icon={IconMicrophone2}
-                label="Lyrics"
-                onClick={() => openPlayerPanel("lyrics")}
-              />
-
-              <MenuItem
-                icon={IconPlaylistAdd}
-                label="Add to playlist"
-                onClick={() => openPlayerPanel("playlist")}
-              />
-
-              <MenuItem icon={IconPlus} label="Add to queue" onClick={() => enqueueTrack(track)} />
-
-              {track.artistId ? (
-                <li>
-                  <Link
-                    href={`/artist/${track.artistId}?provider=${track.provider}`}
-                    onClick={closePlayerPanel}
-                    className={row}
-                  >
-                    <IconUserCircle
-                      aria-hidden
-                      stroke={1.8}
-                      className="size-[18px] shrink-0 text-muted-foreground"
-                    />
-                    <span className="flex-1 truncate text-[13px] font-medium">Go to artist</span>
-                    <IconChevronRight
-                      aria-hidden
-                      stroke={1.8}
-                      className="size-4 shrink-0 text-muted-foreground"
-                    />
-                  </Link>
+                <li className="mt-1 flex items-center gap-3 rounded-xl px-2.5 py-2.5">
+                  <IconVolume
+                    aria-hidden
+                    stroke={1.8}
+                    className="size-[18px] shrink-0 text-muted-foreground"
+                  />
+                  <span className="w-10 shrink-0 text-[13px] font-medium">Volume</span>
+                  <input
+                    type="range"
+                    min={0}
+                    max={100}
+                    step={1}
+                    value={Math.round(volume * 100)}
+                    onChange={(event) => setVolume(Number(event.target.value) / 100)}
+                    aria-label="Volume"
+                    className="seek-range seek-range-volume min-w-0 flex-1"
+                  />
+                  <span className="w-8 shrink-0 text-right text-[11px] text-muted-foreground tabular-nums">
+                    {Math.round(volume * 100)}%
+                  </span>
                 </li>
-              ) : null}
+              </ul>
+            </Disclosure>
 
-              <MenuItem
-                icon={IconShare}
-                label={copied ? "Link copied" : "Share track"}
-                active={copied}
-                onClick={() => void share()}
-              />
+            <MenuItem
+              icon={IconPlaylist}
+              label="Queue"
+              value={`${queue.length}`}
+              onClick={() => openPlayerPanel("queue")}
+            />
 
-              <li className="mt-1 flex items-center gap-3 rounded-xl px-2.5 py-2.5">
-                <IconVolume
-                  aria-hidden
-                  stroke={1.8}
-                  className="size-[18px] shrink-0 text-muted-foreground"
-                />
-                <span className="w-10 shrink-0 text-[13px] font-medium">Volume</span>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  step={1}
-                  value={Math.round(volume * 100)}
-                  onChange={(event) => setVolume(Number(event.target.value) / 100)}
-                  aria-label="Volume"
-                  className="seek-range seek-range-volume min-w-0 flex-1"
-                />
-                <span className="w-8 shrink-0 text-right text-[11px] text-muted-foreground tabular-nums">
-                  {Math.round(volume * 100)}%
-                </span>
+            <MenuItem
+              icon={IconMicrophone2}
+              label="Lyrics"
+              onClick={() => openPlayerPanel("lyrics")}
+            />
+
+            <MenuItem
+              icon={IconPlaylistAdd}
+              label="Add to playlist"
+              onClick={() => openPlayerPanel("playlist")}
+            />
+
+            <MenuItem icon={IconPlus} label="Add to queue" onClick={() => enqueueTrack(track)} />
+
+            {track.artistId ? (
+              <li>
+                <Link
+                  href={`/artist/${track.artistId}?provider=${track.provider}`}
+                  onClick={closePlayerPanel}
+                  className={row}
+                >
+                  <IconUserCircle
+                    aria-hidden
+                    stroke={1.8}
+                    className="size-[18px] shrink-0 text-muted-foreground"
+                  />
+                  <span className="flex-1 truncate text-[13px] font-medium">Go to artist</span>
+                  <IconChevronRight
+                    aria-hidden
+                    stroke={1.8}
+                    className="size-4 shrink-0 text-muted-foreground"
+                  />
+                </Link>
               </li>
-            </ul>
+            ) : null}
+
+            <MenuItem
+              icon={IconShare}
+              label={copied ? "Link copied" : "Share track"}
+              active={copied}
+              onClick={() => void share()}
+            />
+
+            <ul className="flex flex-col gap-0.5"></ul>
           </div>
         ) : null}
       </PlayerSheet>

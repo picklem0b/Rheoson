@@ -2,12 +2,14 @@
 
 import type { Track } from "@music/providers";
 import { formatDuration } from "@music/shared";
-import { IconArrowUpRight, IconChevronDown, IconInfoCircle } from "@tabler/icons-react";
+import { IconArrowUpRight, IconInfoCircle } from "@tabler/icons-react";
 
 import { providerLabel } from "@/lib/providers";
 import { trackKind } from "@/lib/trackKind";
 import { fullSeconds, playableSeconds } from "@/lib/trackPlayback";
 import { displayArtist } from "@/lib/trackTitle";
+
+import { Disclosure } from "./Disclosure";
 
 function DetailRow({ label, value }: { label: string; value: string }) {
   return (
@@ -27,22 +29,7 @@ export function TrackDetails({ track, className = "" }: { track: Track; classNam
   const kind = trackKind(track);
 
   return (
-    <details className={`group rounded-2xl border border-border/50 pane ${className}`}>
-      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-2xl px-3 py-2.5 text-[13px] font-medium outline-none transition-colors hover:bg-secondary/50 focus-visible:ring-2 focus-visible:ring-ring/60 [&::-webkit-details-marker]:hidden">
-        <IconInfoCircle
-          aria-hidden
-          stroke={1.8}
-          className="size-[18px] shrink-0 text-muted-foreground"
-        />
-        <span className="flex-1">Details</span>
-        <span className="text-[11px] text-muted-foreground">{kind.label}</span>
-        <IconChevronDown
-          aria-hidden
-          stroke={1.8}
-          className="size-4 shrink-0 text-muted-foreground transition-transform group-open:rotate-180"
-        />
-      </summary>
-
+    <Disclosure icon={IconInfoCircle} label="Details" value={kind.label} className={className}>
       <dl className="divide-y divide-border/60 px-3 pb-1.5">
         <DetailRow label="Type" value={`${kind.label} — ${kind.reason}`} />
         <DetailRow label="Plays" value={formatDuration(playableSeconds(track))} />
@@ -70,6 +57,6 @@ export function TrackDetails({ track, className = "" }: { track: Track; classNam
           <IconArrowUpRight aria-hidden stroke={1.8} className="size-3.5" />
         </a>
       ) : null}
-    </details>
+    </Disclosure>
   );
 }
