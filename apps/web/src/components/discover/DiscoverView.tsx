@@ -18,14 +18,12 @@ import { type KeyboardEvent, type UIEvent, useEffect, useRef, useState } from "r
 
 import { PlayerSheet } from "@/components/player/PlayerSheet";
 import { PlaylistPicker } from "@/components/player/PlaylistPicker";
-import { QueuePreview } from "@/components/player/QueuePreview";
 import { TrackArtwork } from "@/components/player/TrackArtwork";
 import { Badge } from "@/components/ui/Badge";
 import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useLibrary, usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
-import { openPlayerPanel } from "@/lib/playerPanels";
 import { playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { readRecentTracks } from "@/lib/recentTracks";
@@ -67,7 +65,7 @@ function ReelSkeleton() {
  */
 export function DiscoverView() {
   const { preferences } = usePreferences();
-  const { track: currentTrack, playingId, loadingId, queue, index } = usePreviewPlayer();
+  const { track: currentTrack, playingId, loadingId } = usePreviewPlayer();
   const { position, duration } = usePlaybackProgress();
   const { isSaved, toggleSaved } = useLibrary();
 
@@ -293,8 +291,13 @@ export function DiscoverView() {
   }
 
   const playingReel = reels.find((reel) => reel.track.id === playingId);
-  /* Only promise an "up next" when the queue actually has one. */
-  const hasUpcoming = queue.length > index + 1;
+  /* Up next is this feed, not the global queue: a page of 30-second cards must
+     not list full-length tracks carried over from somewhere else. */
+  const feedTracks = reels.map((reel) => reel.track);
+  const upcoming = reels.slice(active + 1, active + 4).map((reel, offset) => ({
+    reel,
+    position: active + 1 + offset,
+  }));
   /* A playing track adds the mini player to the floor, so the reel gives up
      that height instead of ending underneath the bar. */
   const reelBox = currentTrack
@@ -594,20 +597,54 @@ export function DiscoverView() {
         </div>
       ) : null}
 
-      {status === "ready" && reels.length > 0 && hasUpcoming ? (
+      {status === "ready" && upcoming.length > 0 ? (
         <section className="rounded-xl border border-border bg-card p-2">
           <div className="flex items-baseline justify-between gap-2 px-1.5 pt-0.5 pb-1">
             <p className="text-[12px] font-semibold">Up next</p>
-            <Button
-              variant="ghost"
-              size="xs"
-              onClick={() => openPlayerPanel("queue")}
-              className="text-muted-foreground"
-            >
-              Queue
-            </Button>
+            <span className="text-[10px] font-medium tracking-[0.08em] text-muted-foreground uppercase">
+              30-second previews
+            </span>
           </div>
-          <QueuePreview />
+
+          <ul className="flex flex-col gap-0.5">
+            {upcoming.map(({ reel, position }) => (
+              <li key={`${reel.track.provider}-${reel.track.id}-next`}>
+                <button
+                  type="button"
+                  onClick={() => {
+                    goTo(position);
+                    playQueue(feedTracks, position);
+                  }}
+                  className="flex w-full items-center gap-2.5 rounded-xl px-2 py-1.5 text-left outline-none transition-colors hover:bg-secondary/70 focus-visible:ring-2 focus-visible:ring-ring/60"
+                >
+                  <TrackArtwork
+                    track={reel.track}
+                    className="size-9 rounded-md border border-border"
+                    iconClassName="size-4"
+                  />
+
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-[13px] font-medium">
+                      {displayTitle(reel.track)}
+                    </span>
+                    <span className="block truncate text-[11px] text-muted-foreground">
+                      {displayArtist(reel.track)}
+                    </span>
+                  </span>
+
+                  <span className="shrink-0 text-[11px] text-muted-foreground tabular-nums">
+                    {formatDuration(playableSeconds(reel.track))}
+                  </span>
+
+                  <IconPlayerPlay
+                    aria-hidden
+                    stroke={1.9}
+                    className="size-3.5 shrink-0 text-muted-foreground"
+                  />
+                </button>
+              </li>
+            ))}
+          </ul>
         </section>
       ) : null}
 
