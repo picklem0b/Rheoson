@@ -6,6 +6,8 @@ import {
   IconChartBar,
   IconCheck,
   IconChevronDown,
+  IconCloudCheck,
+  IconDeviceLaptop,
   IconDevices,
   IconDownload,
   IconLock,
@@ -25,6 +27,7 @@ import { useProfile } from "@/hooks/useProfile";
 import { downloadBackup, readLocalUsage } from "@/lib/backup";
 import type { TablerIcon } from "@/lib/icons";
 import { readListeningStreak } from "@/lib/listeningDays";
+import { activityAudiences } from "@/lib/preferences";
 import {
   type ProfileAccent,
   profileAccentGradient,
@@ -148,6 +151,15 @@ export function ProfileView() {
 
   const initial = profileInitials(profile.displayName);
   const tracksInPlaylists = playlists.reduce((sum, item) => sum + item.tracks.length, 0);
+  const audience = activityAudiences.find((entry) => entry.id === preferences.activityVisibility);
+
+  /* One line per section, so the folded list still says what is on. */
+  const summaries: Record<Section, string> = {
+    security: signedIn ? "Signed in" : "Guest",
+    activity: preferences.pauseActivity ? "Paused" : (audience?.label ?? "Friends"),
+    devices: "1 device",
+    data: formatBytes(usage.bytes),
+  };
 
   return (
     <div className="flex flex-col gap-6">
@@ -160,7 +172,7 @@ export function ProfileView() {
         </p>
       </header>
 
-      <section className="overflow-hidden border border-foreground/30 pane">
+      <section className="overflow-hidden rounded-2xl border border-border/60 pane">
         <div className="flex items-center gap-3.5 p-3.5">
           <span
             className={`grid size-16 shrink-0 place-items-center rounded-[2px] bg-gradient-to-br ${profileAccentGradient(
@@ -187,6 +199,10 @@ export function ProfileView() {
           >
             {editing ? "Cancel" : "Edit"}
           </button>
+        </div>
+
+        <div className="border-t border-border/60 px-3.5 py-3">
+          <AccountSection />
         </div>
 
         {editing ? (
@@ -415,37 +431,44 @@ export function ProfileView() {
         </section>
       ) : null}
 
-      <section className="flex flex-col gap-2">
-        <div className="flex items-baseline justify-between gap-3 border-b border-foreground/55 pb-1.5">
+      <section className="flex flex-col gap-2.5">
+        <div className="flex items-baseline justify-between gap-3">
           <h2 className="font-display text-[21px] leading-none">Account settings</h2>
           <span className="eyebrow">
             {sections.length} sections · {signedIn ? "account" : "guest"}
           </span>
         </div>
 
-        <ul className="flex flex-col border-t border-foreground/25">
+        <ul className="flex flex-col gap-2">
           {sections.map((item) => {
             const expanded = open === item.id;
 
             return (
-              <li key={item.id} className="border-b border-foreground/25">
+              <li
+                key={item.id}
+                className="overflow-hidden rounded-2xl border border-border/60 pane"
+              >
                 <button
                   type="button"
                   onClick={() => setOpen(expanded ? null : item.id)}
                   aria-expanded={expanded}
-                  className="flex w-full items-center gap-3 px-1 py-3 text-left outline-none transition-colors hover:bg-foreground/[0.04] focus-visible:ring-2 focus-visible:ring-ring/50"
+                  className="flex w-full items-center gap-3 px-3.5 py-3 text-left outline-none transition-colors hover:bg-secondary/40 focus-visible:ring-2 focus-visible:ring-ring/50"
                 >
-                  <span className="grid size-8 shrink-0 place-items-center rounded-[2px] border border-foreground/20 text-foreground">
-                    <item.icon aria-hidden stroke={1.6} className="size-4" />
+                  <span className="grid size-9 shrink-0 place-items-center rounded-xl bg-secondary text-foreground">
+                    <item.icon aria-hidden stroke={1.7} className="size-4" />
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate font-display text-[17px] leading-none tracking-[-0.01em]">
+                    <span className="block truncate text-sm font-semibold tracking-tight">
                       {item.title}
                     </span>
-                    <span className="mt-1 block truncate text-[11px] leading-none text-muted-foreground">
+                    <span className="mt-0.5 block truncate text-[11px] text-muted-foreground">
                       {item.hint}
                     </span>
+                  </span>
+
+                  <span className="inline-flex shrink-0 items-center rounded-md bg-secondary px-2 py-1 text-[10px] font-medium text-muted-foreground">
+                    {summaries[item.id]}
                   </span>
 
                   <IconChevronDown
@@ -458,55 +481,122 @@ export function ProfileView() {
                 </button>
 
                 {expanded ? (
-                  <div className="mb-3 border-l-2 border-primary/60 bg-foreground/[0.03] px-3 py-3 text-[12px] leading-relaxed text-muted-foreground motion-safe:animate-in motion-safe:fade-in">
-                    {item.id === "security" ? (
-                      <div className="space-y-4">
-                        <AccountSection />
-                        <PrivacySettings />
-                      </div>
-                    ) : null}
+                  <div className="border-t border-border/60 bg-background/30 px-3.5 py-3.5 text-[12px] leading-relaxed text-muted-foreground motion-safe:animate-in motion-safe:fade-in">
+                    {item.id === "security" ? <PrivacySettings /> : null}
 
                     {item.id === "activity" ? <ActivitySettings /> : null}
 
                     {item.id === "devices" ? (
-                      <div className="space-y-2">
-                        <div className="flex items-center gap-2 rounded-lg border border-border/50 pane px-2.5 py-2">
-                          <IconDevices
-                            aria-hidden
-                            stroke={1.8}
-                            className="size-4 shrink-0 text-foreground"
-                          />
-                          <span className="flex-1 text-foreground">{device}</span>
-                          <span className="rounded-md bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
-                            This device
+                      <div className="flex flex-col gap-2">
+                        <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary/40 px-3 py-2.5">
+                          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-background text-foreground">
+                            <IconDeviceLaptop aria-hidden stroke={1.7} className="size-4" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-[13px] font-medium text-foreground">
+                              {device}
+                            </span>
+                            <span className="block text-[11px]">This browser, right now</span>
+                          </span>
+                          <span className="shrink-0 rounded-md bg-primary/15 px-1.5 py-0.5 text-[10px] font-semibold text-primary">
+                            Active
                           </span>
                         </div>
-                        <p>
-                          Saved songs, playlists, follows and settings sync through your account.
-                          Recently played, listening stats and the queue stay on this device.
+
+                        <div className="flex items-center gap-3 rounded-xl border border-border/60 bg-secondary/40 px-3 py-2.5">
+                          <span className="grid size-8 shrink-0 place-items-center rounded-lg bg-background text-foreground">
+                            <IconCloudCheck aria-hidden stroke={1.7} className="size-4" />
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block text-[13px] font-medium text-foreground">
+                              Account sync
+                            </span>
+                            <span className="block text-[11px]">
+                              Saved songs, playlists, follows and settings
+                            </span>
+                          </span>
+                          <span
+                            className={`shrink-0 rounded-md px-1.5 py-0.5 text-[10px] font-semibold ${
+                              signedIn
+                                ? "bg-primary/15 text-primary"
+                                : "bg-secondary text-muted-foreground"
+                            }`}
+                          >
+                            {signedIn ? "On" : "Guest"}
+                          </span>
+                        </div>
+
+                        <p className="px-1 text-[11px] leading-relaxed">
+                          Recently played, listening stats and the queue stay on this device.{" "}
+                          {signedIn
+                            ? "Signing in somewhere else brings the rest with you."
+                            : "Sign in above to carry saved songs, playlists and follows between devices."}
                         </p>
                       </div>
                     ) : null}
 
                     {item.id === "data" ? (
-                      <div className="space-y-2.5">
-                        <p>
-                          {liked.length} saved tracks, {playlists.length} playlists (
-                          {tracksInPlaylists} tracks) and {usage.keys} settings keys use{" "}
-                          {formatBytes(usage.bytes)} here.
-                        </p>
-                        <button
-                          type="button"
-                          onClick={downloadBackup}
-                          className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5 text-[11px] font-medium text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
-                        >
-                          <IconDownload aria-hidden stroke={1.9} className="size-3.5" />
-                          Export a backup
-                        </button>
-                        <p className="text-[11px]">
-                          The backup holds preferences, saved searches and the theme. Playlists stay
-                          in this device&apos;s library.
-                        </p>
+                      <div className="flex flex-col gap-3">
+                        <div className="grid grid-cols-3 gap-2">
+                          {[
+                            { label: "Saved", value: liked.length },
+                            { label: "Playlists", value: playlists.length },
+                            { label: "In lists", value: tracksInPlaylists },
+                          ].map((stat) => (
+                            <div
+                              key={stat.label}
+                              className="rounded-xl border border-border/60 bg-secondary/40 px-2 py-2 text-center"
+                            >
+                              <p className="text-[15px] leading-tight font-semibold text-foreground tabular-nums">
+                                {stat.value}
+                              </p>
+                              <p className="mt-0.5 text-[9px] font-medium tracking-wide text-muted-foreground uppercase">
+                                {stat.label}
+                              </p>
+                            </div>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-col gap-1.5">
+                          <div className="flex items-baseline justify-between gap-3">
+                            <span className="text-[11px] font-medium text-foreground">
+                              Local storage
+                            </span>
+                            <span className="text-[10px] text-muted-foreground tabular-nums">
+                              {formatBytes(usage.bytes)} · {usage.keys}{" "}
+                              {usage.keys === 1 ? "key" : "keys"}
+                            </span>
+                          </div>
+                          <span
+                            aria-hidden
+                            className="h-1.5 overflow-hidden rounded-full bg-secondary"
+                          >
+                            <span
+                              className="block h-full rounded-full bg-primary/70 transition-[width] duration-500"
+                              style={{
+                                width: `${Math.max(2, Math.min(100, (usage.bytes / (5 * 1024 * 1024)) * 100))}%`,
+                              }}
+                            />
+                          </span>
+                          <span className="text-[10px] text-muted-foreground">
+                            Of the roughly 5 MB a browser gives this app.
+                          </span>
+                        </div>
+
+                        <div className="flex flex-wrap items-center gap-2">
+                          <button
+                            type="button"
+                            onClick={downloadBackup}
+                            className="inline-flex items-center gap-1.5 rounded-lg border border-border/60 px-2.5 py-1.5 text-[11px] font-medium text-foreground outline-none transition-colors hover:bg-secondary focus-visible:ring-2 focus-visible:ring-ring/60"
+                          >
+                            <IconDownload aria-hidden stroke={1.9} className="size-3.5" />
+                            Export a backup
+                          </button>
+                          <span className="text-[11px] leading-relaxed">
+                            Preferences, saved searches and the theme. Playlists stay in this
+                            device&apos;s library.
+                          </span>
+                        </div>
                       </div>
                     ) : null}
                   </div>
