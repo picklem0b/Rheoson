@@ -186,7 +186,7 @@ export default function AppearancePage() {
         <ul className="flex flex-col gap-2">
           <SliderRow
             title="Glass opacity"
-            note="How opaque the header, the dock and the player are over content."
+            note="How opaque the header, the dock and the player are over content. Sheets and menus keep a denser floor, so the rows inside them stay readable."
             value={preferences.glassOpacity}
             min={0.4}
             max={1}

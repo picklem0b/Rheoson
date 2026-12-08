@@ -214,6 +214,10 @@
     --app-font-sans: var(--font-instrument), ui-sans-serif, system-ui, sans-serif;
     --app-font-mono: var(--font-geist-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
     --glass-alpha: 0.85;
+    /* Panels and sheets take a denser pour of the same glass. The opacity
+       slider still moves them, but a floor keeps the page from showing through
+       a list of rows. */
+    --glass-panel-alpha: clamp(0.92, calc(var(--glass-alpha, 0.85) + 0.1), 1);
     /* Two depths of printed shadow: a sheet lying on the stock, and one lifted
        off it (the floating dock, the now-playing card). */
     --shadow-sheet: 0 1px 1px rgba(34, 24, 14, 0.05), 0 10px 26px -16px rgba(34, 24, 14, 0.22);
@@ -700,47 +704,6 @@ html[data-reduce-motion="true"] *::after {
         var(--glass-shadow, var(--shadow-lift));
 }
 
-/* Liquid glass is a lens, not a fog. The backdrop is pushed past 100%
-   saturation so the colours behind the pane stay alive, a specular highlight
-   runs along the lit top edge, an ink hairline closes the rim, and two accent
-   pools bend the light at the corners. The ::after layer carries the sheen, so
-   the surface reads as curved glass rather than a blurred rectangle. */
-html[data-glass="liquid"] .glass {
-    background-image:
-        linear-gradient(155deg, #ffffff3d 0%, #ffffff0a 24%, transparent 48%),
-        radial-gradient(
-            130% 90% at 8% -12%,
-            color-mix(in oklab, var(--primary) 28%, transparent),
-            transparent 62%
-        ),
-        radial-gradient(
-            100% 80% at 100% 120%,
-            color-mix(in oklab, var(--primary) 16%, transparent),
-            transparent 60%
-        );
-    border-color: color-mix(in oklab, var(--foreground) 20%, transparent);
-    backdrop-filter: blur(26px) saturate(200%) brightness(1.04);
-    -webkit-backdrop-filter: blur(26px) saturate(200%) brightness(1.04);
-    box-shadow:
-        inset 0 1px 0 0 color-mix(in oklab, #ffffff 62%, transparent),
-        inset 0 -1px 0 0 color-mix(in oklab, var(--foreground) 16%, transparent),
-        inset 0 0 28px 0 color-mix(in oklab, #ffffff 10%, transparent),
-        var(--glass-shadow, var(--shadow-lift));
-}
-
-html[data-glass="liquid"] .glass::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    border-radius: inherit;
-    pointer-events: none;
-    background:
-        radial-gradient(60% 42% at 22% 0%, #ffffff5e, transparent 72%),
-        linear-gradient(to bottom, transparent 56%, #ffffff12 100%);
-    mix-blend-mode: soft-light;
-}
-
 /* The general pane. Cards, popovers, menus, setting tiles and inline wells are
    all cut from the same material as the chrome, so the glass setting reaches
    the whole app instead of only the header and the player. */
@@ -752,35 +715,6 @@ html[data-glass="liquid"] .glass::after {
     );
     backdrop-filter: blur(15px) saturate(135%);
     -webkit-backdrop-filter: blur(15px) saturate(135%);
-}
-
-html[data-glass="liquid"] .pane {
-    background-image:
-        linear-gradient(155deg, #ffffff30 0%, #ffffff08 22%, transparent 52%),
-        radial-gradient(
-            120% 100% at 4% -18%,
-            color-mix(in oklab, var(--primary) 16%, transparent),
-            transparent 62%
-        );
-    backdrop-filter: blur(22px) saturate(180%) brightness(1.03);
-    -webkit-backdrop-filter: blur(22px) saturate(180%) brightness(1.03);
-    box-shadow:
-        inset 0 1px 0 0 color-mix(in oklab, #ffffff 46%, transparent),
-        inset 0 -1px 0 0 color-mix(in oklab, var(--foreground) 10%, transparent);
-}
-
-/* The printed sheet used by the masthead cards gets the same lens. */
-html[data-glass="liquid"] .sheet {
-    background-color: color-mix(
-        in oklab,
-        var(--card) calc(var(--glass-alpha, 0.85) * 100%),
-        transparent
-    );
-    backdrop-filter: blur(20px) saturate(160%);
-    -webkit-backdrop-filter: blur(20px) saturate(160%);
-    box-shadow:
-        inset 0 1px 0 0 color-mix(in oklab, #ffffff 40%, transparent),
-        var(--shadow-sheet);
 }
 
 /* Solid is the off switch: the same surfaces painted with card stock, no lens. */
@@ -1081,3 +1015,24 @@ html[data-glass="liquid"] .sheet {
         var(--shadow-sheet);
 }
 
+/* ── Panels, held dense ───────────────────────────────────────────────────
+   The header and the dock can be as light as the slider says: they float over
+   the edge of a page. A sheet holds rows of type, so it keeps a floor under
+   its alpha — the backdrop still blurs and bends the page, but the page stops
+   showing through the list. The sheen drops back with it, so the surface reads
+   as thicker glass rather than a brighter fog. */
+html[data-glass] .glass-panel {
+    background-color: color-mix(
+        in oklab,
+        var(--card) calc(var(--glass-panel-alpha) * 100%),
+        transparent
+    );
+}
+
+.glass-panel::after {
+    opacity: 0.55;
+}
+
+html[data-glass="solid"] .glass-panel {
+    background-color: var(--card);
+}
