@@ -38,8 +38,11 @@ export function AppShell({ children }: { children: React.ReactNode }) {
     nestedPrefixes.some((prefix) => pathname.startsWith(prefix));
 
   /* Chat owns its composer: the bar would cover the field the listener is
-     typing in. Every other tab keeps the player. */
-  const showPlayer = Boolean(track) && !pathname.startsWith("/chat");
+     typing in. Discover is a full-screen reel with its own transport, so the
+     bar would cover the card and the Up next list. Every other tab keeps the
+     player. */
+  const showPlayer =
+    Boolean(track) && !pathname.startsWith("/chat") && !pathname.startsWith("/discover");
 
   const navOnTop = preferences.navPosition === "top";
   const showDock = !dockHidden;

@@ -298,11 +298,9 @@ export function DiscoverView() {
     reel,
     position: active + 1 + offset,
   }));
-  /* A playing track adds the mini player to the floor, so the reel gives up
-     that height instead of ending underneath the bar. */
-  const reelBox = currentTrack
-    ? "h-[calc(100svh-17.5rem)] max-h-[54rem] min-h-[24rem]"
-    : "h-[calc(100svh-14.5rem)] max-h-[54rem] min-h-[24rem]";
+  /* No player bar on this page, so the reel keeps the height the bar would
+     have taken. */
+  const reelBox = "h-[calc(100svh-14.5rem)] max-h-[54rem] min-h-[24rem]";
 
   return (
     <div className="flex flex-col gap-3">
