@@ -530,6 +530,30 @@ export async function playPreview(
   }, Math.max(5, seconds) * 1000);
 }
 
+/**
+ * Pause without dropping what is loaded. Discover hides the shared player, so
+ * arriving there has to silence a track that came in from another tab while
+ * the queue and position stay put for the way back.
+ */
+export function pausePlayback(): void {
+  clearPreviewTimer();
+
+  const wasLoading = state.loadingId !== null;
+
+  /* A load that is still resolving must not start on its own after this. */
+  playToken += 1;
+  audio?.pause();
+
+  if (wasLoading && audio) {
+    audio.removeAttribute("src");
+    audio.load();
+  }
+
+  if (state.playingId !== null || wasLoading) {
+    emit({ ...state, playingId: null, loadingId: null });
+  }
+}
+
 /** The bar's own button: resume or pause whatever it is holding. */
 export async function togglePlayback(): Promise<void> {
   const track = state.track;

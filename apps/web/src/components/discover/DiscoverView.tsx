@@ -24,7 +24,7 @@ import { Button } from "@/components/ui/Button";
 import { Skeleton } from "@/components/ui/Skeleton";
 import { usePreferences } from "@/hooks/usePreferences";
 import { useLibrary, usePlaybackProgress, usePreviewPlayer } from "@/hooks/usePreviewPlayer";
-import { playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
+import { pausePlayback, playPreview, playQueue, togglePlayback } from "@/lib/previewPlayer";
 import { providerLabel } from "@/lib/providers";
 import { readRecentTracks } from "@/lib/recentTracks";
 import { trackKind } from "@/lib/trackKind";
@@ -133,6 +133,13 @@ export function DiscoverView() {
 
     return () => controller.abort();
   }, [attempt, preferences.searchKinds, preferences.searchProviders, seed]);
+
+  /* Discover has no player bar, so a full-length track carried in from Home
+     would play with nothing to pause it. Arriving here silences the shared
+     player; the reel's own button is the only way sound starts on this page. */
+  useEffect(() => {
+    pausePlayback();
+  }, []);
 
   /* A swiped-in reel previews itself, but only after the listener has opted into
      sound by pressing play. The first card never autoplays on load. */
