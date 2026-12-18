@@ -86,7 +86,7 @@ fun ShareLyricsDialog(
     }
 
     val defaultSwatchColor = remember(swatches) {
-        swatches.firstOrNull()?.color ?: ColorContrastHelper.BRAND_LIME
+        swatches.firstOrNull()?.color ?: ColorContrastHelper.BRAND_PINK
     }
 
     var selectedSwatchColor by rememberSaveable { mutableIntStateOf(defaultSwatchColor) }

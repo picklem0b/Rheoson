@@ -39,7 +39,7 @@ object ArtworkResolver {
     suspend fun resolveArtwork(
         context: Context,
         trackInfo: TrackInfo,
-        themePrimaryColor: Int = ColorContrastHelper.BRAND_LIME,
+        themePrimaryColor: Int = ColorContrastHelper.BRAND_PINK,
     ): ArtworkResolution = withContext(Dispatchers.IO) {
         val targetUrl = determineArtworkUrl(trackInfo)
 

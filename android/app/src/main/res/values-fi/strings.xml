@@ -1317,7 +1317,7 @@
     <string name="lyshare_color_white">Valkoinen</string>
     <string name="lyshare_color_black">Musta</string>
     <string name="lyshare_color_accent">Korostus</string>
-    <string name="lyshare_color_brand">Rheoson Lime</string>
+    <string name="lyshare_color_brand">Rheoson Pink</string>
     <string name="lyshare_accessibility_line_selected">Valittu, rivi %1$d %2$d</string>
     <string name="lyshare_accessibility_line_unselected">Line %1$d of %2$d</string>
     <!-- Remaining screen strings -->

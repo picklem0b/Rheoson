@@ -121,8 +121,8 @@ fun RheosonJamSheet(
     val context = LocalContext.current
 
     val isDark = com.rheoson.app.ui.theme.LocalIsDarkTheme.current
-    val LimeAccent = if (isDark) Color(0xFFC9FB00) else Color(0xFF2E6B12)
-    val DarkTeal = if (isDark) Color(0xFF012226) else Color.White
+    val BrandPink = if (isDark) Color(0xFFFF1477) else Color(0xFFB0004F)
+    val Obsidian = if (isDark) Color(0xFF0D0A10) else Color.White
 
     var selectedTabIndex by remember { mutableIntStateOf(0) }
     var chatInputText by remember { mutableStateOf("") }
@@ -165,13 +165,13 @@ fun RheosonJamSheet(
                         modifier = Modifier
                             .size(32.dp)
                             .clip(CircleShape)
-                            .background(LimeAccent),
+                            .background(BrandPink),
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
                             painter = painterResource(id = R.drawable.ic_rheoson_logo_mono),
                             contentDescription = null,
-                            tint = DarkTeal,
+                            tint = Obsidian,
                             modifier = Modifier.size(18.dp),
                         )
                     }
@@ -185,12 +185,12 @@ fun RheosonJamSheet(
                             Box(
                                 modifier = Modifier
                                     .clip(RoundedCornerShape(4.dp))
-                                    .background(LimeAccent.copy(alpha = 0.15f))
+                                    .background(BrandPink.copy(alpha = 0.15f))
                                     .padding(horizontal = 6.dp, vertical = 2.dp),
                             ) {
                                 Text(
                                     text = if (uiState.isConnected) "LIVE" else if (uiState.isConnecting) "CONNECTING" else "LISTEN TOGETHER",
-                                    color = LimeAccent,
+                                    color = BrandPink,
                                     fontSize = 10.sp,
                                     fontWeight = FontWeight.Bold,
                                     fontFamily = FontFamily.Monospace,
@@ -219,7 +219,7 @@ fun RheosonJamSheet(
                     indicator = { tabPositions ->
                         TabRowDefaults.SecondaryIndicator(
                             Modifier.tabIndicatorOffset(tabPositions[selectedTabIndex]),
-                            color = LimeAccent,
+                            color = BrandPink,
                         )
                     },
                 ) {
@@ -244,13 +244,13 @@ fun RheosonJamSheet(
                     label = { Text("Your Display Name") },
                     placeholder = { Text("Listener") },
                     leadingIcon = {
-                        Icon(Icons.Rounded.AccountCircle, contentDescription = null, tint = LimeAccent)
+                        Icon(Icons.Rounded.AccountCircle, contentDescription = null, tint = BrandPink)
                     },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
                     shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
-                        focusedBorderColor = LimeAccent,
+                        focusedBorderColor = BrandPink,
                     ),
                 )
 
@@ -258,8 +258,8 @@ fun RheosonJamSheet(
 
                 if (selectedTabIndex == 0) {
                     JamStationsList(
-                        accent = LimeAccent,
-                        onAccent = DarkTeal,
+                        accent = BrandPink,
+                        onAccent = Obsidian,
                         enabled = !uiState.isConnecting,
                         onJoin = { viewModel.joinJamSession(it) },
                         counts = roomCounts,
@@ -296,7 +296,7 @@ fun RheosonJamSheet(
                                             }
                                         },
                                     ) {
-                                        Text("PASTE", color = LimeAccent, fontWeight = FontWeight.Bold, fontSize = 12.sp)
+                                        Text("PASTE", color = BrandPink, fontWeight = FontWeight.Bold, fontSize = 12.sp)
                                     }
                                 },
                                 singleLine = true,
@@ -308,7 +308,7 @@ fun RheosonJamSheet(
                                 modifier = Modifier.fillMaxWidth(),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = OutlinedTextFieldDefaults.colors(
-                                    focusedBorderColor = LimeAccent,
+                                    focusedBorderColor = BrandPink,
                                 ),
                             )
 
@@ -320,8 +320,8 @@ fun RheosonJamSheet(
                                     .height(50.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = LimeAccent,
-                                    contentColor = DarkTeal,
+                                    containerColor = BrandPink,
+                                    contentColor = Obsidian,
                                 ),
                             ) {
                                 Text(
@@ -356,7 +356,7 @@ fun RheosonJamSheet(
                                     .clip(RoundedCornerShape(10.dp))
                                     .border(
                                         width = if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) 1.5.dp else 1.dp,
-                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) LimeAccent else MaterialTheme.colorScheme.outlineVariant,
+                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) BrandPink else MaterialTheme.colorScheme.outlineVariant,
                                         shape = RoundedCornerShape(10.dp),
                                     )
                                     .clickable { viewModel.setPendingRoomMode(JamProtocolConstants.MODE_COLLABORATIVE) }
@@ -366,7 +366,7 @@ fun RheosonJamSheet(
                                 RadioButton(
                                     selected = uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE,
                                     onClick = { viewModel.setPendingRoomMode(JamProtocolConstants.MODE_COLLABORATIVE) },
-                                    colors = RadioButtonDefaults.colors(selectedColor = LimeAccent),
+                                    colors = RadioButtonDefaults.colors(selectedColor = BrandPink),
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Column {
@@ -386,7 +386,7 @@ fun RheosonJamSheet(
                                     .clip(RoundedCornerShape(10.dp))
                                     .border(
                                         width = if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) 1.5.dp else 1.dp,
-                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) LimeAccent else MaterialTheme.colorScheme.outlineVariant,
+                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) BrandPink else MaterialTheme.colorScheme.outlineVariant,
                                         shape = RoundedCornerShape(10.dp),
                                     )
                                     .clickable { viewModel.setPendingRoomMode(JamProtocolConstants.MODE_HOST_ONLY) }
@@ -396,7 +396,7 @@ fun RheosonJamSheet(
                                 RadioButton(
                                     selected = uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY,
                                     onClick = { viewModel.setPendingRoomMode(JamProtocolConstants.MODE_HOST_ONLY) },
-                                    colors = RadioButtonDefaults.colors(selectedColor = LimeAccent),
+                                    colors = RadioButtonDefaults.colors(selectedColor = BrandPink),
                                 )
                                 Spacer(Modifier.width(8.dp))
                                 Column {
@@ -417,8 +417,8 @@ fun RheosonJamSheet(
                                     .height(50.dp),
                                 shape = RoundedCornerShape(12.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = LimeAccent,
-                                    contentColor = DarkTeal,
+                                    containerColor = BrandPink,
+                                    contentColor = Obsidian,
                                 ),
                             ) {
                                 Icon(Icons.Rounded.Group, contentDescription = null, modifier = Modifier.size(18.dp))
@@ -528,7 +528,7 @@ fun RheosonJamSheet(
                             fontWeight = FontWeight.Bold,
                             fontFamily = FontFamily.Monospace,
                             letterSpacing = 5.sp,
-                            color = LimeAccent,
+                            color = BrandPink,
                         )
 
                         Row(
@@ -551,8 +551,8 @@ fun RheosonJamSheet(
                                 onClick = { viewModel.shareInvite(uiState.roomCode) },
                                 shape = RoundedCornerShape(10.dp),
                                 colors = ButtonDefaults.buttonColors(
-                                    containerColor = LimeAccent,
-                                    contentColor = DarkTeal,
+                                    containerColor = BrandPink,
+                                    contentColor = Obsidian,
                                 ),
                             ) {
                                 Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
@@ -576,7 +576,7 @@ fun RheosonJamSheet(
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) LimeAccent.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh)
+                                        .background(if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) BrandPink.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh)
                                         .clickable { viewModel.changeActiveRoomMode(JamProtocolConstants.MODE_COLLABORATIVE) }
                                         .padding(horizontal = 8.dp, vertical = 4.dp),
                                 ) {
@@ -584,13 +584,13 @@ fun RheosonJamSheet(
                                         text = "Collaborative",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) LimeAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_COLLABORATIVE) BrandPink else MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                                 Box(
                                     modifier = Modifier
                                         .clip(RoundedCornerShape(6.dp))
-                                        .background(if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) LimeAccent.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh)
+                                        .background(if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) BrandPink.copy(alpha = 0.2f) else MaterialTheme.colorScheme.surfaceContainerHigh)
                                         .clickable { viewModel.changeActiveRoomMode(JamProtocolConstants.MODE_HOST_ONLY) }
                                         .padding(horizontal = 8.dp, vertical = 4.dp),
                                 ) {
@@ -598,7 +598,7 @@ fun RheosonJamSheet(
                                         text = "Host Only",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) LimeAccent else MaterialTheme.colorScheme.onSurfaceVariant,
+                                        color = if (uiState.roomMode == JamProtocolConstants.MODE_HOST_ONLY) BrandPink else MaterialTheme.colorScheme.onSurfaceVariant,
                                     )
                                 }
                             }
@@ -674,7 +674,7 @@ fun RheosonJamSheet(
                                 Icon(
                                     imageVector = if (uiState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
                                     contentDescription = if (uiState.isPlaying) "Pause" else "Play",
-                                    tint = if (canControl) LimeAccent else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
+                                    tint = if (canControl) BrandPink else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                 )
                             }
                             IconButton(
@@ -697,7 +697,7 @@ fun RheosonJamSheet(
                 JamUpNext(
                     queue = uiState.queue,
                     isAdmin = uiState.isMainHost,
-                    accent = LimeAccent,
+                    accent = BrandPink,
                 )
                 Spacer(modifier = Modifier.height(10.dp))
 
@@ -733,14 +733,14 @@ fun RheosonJamSheet(
                                     modifier = Modifier
                                         .size(20.dp)
                                         .clip(CircleShape)
-                                        .background(if (p.isHost) LimeAccent else MaterialTheme.colorScheme.primary),
+                                        .background(if (p.isHost) BrandPink else MaterialTheme.colorScheme.primary),
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Text(
                                         text = p.name.firstOrNull()?.uppercase() ?: "L",
                                         fontSize = 11.sp,
                                         fontWeight = FontWeight.Bold,
-                                        color = if (p.isHost) DarkTeal else Color.White,
+                                        color = if (p.isHost) Obsidian else Color.White,
                                     )
                                 }
                                 Text(
@@ -752,10 +752,10 @@ fun RheosonJamSheet(
                                     Box(
                                         modifier = Modifier
                                             .clip(RoundedCornerShape(4.dp))
-                                            .background(LimeAccent.copy(alpha = 0.2f))
+                                            .background(BrandPink.copy(alpha = 0.2f))
                                             .padding(horizontal = 4.dp, vertical = 1.dp),
                                     ) {
-                                        Text(roleBadge(p, uiState.isRadio), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = LimeAccent)
+                                        Text(roleBadge(p, uiState.isRadio), fontSize = 9.sp, fontWeight = FontWeight.Bold, color = BrandPink)
                                     }
                                 }
                                 HostActionButton(
@@ -763,7 +763,7 @@ fun RheosonJamSheet(
                                     myUserId = uiState.myUserId,
                                     isMainHost = uiState.isMainHost,
                                     coHostId = uiState.coHostId,
-                                    accent = LimeAccent,
+                                    accent = BrandPink,
                                     onGrant = viewModel::grantHost,
                                     onRevoke = viewModel::revokeHost,
                                     isRadio = uiState.isRadio,
@@ -808,7 +808,7 @@ fun RheosonJamSheet(
                             } else {
                                 items(chatMessages) { msg ->
                                     Column(modifier = Modifier.clickable { replyTo = msg }) {
-                                        msg.replyTo?.let { ReplyQuote(it, LimeAccent) }
+                                        msg.replyTo?.let { ReplyQuote(it, BrandPink) }
                                         Row(
                                             verticalAlignment = Alignment.CenterVertically,
                                             horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -817,7 +817,7 @@ fun RheosonJamSheet(
                                                 text = msg.userName + ":",
                                                 style = MaterialTheme.typography.labelSmall,
                                                 fontWeight = FontWeight.Bold,
-                                                color = if (msg.isHost) LimeAccent else MaterialTheme.colorScheme.primary,
+                                                color = if (msg.isHost) BrandPink else MaterialTheme.colorScheme.primary,
                                             )
                                             Text(
                                                 text = msg.text,
@@ -832,7 +832,7 @@ fun RheosonJamSheet(
                         replyTo?.let { target ->
                             ReplyPreviewBar(
                                 message = target,
-                                accent = LimeAccent,
+                                accent = BrandPink,
                                 onCancel = { replyTo = null },
                             )
                         }
@@ -859,7 +859,7 @@ fun RheosonJamSheet(
                                     }
                                 },
                             ) {
-                                Icon(Icons.Rounded.Send, contentDescription = "Send", tint = LimeAccent)
+                                Icon(Icons.Rounded.Send, contentDescription = "Send", tint = BrandPink)
                             }
                         }
                     }

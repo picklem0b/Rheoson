@@ -135,7 +135,7 @@ fun SharePreviewScreen(
     // Auto-revert cover swatch to color swatch if user switches to Song mode
     LaunchedEffect(selectedMode) {
         if (selectedMode == CardMode.Song && selectedSwatchColor == ColorContrastHelper.SWATCH_COVER_ART) {
-            val fallback = swatches.firstOrNull { !it.isCoverArt }?.color ?: ColorContrastHelper.BRAND_LIME
+            val fallback = swatches.firstOrNull { !it.isCoverArt }?.color ?: ColorContrastHelper.BRAND_PINK
             onSwatchChange(fallback)
         }
     }

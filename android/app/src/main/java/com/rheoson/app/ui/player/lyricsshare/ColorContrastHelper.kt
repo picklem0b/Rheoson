@@ -36,7 +36,7 @@ data class DerivedCardColors(
 object ColorContrastHelper {
 
     const val SWATCH_COVER_ART: Int = 0x00C0BEA7 // Sentinel ARGB for Cover Art background swatch
-    const val BRAND_LIME: Int = 0xFFC9FB00.toInt()
+    const val BRAND_PINK: Int = 0xFFFF1477.toInt()
     const val DEFAULT_DARK: Int = 0xFF12161A.toInt()
     const val PURE_WHITE: Int = 0xFFFFFFFF.toInt()
     const val PURE_BLACK: Int = 0xFF333333.toInt()
@@ -261,7 +261,7 @@ object ColorContrastHelper {
             ColorSwatch("peach", 0, 0xFFFFB59E.toInt(), label = "Peach"),
             ColorSwatch("sky", 0, 0xFF9ED8FF.toInt(), label = "Sky"),
             ColorSwatch("wine", 0, 0xFF4A1230.toInt(), label = "Wine"),
-            ColorSwatch("brand", com.rheoson.app.R.string.lyshare_color_brand, BRAND_LIME),
+            ColorSwatch("brand", com.rheoson.app.R.string.lyshare_color_brand, BRAND_PINK),
         )
         // The picker keys selection by colour, so a cover tone equal to a preset must not appear twice.
         return (cover + presets).distinctBy { it.color }

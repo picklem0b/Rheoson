@@ -65,7 +65,7 @@ data class ThemeUiState(
      *  (wallpaper) only takes over when no now-playing color is active:
      *  now-playing wins, wallpaper-dynamic is next, manual/mono last. */
     val isNowPlayingThemed: Boolean = false,
-    /** Dedicated Rheoson Signature Theme inspired by the app logo icon (#C9FB00 & #012226). */
+    /** Dedicated Rheoson Signature Theme inspired by the app logo icon (#FF1477 & #0D0A10). */
     val isRheosonTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
@@ -300,7 +300,7 @@ class ThemeRepository @Inject constructor(
             colorScheme = darkScheme,
             amoled = isAmoled,
             mode = prefs.accentMode,
-            accentColorHex = if (isRheoson) "#C9FB00" else prefs.accentColor,
+            accentColorHex = if (isRheoson) "#FF1477" else prefs.accentColor,
             useCustomFont = misc.useCustomFont,
             useBoldFont = misc.useBoldFont,
             liquidGlass = isGlass,
@@ -316,13 +316,13 @@ class ThemeRepository @Inject constructor(
         applicationScope,
         SharingStarted.Eagerly,
         ThemeUiState(
-            darkColorScheme = Md3SchemeBuilder.buildDarkScheme("#006B58", false, false, useLegacyColors = true),
-            lightColorScheme = Md3SchemeBuilder.buildLightScheme("#006B58", false),
+            darkColorScheme = Md3SchemeBuilder.buildDarkScheme("#FF1477", false, false, useLegacyColors = true),
+            lightColorScheme = Md3SchemeBuilder.buildLightScheme("#FF1477", false),
             themeMode = ThemeMode.SYSTEM,
-            colorScheme = Md3SchemeBuilder.buildDarkScheme("#006B58", false, false, useLegacyColors = true),
+            colorScheme = Md3SchemeBuilder.buildDarkScheme("#FF1477", false, false, useLegacyColors = true),
             amoled = false,
             mode = AccentMode.DYNAMIC,
-            accentColorHex = "#006B58",
+            accentColorHex = "#FF1477",
             useCustomFont = true,
             liquidGlass = false,
             md3NavBar = false,

@@ -72,7 +72,7 @@ class ArtworkResolutionOrderTest {
     @Test
     fun createBrandFallbackGradient_returnsValidBitmap() {
         val gradient = ArtworkResolver.createBrandFallbackGradient(
-            accentColor = ColorContrastHelper.BRAND_LIME,
+            accentColor = ColorContrastHelper.BRAND_PINK,
             width = 100,
             height = 100,
         )

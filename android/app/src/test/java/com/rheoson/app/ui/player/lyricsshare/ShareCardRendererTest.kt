@@ -43,7 +43,7 @@ class ShareCardRendererTest {
             title = "I Feel It Coming",
             artist = "The Weeknd ft. Daft Punk",
             coverBitmap = sampleCover,
-            swatchColor = ColorContrastHelper.BRAND_LIME,
+            swatchColor = ColorContrastHelper.BRAND_PINK,
             targetWidth = 720,
         )
 
@@ -79,7 +79,7 @@ class ShareCardRendererTest {
 
     @Test
     fun renderSongCard_failedArt_usesBrandFallbackGradient() = runTest {
-        val fallbackGradient = ArtworkResolver.createBrandFallbackGradient(ColorContrastHelper.BRAND_LIME, 200, 200)
+        val fallbackGradient = ArtworkResolver.createBrandFallbackGradient(ColorContrastHelper.BRAND_PINK, 200, 200)
         val spec = ShareCardSpec(
             mode = CardMode.Song,
             lines = listOf(
@@ -88,7 +88,7 @@ class ShareCardRendererTest {
             title = "Offline Song",
             artist = "Unknown Artist",
             coverBitmap = fallbackGradient,
-            swatchColor = ColorContrastHelper.BRAND_LIME,
+            swatchColor = ColorContrastHelper.BRAND_PINK,
             targetWidth = 720,
         )
 

@@ -1649,7 +1649,7 @@ fun SettingsScreen(
                                         iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                         title = textContext.getString(R.string.set_accent_color_label),
-                                        subtitle = textContext.getString(R.string.set_color_sub, (theme?.accentColorHex ?: "#006B58").toString()),
+                                        subtitle = textContext.getString(R.string.set_color_sub, (theme?.accentColorHex ?: "#FF1477").toString()),
                                         onClick = { activeTab = SettingsTab.ACCENT },
                                         position = position,
                                         isHighlighted = highlightedSettingId == "appearance.accent_preset",
@@ -1724,7 +1724,7 @@ fun SettingsScreen(
                         item {
                             AccentSettingsPage(
                                 currentMode = theme?.mode ?: AccentMode.DYNAMIC,
-                                currentHex = theme?.accentColorHex ?: "#006B58",
+                                currentHex = theme?.accentColorHex ?: "#FF1477",
                                 savedPresets = savedAccentPresets,
                                 onApply = viewModel::setManualAccent,
                                 onPickMonochrome = { viewModel.setAccentMode(AccentMode.MONOCHROME) },

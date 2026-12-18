@@ -108,15 +108,15 @@
     <string name="settings_section_app_icon">App Icon</string>
     <string name="settings_app_icon_sub">Choose your home screen &amp; in-app logo</string>
     <string name="app_icon_default">Default</string>
-    <string name="app_icon_default_sub">Original Electric Lime &amp; Obsidian Teal</string>
+    <string name="app_icon_default_sub">Original Rheoson Pink &amp; White</string>
     <string name="app_icon_desktop">Desktop</string>
     <string name="app_icon_desktop_sub">Rheoson Desktop Player edition</string>
     <string name="app_icon_white">Pure White</string>
-    <string name="app_icon_white_sub">White logo with black strip lines</string>
+    <string name="app_icon_white_sub">Pink logo on a white background</string>
     <string name="app_icon_black">Obsidian Black</string>
-    <string name="app_icon_black_sub">Black logo with white strip lines</string>
+    <string name="app_icon_black_sub">Pink logo on a black background</string>
     <string name="settings_rheoson_theme">Rheoson Signature Theme</string>
-    <string name="settings_rheoson_theme_sub">Bespoke logo palette • Electric Lime &amp; Obsidian Teal</string>
+    <string name="settings_rheoson_theme_sub">Bespoke logo palette • Rheoson Pink &amp; Obsidian</string>
     <string name="settings_amoled">AMOLED Mode</string>
     <string name="settings_amoled_sub">Pure black background (Dark mode only)</string>
     <string name="settings_legacy_colors">Use legacy colours</string>
@@ -1368,7 +1368,7 @@
     <string name="lyshare_color_white">White</string>
     <string name="lyshare_color_black">Black</string>
     <string name="lyshare_color_accent">Accent</string>
-    <string name="lyshare_color_brand">Rheoson Lime</string>
+    <string name="lyshare_color_brand">Rheoson Pink</string>
     <string name="lyshare_accessibility_line_selected">Selected, line %1$d of %2$d</string>
     <string name="lyshare_accessibility_line_unselected">Line %1$d of %2$d</string>
     <!-- Remaining screen strings -->

@@ -401,7 +401,7 @@ private fun normalizeAccentHex(hex: String): String = if (hex.startsWith("#")) h
 
 private fun parseAccentColor(hex: String): Color = runCatching {
     Color(android.graphics.Color.parseColor(normalizeAccentHex(hex)))
-}.getOrElse { Color(0xFF006B58) }
+}.getOrElse { Color(0xFFFF1477) }
 
 private fun Color.toAccentHex(): String =
     String.format(Locale.ROOT, "#%06X", toArgb() and 0x00FFFFFF)

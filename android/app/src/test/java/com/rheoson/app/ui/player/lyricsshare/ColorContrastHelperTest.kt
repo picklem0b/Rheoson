@@ -60,7 +60,7 @@ class ColorContrastHelperTest {
 
     @Test
     fun deriveTextColors_onBrandLime_meetsWcagRequirements() {
-        val derived = ColorContrastHelper.deriveTextColors(ColorContrastHelper.BRAND_LIME)
+        val derived = ColorContrastHelper.deriveTextColors(ColorContrastHelper.BRAND_PINK)
 
         val lyricsContrast = ColorContrastHelper.contrastRatio(derived.lyricsTextColor, derived.backgroundColor)
         assertThat(lyricsContrast).isAtLeast(7.0)
@@ -171,7 +171,7 @@ class ColorContrastHelperTest {
         assertThat(white.darkColor).isEqualTo(0xFFB2B2B2.toInt())
 
         val brandSwatch = swatches.first { it.id == "brand" }
-        assertThat(brandSwatch.color).isEqualTo(ColorContrastHelper.BRAND_LIME)
+        assertThat(brandSwatch.color).isEqualTo(ColorContrastHelper.BRAND_PINK)
     }
 
     @Test
