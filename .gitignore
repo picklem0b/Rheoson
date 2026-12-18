@@ -19,7 +19,7 @@ graphify-out/
 # .env / .env.local files.
 !web/.env.production
 # VPS bind-mount payload — the whole library + user state lives here
-data/
+/data/
 
 # Python
 __pycache__/
@@ -28,7 +28,7 @@ __pycache__/
 dump.rdb
 
 # Signed release artifacts and signing material — build output, never source
-builds/
+/builds/
 *.jks
 *.keystore
 
