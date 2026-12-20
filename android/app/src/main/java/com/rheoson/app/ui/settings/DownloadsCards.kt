@@ -179,7 +179,7 @@ internal fun ActiveDownloadCard(
                         text = download.title,
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Bold,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
@@ -270,7 +270,7 @@ internal fun DownloadedTrackCard(
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = if (isPlaying) FontWeight.Bold else FontWeight.SemiBold,
                         color = if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f, fill = false),
                     )
@@ -315,7 +315,7 @@ internal fun DownloadedTrackCard(
                         style = MaterialTheme.typography.bodySmall,
                         fontWeight = FontWeight.Medium,
                         color = MaterialTheme.colorScheme.primary,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.clickable { onSelectArtist() },
                     )
@@ -329,7 +329,7 @@ internal fun DownloadedTrackCard(
                             text = track.album,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.clickable { onSelectAlbum() },
                         )
@@ -344,7 +344,7 @@ internal fun DownloadedTrackCard(
                     text = "$durationText$sizeText \u2022 ${formatDate(track.downloadedAtMillis)}",
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

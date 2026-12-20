@@ -317,7 +317,7 @@ fun AutoEqScreen(
                     FilledTonalButton(onClick = { viewModel.saveForCurrentDevice() }, enabled = state.settings.filters.isNotEmpty()) {
                         Icon(Icons.Rounded.Headphones, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
-                        Text(stringResource(R.string.autoeq_devices_save, current.label), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.autoeq_devices_save, current.label), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 deviceProfiles.forEach { (key, saved) ->
@@ -460,7 +460,7 @@ private fun TargetCard(state: AutoEqState, viewModel: AutoEqViewModel) {
         }
         Box {
             OutlinedButton(onClick = { menuOpen = true }, modifier = Modifier.fillMaxWidth()) {
-                Text(currentName, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(currentName, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Icon(Icons.Rounded.ExpandMore, contentDescription = null)
             }
             DropdownMenu(expanded = menuOpen, onDismissRequest = { menuOpen = false }) {
@@ -1000,7 +1000,7 @@ private fun ImportPeqDialog(
                     ) {
                         Icon(Icons.Rounded.ContentPaste, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.autoeq_import_clipboard), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.autoeq_import_clipboard), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     OutlinedButton(
                         onClick = { com.rheoson.app.ui.common.launchSafely(filePickerLauncher, "*/*", context) },
@@ -1008,7 +1008,7 @@ private fun ImportPeqDialog(
                     ) {
                         Icon(Icons.Rounded.FolderOpen, contentDescription = null, modifier = Modifier.size(16.dp))
                         Spacer(Modifier.width(4.dp))
-                        Text(stringResource(R.string.autoeq_import_file), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(stringResource(R.string.autoeq_import_file), maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                 }
                 OutlinedTextField(

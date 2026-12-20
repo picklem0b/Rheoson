@@ -304,7 +304,7 @@ internal fun YouTubeAccountRow(
                     accountName.ifBlank { textContext.getString(R.string.set_connected) },
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
                 if (!channelHandle.isNullOrBlank()) {
@@ -371,7 +371,7 @@ internal fun SpotifyAccountRow(
                     textContext.getString(R.string.set_connected_sp_dc),
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                 )
                 Text(
@@ -490,7 +490,7 @@ internal fun LastFmIntegrationCard(
                         if (isConnected && username.isNotBlank()) username else textContext.getString(R.string.set_scrobbler_not_connected),
                         style = MaterialTheme.typography.bodyLarge,
                         fontWeight = FontWeight.Medium,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                     )
                     if (!isConnected) {

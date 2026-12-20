@@ -171,7 +171,7 @@ internal fun DownloadTabBar(
                     text = "${stringResource(tab.labelRes)} ($count)",
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

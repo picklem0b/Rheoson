@@ -410,7 +410,7 @@ fun ExternalPlaylistImportScreen(
                                                     text = pl.name,
                                                     style = MaterialTheme.typography.titleSmall,
                                                     fontWeight = FontWeight.Bold,
-                                                    maxLines = 1,
+                                                    maxLines = 2,
                                                     overflow = TextOverflow.Ellipsis,
                                                 )
                                                 Spacer(Modifier.height(2.dp))
@@ -697,7 +697,7 @@ private fun PreviewSummaryCard(
                             author,
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                         )
                     }
@@ -773,7 +773,7 @@ private fun ExternalTrackRowCard(
                     text = row.title,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Medium,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 if (row.artist.isNotBlank()) {
@@ -781,7 +781,7 @@ private fun ExternalTrackRowCard(
                         text = row.artist,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

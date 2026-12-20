@@ -335,7 +335,7 @@ internal fun EqualizerSheet(
                         onClick = { presetMenuOpen = true },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
-                        Text(eq.presetName, modifier = Modifier.weight(1f), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(eq.presetName, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
                         Icon(Icons.Rounded.ExpandMore, contentDescription = "Choose a preset")
                     }
                     DropdownMenu(expanded = presetMenuOpen, onDismissRequest = { presetMenuOpen = false }) {
