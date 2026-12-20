@@ -56,7 +56,7 @@ data class ThemeUiState(
      *  true, container roles in [colorScheme] are semi-translucent and the
      *  chrome surfaces get specular glass dressing. */
     val liquidGlass: Boolean = true,
-    val md3NavBar: Boolean = false,
+    val md3NavBar: Boolean = true,
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures (Settings toggle). */
     val uiHaptics: Boolean = true,
@@ -325,7 +325,7 @@ class ThemeRepository @Inject constructor(
             accentColorHex = "#FF1477",
             useCustomFont = true,
             liquidGlass = true,
-            md3NavBar = false,
+            md3NavBar = true,
             hideNavTabs = false,
             isRheosonTheme = false,
             useLegacyColors = true,

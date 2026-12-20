@@ -47,8 +47,8 @@ data class ThemePrefs(
     val amoled: Boolean = false,
     /** Translucent glass chrome. On by default. */
     val liquidGlass: Boolean = true,
-    /** Optional compact Material 3 floating dock instead of the standard bottom tabs. */
-    val md3NavBar: Boolean = false,
+    /** Compact Material 3 floating dock instead of the standard bottom tabs. On by default. */
+    val md3NavBar: Boolean = true,
     /** Whether bottom navigation tabs are completely hidden. */
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures across the app. */
@@ -90,7 +90,7 @@ class ThemePreferences @Inject constructor(
                 accentMode = AccentMode.fromStorage(p.readSafely(Keys.ACCENT_MODE)),
                 amoled = p.readSafely(Keys.AMOLED) ?: false,
                 liquidGlass = p.readSafely(Keys.LIQUID_GLASS) ?: true,
-                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: false,
+                md3NavBar = p.readSafely(Keys.MD3_NAV_BAR) ?: true,
                 hideNavTabs = p.readSafely(Keys.HIDE_NAV_TABS) ?: false,
                 uiHaptics = p.readSafely(Keys.UI_HAPTICS) ?: true,
                 rheosonTheme = p.readSafely(Keys.RHEOSON_THEME) ?: false,

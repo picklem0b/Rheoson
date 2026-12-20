@@ -128,7 +128,7 @@ val LocalLiquidGlassClearControls = staticCompositionLocalOf { false }
 val LocalLiquidGlassMediaBackdrop = compositionLocalOf { false }
 
 /** Shared toggle for classic Material 3 full-width bottom navigation bar. */
-val LocalMd3NavBar = staticCompositionLocalOf { false }
+val LocalMd3NavBar = staticCompositionLocalOf { true }
 
 /** Background-only source for surfaces inside the captured scrolling content. */
 // Dynamic: switched per route and per player state; static recomposed the whole subtree.
