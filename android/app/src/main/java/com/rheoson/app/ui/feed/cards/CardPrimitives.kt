@@ -160,7 +160,7 @@ internal fun CardTextArea(
 
 /** Bold card title, ellipsized. */
 @Composable
-internal fun CardTitle(text: String, maxLines: Int = 1, modifier: Modifier = Modifier) {
+internal fun CardTitle(text: String, maxLines: Int = 2, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
