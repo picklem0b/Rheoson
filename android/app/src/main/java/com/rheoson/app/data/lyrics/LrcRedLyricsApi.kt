@@ -104,7 +104,7 @@ class LrcRedLyricsApi @Inject constructor(
     private suspend fun fetchUrl(url: String): String? {
         val request = Request.Builder()
             .url(url)
-            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/clash-projects/rheoson)")
+            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/picklem0b/Rheoson)")
             .header("Accept", "*/*")
             .get()
             .build()

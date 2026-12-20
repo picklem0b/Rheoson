@@ -64,6 +64,14 @@ internal val LocalSupportPrompt = staticCompositionLocalOf<SupportPromptUiState?
 
 @Composable
 internal fun SupportPromptHost(
+    @Suppress("UNUSED_PARAMETER") artworkVisible: Boolean,
+    content: @Composable () -> Unit,
+) {
+    content()
+}
+
+@Composable
+private fun SupportPromptHostImpl(
     artworkVisible: Boolean,
     content: @Composable () -> Unit,
 ) {

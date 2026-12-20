@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 Rheoson Authors (https://github.com/Clash-Projects/Rheoson-Native)
+ * Copyright (C) 2026 Rheoson Authors (https://github.com/picklem0b/Rheoson)
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *

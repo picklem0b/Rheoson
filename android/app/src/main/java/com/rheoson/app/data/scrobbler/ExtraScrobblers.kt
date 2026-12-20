@@ -75,7 +75,7 @@ internal fun normalizeServer(raw: String, fallback: String): String {
 }
 
 private val json = Json { ignoreUnknownKeys = true }
-private val USER_AGENT = "Rheoson/${BuildConfig.VERSION_NAME} (https://github.com/Clash-Projects/Rheoson-Native)"
+private val USER_AGENT = "Rheoson/${BuildConfig.VERSION_NAME} (https://github.com/picklem0b/Rheoson)"
 private const val TAG = "ExtraScrobblers"
 
 internal object ExtraScrobbleStamp {

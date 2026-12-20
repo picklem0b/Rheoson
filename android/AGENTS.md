@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `5.2.1` / code `33`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.1.3` / code `3`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -18,7 +18,6 @@ Automix transitions, lossless addons, and Bit-Perfect USB DAC output).
 - **`:app`** — main Android application (`compileSdk 37`, default `minSdk 29` or
   `-PminSdk=24`, `targetSdk 35`, JVM 17). Build types: `debug`, `release`
   (R8 + resource shrinking), `rawRelease` (release-signed without shrinking).
-  `-PvivoOrigin=true` switches `applicationId` to `com.tencent.qqmusic`.
 - **`:audio:decent-usb-audio-driver`** — C++/CMake USB audio driver library
   (`com.decent.usbaudio`) used for bit-perfect USB DAC exclusive output.
 
@@ -124,8 +123,6 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
 - **minSdk 29**, plus a legacy build at `-PminSdk=24` (Android 7–9). Every API above
   24 needs a `Build.VERSION.SDK_INT` guard or an AndroidX compat call.
   `Notification.Builder.setColorized` (26) has crashed Android 7 before.
-- **vivo build** (`-PvivoOrigin=true`) ships as package `com.tencent.qqmusic`. Do not
-  assume `context.packageName == "com.rheoson.app"`.
 - **Native libs must be 16 KB-aligned.** `libffmpegJNI.so` (media3-ffmpeg-decoder
   1.2.1+1) is not, so FFmpeg is gated by `FfmpegCompat.isUsable`.
 - **InnerTubeX is called by reflection** (`InnerTubeXStreamExtractor`) because its

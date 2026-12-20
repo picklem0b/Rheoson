@@ -149,7 +149,7 @@ class BetterLyricsApi @Inject constructor(
         }
         val request = Request.Builder()
             .url(builder.build())
-            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/clash-projects/rheoson)")
+            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/picklem0b/Rheoson)")
             .header("Accept", "application/json")
             .get()
             .build()

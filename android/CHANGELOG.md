@@ -1,5 +1,29 @@
 # Changelog
 
+## [3.1.3] - 2026-12-21
+
+### 🧹 Changed
+
+* Removed Clash Projects support, community, donation and other-app links from the app, About screen and Settings search.
+* Update checks, source-code links and Discord Rich Presence now point to github.com/picklem0b/Rheoson.
+* Crash reporting stays off unless a DSN is supplied at build time.
+* Removed vivo Origin build entries from docs and release workflows.
+
+## [3.1.2] - 2026-12-21
+
+### ✨ What's New
+
+* New Rheoson logos, launcher icons, splash art, TV banner, Wear icons and repo banners.
+* New pink (#FF1477) light and dark theme colours.
+
+## [3.1.1] - 2026-12-21
+
+### 🔄 Rebrand
+
+* Renamed the app to Rheoson (app id `com.lethabo.rheoson`, packages `com.rheoson.*`).
+* Removed the vivo Origin clone build and `com.tencent.qqmusic`.
+
+
 ## [5.2.1] - 2026-11-13
 
 ### ✨ What's New

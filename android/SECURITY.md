@@ -14,10 +14,8 @@ Security fixes are provided for the latest stable release of Rheoson.
 If you discover a security vulnerability in Rheoson, please report it privately rather than creating a public issue.
 
 ### How to Report
-* Reach out privately to the maintainers on Telegram:
-  * Channel: https://t.me/clashprojects
-  * Discussion Group: https://t.me/clashdiscussion
-* Alternatively, submit a private security advisory through the GitHub repository.
+* Submit a private security advisory through the GitHub repository:
+  https://github.com/picklem0b/Rheoson/security/advisories/new
 * Include:
   * Description of the vulnerability
   * Affected versions and components

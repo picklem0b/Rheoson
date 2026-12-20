@@ -61,7 +61,7 @@ class RheosonLyricsApi @Inject constructor(private val okHttpClient: OkHttpClien
         videoId?.takeIf { it.isNotBlank() }?.let { url.addQueryParameter("yt_id", it) }
         val request = Request.Builder()
             .url(url.build())
-            .header("User-Agent", "Rheoson/${BuildConfig.VERSION_NAME} (https://github.com/Clash-Projects/Rheoson-Native)")
+            .header("User-Agent", "Rheoson/${BuildConfig.VERSION_NAME} (https://github.com/picklem0b/Rheoson)")
             .header("Accept", "application/json")
             .get()
             .build()

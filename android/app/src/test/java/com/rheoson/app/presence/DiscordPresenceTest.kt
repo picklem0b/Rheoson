@@ -183,7 +183,7 @@ class DiscordPresenceTest {
         assertEquals("Get Rheoson", buttons[1].jsonObject["label"]?.jsonPrimitive?.content)
         // Native build, not the desktop one.
         assertEquals(
-            "https://github.com/Clash-Projects/Rheoson-Native",
+            "https://github.com/picklem0b/Rheoson",
             buttons[1].jsonObject["url"]?.jsonPrimitive?.content,
         )
 
@@ -191,7 +191,7 @@ class DiscordPresenceTest {
         // to deep-link, so it falls back to the releases page.
         val local = DiscordPresence.buildActivity(state(track = track(videoId = null)), NOW_MS)["buttons"]!!.jsonArray
         assertEquals(
-            "https://github.com/Clash-Projects/Rheoson-Native/releases",
+            "https://github.com/picklem0b/Rheoson/releases",
             local[0].jsonObject["url"]?.jsonPrimitive?.content,
         )
     }

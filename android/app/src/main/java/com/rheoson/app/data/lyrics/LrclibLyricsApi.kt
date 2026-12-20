@@ -102,7 +102,7 @@ class LrclibLyricsApi @Inject constructor(
 
         val request = Request.Builder()
             .url(urlBuilder.build())
-            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/clash-projects/rheoson)")
+            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/picklem0b/Rheoson)")
             .build()
 
         return try {
@@ -129,7 +129,7 @@ class LrclibLyricsApi @Inject constructor(
 
         val request = Request.Builder()
             .url(urlBuilder.build())
-            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/clash-projects/rheoson)")
+            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/picklem0b/Rheoson)")
             .build()
 
         return try {

@@ -8,65 +8,11 @@
 
 <br/>
 
-<p align="center">
-  <a href="https://t.me/clashprojects" target="_blank"><img src="docs/badges/btn_telegram_support.svg" alt="Telegram Support" height="42" /></a>
-  <a href="https://t.me/MaterialYouApp" target="_blank"><img src="docs/badges/btn_telegram_channel.svg" alt="Telegram Channel" height="42" /></a>
-  <a href="https://discord.gg/DmyM2p2fMe" target="_blank"><img src="docs/badges/btn_discord.svg" alt="Discord Community" height="42" /></a>
-</p>
 
-<p align="center">
-  <a href="https://trendshift.io/repositories/197973?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-197973" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/197973/daily?language=Kotlin" alt="Clash-Projects%2FRheoson-Native | Trendshift" width="250" height="55" />
-  </a>
-  &nbsp;
-  <a href="https://trendshift.io/repositories/197973?utm_source=trendshift-badge&amp;utm_medium=badge&amp;utm_campaign=badge-trendshift-197973" target="_blank" rel="noopener noreferrer">
-    <img src="https://trendshift.io/api/badge/trendshift/repositories/197973/weekly?language=Kotlin" alt="Clash-Projects%2FRheoson-Native | Trendshift" width="250" height="55" />
-  </a>
-  &nbsp;
-  <a href="https://fmhy.net/mobile#youtube-music" target="_blank" rel="noopener noreferrer">
-    <img src="https://cdn.jsdelivr.net/gh/JMcrafter26/badges@main/src/assets/available/fmhy/cozy.svg" alt="Clash-Projects%2FRheoson-Native | FMHY" height="55" />
-  </a>
-</p>
 </div>
 
 ---
 
-## Sponsors
-
-<table align="center">
-  <tr>
-    <td align="center" width="300">
-      <a href="https://app.greptile.com/signup?ref=MTY0NjAxOjkxMmI2MWJhLTU4NTEtNDJjNS04NTcxLTRjNDQ2ZTk1ZGYwYQ==">
-        <img src="docs/badges/btn_greptile.svg" height="32" alt="Code Reviews By Greptile" />
-      </a>
-      <br />
-      <sub>Code Review</sub>
-    </td>
-    <td align="center" width="300">
-      <a href="https://crowdin.com/project/rheoson-native">
-        <img src="https://img.shields.io/badge/Crowdin-Localization-2E3340?style=for-the-badge&logo=crowdin&logoColor=white" height="32" alt="Crowdin" />
-      </a>
-      <br />
-      <sub>Community Localization</sub>
-    </td>
-  </tr>
-  <tr>
-    <td align="center" width="300">
-      <a href="https://www.blacksmith.sh/">
-        <img src="docs/badges/btn_blacksmith.svg" height="32" alt="CI Powered By Blacksmith" />
-      </a>
-      <br />
-      <sub>CI Runners &amp; Caching</sub>
-    </td>
-    <td align="center" width="300">
-      <a href="https://sentry.io/">
-        <img src="docs/badges/btn_sentry.svg" height="32" alt="Error Monitoring By Sentry" />
-      </a>
-      <br />
-      <sub>Error Monitoring</sub>
-    </td>
-  </tr>
-</table>
 
 ---
 
@@ -162,9 +108,8 @@ For audio lovers, Rheoson packs Bit-Perfect USB DAC output, Lossless FLAC addon 
 
 | Channel | Source | Compatibility |
 |:---|:---|:---|
-| **Stable Release** | [GitHub Releases](https://github.com/Clash-Projects/Rheoson-native/releases) | Recommended for all users • Android 7.0+ (API 24+) |
-| **Nightly Builds** | [GitHub Actions](https://github.com/Clash-Projects/Rheoson-native/actions) | Latest automated builds with bleeding-edge features |
-| **Desktop App** | [Rheoson-Desktop](https://github.com/Clash-Projects/Rheoson-Desktop) | Official desktop client for Windows, macOS & Linux |
+| **Stable Release** | [GitHub Releases](https://github.com/picklem0b/Rheoson/releases) | Recommended for all users • Android 7.0+ (API 24+) |
+| **Nightly Builds** | [GitHub Actions](https://github.com/picklem0b/Rheoson/actions) | Latest automated builds with bleeding-edge features |
 
 ### Quick Setup
 
@@ -187,8 +132,8 @@ For audio lovers, Rheoson packs Bit-Perfect USB DAC output, Lossless FLAC addon 
 
 ```bash
 # Clone the repository
-git clone https://github.com/Clash-Projects/Rheoson-native.git
-cd Rheoson-native
+git clone https://github.com/picklem0b/Rheoson.git
+cd Rheoson/android
 
 # Build the release APK (requires a signing key, see below)
 ./gradlew assembleRelease
@@ -211,29 +156,6 @@ Published APKs are built with `-PminSdk=24`, so they run on Android 7.0+. A plai
 
 ---
 
-## Support the Project
-
-If Rheoson has been useful to you, consider supporting its development.
-
-<div align="left">
-  <table style="margin: 0 auto; border-collapse: collapse; border: none;">
-    <tr>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://buymeacoffee.com/ajisth" target="_blank" style="text-decoration:none;"><img src="docs/badges/bmac.png" alt="Buy Me A Coffee" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://buymeachai.ezee.li/ajisth69" target="_blank" style="text-decoration:none;"><img src="docs/badges/upi.png" alt="UPI (Buy Me A Chai)" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-      <td align="center" style="padding: 15px; border: none;">
-        <a href="https://github.com/sponsors/ajisth69" target="_blank" style="text-decoration:none;"><img src="docs/badges/github_sponsors.svg" alt="GitHub Sponsors" width="140" style="border-radius: 12px; box-shadow: 0 8px 16px rgba(0,0,0,0.2);"/></a>
-      </td>
-    </tr>
-  </table>
-</div>
-
-
-
----
 
 
 ## Acknowledgements
@@ -251,6 +173,8 @@ Rheoson is made possible thanks to these open-source projects:
 
 [Here are many more who helped us a lot, thankuuuuuuuuu >3333](docs/credits.md)
 
+Rheoson Android is a GPL-3.0 rebrand of LastWave-Native by Clash Projects.
+
 ---
 
 ## Contributors
@@ -258,32 +182,13 @@ Rheoson is made possible thanks to these open-source projects:
 Rheoson wouldn't be possible without our incredible community of contributors. Thank you for making it better every day!
 
 <p align="center">
-  <a href="https://github.com/Clash-Projects/Rheoson-Native/graphs/contributors">
-    <img src="https://contrib.rocks/image?repo=Clash-Projects/Rheoson-Native" alt="Contributors" />
+  <a href="https://github.com/picklem0b/Rheoson/graphs/contributors">
+    <img src="https://contrib.rocks/image?repo=picklem0b/Rheoson" alt="Contributors" />
   </a>
 </p>
 
 ---
 
-<h2 align="center">Translations</h2>
-
-<p align="center">
-  <a href="https://crowdin.com/project/rheoson-native">
-    <img src="https://rheoson-crowdin-badges.clashgram.workers.dev/badge.svg" alt="Translated" />
-  </a>
-</p>
-
-<p align="center">
-  We use <a href="https://crowdin.com/project/rheoson-native">Crowdin</a> to translate Rheoson. <a href="https://crowdin.com/project/rheoson-native">Contribute a translation</a>.
-</p>
-
-<p align="center">
-  <a href="https://crowdin.com/project/rheoson-native">
-    <img src="https://rheoson-crowdin-badges.clashgram.workers.dev/chart.svg" alt="Translation Progress" />
-  </a>
-</p>
-
----
 
 
 ## Disclaimer
@@ -294,5 +199,3 @@ Rheoson is an open-source, non-commercial application developed strictly for edu
 - **Content Delivery:** Rheoson does not host, store on private servers, or distribute copyrighted media. All playback streams and metadata are resolved directly from public endpoints.
 - **Trademarks:** All product names, logos, trademarks, and registered trademarks belong to their respective owners.
 
-<!-- [![GitGem](https://gitgem.org/api/badge/github/Clash-Projects/Rheoson-Native.svg)](https://gitgem.org/github/Clash-Projects/Rheoson-Native) -->
-<a href="https://gitgem.org/github/Clash-Projects/Rheoson-Native"><img src="https://gitgem.org/api/badge/github/Clash-Projects/Rheoson-Native.svg" width="0" height="0" alt="" /></a>

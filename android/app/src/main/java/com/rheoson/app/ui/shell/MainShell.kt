@@ -268,7 +268,6 @@ fun MainShell(
     val ytConnection by mainShellViewModel.ytConnection.collectAsStateWithLifecycle()
     val settings by mainShellViewModel.settings.collectAsStateWithLifecycle(initialValue = null)
     var promptDismissedThisSession by rememberSaveable { mutableStateOf(false) }
-    var joinSupportDismissedThisSession by rememberSaveable { mutableStateOf(false) }
 
     val profileImageViewModel: com.rheoson.app.ui.home.ProfileImageViewModel = hiltViewModel()
     val customProfileImage by profileImageViewModel.image.collectAsStateWithLifecycle()
@@ -285,21 +284,7 @@ fun MainShell(
 
     val launching = launchBrandVisible()
     val currentSettings = settings
-    val shouldShowJoinSupport = currentSettings != null &&
-        !currentSettings.hasDismissedJoinSupportPrompt &&
-        !joinSupportDismissedThisSession
-
-    if (shouldShowJoinSupport && !launching) {
-        JoinSupportDialog(
-            onDismiss = {
-                mainShellViewModel.setDismissedJoinSupportPrompt(true)
-                joinSupportDismissedThisSession = true
-            },
-        )
-    }
-
     val shouldShowLoginPrompt = currentSettings != null &&
-        !shouldShowJoinSupport &&
         !ytConnection.isConnected &&
         currentSettings.enabledHttpAddons.isEmpty() &&
         !currentSettings.suppressYouTubeLoginPrompt &&

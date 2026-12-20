@@ -93,7 +93,7 @@ class BiniLyricsApi @Inject constructor(
         params.forEach { (key, value) -> builder.addQueryParameter(key, value) }
         val request = Request.Builder()
             .url(builder.build())
-            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/clash-projects/rheoson)")
+            .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/picklem0b/Rheoson)")
             .header("Accept", "application/json")
             .get()
             .build()
@@ -144,7 +144,7 @@ class BiniLyricsApi @Inject constructor(
         val ttml = try {
             val request = Request.Builder()
                 .url(documentUrl)
-                .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/clash-projects/rheoson)")
+                .header("User-Agent", "Rheoson-Android/1.0 (https://github.com/picklem0b/Rheoson)")
                 .header("Accept", "application/xml, text/xml, */*")
                 .get()
                 .build()

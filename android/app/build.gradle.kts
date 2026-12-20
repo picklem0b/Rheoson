@@ -238,18 +238,13 @@ android {
     defaultConfig {
         applicationId = "com.lethabo.rheoson"
         buildConfigField("boolean", "ANDROID_TV", androidTv.toString())
-        // Sentry project per app: the TV build reports to its own project. SENTRY_DSN overrides.
-        val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() }
-            ?: if (androidTv) {
-                "https://03cf18e273155a1f625a06645baff5dd@o4512566880501760.ingest.de.sentry.io/4512572920037456"
-            } else {
-                "https://a963185e8e3e4de25d31bff6dc10b1c9@o4512566880501760.ingest.de.sentry.io/4512572919709776"
-            }
+        // Crash reporting stays off unless the build environment supplies a DSN.
+        val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() } ?: ""
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
-        versionCode = 2
-        versionName = "3.1.2"
+        versionCode = 3
+        versionName = "3.1.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -623,7 +618,7 @@ tasks.matching {
 // source context and native symbols so crashes read as real code. Without it nothing uploads.
 sentry {
     val sentryToken = System.getenv("SENTRY_AUTH_TOKEN")?.takeIf { it.isNotBlank() }
-    org.set("clash-projects")
+    org.set("rheoson")
     projectName.set(if (androidTv) "rheoson-tv" else "rheoson-android")
     authToken.set(sentryToken)
     autoUploadProguardMapping.set(sentryToken != null)

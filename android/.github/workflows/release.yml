@@ -40,9 +40,6 @@ jobs:
           - variant: universal
             tasks: ':app:assembleRelease :app:assembleRawRelease :wear:assembleRelease'
             arguments: ''
-          - variant: vivo-origin
-            tasks: ':app:assembleRelease :wear:assembleRelease'
-            arguments: '-PvivoOrigin=true'
           - variant: android7
             tasks: ':app:assembleRelease'
             arguments: '-PminSdk=24'
@@ -171,10 +168,6 @@ jobs:
               fi
               cp wear/build/outputs/apk/release/wear-release.apk "final_apk/Rheoson-wear-v${TAG}.apk"
               ;;
-            vivo-origin)
-              cp "$(PICK_RELEASE_APK)" "final_apk/Rheoson-v${TAG}-vivo-origin.apk"
-              cp wear/build/outputs/apk/release/wear-release.apk "final_apk/Rheoson-wear-v${TAG}-vivo-origin.apk"
-              ;;
             android7)
               cp "$(PICK_RELEASE_APK)" "final_apk/Rheoson-v${TAG}-android7.apk"
               ;;
@@ -253,12 +246,7 @@ jobs:
           | **`Rheoson-v__TAG__-universal-uncompressed.apk`** (~89 MB) | **Android 10+ (Android 10 – 16+)** | **Raw Release.** Unminified debuggable variant with uncompressed native libraries. |
           | **`Rheoson-v__TAG__-android7.apk`** (~17 MB) | **Android 7.0 – 9.0 (Legacy)** | **Legacy Android 7.0+ Variant.** Built with compressed native libraries for older package managers. |
           | **`Rheoson-wear-v__TAG__.apk`** | **Wear OS 3+** | **Watch companion.** Controls playback on the standard phone app; install it on the paired watch. |
-          | **`Rheoson-wear-v__TAG__-vivo-origin.apk`** | **Wear OS 3+ with vivo phone variant** | **Watch companion for the vivo Origin build.** Matches its application ID and signing certificate. |
           | **`Rheoson-tv-v__TAG__.apk`** | **Android TV / Google TV (Android 10+)** | **TV release.** Landscape layouts, remote navigation and the same native audio engine. |
-          | **`Rheoson-v__TAG__-vivo-origin.apk`** (~22 MB) | **vivo phones (OriginOS)** | **vivo Origin Island & music widget build.** Separate APK so vivo's Origin Island and music widget show Rheoson. |
-
-          > [!NOTE]
-          > **vivo users (`Rheoson-v__TAG__-vivo-origin.apk`):** OriginOS only shows apps from vivo's own allowlist in Origin Island and the music widget, so this build uses an allowlisted package name. It installs as a **separate app** next to regular Rheoson (data is not shared), it **cannot be installed alongside the real QQ Music app**, and it updates itself from this vivo APK only. If you installed an older vivo build (shown as Spotify), uninstall it first.
 
           > [!WARNING]
           > **Notice for Android 7.0 – 9.0 Users (`Rheoson-v__TAG__-android7.apk`):**

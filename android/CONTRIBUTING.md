@@ -16,14 +16,13 @@ All contributors are expected to adhere to the [Code of Conduct](CODE_OF_CONDUCT
 
 ### Cloning the Repository
 ```bash
-git clone https://github.com/Clash-Projects/Rheoson-native.git
-cd Rheoson-native
+git clone https://github.com/picklem0b/Rheoson.git
+cd Rheoson/android
 ```
 
 ### Community & Questions
-For real-time development discussion and support:
-* Telegram Channel: https://t.me/clashprojects
-* Discussion Group: https://t.me/clashdiscussion
+For support and feature discussion, open an issue:
+* Issues: https://github.com/picklem0b/Rheoson/issues
 
 ### Local Configuration
 Copy `.env.example` to `.env` to supply build-time environment properties:

@@ -1,5 +1,5 @@
 /*
- * Copyright (C) 2026 Rheoson Authors (https://github.com/Clash-Projects/Rheoson-Native)
+ * Copyright (C) 2026 Rheoson Authors (https://github.com/picklem0b/Rheoson)
  *
  * SPDX-License-Identifier: GPL-3.0-only
  *
@@ -87,7 +87,7 @@ object DiscordPresence {
      * Repo the card's buttons open — this Android project, so "Get Rheoson"
      * lands on the native build.
      */
-    const val PROJECT_URL = "https://github.com/Clash-Projects/Rheoson-Native"
+    const val PROJECT_URL = "https://github.com/picklem0b/Rheoson"
     const val RELEASES_URL = "$PROJECT_URL/releases"
     const val DEFAULT_BUTTON_1 = "Listen On Rheoson"
     const val DEFAULT_BUTTON_2 = "Get Rheoson"
@@ -120,7 +120,7 @@ object DiscordPresence {
      * upload is required.
      */
     const val DISCORD_LOGO_URL =
-        "https://raw.githubusercontent.com/Clash-Projects/Rheoson-Native/main/assets/rheoson_logo.png"
+        "https://raw.githubusercontent.com/picklem0b/Rheoson/rheoson-v3/android/assets/rheoson_logo.png"
 
     /** 2 = "Listening to". */
     const val TYPE_LISTENING = 2

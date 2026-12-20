@@ -63,4 +63,6 @@ RecurSID, Robin, Sahan C Poojari (Sahank29), sawongam, shaktixdev, Shreyas, Simo
 sing8513sheridancollegeca-spec, sinisterchill, Srishanth Goud, Sudheer, Vin, Vishnuu S, wiwek13, xppenTC,
 Yadnesh Teli, yash ajay magar, 𝗔𝘆𝘂𝘀𝗵 𝗞
 
-[All contributors on GitHub](https://github.com/Clash-Projects/Rheoson-Native/graphs/contributors)
+[All contributors on GitHub](https://github.com/picklem0b/Rheoson/graphs/contributors)
+
+Rheoson Android is a GPL-3.0 rebrand of LastWave-Native by Clash Projects.

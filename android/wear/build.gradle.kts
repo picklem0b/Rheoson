@@ -22,8 +22,7 @@ android {
         targetSdk = 35
         versionCode = phoneAndroid.defaultConfig.versionCode
         versionName = phoneAndroid.defaultConfig.versionName
-        val sentryDsn = System.getenv("SENTRY_WEAR_DSN")?.takeIf { it.isNotBlank() }
-            ?: "https://4ea69f5c547a9da7a00367a3b130f037@o4512566880501760.ingest.de.sentry.io/4512572920299600"
+        val sentryDsn = System.getenv("SENTRY_WEAR_DSN")?.takeIf { it.isNotBlank() } ?: ""
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -132,7 +131,7 @@ dependencies {
 // source context and native symbols so crashes read as real code. Without it nothing uploads.
 sentry {
     val sentryToken = System.getenv("SENTRY_AUTH_TOKEN")?.takeIf { it.isNotBlank() }
-    org.set("clash-projects")
+    org.set("rheoson")
     projectName.set("rheoson-wear")
     authToken.set(sentryToken)
     autoUploadProguardMapping.set(sentryToken != null)

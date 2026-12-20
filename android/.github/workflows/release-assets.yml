@@ -144,23 +144,11 @@ jobs:
             output: app/build/outputs/apk/release/app-release.apk
             package: com.rheoson.app
             min_sdk: '29'
-          - variant: vivo-origin
-            task: :app:assembleRelease
-            arguments: '-PvivoOrigin=true'
-            output: app/build/outputs/apk/release/app-release.apk
-            package: com.tencent.qqmusic
-            min_sdk: '29'
           - variant: wear
             task: :wear:assembleRelease
             arguments: ''
             output: wear/build/outputs/apk/release/wear-release.apk
             package: com.rheoson.app
-            min_sdk: '30'
-          - variant: wear-vivo-origin
-            task: :wear:assembleRelease
-            arguments: '-PvivoOrigin=true'
-            output: wear/build/outputs/apk/release/wear-release.apk
-            package: com.tencent.qqmusic
             min_sdk: '30'
     env:
       SIGNING_KEY: ${{ secrets.SIGNING_KEY }}
@@ -266,8 +254,6 @@ jobs:
             APK="final_apk/Rheoson-tv-v${VERSION}.apk"
           elif [ "$VARIANT" = wear ]; then
             APK="final_apk/Rheoson-wear-v${VERSION}.apk"
-          elif [ "$VARIANT" = wear-vivo-origin ]; then
-            APK="final_apk/Rheoson-wear-v${VERSION}-vivo-origin.apk"
           else
             APK="final_apk/Rheoson-v${VERSION}-${VARIANT}.apk"
           fi
