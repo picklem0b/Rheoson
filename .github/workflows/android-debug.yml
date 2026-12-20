@@ -1,0 +1,82 @@
+name: Android Debug APK
+
+on:
+  push:
+    branches: [rheoson-v3]
+    paths:
+      - 'android/**'
+      - '.github/workflows/android-debug.yml'
+  workflow_dispatch:
+
+concurrency:
+  group: android-debug-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build debug APK
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Cache Android build cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/build-cache
+          key: ${{ runner.os }}-android-build-cache-${{ hashFiles('android/gradle/libs.versions.toml', 'android/**/build.gradle.kts') }}
+          restore-keys: ${{ runner.os }}-android-build-cache-
+
+      - name: Cache CMake/NDK build state
+        uses: actions/cache@v4
+        with:
+          path: |
+            android/app/.cxx
+            android/audio/decent-usb-audio-driver/.cxx
+          key: ${{ runner.os }}-cxx-debug-arm64-${{ hashFiles('android/app/src/main/cpp/CMakeLists.txt', 'android/app/src/main/cpp/**/*.cpp', 'android/app/src/main/cpp/**/*.h', 'android/audio/decent-usb-audio-driver/src/main/jni/**', 'android/app/build.gradle.kts', 'android/audio/decent-usb-audio-driver/build.gradle.kts') }}
+
+      - name: Install Android SDK packages
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37.0" "cmake;3.22.1" "platform-tools"
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew :app:assembleDebug \
+            -PtargetAbis=arm64-v8a \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g" \
+            -Dkotlin.daemon.jvmargs="-Xmx3g -XX:+UseParallelGC" \
+            --parallel --build-cache --max-workers=4 --stacktrace
+
+      - name: Name APK
+        working-directory: android
+        run: |
+          mkdir -p dist
+          VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
+          cp app/build/outputs/apk/debug/app-debug.apk "dist/Rheoson-v${VERSION}-debug-arm64.apk"
+          ls -lh dist
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Rheoson-debug-apk
+          path: android/dist/*.apk
+          if-no-files-found: error
+          retention-days: 30
