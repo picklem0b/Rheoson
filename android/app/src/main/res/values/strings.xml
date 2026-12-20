@@ -1086,10 +1086,10 @@
     <string name="set_discord_paused_title">Show When Paused</string>
     <string name="set_discord_paused_on">On • a Paused card stays up for up to 10 minutes</string>
     <string name="set_discord_paused_off">Off • the card clears as soon as you pause</string>
-    <string name="set_tg_sub">Join @clashprojects on Telegram</string>
-    <string name="set_discord_support">Discord Support</string>
-    <string name="set_discord_support_sub">Join our Discord community</string>
-    <string name="set_more_apps_sub">Join @MaterialYouApp on Telegram</string>
+    <string name="set_tg_sub">Project updates on GitHub</string>
+    <string name="set_discord_support">GitHub</string>
+    <string name="set_discord_support_sub">Open the project repository</string>
+    <string name="set_more_apps_sub">Open GitHub</string>
     <string name="toast_no_browser_tg">No compatible browser or Telegram app is available</string>
     <string name="toast_no_browser">No compatible browser is available</string>
     <string name="toast_no_browser_plain">No browser is available</string>
@@ -1162,7 +1162,7 @@
     <string name="set_cat_data">Data &amp; Storage</string>
     <string name="set_cat_data_sub">Backup &amp; Restore, Cache clearing, CSV history, Reset data</string>
     <string name="set_cat_about">About &amp; System</string>
-    <string name="set_cat_about_sub">App language, Updates, Community, Diagnostics, Source code</string>
+    <string name="set_cat_about_sub">App language, Updates, Diagnostics, Source code</string>
     <string name="set_dlq_suffix">Lossless &amp; YouTube</string>
     <string name="battery_restricted_warning">Music will stop in the background. Set App info → Battery to Unrestricted.</string>
     <string name="set_battery_restricted">Restricted • Tap to exempt from Samsung Device Care / sleeping apps</string>

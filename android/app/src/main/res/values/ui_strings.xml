@@ -127,8 +127,8 @@
     <string name="pl_choose" formatted="false">"Choose one or more playlists"</string>
     <string name="set_quality_hint" formatted="false">"Choose the preferred quality for this connection"</string>
     <string name="player_choose_video" formatted="false">"Choose video"</string>
-    <string name="profile_clashprojects_on_telegram" formatted="false">"@clashprojects on Telegram"</string>
-    <string name="profile_clashprojects_support" formatted="false">"ClashProjects Support"</string>
+    <string name="profile_clashprojects_on_telegram" formatted="false">"GitHub"</string>
+    <string name="profile_clashprojects_support" formatted="false">"Project Support"</string>
     <string name="player_close_video" formatted="false">"Close video"</string>
     <string name="player_close_video_show_album_art" formatted="false">"Close video, show album art"</string>
     <string name="profile_community_and_discussions" formatted="false">"Community &amp; discussions"</string>
@@ -212,7 +212,7 @@
     <string name="profile_material_you_apps" formatted="false">"Material You Apps"</string>
     <string name="profile_material_you_channel" formatted="false">"Material You Channel"</string>
     <string name="player_minimize_to_player" formatted="false">"Minimize to Now Playing"</string>
-    <string name="set_more_from_us" formatted="false">"More from us"</string>
+    <string name="set_more_from_us" formatted="false">"More"</string>
     <string name="common_music_haptics" formatted="false">"Music Haptics"</string>
     <string name="haptics_native_filters" formatted="false">"Native for whole song; DSP for filters"</string>
     <string name="profile_browser_hint" formatted="false">"No browser available to open link"</string>
