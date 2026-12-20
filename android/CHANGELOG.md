@@ -1,8 +1,7 @@
 # Changelog
 
-## [3.1.4] - 2026-12-21
+## [3.2.1] - 2026-12-21
 
-### 🧹 Changed
+### ⚡ Changed
 
-* Cleaned the last Clash/Telegram wording from About and profile strings.
-* Version shown in About now follows the v3.1.4 build.
+* Liquid Glass is now on by default for new installs and for users who never changed it.

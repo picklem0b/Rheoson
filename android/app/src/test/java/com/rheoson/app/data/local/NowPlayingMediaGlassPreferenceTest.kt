@@ -36,12 +36,12 @@ class NowPlayingMediaGlassPreferenceTest {
 
             prefs.setNowPlayingMediaGlassEnabled(true)
             withTimeout(5_000L) { prefs.settings.first { it.nowPlayingMediaGlassEnabled } }
-            assertThat(theme.prefs.first().liquidGlass).isFalse()
+            assertThat(theme.prefs.first().liquidGlass).isTrue()
 
-            theme.setLiquidGlass(true)
+            theme.setLiquidGlass(false)
             prefs.setNowPlayingMediaGlassEnabled(false)
             withTimeout(5_000L) { prefs.settings.first { !it.nowPlayingMediaGlassEnabled } }
-            assertThat(withTimeout(5_000L) { theme.prefs.first { it.liquidGlass } }.liquidGlass).isTrue()
+            assertThat(withTimeout(5_000L) { theme.prefs.first { !it.liquidGlass } }.liquidGlass).isFalse()
         } finally {
             scope.coroutineContext.job.cancelAndJoin()
         }
