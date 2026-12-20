@@ -12,7 +12,7 @@ updates:
 
   # Surface stale / drifting Gradle dependencies (A11).
   - package-ecosystem: gradle
-    directory: "/"
+    directory: "/apps/android"
     schedule:
       interval: weekly
     commit-message:

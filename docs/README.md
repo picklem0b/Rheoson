@@ -15,6 +15,7 @@ Welcome to the Rheoson documentation. Start wherever matches your goal — every
 | If you want to… | Read |
 |-----------------|------|
 | Understand what Rheoson is | [README](../README.md) → [Architecture](ARCHITECTURE.md) |
+| Find your way around the repo | [README repository map](../README.md#repository-map) |
 | Learn the codebase from the ground up | [Developer Handbook](handbook/README.md) — 23 chapters from first principles to full contribution |
 | Deploy your own instance | [Deployment](DEPLOYMENT.md) → [Operations](OPERATIONS.md) |
 | Contribute code | [Contributing](CONTRIBUTING.md) → [Development](DEVELOPMENT.md) |

@@ -11,7 +11,7 @@ Rheoson is a self-hosted music streaming + download app (Termux/Android APK firs
 - `apps/api/` — current FastAPI + Socket.IO backend (`app/`, `tests/`, `scripts/`).
 - `apps/web/` — current React + Vite website (`src/`, `public/`, Capacitor wrapper in `android/`).
 - `docs/` — long-form docs, architecture notes, handbook.
-- `.github/workflows/` — active CI workflows; workflow files inside `apps/` do not run.
+- `.github/` — active CI workflows, issue templates and Dependabot config.
 
 ## Version sync (all 5, always together)
 

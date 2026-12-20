@@ -4,7 +4,9 @@
 
 ---
 
-The Android app is not a second codebase. It is the web build loaded into a native shell that provides what a browser page lacks: an icon on a home screen, full-screen audio control, foreground services, and a file system to install into. **Capacitor** is that shell. This chapter covers the shell's anatomy, the bridge between web and native code, the Android-specific configuration that has real failure modes, and the pipeline that turns `apps/web/dist` into an installable APK.
+> **Note:** this chapter covers the legacy Capacitor wrapper in `apps/web/android/`. The current native Android app (Kotlin + Compose) lives in `apps/android/`.
+
+The Capacitor Android shell is not a second codebase. It is the web build loaded into a native shell that provides what a browser page lacks: an icon on a home screen, full-screen audio control, foreground services, and a file system to install into. **Capacitor** is that shell. This chapter covers the shell's anatomy, the bridge between web and native code, the Android-specific configuration that has real failure modes, and the pipeline that turns `apps/web/dist` into an installable APK.
 
 ## 12.1 The shell's anatomy
 

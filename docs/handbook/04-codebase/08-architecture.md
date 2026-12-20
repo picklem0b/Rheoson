@@ -36,11 +36,12 @@ Two programs, three channels between them: request/response over HTTP for everyt
 | Path | Owns |
 |---|---|
 | `AGENTS.md` | the codebase's own map, versioned with the code — the fastest orientation read |
-| `ARCHITECTURE.md` / `docs/` | long-form documentation, including this handbook |
+| `docs/` | long-form documentation, including `ARCHITECTURE.md` and this handbook |
 | `GIT_WORKFLOW.md` | branches, tags, releases — the process contract |
 | `docker-compose*.yml`, `render.yaml`, `Caddyfile`, `nginx/` | the three deployment shapes (dev, prod, VPS) — Chapter 18 |
 | `Makefile`, `scripts/` | task automation shared across environments |
-| `apps/api/`, `apps/web/` | the two programs — everything else exists to build or run them |
+| `apps/api/`, `apps/web/` | the backend and website — everything else exists to build or run them |
+| `apps/android/` | the native Android app (Kotlin + Compose) — separate from the web SPA |
 
 **`apps/api/` — the backend.**
 

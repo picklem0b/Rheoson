@@ -37,8 +37,9 @@ flowchart TD
 | Routers | `apps/api/app/routers/` | thin handlers; validation (Pydantic) at the boundary, business logic in services |
 | Services | `apps/api/app/services/` | search, ytmusic, metadata, stream, download, lyrics, artwork, local_history, track_identity, recommendation/taste, signal, spotify |
 | Data | `apps/api/app/core/database.py` + `app/services/track_identity.py` | MongoDB (Motor) + SQLite sidecar + local JSON mirror |
+| Native Android app | `apps/android/` | Kotlin + Compose app with its own playback engine, downloads, EQ and settings (separate from this SPA) |
 
-The frontend is a React SPA with ~15 routes (`apps/web/src/router.tsx`), global client state split across focused stores (`apps/web/src/store/`), and a thin typed API client (`apps/web/src/api/`). The mobile build is the same SPA wrapped by Capacitor (`apps/web/capacitor.config.ts`, `apps/web/android/`); the APK bakes the production API origin at build time via `import.meta.env.PROD`.
+The frontend is a React SPA with ~15 routes (`apps/web/src/router.tsx`), global client state split across focused stores (`apps/web/src/store/`), and a thin typed API client (`apps/web/src/api/`). The old web mobile build is the same SPA wrapped by Capacitor (`apps/web/capacitor.config.ts`, `apps/web/android/`); that APK bakes the production API origin at build time via `import.meta.env.PROD`. The native Android app lives separately in `apps/android/` (Kotlin + Compose).
 
 ## Backend architecture
 
