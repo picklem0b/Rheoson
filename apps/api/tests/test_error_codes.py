@@ -152,7 +152,7 @@ def test_router_http_exceptions_all_carry_registry_codes():
 
 
 def test_docs_error_codes_md_is_in_sync():
-    doc = Path(__file__).resolve().parents[2] / "docs" / "ERROR_CODES.md"
+    doc = Path(__file__).resolve().parents[3] / "docs" / "ERROR_CODES.md"
     assert doc.exists(), "docs/ERROR_CODES.md is the traceability map"
     text = doc.read_text()
     for code, message in ec.all_codes().items():

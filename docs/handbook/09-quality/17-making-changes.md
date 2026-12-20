@@ -20,11 +20,11 @@ While working: `git status` and `git diff --stat` between edits (13.2's loop), g
 **Add** — justify against Chapter 11 first, then:
 
 ```bash
-cd web && npm install <pkg>          # frontend — updates package.json + lockfile
-cd api && uv add <pkg>               # backend — updates pyproject.toml + uv.lock
+cd apps/web && npm install <pkg>          # frontend — updates package.json + lockfile
+cd apps/api && uv add <pkg>               # backend — updates pyproject.toml + uv.lock
 ```
 
-Wire it behind an existing boundary (a UI primitive under `components/ui/`, an API wrapper in its own module) and record architectural/functional additions in Chapter 11's chapter itself. **Remove** — delete every import (`grep -rn "<pkg>" web/src api/` proves it), then remove the declaration and re-lock. A dependency with no imports is dead weight and supply-chain surface.
+Wire it behind an existing boundary (a UI primitive under `components/ui/`, an API wrapper in its own module) and record architectural/functional additions in Chapter 11's chapter itself. **Remove** — delete every import (`grep -rn "<pkg>" apps/web/src apps/api/` proves it), then remove the declaration and re-lock. A dependency with no imports is dead weight and supply-chain surface.
 
 ## 17.3 Create a component
 
@@ -38,7 +38,7 @@ The gate demands: props typed (no `any`), every non-happy state handled if the c
 ## 17.4 Create a page
 
 1. Add the component under `pages/<name>/`.
-2. Register the route in `web/src/router.tsx` — inside the `RootLayout` shell unless fullscreen (7.11's NowPlaying exception).
+2. Register the route in `apps/web/src/router.tsx` — inside the `RootLayout` shell unless fullscreen (7.11's NowPlaying exception).
 3. Wire navigation from wherever the user reaches it.
 4. Implement all four states — loading, error, empty, happy (7.12) — using the Downloads page as the reference.
 5. If the page fetches: an API module function first (17.5), a hook or TanStack Query second, never `fetch` in the component.
@@ -55,7 +55,7 @@ Backend:
 
 Frontend:
 
-6. The typed wrapper in the matching `api/*.ts` module, returning the generated type — the regenerated `types/api-generated.ts` (step 5) makes the response checkable (5.6).
+6. The typed wrapper in the matching `web/src/api/*.ts` module, returning the generated type — the regenerated `types/api-generated.ts` (step 5) makes the response checkable (5.6).
 7. Consume via TanStack Query or a hook; component code stays fetch-free.
 
 The gates then enforce the whole chain: backend tests for the new behavior, `tsc` for the contract, the build for the bundle.
@@ -77,14 +77,14 @@ The same recipe for the JSON sidecars, minus the database: new fields default on
 
 ## 17.8 Add a test
 
-16.6's procedure applies verbatim. Choose the file by subject (policy → `test_guest_policy.py`, utilities → `web/src/__tests__/`), name it as a sentence, and run it against unmodified code first.
+16.6's procedure applies verbatim. Choose the file by subject (policy → `test_guest_policy.py`, utilities → `apps/web/src/__tests__/`), name it as a sentence, and run it against unmodified code first.
 
 ## 17.9 Ship a release
 
 The full sequence, from `GIT_WORKFLOW.md` — the only part of this chapter that must not be improvised:
 
 1. Gates green on `dev` (16.5), all planned work committed.
-2. **Bump the five version files together**: `api/pyproject.toml`, `web/package.json` (+ lockfile via `npm install --package-lock-only`), `web/src/lib/constants.ts`, `api/app/main.py`.
+2. **Bump the five version files together**: `apps/api/pyproject.toml`, `apps/web/package.json` (+ lockfile via `npm install --package-lock-only`), `apps/web/src/lib/constants.ts`, `apps/api/app/main.py`.
 3. Update `docs/CHANGELOG.md` — the phase's entry.
 4. Merge `dev` → `main`. **Resolve generated files by regenerating, not by hand** (14.6's rule).
 5. Verify on `main`: version surfaces, changelog, then gates once more.

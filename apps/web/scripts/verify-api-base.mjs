@@ -18,7 +18,7 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 
 const DIST = 'dist';
-// Keep in step with web/.env.production and api/app/core/config.py — the
+// Keep in step with apps/web/.env.production and apps/api/app/core/config.py — the
 // only host the shipped bundle should ever call.
 const CANONICAL = 'https://rheoson-api.onrender.com';
 
@@ -54,7 +54,7 @@ if (!hit) {
   console.error(
     `[verify-api-base] FAILED: no bundle contains the API origin "${expected}".\n` +
       'This build would call a relative /api and get HTML back instead of JSON.\n' +
-      'Set VITE_API_URL to the absolute backend origin (see web/.env.example).',
+      'Set VITE_API_URL to the absolute backend origin (see apps/web/.env.example).',
   );
   process.exit(1);
 }

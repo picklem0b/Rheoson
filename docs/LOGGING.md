@@ -60,7 +60,7 @@ defaults — the same fail-closed posture as `ENV`.
 
 ### Config file: `rheoson.logconfig.json`
 
-Looked up in order: `MUSIC_DIR` → working directory → `api/`. First hit wins.
+Looked up in order: `MUSIC_DIR` → working directory → `apps/api/`. First hit wins.
 Touch the file and the running server picks it up within ~15 s — no restart.
 
 ```json

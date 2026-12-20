@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.2.5` / code `9`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.3.1` / code `10`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen

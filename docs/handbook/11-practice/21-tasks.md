@@ -12,7 +12,7 @@ Graded tasks on the real repository. Each is small enough to finish in one sitti
 
 **B2 — Trace a request.** Follow one play of a downloaded track from tap to audio, writing the layer at each step (component → hook → api → router → service → stream route). Deliverable: the chain on paper, then confirm each hop in the code. *Skill: 8.4.*
 
-**B3 — Read a test.** Open `web/src/__tests__/formatters.test.ts` and, for each `it`, write the one-line promise it pins. Then run the suite (`npx vitest run`) and confirm every promise holds. *Skill: 16.2.*
+**B3 — Read a test.** Open `apps/web/src/__tests__/formatters.test.ts` and, for each `it`, write the one-line promise it pins. Then run the suite (`npx vitest run`) and confirm every promise holds. *Skill: 16.2.*
 
 **B4 — The version tour.** Find all five version surfaces (17.9's list) and confirm they agree. Then check the tag list (`git tag -l`) against the changelog's latest entry. Deliverable: a yes/no with evidence. *Skill: 14.8.*
 

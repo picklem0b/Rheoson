@@ -34,7 +34,7 @@ The handbook is organized in five parts:
 | ------- | -------------------------------------------------------- | --------------------------------------------------------------------------- |
 | 4       | [JavaScript Fundamentals](02-languages/04-javascript.md) | Syntax, functions, arrays and objects, destructuring, async, error handling |
 | 5       | [TypeScript in Practice](02-languages/05-typescript.md)  | Type annotations, narrowing, unions, generics, interfaces, the compiler     |
-| 6       | [Python for the Backend](02-languages/06-python.md)      | Python syntax, typing, async, decorators, Pydantic models as used in `api/` |
+| 6       | [Python for the Backend](02-languages/06-python.md)      | Python syntax, typing, async, decorators, Pydantic models as used in `apps/api/` |
 
 ### Part III — The Codebase
 
@@ -84,7 +84,7 @@ The handbook is organized in five parts:
 
 ## Conventions used in this handbook
 
-**Real code.** Nearly every example is taken from the repository, trimmed to the lines that matter. File paths such as `web/src/hooks/player.hook.ts` appear above snippets so they can be opened alongside the text.
+**Real code.** Nearly every example is taken from the repository, trimmed to the lines that matter. File paths such as `apps/web/src/hooks/player.hook.ts` appear above snippets so they can be opened alongside the text.
 
 **Concept versus implementation.** Where a chapter teaches a general concept, it says so; where it describes a decision specific to Rheoson, it explains the reasoning. The distinction matters when the codebase changes — concepts age slowly, implementation details quickly.
 

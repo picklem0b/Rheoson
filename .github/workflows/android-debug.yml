@@ -4,7 +4,7 @@ on:
   push:
     branches: [rheoson-v3]
     paths:
-      - 'android/**'
+      - 'apps/android/**'
       - '.github/workflows/android-debug.yml'
   workflow_dispatch:
 
@@ -38,16 +38,16 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.android/build-cache
-          key: ${{ runner.os }}-android-build-cache-${{ hashFiles('android/gradle/libs.versions.toml', 'android/**/build.gradle.kts') }}
+          key: ${{ runner.os }}-android-build-cache-${{ hashFiles('apps/android/gradle/libs.versions.toml', 'apps/android/**/build.gradle.kts') }}
           restore-keys: ${{ runner.os }}-android-build-cache-
 
       - name: Cache CMake/NDK build state
         uses: actions/cache@v4
         with:
           path: |
-            android/app/.cxx
-            android/audio/decent-usb-audio-driver/.cxx
-          key: ${{ runner.os }}-cxx-debug-arm64-${{ hashFiles('android/app/src/main/cpp/CMakeLists.txt', 'android/app/src/main/cpp/**/*.cpp', 'android/app/src/main/cpp/**/*.h', 'android/audio/decent-usb-audio-driver/src/main/jni/**', 'android/app/build.gradle.kts', 'android/audio/decent-usb-audio-driver/build.gradle.kts') }}
+            apps/android/app/.cxx
+            apps/android/audio/decent-usb-audio-driver/.cxx
+          key: ${{ runner.os }}-cxx-debug-arm64-${{ hashFiles('apps/android/app/src/main/cpp/CMakeLists.txt', 'apps/android/app/src/main/cpp/**/*.cpp', 'apps/android/app/src/main/cpp/**/*.h', 'apps/android/audio/decent-usb-audio-driver/src/main/jni/**', 'apps/android/app/build.gradle.kts', 'apps/android/audio/decent-usb-audio-driver/build.gradle.kts') }}
 
       - name: Install Android SDK packages
         run: |
@@ -56,7 +56,7 @@ jobs:
           "$SDKMANAGER" "platforms;android-37.0" "cmake;3.22.1" "platform-tools"
 
       - name: Build debug APK
-        working-directory: android
+        working-directory: apps/android
         run: |
           chmod +x gradlew
           ./gradlew :app:assembleDebug \
@@ -66,7 +66,7 @@ jobs:
             --parallel --build-cache --max-workers=4 --stacktrace
 
       - name: Name APK
-        working-directory: android
+        working-directory: apps/android
         run: |
           mkdir -p dist
           VERSION=$(grep 'versionName = ' app/build.gradle.kts | head -n1 | sed -E 's/.*"([^"]+)".*/\1/')
@@ -77,6 +77,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: Rheoson-debug-apk
-          path: android/dist/*.apk
+          path: apps/android/dist/*.apk
           if-no-files-found: error
           retention-days: 30

@@ -21,7 +21,7 @@ keep that console *readable*:
 Resolution order (last wins):
 
 1. Built-in defaults for the active profile
-2. ``rheoson.logconfig.json`` (MUSIC_DIR → CWD → api/)
+2. ``rheoson.logconfig.json`` (MUSIC_DIR → CWD → apps/api/)
 3. ``RHEOSON_LOG_PROFILE`` / ``RHEOSON_LOG_LEVEL`` / ``RHEOSON_LOG_CHANNELS``
 
 The config file is watched cheaply (mtime + size): touch it and the next
@@ -221,7 +221,7 @@ def _env_overrides() -> dict[str, Any]:
 
 def _config_file_paths() -> list[Path]:
     """Where rheoson.logconfig.json may live, in priority order."""
-    api_root = Path(__file__).resolve().parent.parent.parent  # api/
+    api_root = Path(__file__).resolve().parent.parent.parent  # apps/api/
     return [
         Path(settings.MUSIC_DIR) / "rheoson.logconfig.json",
         Path.cwd() / "rheoson.logconfig.json",

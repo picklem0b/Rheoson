@@ -154,7 +154,7 @@ export default function AccountSection() {
               <p>SPOTIFY_CLIENT_SECRET=...</p>
             </div>
             <p className="text-[12px] text-[var(--text-muted)]">
-              Termux users: add them to <span className="font-mono">api/.env</span>{" "}
+              Termux users: add them to <span className="font-mono">apps/api/.env</span>{" "}
               and restart the server. Render users: add them in the dashboard.
             </p>
             <SettingsRow

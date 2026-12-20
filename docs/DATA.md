@@ -1,6 +1,6 @@
 # Deep Dive — Data & Database
 
-> Companion pages: [Architecture](ARCHITECTURE.md), [Auth & Security](AUTH.md) (user isolation). Exact index definitions live in `api/app/core/database.py`.
+> Companion pages: [Architecture](ARCHITECTURE.md), [Auth & Security](AUTH.md) (user isolation). Exact index definitions live in `apps/api/app/core/database.py`.
 
 ## Two stores, one principle
 

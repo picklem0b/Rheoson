@@ -6,9 +6,9 @@
 
 ```mermaid
 flowchart TD
-    FE["Web (React 18 / Vite) — `web/src/`\nSPA, ~15 routes, per-feature stores"]
-    MB["Android (Capacitor WebView) — `web/android/`\nAPK bundle, stubs native access"]
-    API["API — FastAPI + Socket.IO\n`api/app/`"]
+    FE["Web (React 18 / Vite) — `apps/web/src/`\nSPA, ~15 routes, per-feature stores"]
+    MB["Android (Capacitor WebView) — `apps/web/android/`\nAPK bundle, stubs native access"]
+    API["API — FastAPI + Socket.IO\n`apps/api/app/`"]
     CK["Clerk (identity, sessions, webhooks)"]
     MONGO["MongoDB (user data, playlists,\nhistory, taste, recommendations)"]
     FILE["Local file store\nmusic + downloads + SQLite sidecar"]
@@ -32,20 +32,20 @@ flowchart TD
 
 | Layer | Where | What it owns |
 |-------|-------|--------------|
-| Entry point | `api/app/main.py` | mounts Socket.IO, registers routers, starts cron (APScheduler), configures CORS builtins + CORS_ORIGINS additive override, exposes `/health`, `/docs`, `/ws` |
-| Core | `api/app/core/` | settings, auth, deps, DB, health, exceptions, logging |
-| Routers | `api/app/routers/` | thin handlers; validation (Pydantic) at the boundary, business logic in services |
-| Services | `api/app/services/` | search, ytmusic, metadata, stream, download, lyrics, artwork, local_history, track_identity, recommendation/taste, signal, spotify |
-| Data | `api/app/core/database.py` + `app/services/track_identity.py` | MongoDB (Motor) + SQLite sidecar + local JSON mirror |
+| Entry point | `apps/api/app/main.py` | mounts Socket.IO, registers routers, starts cron (APScheduler), configures CORS builtins + CORS_ORIGINS additive override, exposes `/health`, `/docs`, `/ws` |
+| Core | `apps/api/app/core/` | settings, auth, deps, DB, health, exceptions, logging |
+| Routers | `apps/api/app/routers/` | thin handlers; validation (Pydantic) at the boundary, business logic in services |
+| Services | `apps/api/app/services/` | search, ytmusic, metadata, stream, download, lyrics, artwork, local_history, track_identity, recommendation/taste, signal, spotify |
+| Data | `apps/api/app/core/database.py` + `app/services/track_identity.py` | MongoDB (Motor) + SQLite sidecar + local JSON mirror |
 
-The frontend is a React SPA with ~15 routes (`web/src/router.tsx`), global client state split across focused stores (`web/src/store/`), and a thin typed API client (`web/src/api/`). The mobile build is the same SPA wrapped by Capacitor (`web/capacitor.config.ts`, `web/android/`); the APK bakes the production API origin at build time via `import.meta.env.PROD`.
+The frontend is a React SPA with ~15 routes (`apps/web/src/router.tsx`), global client state split across focused stores (`apps/web/src/store/`), and a thin typed API client (`apps/web/src/api/`). The mobile build is the same SPA wrapped by Capacitor (`apps/web/capacitor.config.ts`, `apps/web/android/`); the APK bakes the production API origin at build time via `import.meta.env.PROD`.
 
 ## Backend architecture
 
 ### How a request is authenticated
 
-1. The Clerk Provider obtains a session JWT (`getToken()`) and the API client injects it in the `Authorization: Bearer …` header (`web/src/api/client.api.ts`).
-2. `get_current_user` (in `api/app/core/deps.py`) verifies the token against Clerk's JWKS (cached ~1 h), enforcing RS256 + an `iss` allowlist + `exp`/`nbf`.
+1. The Clerk Provider obtains a session JWT (`getToken()`) and the API client injects it in the `Authorization: Bearer …` header (`apps/web/src/api/client.api.ts`).
+2. `get_current_user` (in `apps/api/app/core/deps.py`) verifies the token against Clerk's JWKS (cached ~1 h), enforcing RS256 + an `iss` allowlist + `exp`/`nbf`.
 3. User-scoped handlers key storage by `claims["sub"]` — per-user files get `.liked-<sub>.json`-style names; MongoDB queries filter by `user_id`.
 4. Dev fallback (`dev-user-local`) exists **only** when `ENV=development` AND Clerk is unconfigured. In production, missing Clerk config means every protected endpoint 401s — fail closed.
 5. Clerk session tokens are short-lived (~60 s). The client sends no token until one is available and briefly retries 401s on cold start instead of bouncing the user.
@@ -69,11 +69,11 @@ Dev-mode bypass and the auth-rule machinery are documented in [Auth & Security](
 | `signal_service.py` | Records play-complete / repeat / skip / queue-add / download signals; the feedback loop that trains recommendations |
 | `spotify_service.py` | Spotify-enhanced search and metadata when configured |
 
-### Core (`api/app/core/`)
+### Core (`apps/api/app/core/`)
 
 | Module | Responsibility |
 |--------|----------------|
-| `config.py` | Pydantic-settings + `validate_startup()` (production fails hard on missing Clerk secret); source `api/app/core/config.py` |
+| `config.py` | Pydantic-settings + `validate_startup()` (production fails hard on missing Clerk secret); source `apps/api/app/core/config.py` |
 | `auth.py` | Clerk JWKS fetch/cache, RS256 verification, Clerk Backend API helpers |
 | `deps.py` | `get_current_user` — the single auth dependency; dev fallback only when `ENV=development` AND Clerk unconfigured; otherwise fail-closed |
 | `database.py` | Motor client lifecycle, index creation, `db_available()`, graceful degradation |
@@ -83,7 +83,7 @@ Dev-mode bypass and the auth-rule machinery are documented in [Auth & Security](
 
 ## Data model
 
-MongoDB holds user-scoped data: users, playlists, liked track ids, search/play history, taste profile, recommendation state, signal aggregates. The local JSON mirror (`services/local_history.py`) store plays and likes per user as files beside the library when MongoDB is absent — and the local track-identity sidecar lives in `api/app/services/track_identity.py`.
+MongoDB holds user-scoped data: users, playlists, liked track ids, search/play history, taste profile, recommendation state, signal aggregates. The local JSON mirror (`services/local_history.py`) store plays and likes per user as files beside the library when MongoDB is absent — and the local track-identity sidecar lives in `apps/api/app/services/track_identity.py`.
 
 ### Local track identity
 
@@ -98,7 +98,7 @@ The `MD5(path)[:16]` id remains the local-file identity contract — see `app/se
 
 ## Authentication flow
 
-1. Frontend (Clerk Provider) obtains a session JWT via `getToken()` and injects it into the `Authorization` header (`web/src/api/client.api.ts`).
+1. Frontend (Clerk Provider) obtains a session JWT via `getToken()` and injects it into the `Authorization` header (`apps/web/src/api/client.api.ts`).
 2. `get_current_user` verifies the token against Clerk's JWKS (cached ~1 h), enforcing RS256 + `iss` allowlist + `exp`/`nbf`.
 3. Every user-scoped handler keys storage by `claims["sub"]` — file stores get per-user filenames, MongoDB queries filter by `user_id`.
 4. Dev fallback (`dev-user-local`) exists **only** when `ENV=development` and Clerk is unconfigured. In production, missing Clerk config means every protected endpoint 401s — fail closed.
@@ -106,7 +106,7 @@ The `MD5(path)[:16]` id remains the local-file identity contract — see `app/se
 
 > Note on dev identity: `get_current_user` checks `settings.is_dev and not settings.has_clerk`. A synthetic `dev-user-local` sub is issued so the UI can render for an unauthenticated local user. That fallback is intentional for local dev only; in production `has_clerk` is `True` whenever `CLERK_SECRET_KEY` is set, so the branch is never taken.
 
-## Isolation rules (tested in `api/tests/test_auth_guard.py`)
+## Isolation rules (tested in `apps/api/tests/test_auth_guard.py`)
 
 - Likes, history, playlists are invisible across users.
 - Foreign playlist GET/PATCH → `404`; DELETE is idempotent `204` but deletes nothing it doesn't own.
@@ -154,7 +154,7 @@ Three shapes of deployment share the same API and frontend:
 
 ## Cross-cutting config
 
-Tunable values live in `api/app/core/config.py`:
+Tunable values live in `apps/api/app/core/config.py`:
 
 - `ENV`, `API_HOST`, `API_PORT`
 - Library: `MUSIC_DIR`, `DOWNLOADS_DIR`, `EXTRA_MUSIC_DIRS`

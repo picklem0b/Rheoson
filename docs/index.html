@@ -1291,7 +1291,7 @@
 <span class="p">$</span> cd Rheoson
 
 <span class="c"># backend</span>
-<span class="p">$</span> cd api && uv sync --extra dev && cp .env.example .env
+<span class="p">$</span> cd apps/api && uv sync --extra dev && cp .env.example .env
 <span class="p">$</span> uv run uvicorn app.main:socket_app --port 8000
 
 <span class="c"># frontend</span>

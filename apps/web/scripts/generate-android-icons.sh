@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 #
-# Regenerate every Android brand asset from web/public/assets/logo.png.
+# Regenerate every Android brand asset from apps/web/public/assets/logo.png.
 #
 # Why this is a script and not hand-edited PNGs: the launcher icons shipped
 # from Capacitor's template are the stock Android Studio artwork (a teal tile

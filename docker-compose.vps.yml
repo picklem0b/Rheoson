@@ -1,7 +1,7 @@
 # ── VPS production stack ─────────────────────────────────────────────
 # Deploys the whole app behind one domain with automatic HTTPS.
 #
-#   cp api/.env.vps.example api/.env   # fill it in
+#   cp apps/api/.env.vps.example apps/api/.env   # fill it in
 #   bash scripts/vps-deploy.sh
 #
 # Everything that must survive redeploys lives in ./data/ on the host as
@@ -15,9 +15,9 @@
 
 services:
   api:
-    build: ./api
+    build: ./apps/api
     restart: unless-stopped
-    env_file: ./api/.env
+    env_file: ./apps/api/.env
     environment:
       - ENV=production
       # Container paths — these are bind-mounted from ./data below.
@@ -50,10 +50,10 @@ services:
 
   web:
     build:
-      context: ./web
+      context: ./apps/web
       args:
         # SAME-ORIGIN MODE: empty string switches the SPA to relative
-        # /api + same-origin WebSocket (see web/src/lib/constants.ts).
+        # /api + same-origin WebSocket (see apps/web/src/lib/constants.ts).
         # One domain, no CORS, no second DNS record.
         VITE_API_URL: ""
         # Baked into the bundle at build time. Interpolated from the host

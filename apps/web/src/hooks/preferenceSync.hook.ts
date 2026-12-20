@@ -24,7 +24,7 @@ import { applyFromStorage } from "@/lib/audioEffects";
  */
 
 /** Keys synced to the account. Keep in lockstep with the server whitelist
- * (api/app/services/preferences.py DEFAULTS) and the sections' usePersisted keys. */
+ * (apps/api/app/services/preferences.py DEFAULTS) and the sections' usePersisted keys. */
 export const SYNC_KEYS = [
    "autoplay",
    "normalize",

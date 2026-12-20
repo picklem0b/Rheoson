@@ -59,7 +59,7 @@ if (TARGET.source === "canonical-fallback" && typeof console !== "undefined") {
    console.warn(
       `[rheoson] No absolute VITE_API_URL was baked into this build; ` +
          `falling back to ${CANONICAL_API_ORIGIN}. ` +
-         `Native builds must set VITE_API_URL in web/.env.production.`,
+         `Native builds must set VITE_API_URL in apps/web/.env.production.`,
    );
 }
 

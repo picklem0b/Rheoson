@@ -1,7 +1,7 @@
 /**
  * Type contract between backend and frontend.
  *
- * Source of truth: api/app/schemas/*.py → OpenAPI → openapi-typescript → here.
+ * Source of truth: apps/api/app/schemas/*.py → OpenAPI → openapi-typescript → here.
  * Run `npm run generate:types` after changing any Pydantic schema.
  *
  * DO NOT hand-edit these re-exports. Edit the Pydantic models instead.

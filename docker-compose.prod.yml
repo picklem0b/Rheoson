@@ -13,7 +13,7 @@ services:
     volumes:
       - music_data:/music
       - downloads_data:/downloads
-    # No --reload in production. See api/Dockerfile CMD for the full
+    # No --reload in production. See apps/api/Dockerfile CMD for the full
     # explanation, but briefly: --reload wastes CPU, makes the server
     # unstable under load, and can restart mid-request.
     command: >
@@ -30,7 +30,7 @@ services:
     restart: always
     # In production the web container serves the pre-built static dist/
     # via nginx:alpine, not the Vite dev server.
-    # The web/Dockerfile should have a multi-stage build that ends with
+    # The apps/web/Dockerfile should have a multi-stage build that ends with
     # `FROM nginx:alpine COPY dist/ /usr/share/nginx/html`.
     command: ""  # use the Dockerfile CMD (nginx -g 'daemon off;')
     volumes: []  # no source mounts in production

@@ -16,11 +16,11 @@ let retries = 0;       // binding can change
 retries += 1;
 ```
 
-*In the codebase* — `web/src/lib/constants.ts` is almost entirely `const` declarations; the store files use `let` only for genuinely mutable module-level state such as the Howler instance.
+*In the codebase* — `apps/web/src/lib/constants.ts` is almost entirely `const` declarations; the store files use `let` only for genuinely mutable module-level state such as the Howler instance.
 
 *Recognize in review*: any `var` is a finding; any `let` that is never re-assigned should have been `const`.
 
-*Practice*: open `web/src/lib/utils.ts` and classify every binding as `const`-correct or not.
+*Practice*: open `apps/web/src/lib/utils.ts` and classify every binding as `const`-correct or not.
 
 ## 4.2 Types at runtime
 
@@ -55,11 +55,11 @@ track["file_" + n];    // bracket — when the key is computed
 Arrays carry the vocabulary introduced in Chapter 2.4. The codebase uses it constantly; these four lines from real files are the dialect to absorb:
 
 ```ts
-// web/src/store/queueStore.ts — filter keeps, find locates
+// apps/web/src/store/queueStore.ts — filter keeps, find locates
 const next = upcoming.find((t) => t.id === id);
 const playable = tracks.filter((t) => !t.isLocalOnly);
 
-// web/src/pages/library — map transforms for render
+// apps/web/src/pages/library — map transforms for render
 const rows = albums.map((a) => ({ id: a.id, label: a.title, artwork: a.artworkUrl }));
 
 // history aggregation — reduce folds to a value
@@ -130,7 +130,7 @@ Rule of thumb the codebase follows: ternaries for *values*, `if/else` for *actio
 A **Promise** is a value that arrives later. It is *pending*, then either *fulfilled* (a value) or *rejected* (a reason). `await` consumes one; `async` functions produce one; rejections propagate until a `try/catch` handles them.
 
 ```ts
-// web/src/api/client.ts (abridged) — the shape every API call takes
+// apps/web/src/api/client.ts (abridged) — the shape every API call takes
 async function request<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(path, init);
   if (!res.ok) throw new ApiError(res.status, await res.text());
@@ -173,7 +173,7 @@ The `instanceof` narrowing is doing real work: the catch block cannot know what 
 
 ## 4.11 Modules
 
-One module per file; `export` publishes, `import` consumes; the `@/` alias anchors paths at `web/src`. Default exports (one per module) and named exports (many) both appear, with a codebase convention: components are default-exported, utilities and API modules are named. Re-exports (`export * from "./types"`) appear in the `types/` barrel files — convenient, but every barrel is a potential import cycle, so barrels exist only for type-only collections here.
+One module per file; `export` publishes, `import` consumes; the `@/` alias anchors paths at `apps/web/src`. Default exports (one per module) and named exports (many) both appear, with a codebase convention: components are default-exported, utilities and API modules are named. Re-exports (`export * from "./types"`) appear in the `types/` barrel files — convenient, but every barrel is a potential import cycle, so barrels exist only for type-only collections here.
 
 ## 4.12 Classes — the small print
 

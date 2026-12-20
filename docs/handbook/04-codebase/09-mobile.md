@@ -4,12 +4,12 @@
 
 ---
 
-The Android app is not a second codebase. It is the web build loaded into a native shell that provides what a browser page lacks: an icon on a home screen, full-screen audio control, foreground services, and a file system to install into. **Capacitor** is that shell. This chapter covers the shell's anatomy, the bridge between web and native code, the Android-specific configuration that has real failure modes, and the pipeline that turns `web/dist` into an installable APK.
+The Android app is not a second codebase. It is the web build loaded into a native shell that provides what a browser page lacks: an icon on a home screen, full-screen audio control, foreground services, and a file system to install into. **Capacitor** is that shell. This chapter covers the shell's anatomy, the bridge between web and native code, the Android-specific configuration that has real failure modes, and the pipeline that turns `apps/web/dist` into an installable APK.
 
 ## 12.1 The shell's anatomy
 
 ```
-web/
+apps/web/
 ├── capacitor.config.ts          # the shell's configuration — read at sync/build time
 ├── android/                     # the native project (Gradle, manifest, Java, icons)
 │   ├── app/build.gradle         # SDK levels, versionCode, signing
@@ -72,7 +72,7 @@ npx cap sync android     # copy dist/ into the native project, update plugins
 gradle assembleDebug     # (or the release path) → app-debug.apk
 ```
 
-Two quality gates live in that first step. The **verify gate** fails the build if the bundle's API origin is missing or relative — the CI guard that made the HTML-instead-of-JSON bug unshippable. The **icon pipeline** is scripted (`scripts/generate-android-icons.sh`): one master (`web/public/assets/logo.png`) generates every launcher density, the splash, and the notification silhouette, so rebranding is one file and one command rather than six hand-edited images. Release builds are signed with a keystore that is *never* committed; CI builds debug APKs from `main` via GitHub Actions (Chapter 18.4).
+Two quality gates live in that first step. The **verify gate** fails the build if the bundle's API origin is missing or relative — the CI guard that made the HTML-instead-of-JSON bug unshippable. The **icon pipeline** is scripted (`scripts/generate-android-icons.sh`): one master (`apps/web/public/assets/logo.png`) generates every launcher density, the splash, and the notification silhouette, so rebranding is one file and one command rather than six hand-edited images. Release builds are signed with a keystore that is *never* committed; CI builds debug APKs from `main` via GitHub Actions (Chapter 18.4).
 
 **In-place updates.** The app updates by installing a higher-`versionCode` APK with the same `appId` — no uninstall, data preserved. The update flow (version check against the backend, banner with the APK link) depends on that invariant, which is why `appId` and version bumps are release-process steps (17.9), not casual edits.
 
@@ -88,7 +88,7 @@ The same build also deploys as a Progressive Web App, and the two faces share ev
 | Background audio | WebView + Media Session | same, while tab lives |
 | Downloads surviving background | foreground service | browser may throttle |
 
-The service worker's strategies (`web/src/sw.ts`, Workbox `injectManifest`) are the offline engine for both: cache-first with range support for audio and artwork (bounded, 30-day artwork TTL), network-first for API responses with an offline fallback, stale-while-revalidate for the app shell. Dev mode disables the worker entirely — it fights hot reload — which explains the "offline behavior differs in dev" reports.
+The service worker's strategies (`apps/web/src/sw.ts`, Workbox `injectManifest`) are the offline engine for both: cache-first with range support for audio and artwork (bounded, 30-day artwork TTL), network-first for API responses with an offline fallback, stale-while-revalidate for the app shell. Dev mode disables the worker entirely — it fights hot reload — which explains the "offline behavior differs in dev" reports.
 
 ## 12.6 Debugging the shell
 

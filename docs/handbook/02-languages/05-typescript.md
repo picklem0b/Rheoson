@@ -24,7 +24,7 @@ Most annotations are *inferred* — `const x = 3` knows `x: number` without bein
 Two spellings for object shapes:
 
 ```ts
-// web/src/types/track.ts
+// apps/web/src/types/track.ts
 export interface Artist {
   id: string;
   name: string;
@@ -109,7 +109,7 @@ Where the codebase insists on types, and why:
 
 | Boundary | Mechanism |
 |---|---|
-| HTTP responses | `api/*.ts` wrappers returning `Promise<Track>` etc., plus a generated `types/api-generated.ts` refreshed from the backend's OpenAPI spec |
+| HTTP responses | `web/src/api/*.ts` wrappers returning `Promise<Track>` etc., plus a generated `types/api-generated.ts` refreshed from the backend's OpenAPI spec |
 | Component props | `interface Props` per component; destructured in the signature |
 | Store state | Zustand stores declare their full state interface; actions included |
 | Socket events | narrow payload types at the handler, validated defensively at runtime |

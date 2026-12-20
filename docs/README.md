@@ -84,7 +84,7 @@ Welcome to the Rheoson documentation. Start wherever matches your goal — every
 - **Diagrams:** ASCII in overview docs (renders anywhere), [Mermaid](https://mermaid.js.org) in deep dives (renders on GitHub).
 - **Terminology:** terms link to the [Glossary](GLOSSARY.md) on first use; docs never invent synonyms for the same thing.
 - **Status labels:** features carry one of **Implemented**, **Partial**, **Planned**, **Deprecated**, **Experimental** — see the [status matrix](STATUS.md).
-- **Code values:** where behavior is tunable, docs describe the mechanism and link the setting; exact defaults live in `api/app/core/config.py` and are marked as such.
+- **Code values:** where behavior is tunable, docs describe the mechanism and link the setting; exact defaults live in `apps/api/app/core/config.py` and are marked as such.
 - **Verification:** every doc ends with a *last verified* stamp refreshed during release tagging (see [Contributing → Docs](CONTRIBUTING.md#documentation)).
 
 ## Maintenance rules
