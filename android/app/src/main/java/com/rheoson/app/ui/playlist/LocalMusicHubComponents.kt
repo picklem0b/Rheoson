@@ -176,7 +176,7 @@ internal fun LocalHeroHeader(
                     text = subtitleParts.joinToString(" • "),
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -515,14 +515,14 @@ internal fun LocalSquareGridCard(
                         text = title,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.SemiBold,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -583,7 +583,7 @@ internal fun LocalSelectionActionChip(
                 text = label,
                 style = MaterialTheme.typography.labelSmall,
                 color = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -613,10 +613,10 @@ internal fun LocalPermissionCard(
             )
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(onClick = onGrantPermission, modifier = Modifier.weight(1f), shape = ExpressivePillShape) {
-                    Text(stringResource(R.string.local_grant_permission), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.local_grant_permission), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(onClick = onPickFolder, modifier = Modifier.weight(1f), shape = ExpressivePillShape) {
-                    Text(stringResource(R.string.local_choose_folder), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.local_choose_folder), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
@@ -650,7 +650,7 @@ internal fun LocalImportStatusCard(
                         stringResource(R.string.local_copying, state.done, state.total, state.currentName),
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -827,7 +827,7 @@ internal fun LocalSourcesBottomSheet(
                 ) {
                     Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.local_choose_folder), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.local_choose_folder), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = onRescan,
@@ -837,7 +837,7 @@ internal fun LocalSourcesBottomSheet(
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.local_rescan), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.local_rescan), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
 
@@ -861,7 +861,7 @@ internal fun LocalSourcesBottomSheet(
                                 Text(
                                     folderLabel(folder),
                                     style = MaterialTheme.typography.bodyMedium,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.weight(1f),
                                 )

@@ -86,7 +86,7 @@ internal fun AutoMixDeckView(
                         it,
                         style = MaterialTheme.typography.labelLarge.copy(fontSize = 14.sp, fontWeight = FontWeight.SemiBold),
                         color = StudioContent.copy(alpha = 0.65f),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -150,14 +150,14 @@ private fun DeckHeader(deck: MixDeckView, compact: Boolean = false) {
                 deck.title,
                 style = MaterialTheme.typography.bodyMedium.copy(fontSize = 15.sp, fontWeight = FontWeight.Medium),
                 color = StudioContent,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Text(
                 deck.artist,
                 style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp, fontWeight = FontWeight.Normal),
                 color = StudioContent.copy(alpha = 0.55f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             if (compact) DeckMetrics(deck)

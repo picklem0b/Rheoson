@@ -142,7 +142,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                                 Spacer(Modifier.height(2.dp))
                                 Text(t.artist, style = MaterialTheme.typography.bodySmall,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                    maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                         }
                     }
@@ -434,7 +434,7 @@ private fun QuickActionCard(icon: ImageVector, label: String, modifier: Modifier
         ) {
             Icon(icon, null, Modifier.size(22.dp))
             Text(label, style = MaterialTheme.typography.labelMedium, textAlign = TextAlign.Center,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }
@@ -576,7 +576,7 @@ private fun MenuMetadataAction(
         Spacer(Modifier.width(8.dp))
         Text(label, modifier = Modifier.weight(1f, fill = false), style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
-            maxLines = 1, overflow = TextOverflow.Ellipsis)
+            maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (loading) {
             Spacer(Modifier.width(8.dp))
             ExpressiveInlineLoadingIndicator(size = 14.dp)

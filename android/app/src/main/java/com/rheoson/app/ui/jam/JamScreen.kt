@@ -603,7 +603,7 @@ fun JamScreen(
                                     fontWeight = FontWeight.Bold,
                                     fontSize = 19.sp,
                                     color = MaterialTheme.colorScheme.onSurface,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     textAlign = TextAlign.Center,
                                     modifier = Modifier
@@ -615,7 +615,7 @@ fun JamScreen(
                                     text = uiState.currentTrackArtist.ifBlank { "Jam timeline" },
                                     fontSize = 14.sp,
                                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     textAlign = TextAlign.Center,
                                 )

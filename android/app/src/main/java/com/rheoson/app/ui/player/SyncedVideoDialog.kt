@@ -474,7 +474,7 @@ fun SyncedVideoPlayerDialog(
                                     text = track.title,
                                     style = MaterialTheme.typography.titleMedium,
                                     fontWeight = FontWeight.Bold,
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                 )
                                 Row(verticalAlignment = Alignment.CenterVertically) {
@@ -482,7 +482,7 @@ fun SyncedVideoPlayerDialog(
                                         text = track.artist,
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                        maxLines = 1,
+                                        maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,
                                         modifier = Modifier.weight(1f, fill = false),
                                     )
@@ -748,14 +748,14 @@ fun SyncedVideoPlayerDialog(
                                             style = MaterialTheme.typography.titleMedium,
                                             fontWeight = FontWeight.Bold,
                                             color = Color.White,
-                                            maxLines = 1,
+                                            maxLines = 2,
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                         Text(
                                             text = track.artist,
                                             style = MaterialTheme.typography.bodySmall,
                                             color = Color.White.copy(alpha = 0.75f),
-                                            maxLines = 1,
+                                            maxLines = 2,
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                     }

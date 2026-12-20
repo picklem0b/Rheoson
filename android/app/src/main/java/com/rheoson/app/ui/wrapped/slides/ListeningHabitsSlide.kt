@@ -67,7 +67,7 @@ fun ListeningHabitsSlide(
             modifier = Modifier.height(IntrinsicSize.Min).pop(clock, animated, delayMs = 620L),
         ) {
             StatTile("most active month", Modifier.weight(1f).fillMaxHeight(), tone = 1) {
-                Text(h.activeMonth, style = Xp.hero(26.sp, weight = 720), color = it, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(h.activeMonth, style = Xp.hero(26.sp, weight = 720), color = it, maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             StatTile("longest streak", Modifier.weight(1f).fillMaxHeight(), emphasis = true) {
                 RollingNumber(h.longestStreak, Xp.hero(26.sp, weight = 720), it, animated,

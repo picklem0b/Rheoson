@@ -277,7 +277,7 @@ private fun <T> Segmented(
                 contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp),
                 modifier = (if (fill) Modifier.weight(1f) else Modifier).heightIn(min = if (fill) 48.dp else 40.dp),
             ) {
-                Text(label(option), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+                Text(label(option), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = true)
             }
         }
     }
@@ -303,7 +303,7 @@ private fun HeroCard(state: ListeningStatsUiState, onSelectSource: (HomeStatsSou
                 if (state.sources.size > 1) SourcePill(state.sources, state.selectedSource, onSelectSource, onColor)
             }
             Spacer(Modifier.height(12.dp))
-            Text(state.totalListeningLabel, style = Xp.hero(60.sp), maxLines = 1, softWrap = false)
+            Text(state.totalListeningLabel, style = Xp.hero(60.sp), maxLines = 1, softWrap = true)
             Text(stringResource(R.string.stats_recorded_time), style = Xp.label, color = onColor.copy(alpha = 0.75f))
             Spacer(Modifier.height(16.dp))
             Text(
@@ -326,7 +326,7 @@ private fun SourcePill(
     Box {
         Surface(onClick = { expanded = true }, shape = CircleShape, color = onColor.copy(alpha = 0.1f), contentColor = onColor) {
             Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-                Text(selected.label.substringBefore(" ("), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = false)
+                Text(selected.label.substringBefore(" ("), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = true)
                 Icon(Icons.Rounded.ExpandMore, stringResource(R.string.stats_provider), Modifier.size(20.dp))
             }
         }
@@ -351,7 +351,7 @@ private fun SourcePill(
 private fun CountTile(label: String, value: String, modifier: Modifier) {
     Surface(modifier.fillMaxHeight(), shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh) {
         Column(Modifier.padding(horizontal = 16.dp, vertical = 16.dp)) {
-            Text(value, style = Xp.number(28.sp), maxLines = 1, softWrap = false)
+            Text(value, style = Xp.number(28.sp), maxLines = 1, softWrap = true)
             Spacer(Modifier.height(2.dp))
             Text(label, style = Xp.label, color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
@@ -504,7 +504,7 @@ private fun TopRow(item: RankedCategoryItem, first: Boolean, last: Boolean) {
                 }
             }
             Spacer(Modifier.width(12.dp))
-            Text(item.durationLabel, style = Xp.number(15.sp), maxLines = 1, softWrap = false)
+            Text(item.durationLabel, style = Xp.number(15.sp), maxLines = 1, softWrap = true)
         }
     }
 }

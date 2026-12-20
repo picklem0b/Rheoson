@@ -638,14 +638,14 @@ internal fun ChartTrackCard(
                     text = track.title,
                     style = MaterialTheme.typography.bodyMedium,
                     fontWeight = FontWeight.Bold,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Text(
                     text = ArtistHelper.primaryArtist(track.artist),
                     style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                 )

@@ -102,7 +102,7 @@ fun ShelfCommunityPlaylistCard(
                     modifier = Modifier.weight(1f).cardPressable(onClick = onClick)
                         .semantics { contentDescription = "Open playlist $title" },
                     fontSize = 24.sp, lineHeight = 30.sp, fontWeight = FontWeight.Bold,
-                    maxLines = 1, overflow = TextOverflow.Ellipsis,
+                    maxLines = 2, overflow = TextOverflow.Ellipsis,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
                 Spacer(Modifier.width(8.dp))
@@ -120,7 +120,7 @@ fun ShelfCommunityPlaylistCard(
                     .cardPressable(onClick = onClick),
                 fontSize = 14.sp, lineHeight = 20.sp,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1, overflow = TextOverflow.Ellipsis,
+                maxLines = 2, overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(12.dp))
             Column(Modifier.fillMaxWidth().height(rowHeight * 3 + 12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -229,9 +229,9 @@ private fun CommunitySongRow(song: YouTubeMusicTrack, plays: String?, height: Dp
         Spacer(Modifier.width(12.dp))
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(3.dp)) {
             Text(song.title, fontSize = 15.sp, lineHeight = 20.sp, fontWeight = FontWeight.SemiBold,
-                maxLines = 1, overflow = TextOverflow.Ellipsis)
+                maxLines = 2, overflow = TextOverflow.Ellipsis)
             Text(listOfNotNull(song.artist.takeIf(String::isNotBlank), plays).joinToString(" • "),
-                fontSize = 13.sp, lineHeight = 18.sp, maxLines = 1, overflow = TextOverflow.Ellipsis,
+                fontSize = 13.sp, lineHeight = 18.sp, maxLines = 2, overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
         }
         if (onMenuClick != null) IconButton(onClick = onMenuClick, modifier = Modifier.size(48.dp)) {

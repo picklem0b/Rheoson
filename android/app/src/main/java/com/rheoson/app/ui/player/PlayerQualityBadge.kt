@@ -545,7 +545,7 @@ internal fun AppleMusicQualityBadge(
                         letterSpacing = 0.4.sp,
                     ),
                     color = tintColor,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

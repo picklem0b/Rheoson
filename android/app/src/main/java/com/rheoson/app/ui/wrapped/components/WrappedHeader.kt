@@ -136,7 +136,7 @@ fun WrappedHeader(
                     text = label,
                     style = Xp.title.copy(fontSize = Xp.label.fontSize * 1.15f),
                     color = fg,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.weight(1f),
                 )

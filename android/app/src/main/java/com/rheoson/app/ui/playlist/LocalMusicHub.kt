@@ -517,7 +517,7 @@ fun LocalMusicHub(
                         placeholder = {
                             Text(
                                 stringResource(R.string.local_search_hint),
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
@@ -996,7 +996,7 @@ fun LocalMusicHub(
                             ) {
                                 Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text(stringResource(R.string.local_choose_folder), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.local_choose_folder), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                             OutlinedButton(
                                 onClick = viewModel::rescan,
@@ -1006,7 +1006,7 @@ fun LocalMusicHub(
                             ) {
                                 Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(6.dp))
-                                Text(stringResource(R.string.local_rescan), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                                Text(stringResource(R.string.local_rescan), maxLines = 2, overflow = TextOverflow.Ellipsis)
                             }
                             FilledTonalIconButton(
                                 onClick = { showSourcesSheet = true },
@@ -1106,7 +1106,7 @@ fun LocalMusicHub(
                                         textContext.getString(R.string.set_clarity_row, (pluralStringCountSongs(textContext, offlineLikedTracks.size)).toString(), (stringResource(R.string.local_offline_likes_sub)).toString()),
                                         style = MaterialTheme.typography.bodySmall,
                                         color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f),
-                                        maxLines = 1,
+                                        maxLines = 2,
                                         overflow = TextOverflow.Ellipsis,
                                     )
                                 }
@@ -1264,7 +1264,7 @@ fun LocalMusicHub(
                         },
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

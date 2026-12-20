@@ -453,7 +453,7 @@ internal fun FullPlayerLandscape(
                             fontWeight = FontWeight.ExtraBold,
                         ),
                         color = playerForeground,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier
                             .fillMaxWidth()

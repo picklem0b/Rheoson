@@ -109,7 +109,7 @@ private fun FeatureTile(
         Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
             Text(caption, style = Xp.label, color = p.fgMuted)
             Text(title, style = Xp.title, color = p.fg, maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Text(subtitle, style = Xp.label, color = p.fgMuted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(subtitle, style = Xp.label, color = p.fgMuted, maxLines = 2, overflow = TextOverflow.Ellipsis)
         }
     }
 }

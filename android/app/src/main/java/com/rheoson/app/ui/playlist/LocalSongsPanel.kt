@@ -137,7 +137,7 @@ fun LocalSongsPanel(
                         Text(
                             viewModel.label(folder),
                             style = MaterialTheme.typography.bodyMedium,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.weight(1f),
                         )
@@ -156,7 +156,7 @@ fun LocalSongsPanel(
                 Button(onClick = { com.rheoson.app.ui.common.launchSafely(picker, null, context) }, enabled = !running, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
                     Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.local_choose_folder), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.local_choose_folder), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
                 OutlinedButton(
                     onClick = viewModel::rescan,
@@ -166,7 +166,7 @@ fun LocalSongsPanel(
                 ) {
                     Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
-                    Text(stringResource(R.string.local_rescan), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(stringResource(R.string.local_rescan), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
 
@@ -184,7 +184,7 @@ fun LocalSongsPanel(
                     Text(
                         stringResource(R.string.local_copying, s.done, s.total, s.currentName),
                         style = MaterialTheme.typography.bodySmall,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

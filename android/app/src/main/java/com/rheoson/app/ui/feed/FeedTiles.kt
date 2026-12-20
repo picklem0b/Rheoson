@@ -366,7 +366,7 @@ internal fun InfiniteRadioHero(
                     style = MaterialTheme.typography.headlineSmall.copy(fontSize = 24.sp, letterSpacing = (-0.4).sp),
                     fontWeight = FontWeight.ExtraBold,
                     color = MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -743,7 +743,7 @@ internal fun QuickTileCard(
                             fontSize = 11.sp,
                             lineHeight = 14.sp,
                         ),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                     )
@@ -830,7 +830,7 @@ internal fun QuickPicksRows(
                                     fontWeight = FontWeight.SemiBold,
                                     // One line keeps every row the same height; a long
                                     // title wrapping to two made its row taller than the rest.
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     color = if (isCurrent) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface,
                                     modifier = Modifier.padding(start = 2.dp),
@@ -839,7 +839,7 @@ internal fun QuickPicksRows(
                                     ArtistHelper.primaryArtist(track.artist),
                                     style = MaterialTheme.typography.bodyMedium.copy(fontSize = 13.sp),
                                     color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
-                                    maxLines = 1,
+                                    maxLines = 2,
                                     overflow = TextOverflow.Ellipsis,
                                     modifier = Modifier.padding(start = 2.dp),
                                 )

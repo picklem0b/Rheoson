@@ -976,7 +976,7 @@ fun ArtistDetailScreen(
                                 text = com.rheoson.app.util.ArtistHelper.primaryArtist(artistData?.name ?: artistName),
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }

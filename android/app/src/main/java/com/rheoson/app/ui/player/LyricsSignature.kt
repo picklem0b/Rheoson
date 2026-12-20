@@ -268,7 +268,7 @@ internal fun LyricsSignatureCard(
                     textAlign = TextAlign.Center,
                 ),
                 color = playerForeground.copy(alpha = 0.72f),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.signatureShared("artist"),
             )
@@ -287,7 +287,7 @@ internal fun LyricsSignatureCard(
                     letterSpacing = 2.2.sp,
                     textAlign = TextAlign.Center,
                 ),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
             Spacer(Modifier.height(6.dp))

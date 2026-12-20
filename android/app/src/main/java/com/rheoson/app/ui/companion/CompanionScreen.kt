@@ -212,8 +212,8 @@ internal fun CompanionScreen(
                 }
                 itemsIndexed(queue.subList(queueStart, queue.size)) { offset, track ->
                     ListItem(
-                        headlineContent = { Text(track.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = { Text(track.artist, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        headlineContent = { Text(track.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(track.artist, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                         modifier = Modifier.clickable(enabled = canControl) {
                             viewModel.command("select") {
                                 put("index", queueStart + offset)
@@ -247,8 +247,8 @@ internal fun CompanionScreen(
                 }
                 items(suggestions) { suggestion ->
                     ListItem(
-                        headlineContent = { Text(suggestion.text, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = { Text(suggestion.subtitle, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        headlineContent = { Text(suggestion.text, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(suggestion.subtitle, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                         modifier = Modifier.clickable(enabled = ui.online && !ui.searching) {
                             searchFor(suggestion.query)
                         },
@@ -256,8 +256,8 @@ internal fun CompanionScreen(
                 }
                 items(if (query.trim() == submitted) ui.results else emptyList()) { track ->
                     ListItem(
-                        headlineContent = { Text(track.title, maxLines = 1, overflow = TextOverflow.Ellipsis) },
-                        supportingContent = { Text(track.artist, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                        headlineContent = { Text(track.title, maxLines = 2, overflow = TextOverflow.Ellipsis) },
+                        supportingContent = { Text(track.artist, maxLines = 2, overflow = TextOverflow.Ellipsis) },
                         trailingContent = {
                             track.id?.let { id ->
                                 TextButton(

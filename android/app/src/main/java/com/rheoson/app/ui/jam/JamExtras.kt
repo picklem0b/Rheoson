@@ -206,7 +206,7 @@ fun ReplyPreviewBar(
             Text(
                 text = message.text,
                 fontSize = 12.sp,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -283,7 +283,7 @@ fun JamUpNext(
                     Text(
                         text = if (t.artist.isBlank()) t.title else "${t.title} · ${t.artist}",
                         fontSize = 13.sp,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }

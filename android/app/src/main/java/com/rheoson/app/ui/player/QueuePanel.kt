@@ -676,7 +676,7 @@ internal fun QueuePanel(
                                     Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                         Text(
                                             item.title,
-                                            maxLines = 1,
+                                            maxLines = 2,
                                             overflow = TextOverflow.Ellipsis,
                                             style = MaterialTheme.typography.titleSmall,
                                             fontWeight = if (isCurrent) FontWeight.Bold else FontWeight.SemiBold,
@@ -686,7 +686,7 @@ internal fun QueuePanel(
                                             style = MaterialTheme.typography.bodySmall,
                                             color = if (isCurrent) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.76f)
                                             else MaterialTheme.colorScheme.onSurfaceVariant,
-                                            maxLines = 1,
+                                            maxLines = 2,
                                             overflow = TextOverflow.Ellipsis,
                                         )
                                     }
@@ -806,7 +806,7 @@ internal fun QueuePanel(
                         text = shown.text,
                         style = MaterialTheme.typography.bodyMedium,
                         fontWeight = FontWeight.Medium,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                         modifier = Modifier.weight(1f).padding(end = 8.dp),
                     )

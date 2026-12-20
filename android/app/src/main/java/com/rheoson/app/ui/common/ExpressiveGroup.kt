@@ -203,7 +203,7 @@ fun ExpressiveGroupRow(
                     style = MaterialTheme.typography.bodyLarge,
                     fontWeight = FontWeight.Medium,
                     color = titleColor,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 subtitle?.let {
@@ -211,7 +211,7 @@ fun ExpressiveGroupRow(
                         it,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -294,7 +294,7 @@ fun ExpressiveGroupTrackRow(
                     fontWeight = if (isPlaying) FontWeight.Bold else FontWeight.Medium,
                     color = if (isPlaying) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurface,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
@@ -302,7 +302,7 @@ fun ExpressiveGroupTrackRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isPlaying) MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
                     else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 1,
+                    maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

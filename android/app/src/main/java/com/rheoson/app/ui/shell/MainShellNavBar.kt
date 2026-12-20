@@ -142,7 +142,7 @@ internal fun FloatingNavBar(
                         label = {
                             Text(
                                 text = stringResource(tab.labelRes),
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         },
@@ -264,7 +264,7 @@ internal fun FloatingNavBar(
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                                 color = labelColor,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
@@ -454,7 +454,7 @@ private fun FloatingNavItem(
                         fontWeight = FontWeight.SemiBold,
                         color = contentColor,
                         maxLines = 1,
-                        softWrap = false,
+                        softWrap = true,
                     )
                 }
             }

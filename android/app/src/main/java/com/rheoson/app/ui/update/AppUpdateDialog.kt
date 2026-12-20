@@ -247,7 +247,7 @@ private fun UpdateActions(
                 if (info.downloadSizeBytes > 0) "$name  •  ${formatBytes(info.downloadSizeBytes)}" else name,
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
                 modifier = Modifier.fillMaxWidth(),
@@ -281,15 +281,15 @@ private fun UpdateActions(
                     info.readyToInstall -> "Install"
                     else -> "Update now"
                 },
-                maxLines = 1,
+                maxLines = 2,
             )
         }
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(onClick = onLater, modifier = Modifier.weight(1f)) {
-                Text("Later", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("Later", maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             TextButton(onClick = onOpenGitHub, modifier = Modifier.weight(1f)) {
-                Text("View on GitHub", maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text("View on GitHub", maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         Row(

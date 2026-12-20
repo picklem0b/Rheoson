@@ -93,10 +93,10 @@ fun ShelfFeaturedCard(
             verticalAlignment = Alignment.Top) {
             Column(Modifier.weight(1f).padding(top = 6.dp)) {
                 Text(title, fontSize = 17.sp, lineHeight = 23.sp, fontWeight = FontWeight.SemiBold,
-                    color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    color = Color.White, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 Spacer(Modifier.height(3.dp))
                 Text(artist, fontSize = 14.sp, lineHeight = 20.sp, color = Color.White.copy(alpha = 0.76f),
-                    maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (onMenuClick != null) IconButton(onClick = onMenuClick, modifier = Modifier.size(48.dp)) {
                 Icon(Icons.Rounded.MoreVert, "More options for $title", Modifier.size(23.dp), tint = Color.White)

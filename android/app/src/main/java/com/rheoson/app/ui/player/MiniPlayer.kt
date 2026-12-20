@@ -648,7 +648,7 @@ internal fun MiniPlayer(
                                 style = MaterialTheme.typography.titleMedium,
                                 fontWeight = FontWeight.Bold,
                                 color = miniTitleColor,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                             )
@@ -656,7 +656,7 @@ internal fun MiniPlayer(
                                 track.artist,
                                 style = MaterialTheme.typography.bodyMedium,
                                 color = miniArtistColor,
-                                maxLines = 1,
+                                maxLines = 2,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                             )
@@ -770,7 +770,7 @@ internal fun MiniPlayer(
                             fontWeight = FontWeight.Bold,
                             letterSpacing = (-0.2).sp,
                             color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                         )
@@ -780,7 +780,7 @@ internal fun MiniPlayer(
                             fontSize = 13.sp,
                             fontWeight = FontWeight.Medium,
                             color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.80f),
-                            maxLines = 1,
+                            maxLines = 2,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                         )
