@@ -92,7 +92,9 @@ fun RheosonTheme(
 
     MaterialExpressiveTheme(
         colorScheme = activeColorScheme,
-        motionScheme = MotionScheme.expressive(),
+        // Standard motion is calmer and faster than expressive: short settle
+        // times and no heavy overshoot keep every Material control responsive.
+        motionScheme = MotionScheme.standard(),
         typography = when {
             !themeState.useCustomFont -> if (themeState.useBoldFont) SystemBoldTypography else SystemTypography
             themeState.useBoldFont -> RheosonBoldTypography

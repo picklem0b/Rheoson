@@ -491,20 +491,22 @@ fun rememberGlassInteraction(): GlassInteraction {
  * defined here once and cannot drift between the two [liquidGlass] overloads.
  */
 private object GlassRecipe {
-    const val BLUR_BASE_DP = 12f
-    const val BLUR_BRIGHT_DP = 20f
-    const val BLUR_DARK_DP = 6f
+    // Lighter frost: 12/20 dp full-screen blur passes were the main GPU cost
+    // while scrolling and animating. 8/12 dp reads the same at 1x DPR.
+    const val BLUR_BASE_DP = 8f
+    const val BLUR_BRIGHT_DP = 12f
+    const val BLUR_DARK_DP = 4f
 
     const val BRIGHTNESS = 0.05f
     const val CONTRAST = 1f
     const val SATURATION = 1.1f
 
-    const val LENS_DIVISOR = 6f
+    const val LENS_DIVISOR = 7f
 
     const val MIN_SCRIM = 0.18f
     const val MAX_SCRIM = 0.56f
 
-    const val PRESS_BLUR_DP = 2f
+    const val PRESS_BLUR_DP = 1f
 }
 
 /**
@@ -669,14 +671,16 @@ fun Modifier.headerLiquidGlass(
 }
 
 private object HeaderGlassRecipe {
-    const val BLUR_DP = 24f
-    const val SATURATION = 1.6f
+    // One 14 dp frost pass and a shallow lens replace the 24 dp pass and the
+    // tall bending strip, which cost far more than it added at bar height.
+    const val BLUR_DP = 14f
+    const val SATURATION = 1.35f
     const val BRIGHTNESS_DARK = 0f
     const val BRIGHTNESS_LIGHT = 0.04f
-    const val TINT_DARK = 0.30f
-    const val TINT_LIGHT = 0.46f
-    const val LENS_HEIGHT_DP = 14f
-    const val LENS_AMOUNT_DP = 28f
+    const val TINT_DARK = 0.34f
+    const val TINT_LIGHT = 0.50f
+    const val LENS_HEIGHT_DP = 8f
+    const val LENS_AMOUNT_DP = 12f
     val RIM = Highlight(width = 1.dp)
 }
 
@@ -696,12 +700,12 @@ internal fun Modifier.frostedNavigationGlass(
     state: LiquidState,
     shape: Shape = CircleShape,
     tint: Color,
-    blurRadius: Dp = 12.dp,
-    refraction: Float = 0.07f,
-    curve: Float = 0.12f,
+    blurRadius: Dp = 8.dp,
+    refraction: Float = 0.05f,
+    curve: Float = 0.08f,
     edge: Float = 0.012f,
     saturation: Float = 1.1f,
-    dispersion: Float = 0.01f,
+    dispersion: Float = 0f,
     contrast: Float = 1f,
 ): Modifier = liquid(state) {
     this.shape = shape

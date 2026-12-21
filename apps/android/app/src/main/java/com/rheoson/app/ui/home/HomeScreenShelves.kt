@@ -234,33 +234,13 @@ internal fun TrackRow(
             }
             Spacer(Modifier.width(8.dp))
             if (isNowPlaying) {
-                val pulseScale by com.rheoson.app.ui.common.rememberAmbientFloat(
-                    initialValue = 1f,
-                    targetValue = 1.06f,
-                    animationSpec = infiniteRepeatable(
-                        animation = tween(1200, easing = FastOutSlowInEasing),
-                        repeatMode = RepeatMode.Reverse,
-                    ),
-                    label = "nowPlayingPulse",
-                )
-                val dotAlpha by com.rheoson.app.ui.common.rememberAmbientFloat(
-                    initialValue = 0.45f,
-                    targetValue = 1f,
-                    animationSpec = infiniteRepeatable(
-                        animation = tween(800, easing = FastOutSlowInEasing),
-                        repeatMode = RepeatMode.Reverse,
-                    ),
-                    label = "nowPlayingDot",
-                )
+                // Static badge: two infinite loops here invalidated the feed
+                // every vsync for a decoration.
                 Surface(
                     shape = BadgePillShape,
                     color = MaterialTheme.colorScheme.primary,
-                    tonalElevation = 4.dp,
-                    shadowElevation = 2.dp,
-                    modifier = Modifier.graphicsLayer {
-                        scaleX = pulseScale
-                        scaleY = pulseScale
-                    },
+                    tonalElevation = 2.dp,
+                    shadowElevation = 0.dp,
                 ) {
                     Row(
                         verticalAlignment = Alignment.CenterVertically,
@@ -269,7 +249,6 @@ internal fun TrackRow(
                         Box(
                             modifier = Modifier
                                 .size(6.dp)
-                                .graphicsLayer { alpha = dotAlpha }
                                 .background(MaterialTheme.colorScheme.onPrimary, CircleShape),
                         )
                         Spacer(Modifier.width(6.dp))

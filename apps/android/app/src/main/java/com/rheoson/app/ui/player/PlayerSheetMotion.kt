@@ -11,15 +11,17 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.unit.dp
 
+// iOS-like sheet response: settles 98% in ~0.21 s at 420 stiffness.
+// The old 110 stiffness took ~0.43 s and made opening feel sluggish.
 internal val PlayerSheetOpenSpec = spring<Float>(
-    dampingRatio = 0.88f,
-    stiffness = 110f,
+    dampingRatio = 0.90f,
+    stiffness = 420f,
     visibilityThreshold = 0.001f,
 )
 
 internal val PlayerSheetCloseSpec = spring<Float>(
     dampingRatio = 0.92f,
-    stiffness = 95f,
+    stiffness = 480f,
     visibilityThreshold = 0.001f,
 )
 

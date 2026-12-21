@@ -65,6 +65,18 @@ jobs:
             -Dkotlin.daemon.jvmargs="-Xmx3g -XX:+UseParallelGC" \
             --parallel --build-cache --max-workers=4 --stacktrace
 
+      - name: Run UI verification tests
+        working-directory: apps/android
+        run: |
+          ./gradlew :app:testDebugUnitTest \
+            --tests "com.rheoson.app.ui.MotionVerificationTest" \
+            --tests "com.rheoson.app.ui.player.SeekBarTimeLabelTest" \
+            --tests "com.rheoson.app.ui.theme.UiVerificationTest" \
+            -PtargetAbis=arm64-v8a \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g" \
+            -Dkotlin.daemon.jvmargs="-Xmx3g -XX:+UseParallelGC" \
+            --parallel --build-cache --max-workers=4 --stacktrace
+
       - name: Name APK
         working-directory: apps/android
         run: |

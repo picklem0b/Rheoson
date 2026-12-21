@@ -988,9 +988,9 @@ internal fun FullPlayer(
                                 .then(
                                     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
                                         if (currentTab == FullPlayerTab.LYRICS) {
-                                            Modifier.blur(36.dp)
+                                            Modifier.blur(28.dp)
                                         } else {
-                                            Modifier.blur(20.dp)
+                                            Modifier.blur(16.dp)
                                         }
                                     } else {
                                         Modifier

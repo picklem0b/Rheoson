@@ -26,19 +26,20 @@ object ExpressiveMotion {
     const val Standard = 300
     const val Emphasized = 440
 
-    // Spatial springs: overshoot and bounce for layout and scale transitions
+    // Spatial springs: restrained overshoot, iOS-like response. Math tests
+    // in MotionVerificationTest lock the settle budgets (<= 250 ms at 2%).
     fun <T> spatialFast() = spring<T>(
-        dampingRatio = 0.75f,
-        stiffness = Spring.StiffnessMedium, // 1500f: immediate, tactile button feedback (~180ms)
+        dampingRatio = 0.90f, // < 0.2% overshoot, no jelly wobble
+        stiffness = 1400f,
     )
 
     fun <T> spatialDefault() = spring<T>(
-        dampingRatio = 0.8f,
-        stiffness = 650f, // Snappy & fluid Material 3 expressive motion (~280ms)
+        dampingRatio = 0.88f,
+        stiffness = 650f, // ~150 ms to 2%, ~270 ms to 0.1%
     )
 
     fun <T> spatialSlow() = spring<T>(
-        dampingRatio = 0.85f,
+        dampingRatio = 0.90f,
         stiffness = Spring.StiffnessMediumLow, // 400f
     )
 

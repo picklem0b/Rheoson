@@ -896,42 +896,21 @@ fun PlayingWaveBars(
 ) {
     val active = com.rheoson.app.ui.common.LocalAmbientAnimationsActive.current &&
         rememberPlayerWindowActive()
-    val first: androidx.compose.runtime.State<Float>
-    val second: androidx.compose.runtime.State<Float>
-    val third: androidx.compose.runtime.State<Float>
-    if (active) {
+    // One phase drives all three bars: 3 transitions meant 3 state reads and
+    // 3 invalidations per frame for a 16 dp decoration.
+    val phase: androidx.compose.runtime.State<Float> = if (active) {
         val transition = rememberInfiniteTransition(label = "miniArtworkWave")
-        first = transition.animateFloat(
-            initialValue = 0.25f,
-            targetValue = 0.95f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 480, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "miniWaveFirst",
-        )
-        second = transition.animateFloat(
-            initialValue = 0.95f,
-            targetValue = 0.30f,
-            animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 640, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse,
-            ),
-            label = "miniWaveSecond",
-        )
-        third = transition.animateFloat(
-            initialValue = 0.35f,
+        transition.animateFloat(
+            initialValue = 0f,
             targetValue = 1f,
             animationSpec = infiniteRepeatable(
-                animation = tween(durationMillis = 530, easing = FastOutSlowInEasing),
-                repeatMode = RepeatMode.Reverse,
+                animation = tween(durationMillis = 1200, easing = androidx.compose.animation.core.LinearEasing),
+                repeatMode = RepeatMode.Restart,
             ),
-            label = "miniWaveThird",
+            label = "miniWavePhase",
         )
     } else {
-        first = remember { mutableFloatStateOf(0.25f) }
-        second = remember { mutableFloatStateOf(0.95f) }
-        third = remember { mutableFloatStateOf(0.35f) }
+        remember { mutableFloatStateOf(0.15f) }
     }
 
     val content: @Composable () -> Unit = {
@@ -953,12 +932,12 @@ fun PlayingWaveBars(
             val totalContentWidth = barCount * barWidth + (barCount - 1) * barGap
             val startX = ((size.width - totalContentWidth) / 2f).coerceAtLeast(0f)
 
+            val p = phase.value
             repeat(barCount) { index ->
-                val fraction = when (index) {
-                    0 -> first.value
-                    1 -> second.value
-                    else -> third.value
-                }
+                // Three sine waves 120 degrees apart: smooth endless motion from
+                // one value, bounded to 0.28..0.98 of the height.
+                val wave = 0.5f + 0.5f * kotlin.math.sin(2f * Math.PI.toFloat() * (p + index / 3f))
+                val fraction = 0.28f + 0.70f * wave
                 val barHeight = (size.height * fraction).coerceIn(minOf(barWidth, size.height), size.height)
                 drawRoundRect(
                     color = waveColor,

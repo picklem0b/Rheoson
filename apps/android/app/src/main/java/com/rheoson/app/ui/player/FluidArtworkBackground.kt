@@ -181,15 +181,17 @@ private const val TWIST_ANGLE = 1.6f
 private const val TWIST_REACH = 1.0f
 
 private const val BLUR_FRACTION = 0.18f
-private const val BLUR_SIGMA_MIN = 80f
-private const val BLUR_SIGMA_MAX = 360f
+private const val BLUR_SIGMA_MIN = 64f
+private const val BLUR_SIGMA_MAX = 280f
 private const val FLUID_CANVAS_DP = 100
 
-private const val TEXTURE_PX = 256
+// 192 px covers the 100 dp canvas at 2x with no visible loss after blur.
+private const val TEXTURE_PX = 192
 private const val TEXTURE_CACHE = 3
-private const val CROSSFADE_MS = 1400
-private const val APPEAR_MS = 800
-private const val FRAME_INTERVAL_MS = 66L
+private const val CROSSFADE_MS = 1200
+private const val APPEAR_MS = 600
+// 12 Hz: below the 15 Hz pass, still under 1 px/frame on the blurred flow.
+private const val FRAME_INTERVAL_MS = 83L
 
 private val textureCache = LinkedHashMap<String, Bitmap>()
 
