@@ -486,7 +486,7 @@ internal fun MiniPlayer(
     val density = LocalDensity.current
     val swipeThresholds = remember(density) { miniPlayerSwipeThresholds(density) }
     val isTablet = isTabletOrWideScreen()
-    val shape = if (edgeToEdge && !isTablet) RoundedCornerShape(topStart = 32.dp, topEnd = 32.dp) else RoundedCornerShape(100)
+    val shape = if (edgeToEdge && !isTablet) RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp) else RoundedCornerShape(24.dp)
     val positionedModifier = if (isGlass && edgeToEdge && !isTablet) {
         modifier.fillMaxWidth()
     } else {
@@ -622,41 +622,42 @@ internal fun MiniPlayer(
                 ) {
                     Row(
                         Modifier.fillMaxWidth().padding(horizontal = 10.dp)
-                            .collapseVerticalPadding(6.dp, 2.5.dp, compactProgress),
+                            .collapseVerticalPadding(5.dp, 2.dp, compactProgress),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Box(Modifier.collapseSquare(56.dp, 40.dp, compactProgress)) {
+                        Box(Modifier.collapseSquare(48.dp, 36.dp, compactProgress)) {
                             Surface(
-                                shape = CircleShape,
+                                shape = RoundedCornerShape(10.dp),
                                 color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                                tonalElevation = 2.dp,
+                                tonalElevation = 0.dp,
                                 modifier = Modifier.fillMaxSize(),
                             ) {
                                 PlayerArtwork(
                                     track = track,
                                     modifier = Modifier.fillMaxSize(),
-                                    corner = 0.dp,
+                                    corner = 10.dp,
                                 )
                             }
                         }
                         val miniTitleColor = if (LocalIsDarkTheme.current) Color.White else Color.Black
                         val miniArtistColor = if (LocalIsDarkTheme.current) Color.White.copy(alpha = 0.7f)
                             else Color.Black.copy(alpha = 0.7f)
-                        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                        Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                             Text(
                                 track.title,
                                 style = MaterialTheme.typography.titleMedium,
-                                fontWeight = FontWeight.Bold,
+                                fontWeight = FontWeight.SemiBold,
                                 color = miniTitleColor,
-                                maxLines = 2,
+                                maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                             )
                             Text(
                                 track.artist,
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodySmall,
+                                fontWeight = FontWeight.Medium,
                                 color = miniArtistColor,
-                                maxLines = 2,
+                                maxLines = 1,
                                 overflow = TextOverflow.Ellipsis,
                                 modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                             )
@@ -667,17 +668,17 @@ internal fun MiniPlayer(
                             shape = CircleShape,
                             color = MaterialTheme.colorScheme.primary,
                             contentColor = MaterialTheme.colorScheme.onPrimary,
-                            modifier = Modifier.size(46.dp).collapseScale(0.85f, compactProgress),
+                            modifier = Modifier.size(44.dp).collapseScale(0.85f, compactProgress),
                         ) {
                             Box(contentAlignment = Alignment.Center) {
                                 if (state.isBuffering) {
                                     ExpressiveInlineLoadingIndicator(
-                                        size = 24.dp,
+                                        size = 22.dp,
                                         color = androidx.compose.material3.LocalContentColor.current,
                                         strokeWidth = 2.5.dp,
                                     )
                                 } else {
-                                    AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(27.dp))
+                                    AnimatedPlayPauseIcon(state.isPlaying, Modifier.size(23.dp))
                                 }
                             }
                         }
@@ -692,14 +693,14 @@ internal fun MiniPlayer(
                                 disabledContentColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.38f),
                             ),
                             modifier = Modifier
-                                .padding(start = 8.dp)
-                                .size(46.dp)
+                                .padding(start = 4.dp)
+                                .size(44.dp)
                                 .collapseScale(0.85f, compactProgress),
                         ) {
                             Icon(
                                 Icons.Rounded.SkipNext,
                                 contentDescription = "Next",
-                                modifier = Modifier.size(24.dp),
+                                modifier = Modifier.size(22.dp),
                             )
                         }
                     }
@@ -721,14 +722,14 @@ internal fun MiniPlayer(
             )
 
             Surface(
-                shape = CircleShape,
-                color = MaterialTheme.colorScheme.primaryContainer,
-                contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                shape = RoundedCornerShape(24.dp),
+                color = MaterialTheme.colorScheme.surfaceContainerHigh,
+                contentColor = MaterialTheme.colorScheme.onSurface,
                 tonalElevation = 0.dp,
-                shadowElevation = 6.dp,
+                shadowElevation = 4.dp,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .collapseHeight(68.dp, 56.dp, compactProgress)
+                    .collapseHeight(64.dp, 54.dp, compactProgress)
                     .clickable(interactionSource = barInteraction, indication = null, onClick = onExpand),
             ) {
                 Row(
@@ -741,19 +742,19 @@ internal fun MiniPlayer(
                     // variant made the restored Material You tray feel oversized.
                     Box(
                         modifier = Modifier
-                            .collapseSquare(54.dp, 40.dp, compactProgress)
+                            .collapseSquare(46.dp, 34.dp, compactProgress)
                             .graphicsLayer {
                                 scaleX = m3ArtworkScale.value
                                 scaleY = scaleX
                             }
-                            .clip(CircleShape)
+                            .clip(RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.surfaceContainerHighest),
                         contentAlignment = Alignment.Center,
                     ) {
                         PlayerArtwork(
                             track = track,
                             modifier = Modifier.fillMaxSize(),
-                            corner = 0.dp,
+                            corner = 10.dp,
                         )
                     }
 
@@ -766,21 +767,20 @@ internal fun MiniPlayer(
                     ) {
                         Text(
                             text = track.title,
-                            fontSize = 15.sp,
-                            fontWeight = FontWeight.Bold,
-                            letterSpacing = (-0.2).sp,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer,
-                            maxLines = 2,
+                            style = MaterialTheme.typography.titleMedium,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                         )
                         Spacer(Modifier.height(1.dp))
                         Text(
                             text = track.artist,
-                            fontSize = 13.sp,
+                            style = MaterialTheme.typography.bodySmall,
                             fontWeight = FontWeight.Medium,
-                            color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.80f),
-                            maxLines = 2,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             modifier = Modifier.fillMaxWidth().playingMarquee(state.isPlaying && windowActive),
                         )
@@ -788,7 +788,7 @@ internal fun MiniPlayer(
 
                     // Solid vibrant play/pause button matching the theme primary color
                     Box(
-                        modifier = Modifier.size(42.dp).collapseScale(0.9f, compactProgress),
+                        modifier = Modifier.size(44.dp).collapseScale(0.9f, compactProgress),
                         contentAlignment = Alignment.Center,
                     ) {
                         Surface(
@@ -824,14 +824,14 @@ internal fun MiniPlayer(
                             disabledContentColor = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.38f),
                         ),
                         modifier = Modifier
-                            .padding(start = 6.dp)
-                            .size(42.dp)
+                            .padding(start = 4.dp)
+                            .size(44.dp)
                             .collapseScale(0.9f, compactProgress),
                     ) {
                         Icon(
                             Icons.Rounded.SkipNext,
                             contentDescription = "Next",
-                            modifier = Modifier.size(24.dp),
+                            modifier = Modifier.size(22.dp),
                         )
                     }
                 }
@@ -868,10 +868,10 @@ internal fun MiniPlayerProgress(progressState: StateFlow<PlaybackProgressState>)
     Box(
         Modifier
             .fillMaxWidth()
-            .padding(horizontal = 16.dp)
-            .height(3.dp)
+            .padding(horizontal = 12.dp)
+            .height(2.dp)
             .clip(CircleShape)
-            .background(MaterialTheme.colorScheme.surfaceVariant),
+            .background(MaterialTheme.colorScheme.onSurface.copy(alpha = 0.14f)),
     ) {
         // Scale an already measured layer instead of changing its width and
         // forcing the mini-player through measure/layout on every ticker tick.

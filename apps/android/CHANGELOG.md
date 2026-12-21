@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.4] - 2026-12-21
+
+### ✨ Changed
+
+* Redesigned the mini player bar with an iOS-style rounded card, rounded-square 48 dp artwork, one-line 15 sp title and 12 sp artist.
+* Mini player play/next buttons are 44 dp with the 10 dp artwork inset; the progress line is now a 2 dp capsule.
+* The Material 3 mini bar uses a neutral card surface instead of a bright primary container.
+
 ## [3.4.3] - 2026-12-21
 
 ### ✨ Changed
