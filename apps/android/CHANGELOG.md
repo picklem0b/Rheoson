@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.8] - 2026-12-21
+
+### 🐛 Fixed
+
+* Fixed the typography math test's Truth assertion so the UI verification test task compiles.
+
 ## [3.4.7] - 2026-12-21
 
 ### 🐛 Fixed

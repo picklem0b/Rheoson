@@ -2,6 +2,7 @@ package com.rheoson.app.ui.theme
 
 import androidx.compose.ui.unit.TextUnit
 import com.google.common.truth.Truth.assertThat
+import com.google.common.truth.Truth.assertWithMessage
 import org.junit.Test
 
 /**
@@ -49,8 +50,8 @@ class UiVerificationTest {
     fun everyLineHeightClearsTheGlyphBounds() {
         allStyles.forEach { (name, style) ->
             val r = ratio(style.fontSize, style.lineHeight)
-            assertThat("$name ratio $r").isAtLeast(1.25f)
-            assertThat("$name ratio $r").isAtMost(1.60f)
+            assertWithMessage("$name ratio $r").that(r).isAtLeast(1.25f)
+            assertWithMessage("$name ratio $r").that(r).isAtMost(1.60f)
         }
     }
 
