@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.7] - 2026-12-21
+
+### 🐛 Fixed
+
+* Display and large headline line heights now clear the 1.25x glyph-bounds rule (44/56, 36/46, 30/39, 26/33). The typography math test caught three styles that were slightly too tight.
+
 ## [3.4.6] - 2026-12-21
 
 ### ✨ Changed

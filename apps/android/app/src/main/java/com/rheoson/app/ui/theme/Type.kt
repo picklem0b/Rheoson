@@ -107,8 +107,8 @@ fun lyricsSubLineFontFamily(bold: Boolean): FontFamily = if (bold) LyricsSubLine
  * clipping. Line heights stay 1.3-1.45x so text never touches its bounds.
  *
  * Scale (sp / line height):
- *   display   44/52  36/43  30/37
- *   headline  26/32  22/28  20/26
+ *   display   44/56  36/46  30/39
+ *   headline  26/33  22/28  20/26
  *   title     19/24  15/20  13/18
  *   body      15/21  14/20  12/17
  *   label     13/18  12/16  11/14
@@ -120,28 +120,28 @@ private fun rheosonTypography(boost: Float) = Typography(
         fontFamily = spotifySans(weight = (760f + boost).coerceAtMost(900f)),
         fontWeight = if (boost > 0f) FontWeight.ExtraBold else FontWeight.Bold,
         fontSize = 44.sp,
-        lineHeight = 52.sp,
+        lineHeight = 56.sp,
         letterSpacing = (-1.0).sp,
     ),
     displayMedium = TextStyle(
         fontFamily = spotifySans(weight = (740f + boost).coerceAtMost(900f)),
         fontWeight = if (boost > 0f) FontWeight.ExtraBold else FontWeight.Bold,
         fontSize = 36.sp,
-        lineHeight = 43.sp,
+        lineHeight = 46.sp,
         letterSpacing = (-0.75).sp,
     ),
     displaySmall = TextStyle(
         fontFamily = spotifySans(weight = (720f + boost).coerceAtMost(900f)),
         fontWeight = if (boost > 0f) FontWeight.ExtraBold else FontWeight.Bold,
         fontSize = 30.sp,
-        lineHeight = 37.sp,
+        lineHeight = 39.sp,
         letterSpacing = (-0.5).sp,
     ),
     headlineLarge = TextStyle(
         fontFamily = spotifySans(weight = (720f + boost).coerceAtMost(900f)),
         fontWeight = if (boost > 0f) FontWeight.ExtraBold else FontWeight.Bold,
         fontSize = 26.sp,
-        lineHeight = 32.sp,
+        lineHeight = 33.sp,
         letterSpacing = (-0.4).sp,
     ),
     headlineMedium = TextStyle(
@@ -249,10 +249,10 @@ private fun systemStyle(
 )
 
 val SystemTypography = Typography(
-    displayLarge = systemStyle(FontWeight.Bold, 44, 52, -0.8f),
-    displayMedium = systemStyle(FontWeight.Bold, 36, 43, -0.6f),
-    displaySmall = systemStyle(FontWeight.Bold, 30, 37, -0.4f),
-    headlineLarge = systemStyle(FontWeight.Bold, 26, 32, -0.3f),
+    displayLarge = systemStyle(FontWeight.Bold, 44, 56, -0.8f),
+    displayMedium = systemStyle(FontWeight.Bold, 36, 46, -0.6f),
+    displaySmall = systemStyle(FontWeight.Bold, 30, 39, -0.4f),
+    headlineLarge = systemStyle(FontWeight.Bold, 26, 33, -0.3f),
     headlineMedium = systemStyle(FontWeight.Bold, 22, 28, -0.2f),
     headlineSmall = systemStyle(FontWeight.SemiBold, 20, 26, -0.2f),
     titleLarge = systemStyle(FontWeight.SemiBold, 19, 24, -0.15f),
@@ -270,10 +270,10 @@ val SystemTypography = Typography(
  * The "Use Application Font" off-state when "Use Bold Font" is enabled.
  */
 val SystemBoldTypography = Typography(
-    displayLarge = systemStyle(FontWeight.ExtraBold, 44, 52, -0.8f),
-    displayMedium = systemStyle(FontWeight.ExtraBold, 36, 43, -0.6f),
-    displaySmall = systemStyle(FontWeight.ExtraBold, 30, 37, -0.4f),
-    headlineLarge = systemStyle(FontWeight.ExtraBold, 26, 32, -0.3f),
+    displayLarge = systemStyle(FontWeight.ExtraBold, 44, 56, -0.8f),
+    displayMedium = systemStyle(FontWeight.ExtraBold, 36, 46, -0.6f),
+    displaySmall = systemStyle(FontWeight.ExtraBold, 30, 39, -0.4f),
+    headlineLarge = systemStyle(FontWeight.ExtraBold, 26, 33, -0.3f),
     headlineMedium = systemStyle(FontWeight.ExtraBold, 22, 28, -0.2f),
     headlineSmall = systemStyle(FontWeight.Bold, 20, 26, -0.2f),
     titleLarge = systemStyle(FontWeight.Bold, 19, 24, -0.15f),
