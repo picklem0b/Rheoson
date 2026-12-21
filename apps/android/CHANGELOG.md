@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.9] - 2026-12-21
+
+### ⚡ Changed
+
+* APK size: dex files are compressed again (AGP 9 stores them raw for minSdk 28+), cutting about 90 MB from the debug APK.
+* CI debug APK now runs R8 code and resource shrinking (without renaming), dropping unused Material icons, debug tooling and translations.
+* Wrapped background art converted from PNG/JPG to WebP for a smaller install package.
+
 ## [3.4.8] - 2026-12-21
 
 ### 🐛 Fixed

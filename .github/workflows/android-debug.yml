@@ -61,6 +61,7 @@ jobs:
           chmod +x gradlew
           ./gradlew :app:assembleDebug \
             -PtargetAbis=arm64-v8a \
+            -PshrinkDebug=true \
             -Dorg.gradle.jvmargs="-Xmx6g -XX:+UseParallelGC -XX:MaxMetaspaceSize=1g" \
             -Dkotlin.daemon.jvmargs="-Xmx3g -XX:+UseParallelGC" \
             --parallel --build-cache --max-workers=4 --stacktrace

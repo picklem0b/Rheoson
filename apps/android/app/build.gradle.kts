@@ -189,6 +189,9 @@ abstract class PrepareNativeBridgeTask : DefaultTask() {
 }
 
 val androidTv = providers.gradleProperty("androidTv").orNull.toBoolean()
+// CI opt-in: shrink and optimize the debug-signed APK so the artifact is small.
+// Local debug builds stay fast and unminified.
+val shrinkDebug = providers.gradleProperty("shrinkDebug").orNull.toBoolean()
 
 android {
     namespace = "com.rheoson.app"
@@ -243,8 +246,8 @@ android {
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
-        versionCode = 19
-        versionName = "3.4.8"
+        versionCode = 20
+        versionName = "3.4.9"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -380,6 +383,11 @@ android {
         }
         debug {
             isDebuggable = true
+            if (shrinkDebug) {
+                isMinifyEnabled = true
+                isShrinkResources = true
+                proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            }
         }
     }
 
@@ -408,6 +416,12 @@ android {
         }
         jniLibs {
             useLegacyPackaging = false
+        }
+        // AGP 9 stores dex files uncompressed for minSdk >= 28, which made the
+        // debug APK ~133 MB bigger mostly in raw dex. Compress dex again so
+        // the APK stays small; install extracts it once.
+        dex {
+            useLegacyPackaging = true
         }
     }
 
