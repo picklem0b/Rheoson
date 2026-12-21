@@ -93,7 +93,6 @@ import com.rheoson.app.ui.common.OverflowMenuButton
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.common.groupPositionFor
 import com.rheoson.app.ui.settings.formatBytes
-import com.rheoson.app.ui.settings.formatDuration
 import com.rheoson.app.ui.theme.ExpressivePillShape
 
 @Composable
@@ -297,19 +296,16 @@ internal fun LocalTrackListRow(
     onMenu: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val codec = remember(track.url) { formatBadgeForTrack(track) }
-    val subtitleParts = buildList {
-        if (showTrackNumber && track.trackNumber != null) {
-            add("#${track.trackNumber}")
-        }
+    // Apple Music-style subtitle: artist only (plus album for folders).
+    // Track number, duration and codec moved off the row so titles keep their width.
+    val subtitle = buildList {
         if (track.artist.isNotBlank()) add(track.artist)
-        if (!showTrackNumber && !track.album.isNullOrBlank()) add(track.album)
-        track.durationMs?.takeIf { it > 0L }?.let { add(formatDuration(it)) }
-    }
+        if (!showTrackNumber && !track.album.isNullOrBlank() && track.album != track.name) add(track.album)
+    }.joinToString(" • ").ifBlank { track.artist }
 
     ExpressiveGroupTrackRow(
         title = track.name,
-        subtitle = subtitleParts.joinToString(" • ").ifBlank { track.artist },
+        subtitle = subtitle,
         position = position,
         isPlaying = isPlaying || isSelected,
         onClick = onClick,
@@ -317,19 +313,19 @@ internal fun LocalTrackListRow(
         modifier = modifier,
         queueTrack = if (selectionActive) null else ({ track.toPlayableTrack() }),
         leading = {
-            Box(modifier = Modifier.size(52.dp)) {
+            Box(modifier = Modifier.size(48.dp)) {
                 ArtworkImage(
                     name = track.name,
                     artist = track.artist,
                     embeddedUrl = track.artworkUrl,
                     fallbackIcon = if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote,
-                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
+                    modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(10.dp)),
                 )
                 if (isSelected) {
                     Box(
                         modifier = Modifier
                             .fillMaxSize()
-                            .clip(RoundedCornerShape(12.dp))
+                            .clip(RoundedCornerShape(10.dp))
                             .background(MaterialTheme.colorScheme.primary.copy(alpha = 0.78f)),
                         contentAlignment = Alignment.Center,
                     ) {
@@ -350,13 +346,10 @@ internal fun LocalTrackListRow(
         trailing = {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(2.dp),
+                horizontalArrangement = Arrangement.spacedBy(0.dp),
             ) {
-                if (codec != null) {
-                    LocalCodecPill(codec)
-                }
                 if (!selectionActive) {
-                    IconButton(onClick = onToggleLike, modifier = Modifier.size(40.dp)) {
+                    IconButton(onClick = onToggleLike, modifier = Modifier.size(44.dp)) {
                         Icon(
                             imageVector = if (isLiked) Icons.Rounded.Favorite else Icons.Rounded.FavoriteBorder,
                             contentDescription = stringResource(R.string.local_like_offline),
@@ -513,16 +506,18 @@ internal fun LocalSquareGridCard(
                 Column(Modifier.weight(1f)) {
                     Text(
                         text = title,
-                        style = MaterialTheme.typography.bodyMedium,
+                        style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.SemiBold,
                         maxLines = 2,
+                        softWrap = true,
                         overflow = TextOverflow.Ellipsis,
                     )
                     Text(
                         text = subtitle,
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        maxLines = 2,
+                        maxLines = 1,
+                        softWrap = true,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -537,22 +532,6 @@ internal fun LocalSquareGridCard(
                 }
             }
         }
-    }
-}
-
-@Composable
-private fun LocalCodecPill(label: String) {
-    Surface(
-        shape = RoundedCornerShape(6.dp),
-        color = MaterialTheme.colorScheme.secondaryContainer,
-        contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-    ) {
-        Text(
-            text = label,
-            style = MaterialTheme.typography.labelSmall,
-            fontWeight = FontWeight.SemiBold,
-            modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
-        )
     }
 }
 

@@ -44,7 +44,7 @@
                     android:paddingStart="14dp"
                     android:paddingEnd="20dp"
                     android:gravity="center_vertical"
-                    android:fontFamily="@font/google_sans_flex"
+                    android:fontFamily="@font/figtree"
                     android:includeFontPadding="false"
                     android:maxLines="1"
                     android:ellipsize="end"

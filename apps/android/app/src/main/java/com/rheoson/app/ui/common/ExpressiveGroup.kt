@@ -244,7 +244,7 @@ fun ExpressiveGroupTrackRow(
     modifier: Modifier = Modifier,
     isPlaying: Boolean = false,
     onLongClick: (() -> Unit)? = null,
-    contentPadding: PaddingValues = PaddingValues(horizontal = 12.dp, vertical = 10.dp),
+    contentPadding: PaddingValues = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
     /** The song this row plays; enables [swipeToQueue]. Leave null for albums, folders and episodes. */
     queueTrack: (() -> com.rheoson.app.playback.PlayableTrack)? = null,
     leading: @Composable () -> Unit,
@@ -290,11 +290,12 @@ fun ExpressiveGroupTrackRow(
             Column(Modifier.weight(1f)) {
                 Text(
                     title,
-                    style = MaterialTheme.typography.bodyLarge,
-                    fontWeight = if (isPlaying) FontWeight.Bold else FontWeight.Medium,
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = if (isPlaying) FontWeight.Bold else FontWeight.SemiBold,
                     color = if (isPlaying) MaterialTheme.colorScheme.primary
                     else MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
+                    softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
                 Text(
@@ -302,7 +303,8 @@ fun ExpressiveGroupTrackRow(
                     style = MaterialTheme.typography.bodySmall,
                     color = if (isPlaying) MaterialTheme.colorScheme.primary.copy(alpha = 0.8f)
                     else MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 1,
+                    softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

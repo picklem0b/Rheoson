@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.4.2] - 2026-12-21
+
+### ✨ Changed
+
+* New app typeface: Figtree (open SIL OFL) with a Spotify-style geometric feel, bundled as a 62 KB variable font replacing the 4 MB Google Sans Flex file. Lyrics, widgets and share cards use it too.
+* Tighter iOS-like type scale: 22 sp screen headers, 20 sp Now Playing title, 15 sp list titles, 14 sp body and 12 sp captions, with explicit 1.3-1.45x line heights.
+* Added `TabularNumbers` style helper for stable ticking times.
+
+### 🛠️ Fixed
+
+* Library and Home list rows trimmed redundant metadata (track number, duration, codec pill) so titles keep their width and stop truncating.
+* Smaller 48 dp artwork and 12 sp secondary text bring rows closer to Apple Music density.
+* Playlist and grid card subtitles are single-line; card titles use the tighter 13 sp style.
+* Added type-scale math tests (minimum size, line-height ratios, ordering, system fallback).
+
 ## [3.4.1] - 2026-12-21
 
 ### ⚡ Performance

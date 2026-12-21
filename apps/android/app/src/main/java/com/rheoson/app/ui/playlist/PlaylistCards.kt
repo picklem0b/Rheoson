@@ -252,7 +252,8 @@ internal fun PlaylistCard(
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 1,
+                    softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -426,7 +427,8 @@ private fun LibraryHeroCard(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 1,
+                    softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
             }
@@ -597,7 +599,8 @@ internal fun SpotifyPlaylistCard(
                     },
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 2,
+                    maxLines = 1,
+                    softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
             }

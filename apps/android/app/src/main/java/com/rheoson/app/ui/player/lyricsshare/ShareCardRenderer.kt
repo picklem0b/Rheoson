@@ -89,15 +89,15 @@ object ShareCardRenderer {
     }
 
     /**
-     * Sets a real instance of the bundled variable Google Sans Flex, the same axes the
-     * lyrics screen uses (ui/theme/Type.kt). Typeface.create(base, weight) only
+     * Sets a real instance of the bundled Figtree variable font, the same
+     * typeface the app uses (ui/theme/Type.kt). Typeface.create(base, weight) only
      * fake-bolded the 400 default instance, so cards looked like plain system text.
      */
     private fun TextPaint.applyFlex(context: Context, weight: Float, opticalSize: Float, width: Float = 100f) {
-        val base = runCatching { ResourcesCompat.getFont(context, R.font.google_sans_flex) }.getOrNull()
+        val base = runCatching { ResourcesCompat.getFont(context, R.font.figtree) }.getOrNull()
         if (base != null && Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             typeface = base
-            val axes = "'wght' ${weight.coerceAtMost(1000f)}, 'wdth' $width, 'opsz' $opticalSize, 'ROND' 0"
+            val axes = "'wght' ${weight.coerceAtMost(900f)}"
             if (runCatching { setFontVariationSettings(axes) }.getOrDefault(false)) return
         }
         typeface = Typeface.create(base ?: Typeface.DEFAULT, if (weight >= 600f) Typeface.BOLD else Typeface.NORMAL)

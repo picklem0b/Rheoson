@@ -42,7 +42,7 @@ import kotlin.math.pow
 
 /**
  * Wrapped's Material 3 Expressive kit: playful display type (Bricolage Grotesque, soft wonky
- * Fraunces, rounded Google Sans Flex numerals), expressive shapes, and clock-driven entrances that
+ * Fraunces, rounded Figtree numerals), expressive shapes, and clock-driven entrances that
  * freeze while the story is held.
  */
 object Xp {
@@ -92,7 +92,7 @@ object Xp {
 
     /** Rounded, heavy numerals. */
     fun number(size: TextUnit, weight: Int = 760): TextStyle = TextStyle(
-        fontFamily = variable(R.font.google_sans_flex, weight, "o${size.value.coerceIn(6f, 144f)}", FontVariation.Setting("ROND", 100f), FontVariation.Setting("opsz", size.value.coerceIn(6f, 144f))),
+        fontFamily = variable(R.font.figtree, weight, "n$weight"),
         fontSize = size,
         lineHeight = size,
         letterSpacing = (-0.03).em,
@@ -102,7 +102,7 @@ object Xp {
     )
 
     private fun sans(size: TextUnit, weight: Int, tracking: TextUnit = 0.sp, lineHeight: TextUnit = size * 1.35f) = TextStyle(
-        fontFamily = variable(R.font.google_sans_flex, weight, "o${size.value}", FontVariation.Setting("ROND", 100f), FontVariation.Setting("opsz", size.value)),
+        fontFamily = variable(R.font.figtree, weight, "s$weight"),
         fontSize = size,
         lineHeight = lineHeight,
         letterSpacing = tracking,
