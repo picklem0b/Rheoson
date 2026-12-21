@@ -52,9 +52,6 @@ import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.foundation.clickable
 import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material3.ButtonGroupDefaults
-import androidx.compose.material3.FilledTonalToggleButton
-import androidx.compose.material3.FilledTonalToggleButtonDefaults
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Delete
@@ -115,6 +112,8 @@ import com.rheoson.app.data.playlist.isYouTubeOnly
 import com.rheoson.app.playback.toPlayableTrack
 import com.rheoson.app.ui.common.ArtworkImage
 import com.rheoson.app.ui.common.ExpressiveHeader
+import com.rheoson.app.ui.common.IosSegmentedChip
+import com.rheoson.app.ui.common.IosSegmentedChipRow
 import com.rheoson.app.ui.common.GroupPosition
 import com.rheoson.app.ui.common.PlaylistCover
 import com.rheoson.app.ui.common.TrackContextMenuSheet
@@ -155,8 +154,8 @@ private fun heroPillShape(
     count: Int,
     hasItemsBelow: Boolean,
 ): RoundedCornerShape {
-    val outer = 24.dp
-    val inner = 6.dp
+    val outer = 20.dp
+    val inner = 4.dp
     if (count == 1) {
         return RoundedCornerShape(
             topStart = outer,
@@ -174,8 +173,8 @@ private fun heroPillShape(
 }
 
 private fun connectedShape(index: Int, count: Int): RoundedCornerShape {
-    val outer = 24.dp
-    val inner = 6.dp
+    val outer = 20.dp
+    val inner = 4.dp
     return RoundedCornerShape(
         topStart = if (index == 0) outer else inner,
         bottomStart = if (index == 0) outer else inner,
@@ -339,57 +338,30 @@ fun PlaylistScreen(
                 },
             )
 
-            // Material 3 Expressive connected toggle button group for playlist filters
+            // iOS-style segmented filter track: soft background, raised selected pill.
             val filterEntries = PlaylistFilter.entries
-            val filterColors = FilledTonalToggleButtonDefaults.filledTonalToggleButtonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
-                checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
-                checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,
-            )
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .horizontalScroll(rememberScrollState())
-                    .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 0.dp),
-                horizontalArrangement = Arrangement.spacedBy(ButtonGroupDefaults.ConnectedSpaceBetween),
-                verticalAlignment = Alignment.CenterVertically,
+            IosSegmentedChipRow(
+                modifier = Modifier.padding(top = 4.dp),
             ) {
-                filterEntries.forEachIndexed { index, filter ->
+                filterEntries.forEach { filter ->
                     val isSelected = selectedFilter == filter
-                    val shapes = when (index) {
-                        0 -> ButtonGroupDefaults.connectedLeadingButtonShapes()
-                        filterEntries.lastIndex -> ButtonGroupDefaults.connectedTrailingButtonShapes()
-                        else -> ButtonGroupDefaults.connectedMiddleButtonShapes()
-                    }
-                    FilledTonalToggleButton(
-                        checked = isSelected,
-                        onCheckedChange = {
+                    IosSegmentedChip(
+                        label = stringResource(filter.labelRes),
+                        selected = isSelected,
+                        onClick = {
                             haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
                             selectedFilter = filter
                         },
-                        shapes = shapes,
-                        colors = filterColors,
-                        contentPadding = PaddingValues(horizontal = 14.dp, vertical = 6.dp),
-                        modifier = Modifier.height(38.dp),
-                    ) {
-                        Text(
-                            text = stringResource(filter.labelRes),
-                            style = MaterialTheme.typography.labelLarge,
-                            fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                            maxLines = 1,
-                        )
-                    }
+                    )
                 }
             }
 
-            // Search bar matching Downloads tab design
+            // iOS-style search field: 48 dp tall, 12 dp corners, subtle focus ring.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 6.dp),
+                    .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 OutlinedTextField(
                     value = searchQuery,
@@ -398,30 +370,35 @@ fun PlaylistScreen(
                         Text(
                             textContext.getString(R.string.pl_search_playlists),
                             style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
                             maxLines = 1,
+                            softWrap = false,
+                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
                         )
                     },
                     leadingIcon = {
-                        Icon(Icons.Rounded.Search, contentDescription = textContext.getString(R.string.wave_widget_search), modifier = Modifier.size(20.dp))
+                        Icon(Icons.Rounded.Search, contentDescription = textContext.getString(R.string.wave_widget_search), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }) {
-                                Icon(Icons.Rounded.Clear, contentDescription = textContext.getString(R.string.search_clear_cd), modifier = Modifier.size(18.dp))
+                            IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(40.dp)) {
+                                Icon(Icons.Rounded.Clear, contentDescription = textContext.getString(R.string.search_clear_cd), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     },
                     singleLine = true,
-                    shape = RoundedCornerShape(16.dp),
+                    textStyle = MaterialTheme.typography.bodyMedium,
+                    shape = RoundedCornerShape(12.dp),
                     colors = OutlinedTextFieldDefaults.colors(
                         focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
                         unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
                         unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
+                        cursorColor = MaterialTheme.colorScheme.primary,
                     ),
                     modifier = Modifier
                         .weight(1f)
-                        .heightIn(min = 52.dp),
+                        .height(48.dp),
                 )
             }
 
@@ -494,7 +471,7 @@ fun PlaylistScreen(
                             .fillMaxWidth()
                             .padding(horizontal = 16.dp)
                             // A rounded rect, not a path: Skia GL masks every row in software under a path clip.
-                            .clip(RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)),
+                            .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)),
                     ) {
                         if (hasHeroRow) {
                             item(key = "heroes_side_by_side", contentType = "heroes_side_by_side") {

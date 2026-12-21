@@ -1,5 +1,15 @@
 # Changelog
 
+## [3.4.5] - 2026-12-21
+
+### ✨ Changed
+
+* Library filter row is now an iOS-style segmented track with a raised selected pill instead of connected Material toggle buttons.
+* Local hub tabs and sort pill use soft accent tints and neutral surfaces with 44 dp touch targets.
+* Search fields are 48 dp tall with 12 dp corners, single-line placeholders, and a subtle focus ring.
+* View toggle buttons are 44 dp and sit on the neutral card surface.
+* Grouped rows use tighter radii (18/4 dp) and a 2 dp hairline gap for a cleaner inset-list look.
+
 ## [3.4.4] - 2026-12-21
 
 ### ✨ Changed

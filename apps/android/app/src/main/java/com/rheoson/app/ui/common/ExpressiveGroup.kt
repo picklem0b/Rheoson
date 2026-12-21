@@ -67,9 +67,9 @@ import androidx.compose.ui.unit.dp
  */
 enum class GroupPosition { SINGLE, TOP, MIDDLE, BOTTOM }
 
-val GroupOuterRadius = 22.dp
-val GroupInnerRadius = 6.dp
-val GroupGap = 3.dp
+val GroupOuterRadius = 18.dp
+val GroupInnerRadius = 4.dp
+val GroupGap = 2.dp
 internal val GroupIconBadgeShape = RoundedCornerShape(14.dp)
 
 fun groupShape(
