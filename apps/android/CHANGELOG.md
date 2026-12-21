@@ -1,5 +1,13 @@
 # Changelog
 
+## [3.4.6] - 2026-12-21
+
+### ✨ Changed
+
+* Shared screen headers use the tighter 22 sp title and one-line 12 sp subtitle with 16 dp side padding.
+* Home account pill keeps its username on one line so it no longer grows a tall two-line capsule.
+* Navigation rail keeps its 60/64 dp height with the faster v3.4.1 springs and lighter glass.
+
 ## [3.4.5] - 2026-12-21
 
 ### ✨ Changed

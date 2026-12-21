@@ -157,12 +157,12 @@ fun ExpressiveHeader(
                     .windowInsetsPadding(
                         WindowInsets.safeDrawing.only(WindowInsetsSides.Top + WindowInsetsSides.Horizontal),
                     )
-                    .padding(bottom = if (bottomContent != null) 4.dp else 10.dp),
+                    .padding(bottom = if (bottomContent != null) 4.dp else 8.dp),
             ) {
             Column(
                 Modifier
                     .fillMaxWidth()
-                    .padding(horizontal = 20.dp)
+                    .padding(horizontal = 16.dp)
                     .padding(top = 2.dp, bottom = if (bottomContent != null) 4.dp else 0.dp),
             ) {
                 Row(
@@ -191,7 +191,7 @@ fun ExpressiveHeader(
                         } else {
                             Text(
                                 title,
-                                style = MaterialTheme.typography.headlineMedium,
+                                style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
                                 color = if (useGlass) (if (isDark) Color.White else Color.Black)
                                 else MaterialTheme.colorScheme.onSurface,
@@ -203,10 +203,11 @@ fun ExpressiveHeader(
                         subtitle?.let {
                             Text(
                                 it,
-                                style = MaterialTheme.typography.bodyMedium,
+                                style = MaterialTheme.typography.bodySmall,
                                 color = if (useGlass) (if (isDark) Color.White.copy(alpha = 0.7f) else Color.Black.copy(alpha = 0.7f))
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
-                                maxLines = 2,
+                                maxLines = 1,
+                                softWrap = false,
                                 overflow = TextOverflow.Ellipsis,
                             )
                         }
