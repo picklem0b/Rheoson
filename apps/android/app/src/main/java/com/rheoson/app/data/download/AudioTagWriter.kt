@@ -684,10 +684,13 @@ class AudioTagWriter @Inject constructor(
             var packetSerial = 0
             val packet = ByteArrayOutputStream()
 
-            pages.forEachIndexed { pageIndex, page ->
+            // Plain loops, not nested forEachIndexed lambdas: R8 9.4 crashed on the
+            // captured packetIndex synthetic variable the lambdas generated.
+            for (pageIndex in pages.indices) {
+                val page = pages[pageIndex]
                 var dataOffset = 0
-                page.lacing.forEachIndexed { segmentIndex, rawLength ->
-                    val length = rawLength.toInt() and 0xFF
+                for (segmentIndex in page.lacing.indices) {
+                    val length = page.lacing[segmentIndex].toInt() and 0xFF
                     if (packetIndex <= 1) {
                         if (packet.size() == 0) {
                             packetStartPage = pageIndex

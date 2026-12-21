@@ -11,10 +11,6 @@
 # JNI exports use the Kotlin class and method names verbatim.
 -keep class com.rheoson.app.playback.NativeAudioEngine { *; }
 -keep class com.rheoson.app.data.lossless.NativeSecrets { *; }
-# R8 9.4 crashes while optimizing findOpusTags (captured packetIndex inside a
-# nested forEachIndexed): "Cannot constrain type: BOTTOM ... constraint: INT".
-# Keeping the class out of shrinking/optimization avoids the internal error.
--keep class com.rheoson.app.data.download.AudioTagWriter { *; }
 
 # kotlinx.serialization: keep generated serializers and Serializable models
 -keepclassmembers class com.rheoson.app.** {

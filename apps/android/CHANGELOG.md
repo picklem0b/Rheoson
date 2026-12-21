@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.12] - 2026-12-21
+
+### 🐛 Fixed
+
+* Rewrote `AudioTagWriter.findOpusTags` with plain loops instead of nested `forEachIndexed` lambdas. The captured `packetIndex` synthetic variable crashed R8 9.4 in minified builds (`Cannot constrain type: BOTTOM ... constraint: INT`).
+
 ## [3.4.11] - 2026-12-21
 
 ### 🐛 Fixed
