@@ -55,6 +55,7 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import com.rheoson.app.ui.theme.LocalLiquidGlass
 import com.rheoson.app.ui.theme.LiquidGlassPreset
@@ -381,11 +382,10 @@ internal fun ModernLyricsControls(
         )
 
         val currentSecond = shown.toLong() / 1000L
-        val remainingSecond = (totalDurationMs - shown.toLong()).coerceAtLeast(0) / 1000L
-        val formattedElapsed = remember(currentSecond) { formatTime(currentSecond * 1000L) }
-        val formattedRemaining = remember(remainingSecond, totalDurationMs) {
-            if (totalDurationMs > 0L) "\u2212${formatTime(remainingSecond * 1000L)}" else "--:--"
-        }
+        var showRemaining by rememberSaveable { mutableStateOf(false) }
+        val timeLabels = seekTimeLabels(currentSecond * 1000L, totalDurationMs, showRemaining)
+        val timeStyle = MaterialTheme.typography.labelSmall.copy(fontFeatureSettings = "tnum")
+        val timeColor = playerForeground.copy(alpha = 0.85f)
 
         Row(
             modifier = Modifier
@@ -394,11 +394,29 @@ internal fun ModernLyricsControls(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Text(
-                formattedElapsed,
-                style = MaterialTheme.typography.labelSmall,
-                color = playerForeground.copy(alpha = 0.85f),
-            )
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+                SeekTimePill(
+                    labels = timeLabels,
+                    onClick = { showRemaining = !showRemaining },
+                    style = timeStyle,
+                    textColor = timeColor,
+                    pillColor = playerForeground.copy(alpha = 0.12f),
+                    toggleLabel = textContext.getString(R.string.player_time_toggle_cd),
+                    stateText = textContext.getString(
+                        if (timeLabels.showingRemaining) R.string.player_time_remaining else R.string.player_time_elapsed,
+                    ),
+                )
+                Text(
+                    text = timeLabels.total,
+                    style = timeStyle,
+                    color = timeColor.copy(alpha = 0.75f),
+                    maxLines = 1,
+                    softWrap = false,
+                )
+            }
 
             Row(
                 horizontalArrangement = Arrangement.spacedBy(16.dp),
@@ -506,12 +524,6 @@ internal fun ModernLyricsControls(
                     )
                 }
             }
-
-            Text(
-                formattedRemaining,
-                style = MaterialTheme.typography.labelSmall,
-                color = playerForeground.copy(alpha = 0.85f),
-            )
         }
     }
 }

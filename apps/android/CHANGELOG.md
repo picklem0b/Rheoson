@@ -1,5 +1,20 @@
 # Changelog
 
+## [3.4.3] - 2026-12-21
+
+### ✨ Changed
+
+* Now Playing shows progress time and total time (for example `1:23` / `4:03`) on the seek bar.
+* Tap the styled progress-time pill to toggle between elapsed time and time remaining (`−2:40`). No extra button; it has a 44 dp hit area and tabular digits so the width stays stable.
+* Added the same toggle and total label to the full-screen lyrics controls.
+* Long durations (podcasts over one hour) format as `1:01:01`.
+* Replaced the thick vertical seek thumb with an iOS-style 5 dp progress line and a round knob that grows while dragging.
+* Now Playing title and artist use the tighter type scale (20 sp bold title, 15 sp artist); long artist lists wrap instead of clipping off-screen.
+
+### ✅ Tests
+
+* Added seek-time label tests: default/toggled modes, clamping, unknown duration, hours, and complement math.
+
 ## [3.4.2] - 2026-12-21
 
 ### ✨ Changed

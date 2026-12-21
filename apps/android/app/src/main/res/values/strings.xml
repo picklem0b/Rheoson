@@ -1533,4 +1533,7 @@
     <string name="set_cat_wear_sub">Remote playback and selected playlists</string>
     <string name="settings_crash_reporting">Crash reporting</string>
     <string name="settings_crash_reporting_sub">Send crash and error reports to Sentry to help fix bugs</string>
+    <string name="player_time_elapsed">Elapsed time</string>
+    <string name="player_time_remaining">Time remaining</string>
+    <string name="player_time_toggle_cd">Toggle elapsed and remaining time</string>
 </resources>

@@ -2156,8 +2156,7 @@ internal fun FullPlayer(
                                             Text(
                                                 track.title,
                                                 style = MaterialTheme.typography.headlineSmall.copy(
-                                                    letterSpacing = (-0.35).sp,
-                                                    fontWeight = FontWeight.ExtraBold,
+                                                    fontWeight = FontWeight.Bold,
                                                 ),
                                                 color = playerForeground,
                                                 maxLines = 2,
@@ -2166,25 +2165,26 @@ internal fun FullPlayer(
                                                     .fillMaxWidth()
                                                     .playingMarquee(state.isPlaying && windowActive),
                                             )
-                                            Spacer(Modifier.height(4.dp))
+                                            Spacer(Modifier.height(2.dp))
                                             val splitArtists = remember(track.artist) {
                                                 com.rheoson.app.util.ArtistHelper.splitArtists(track.artist)
                                             }
-                                            Row(
-                                                modifier = Modifier
-                                                    .fillMaxWidth()
-                                                    .playingMarquee(state.isPlaying && windowActive),
-                                                verticalAlignment = Alignment.CenterVertically,
+                                            // FlowRow wraps long artist lists to a second line
+                                            // instead of clipping them past the screen edge.
+                                            FlowRow(
+                                                modifier = Modifier.fillMaxWidth(),
+                                                horizontalArrangement = Arrangement.Start,
+                                                verticalArrangement = Arrangement.Center,
                                             ) {
                                                 splitArtists.forEachIndexed { index, artName ->
                                                     Text(
                                                         text = artName,
-                                                        style = MaterialTheme.typography.titleMedium.copy(
-                                                            fontSize = 17.sp,
+                                                        style = MaterialTheme.typography.bodyLarge.copy(
                                                             fontWeight = FontWeight.Medium,
                                                         ),
                                                         color = playerForeground.copy(alpha = 0.72f),
                                                         maxLines = 1,
+                                                        overflow = TextOverflow.Ellipsis,
                                                         modifier = Modifier
                                                             .clickable(
                                                                 interactionSource = remember { androidx.compose.foundation.interaction.MutableInteractionSource() },
@@ -2195,12 +2195,10 @@ internal fun FullPlayer(
                                                     if (index < splitArtists.lastIndex) {
                                                         Text(
                                                             text = ", ",
-                                                            style = MaterialTheme.typography.titleMedium.copy(
-                                                                fontSize = 17.sp,
-                                                                fontWeight = FontWeight.Normal,
-                                                            ),
+                                                            style = MaterialTheme.typography.bodyLarge,
                                                             color = playerForeground.copy(alpha = 0.50f),
                                                             maxLines = 1,
+                                                            softWrap = false,
                                                         )
                                                     }
                                                 }
@@ -2281,7 +2279,7 @@ internal fun FullPlayer(
                                             }
                                         }
                                     }
-                                    Spacer(Modifier.height(10.dp))
+                                    Spacer(Modifier.height(2.dp))
                                     SeekBar(
                                         progressState = progressState,
                                         isPlaying = state.isPlaying,

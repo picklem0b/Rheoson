@@ -3,6 +3,7 @@
 package com.rheoson.app.ui.player
 
 import com.rheoson.app.data.local.SeekbarStyle
+import com.rheoson.app.R
 import androidx.compose.material.icons.rounded.AddCircleOutline
 import androidx.compose.material.icons.rounded.CheckCircle
 import com.rheoson.app.data.playlist.isLikedIn
@@ -402,35 +403,20 @@ internal fun PlayerProgressSlider(
                     tertiaryColor = tertiaryColor,
                     modifier = Modifier.fillMaxSize(),
                 ) else Canvas(modifier = Modifier.fillMaxSize()) {
+                // iOS-style progress line: 5 dp capsule with a round knob
+                // that grows slightly while dragging.
                 val width = size.width
                 val centerY = size.height / 2f
-
-                val trackHeightPx = 14.dp.toPx()
-                val cornerRadius = CornerRadius(
-                    trackHeightPx / 2f,
-                    trackHeightPx / 2f,
-                )
-                val thumbWidthPx = 5.dp.toPx()
-                val thumbHeightPx = 38.dp.toPx()
-                val thumbClearancePx = 9.dp.toPx()
-
-                val rawThumbCenterX = fraction * width
-                val thumbCenterX = if (width > thumbWidthPx) {
-                    rawThumbCenterX.coerceIn(
-                        thumbWidthPx / 2f,
-                        width - thumbWidthPx / 2f,
-                    )
+                val trackHeightPx = 5.dp.toPx()
+                val cornerRadius = CornerRadius(trackHeightPx / 2f, trackHeightPx / 2f)
+                val thumbRadiusPx = (if (dragged) 8.dp else 6.5.dp).toPx()
+                val thumbCenterX = if (width > thumbRadiusPx * 2f) {
+                    (fraction * width).coerceIn(thumbRadiusPx, width - thumbRadiusPx)
                 } else {
                     width / 2f
                 }
 
-                val activeEndX = (thumbCenterX - thumbClearancePx)
-                    .coerceIn(0f, width)
-                val inactiveStartX = (thumbCenterX + thumbClearancePx)
-                    .coerceIn(0f, width)
-
-                // Thick active track.
-                if (activeEndX > 0f) {
+                if (thumbCenterX > 0f) {
                     drawRoundRect(
                         brush = Brush.horizontalGradient(
                             colors = listOf(
@@ -438,75 +424,30 @@ internal fun PlayerProgressSlider(
                                 tertiary.copy(alpha = if (enabled) 0.95f else 0.36f),
                             ),
                             startX = 0f,
-                            endX = activeEndX,
+                            endX = thumbCenterX,
                         ),
-                        topLeft = Offset(
-                            0f,
-                            centerY - trackHeightPx / 2f,
-                        ),
-                        size = Size(activeEndX, trackHeightPx),
+                        topLeft = Offset(0f, centerY - trackHeightPx / 2f),
+                        size = Size(thumbCenterX, trackHeightPx),
                         cornerRadius = cornerRadius,
                     )
                 }
-
-                // Thick inactive track.
-                if (inactiveStartX < width) {
+                if (thumbCenterX < width) {
                     drawRoundRect(
                         color = inactive,
-                        topLeft = Offset(
-                            inactiveStartX,
-                            centerY - trackHeightPx / 2f,
-                        ),
-                        size = Size(
-                            width - inactiveStartX,
-                            trackHeightPx,
-                        ),
+                        topLeft = Offset(thumbCenterX, centerY - trackHeightPx / 2f),
+                        size = Size(width - thumbCenterX, trackHeightPx),
                         cornerRadius = cornerRadius,
                     )
                 }
-
-                // Endpoint marker.
-                val endpointX = width - trackHeightPx / 2f
-                if (inactiveStartX < endpointX) {
-                    drawCircle(
-                        color = thumbColor.copy(alpha = 0.90f),
-                        radius = 2.dp.toPx(),
-                        center = Offset(endpointX, centerY),
-                    )
-                }
-
-                // Vertical thumb with a subtle shadow.
-                val thumbX = thumbCenterX - thumbWidthPx / 2f
-                val thumbCornerRadius = CornerRadius(
-                    thumbWidthPx / 2f,
-                    thumbWidthPx / 2f,
+                drawCircle(
+                    color = Color.Black.copy(alpha = 0.22f),
+                    radius = thumbRadiusPx + 0.5.dp.toPx(),
+                    center = Offset(thumbCenterX, centerY + 0.5.dp.toPx()),
                 )
-                val shadowExtra = 2.dp.toPx()
-
-                drawRoundRect(
-                    color = Color.Black.copy(alpha = 0.35f),
-                    topLeft = Offset(
-                        thumbX - shadowExtra / 2f,
-                        centerY - thumbHeightPx / 2f - shadowExtra / 2f,
-                    ),
-                    size = Size(
-                        thumbWidthPx + shadowExtra,
-                        thumbHeightPx + shadowExtra,
-                    ),
-                    cornerRadius = CornerRadius(
-                        (thumbWidthPx + shadowExtra) / 2f,
-                        (thumbWidthPx + shadowExtra) / 2f,
-                    ),
-                )
-
-                drawRoundRect(
+                drawCircle(
                     color = thumbColor,
-                    topLeft = Offset(
-                        thumbX,
-                        centerY - thumbHeightPx / 2f,
-                    ),
-                    size = Size(thumbWidthPx, thumbHeightPx),
-                    cornerRadius = thumbCornerRadius,
+                    radius = thumbRadiusPx,
+                    center = Offset(thumbCenterX, centerY),
                 )
             }
 
@@ -698,6 +639,8 @@ internal fun SeekBar(
     }
     var dragFraction by remember(trackKey) { mutableStateOf<Float?>(null) }
     var lastSeekFraction by remember(trackKey) { mutableStateOf<Float?>(null) }
+    // Left label: elapsed by default, remaining after a tap. Right label is always total.
+    var showRemaining by rememberSaveable { mutableStateOf(false) }
     // Heal: framework reports finger lifted or cancelled but the finished callback
     // never ran -> drop the dead value and resume live position.
     LaunchedEffect(isInteracting, trackKey) {
@@ -794,71 +737,46 @@ internal fun SeekBar(
                     modifier = Modifier.fillMaxWidth().height(44.dp),
                 ) else Canvas(modifier = Modifier.fillMaxWidth().height(44.dp)) {
                 // Draw-phase read: the 60 ms tick invalidates draw without a recomposition.
+                // iOS-style progress line: 5 dp capsule with a round knob that
+                // grows slightly while dragging.
                 val fraction = (dragFraction ?: progressFraction.floatValue).coerceIn(0f, 1f)
                 val width = size.width
-                val height = size.height
-                val centerY = height / 2f
-                val trackHeightPx = 14.dp.toPx()
+                val centerY = size.height / 2f
+                val trackHeightPx = 5.dp.toPx()
                 val cornerRadius = CornerRadius(trackHeightPx / 2f, trackHeightPx / 2f)
-                val thumbWidthPx = 5.dp.toPx()
-                val thumbHeightPx = 38.dp.toPx()
-                val thumbClearancePx = 9.dp.toPx()
-                val rawThumbCenterX = fraction * width
-                val thumbCenterX = if (width > thumbWidthPx) {
-                    rawThumbCenterX.coerceIn(thumbWidthPx / 2f, width - thumbWidthPx / 2f)
+                val dragging = isInteracting || dragFraction != null
+                val thumbRadiusPx = (if (dragging) 8.dp else 6.5.dp).toPx()
+                val thumbCenterX = if (width > thumbRadiusPx * 2f) {
+                    (fraction * width).coerceIn(thumbRadiusPx, width - thumbRadiusPx)
                 } else {
                     width / 2f
                 }
-                val activeEndX = (thumbCenterX - thumbClearancePx).coerceIn(0f, width)
-                val inactiveStartX = (thumbCenterX + thumbClearancePx).coerceIn(0f, width)
 
-                // Thick active capsule ending before the vertical thumb.
-                if (activeEndX > 0f) {
+                if (thumbCenterX > 0f) {
                     drawRoundRect(
                         color = effectivePrimary,
                         topLeft = Offset(0f, centerY - trackHeightPx / 2f),
-                        size = Size(activeEndX, trackHeightPx),
+                        size = Size(thumbCenterX, trackHeightPx),
                         cornerRadius = cornerRadius,
                     )
                 }
-
-                // Thick inactive capsule starting after the vertical thumb.
-                if (inactiveStartX < width) {
+                if (thumbCenterX < width) {
                     drawRoundRect(
                         color = inactiveColor,
-                        topLeft = Offset(inactiveStartX, centerY - trackHeightPx / 2f),
-                        size = Size(width - inactiveStartX, trackHeightPx),
+                        topLeft = Offset(thumbCenterX, centerY - trackHeightPx / 2f),
+                        size = Size(width - thumbCenterX, trackHeightPx),
                         cornerRadius = cornerRadius,
                     )
                 }
-
-                // Small endpoint marker from the reference design.
-                val endpointX = width - trackHeightPx / 2f
-                if (inactiveStartX < endpointX) {
-                    drawCircle(
-                        color = effectivePrimary.copy(alpha = 0.90f),
-                        radius = 2.dp.toPx(),
-                        center = Offset(endpointX, centerY),
-                    )
-                }
-
-                // Tall vertical pill thumb with clear space on both sides.
-                val thumbX = thumbCenterX - thumbWidthPx / 2f
-                val thumbCornerRadius = CornerRadius(thumbWidthPx / 2f, thumbWidthPx / 2f)
-
-                // Subtle dark drop-shadow behind thumb to guarantee 100% boundary separation on any artwork
-                drawRoundRect(
-                    color = Color.Black.copy(alpha = 0.35f),
-                    topLeft = Offset(thumbX - 1.dp.toPx(), centerY - thumbHeightPx / 2f - 1.dp.toPx()),
-                    size = Size(thumbWidthPx + 2.dp.toPx(), thumbHeightPx + 2.dp.toPx()),
-                    cornerRadius = CornerRadius((thumbWidthPx + 2.dp.toPx()) / 2f, (thumbWidthPx + 2.dp.toPx()) / 2f),
+                drawCircle(
+                    color = Color.Black.copy(alpha = 0.22f),
+                    radius = thumbRadiusPx + 0.5.dp.toPx(),
+                    center = Offset(thumbCenterX, centerY + 0.5.dp.toPx()),
                 )
-
-                drawRoundRect(
+                drawCircle(
                     color = effectivePrimary,
-                    topLeft = Offset(thumbX, centerY - thumbHeightPx / 2f),
-                    size = Size(thumbWidthPx, thumbHeightPx),
-                    cornerRadius = thumbCornerRadius,
+                    radius = thumbRadiusPx,
+                    center = Offset(thumbCenterX, centerY),
                 )
             }
 
@@ -902,40 +820,147 @@ internal fun SeekBar(
             }
         }
 
-        Spacer(Modifier.height(2.dp))
-
-        // Time labels: update once per second (or live while dragging).
+        // Time labels: elapsed (or remaining) on the left, total on the right.
+        // Tapping the styled progress time toggles between elapsed and remaining.
         val durationSecond = boundedDurationMs / 1000L
         val currentSecond = dragFraction?.let {
             (it * durationSecond).toLong().coerceIn(0L, durationSecond)
         } ?: elapsedSeconds.longValue
-        val remainingSecond = (durationSecond - currentSecond).coerceAtLeast(0L)
-        val formattedElapsed = remember(currentSecond) { formatTime(currentSecond * 1000L) }
-        val formattedRemaining = remember(remainingSecond, boundedDurationMs) {
-            if (boundedDurationMs > 0L) "\u2212${formatTime(remainingSecond * 1000L)}" else "--:--"
+        val timeStyle = if (isTranslucent) {
+            MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium)
+        } else {
+            MaterialTheme.typography.labelMedium
         }
-        Row(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 4.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-            Text(
-                text = formattedElapsed,
-                style = if (isTranslucent) MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium) else MaterialTheme.typography.labelMedium,
-                color = textColor,
-            )
-            Text(
-                text = formattedRemaining,
-                style = if (isTranslucent) MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Medium) else MaterialTheme.typography.labelMedium,
-                color = textColor,
-            )
-        }
+        SeekTimeRow(
+            positionMs = currentSecond * 1000L,
+            durationMs = durationSecond * 1000L,
+            showRemaining = showRemaining,
+            onToggleRemaining = { showRemaining = !showRemaining },
+            textColor = textColor,
+            pillColor = playerForeground.copy(alpha = 0.12f),
+            primaryStyle = timeStyle,
+        )
     }
     }
 }
 
 internal fun formatTime(ms: Long): String {
-    val total = (ms.coerceAtLeast(0) / 1000)
-    return "%d:%02d".format(total / 60, total % 60)
+    val total = ms.coerceAtLeast(0L) / 1000L
+    val hours = total / 3600L
+    val minutes = (total % 3600L) / 60L
+    val seconds = total % 60L
+    return if (hours > 0L) {
+        String.format(java.util.Locale.ROOT, "%d:%02d:%02d", hours, minutes, seconds)
+    } else {
+        String.format(java.util.Locale.ROOT, "%d:%02d", minutes, seconds)
+    }
+}
+
+/** Text shown for a seek position: primary is elapsed or remaining, total is the song length. */
+internal data class SeekTimeLabels(
+    val primary: String,
+    val total: String,
+    val showingRemaining: Boolean,
+)
+
+internal fun seekTimeLabels(
+    positionMs: Long,
+    durationMs: Long,
+    showRemaining: Boolean,
+): SeekTimeLabels {
+    val duration = durationMs.coerceAtLeast(0L)
+    val position = if (duration > 0L) positionMs.coerceIn(0L, duration) else positionMs.coerceAtLeast(0L)
+    val total = if (duration > 0L) formatTime(duration) else "--:--"
+    val primary = when {
+        showRemaining && duration > 0L -> "\u2212${formatTime(duration - position)}"
+        else -> formatTime(position)
+    }
+    return SeekTimeLabels(primary = primary, total = total, showingRemaining = showRemaining && duration > 0L)
+}
+
+@Composable
+internal fun SeekTimeRow(
+    positionMs: Long,
+    durationMs: Long,
+    showRemaining: Boolean,
+    onToggleRemaining: () -> Unit,
+    textColor: Color,
+    pillColor: Color,
+    modifier: Modifier = Modifier,
+    primaryStyle: androidx.compose.ui.text.TextStyle = MaterialTheme.typography.labelMedium,
+) {
+    val labels = seekTimeLabels(positionMs, durationMs, showRemaining)
+    val style = primaryStyle.copy(fontFeatureSettings = "tnum")
+    val elapsedDesc = stringResource(R.string.player_time_elapsed)
+    val remainingDesc = stringResource(R.string.player_time_remaining)
+    Row(
+        modifier = modifier.fillMaxWidth().padding(horizontal = 2.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        SeekTimePill(
+            labels = labels,
+            onClick = onToggleRemaining,
+            style = style,
+            textColor = textColor,
+            pillColor = pillColor,
+            toggleLabel = stringResource(R.string.player_time_toggle_cd),
+            stateText = if (labels.showingRemaining) remainingDesc else elapsedDesc,
+        )
+        Text(
+            text = labels.total,
+            style = style,
+            color = textColor.copy(alpha = minOf(textColor.alpha, 0.82f)),
+            maxLines = 1,
+            softWrap = false,
+            modifier = Modifier.padding(end = 10.dp),
+        )
+    }
+}
+
+/** Styled, tappable progress time: 44 dp hit area around a compact capsule. */
+@Composable
+internal fun SeekTimePill(
+    labels: SeekTimeLabels,
+    onClick: () -> Unit,
+    style: androidx.compose.ui.text.TextStyle,
+    textColor: Color,
+    pillColor: Color,
+    toggleLabel: String,
+    stateText: String,
+    modifier: Modifier = Modifier,
+) {
+    val interaction = remember { MutableInteractionSource() }
+    Box(
+        modifier = modifier
+            .height(44.dp)
+            .clip(CircleShape)
+            .clickable(
+                interactionSource = interaction,
+                indication = null,
+                onClickLabel = toggleLabel,
+                onClick = onClick,
+            )
+            .semantics { stateDescription = stateText }
+            .padding(vertical = 6.dp),
+        contentAlignment = Alignment.CenterStart,
+    ) {
+        Box(
+            modifier = Modifier
+                .clip(CircleShape)
+                .background(pillColor)
+                .padding(horizontal = 10.dp, vertical = 4.dp),
+        ) {
+            AnimatedContent(
+                targetState = labels.primary,
+                transitionSpec = {
+                    (fadeIn(tween(150)) + slideInVertically(tween(180)) { it / 2 }) togetherWith
+                        (fadeOut(tween(120)) + slideOutVertically(tween(160)) { -it / 2 })
+                },
+                label = "seekTimePrimary",
+            ) { text ->
+                Text(text = text, style = style, color = textColor, maxLines = 1, softWrap = false)
+            }
+        }
+    }
 }
