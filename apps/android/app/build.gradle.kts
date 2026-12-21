@@ -246,8 +246,8 @@ android {
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
-        versionCode = 21
-        versionName = "3.4.10"
+        versionCode = 22
+        versionName = "3.4.11"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -386,9 +386,13 @@ android {
             if (shrinkDebug) {
                 isMinifyEnabled = true
                 isShrinkResources = true
-                // Shrink without the optimizing rule set: R8 9.4's optimizer
+                // Shrink without R8's optimizing passes: R8 9.4's optimizer
                 // hit an internal type error on AudioTagWriter in debug.
-                proguardFiles(getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro")
+                proguardFiles(
+                    getDefaultProguardFile("proguard-android-optimize.txt"),
+                    "proguard-rules.pro",
+                    "proguard-debug-shrink.pro",
+                )
             }
         }
     }

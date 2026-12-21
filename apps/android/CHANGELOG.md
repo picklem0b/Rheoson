@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.11] - 2026-12-21
+
+### 🐛 Fixed
+
+* Fixed the minified CI debug build: R8 9.4 crashed optimizing `AudioTagWriter.findOpusTags` (captured `packetIndex`). The class is kept intact and the debug shrink uses a debug-only `-dontoptimize` rule (AGP 9 no longer accepts `proguard-android.txt`).
+
 ## [3.4.10] - 2026-12-21
 
 ### 🐛 Fixed
