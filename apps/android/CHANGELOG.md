@@ -1,5 +1,11 @@
 # Changelog
 
+## [3.4.10] - 2026-12-21
+
+### 🐛 Fixed
+
+* Fixed the minified CI debug build: R8 9.4 crashed optimizing `AudioTagWriter.findOpusTags` (captured `packetIndex` in a nested lambda). The class is kept intact, and the debug shrink uses the non-optimizing ProGuard rule set.
+
 ## [3.4.9] - 2026-12-21
 
 ### ⚡ Changed
