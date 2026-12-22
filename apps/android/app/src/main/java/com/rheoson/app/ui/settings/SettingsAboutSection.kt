@@ -653,7 +653,7 @@ internal fun AboutCard(
                 Spacer(Modifier.width(6.dp))
                 Image(
                     painter = painterResource(R.drawable.ic_flag_za),
-                    contentDescription = textContext.getString(R.string.set_india),
+                    contentDescription = textContext.getString(R.string.set_south_africa),
                 )
             }
         }

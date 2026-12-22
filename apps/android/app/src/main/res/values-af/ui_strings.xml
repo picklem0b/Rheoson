@@ -191,6 +191,7 @@
     <string name="set_jam_session_info">"In Sessie: #%1$s • %2$s luister saam"</string>
     <string name="player_pitch_sub" formatted="false">"Onafhanklike tempo en toonhoogte strek"</string>
     <string name="set_india" formatted="false">"Indië"</string>
+    <string name="set_south_africa" formatted="false">"Suid-Afrika"</string>
     <string name="player_intensity" formatted="false">"Intensiteit"</string>
     <string name="profile_join_support" formatted="false">"Sluit aan by ondersteuning"</string>
     <string name="set_sync_library_sub" formatted="false">"Hou jou YT Musiek-biblioteek gesinchroniseer met Rheoson"</string>

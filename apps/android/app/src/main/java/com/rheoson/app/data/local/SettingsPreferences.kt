@@ -353,8 +353,8 @@ data class MiscSettings(
     val addonEnabled: Boolean = true,
     /** Configured HTTP addons supporting multiple concurrent servers. */
     val httpAddons: List<HttpAddonConfig> = emptyList(),
-    /** Built-in JioSaavn playback fallback. */
-    val jioSaavnEnabled: Boolean = true,
+    /** Built-in JioSaavn playback fallback. Off by default: India-only catalogue, so it is opt-in. */
+    val jioSaavnEnabled: Boolean = false,
     /** Several addons: ask them all at once (race) or one after another in list order. */
     val addonRace: Boolean = true,
     /** Ids of Home tab sections the user hid ([HomeSection.id]).
@@ -762,7 +762,7 @@ class SettingsPreferences @Inject constructor(
                 addonName = primaryAddon?.name ?: legacyName,
                 addonEnabled = primaryAddon?.enabled ?: legacyEnabled,
                 httpAddons = resolvedAddons,
-                jioSaavnEnabled = p.readSafely(Keys.JIOSAAVN_ENABLED) ?: true,
+                jioSaavnEnabled = p.readSafely(Keys.JIOSAAVN_ENABLED) ?: false,
                 addonRace = p.readSafely(Keys.ADDON_RACE) ?: true,
                 canvasEnabled = p.readSafely(Keys.CANVAS_ENABLED) ?: true,
                 canvasFullBleed = p.readSafely(Keys.CANVAS_FULL_BLEED) ?: true,

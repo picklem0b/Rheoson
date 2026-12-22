@@ -191,6 +191,7 @@
     <string name="set_jam_session_info">"In Session: #%1$s • %2$s listening together"</string>
     <string name="player_pitch_sub" formatted="false">"Independent tempo and pitch stretch"</string>
     <string name="set_india" formatted="false">"India"</string>
+    <string name="set_south_africa" formatted="false">"South Africa"</string>
     <string name="player_intensity" formatted="false">"Intensity"</string>
     <string name="profile_join_support" formatted="false">"Join Support"</string>
     <string name="set_sync_library_sub" formatted="false">"Keep your YT Music library in sync with Rheoson"</string>

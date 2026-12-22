@@ -2999,7 +2999,7 @@ class InnerTubeMusicApi @Inject constructor(
         // Plain ASCII A-Z only: a localized or pseudo region (digits, "XA",
         // non-Latin letters from isLetter()) is another 400 trigger.
         val gl = resolveRegionCode(language, locale)
-            .takeIf { it.length == 2 && it.all { c -> c in 'A'..'Z' } && it !in PSEUDO_REGIONS } ?: "US"
+            .takeIf { it.length == 2 && it.all { c -> c in 'A'..'Z' } && it !in PSEUDO_REGIONS } ?: "ZA"
         return hl to gl
     }
 
@@ -3029,11 +3029,13 @@ class InnerTubeMusicApi @Inject constructor(
                 AppLanguage.KOREAN -> "KR"
                 AppLanguage.ARABIC -> if (sysCountry in ARABIC_COUNTRIES) sysCountry else "SA"
                 AppLanguage.VIETNAMESE -> "VN"
-                AppLanguage.ENGLISH -> if (sysCountry in ENGLISH_COUNTRIES) sysCountry else "US"
-                AppLanguage.SYSTEM -> if (sysCountry.length == 2 && sysCountry.all { it.isLetter() }) sysCountry.uppercase() else "US"
+                // South Africa is the default for English/System when the device
+                // country is not one of the English markets.
+                AppLanguage.ENGLISH -> if (sysCountry in ENGLISH_COUNTRIES) sysCountry else "ZA"
+                AppLanguage.SYSTEM -> if (sysCountry.length == 2 && sysCountry.all { it.isLetter() }) sysCountry.uppercase() else "ZA"
             }
         }
-        return if (resolved in UNSUPPORTED_YT_REGIONS || resolved.isBlank()) "US" else resolved
+        return if (resolved in UNSUPPORTED_YT_REGIONS || resolved.isBlank()) "ZA" else resolved
     }
 
     internal fun context(
