@@ -246,8 +246,8 @@ android {
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
         targetSdk = 35
-        versionCode = 23
-        versionName = "3.4.12"
+        versionCode = 24
+        versionName = "3.5.0"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -497,7 +497,9 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
     implementation(libs.androidx.navigation.compose)
-    debugImplementation(libs.androidx.ui.tooling)
+    if (!shrinkDebug) {
+        debugImplementation(libs.androidx.ui.tooling)
+    }
 
     implementation(libs.hilt.android)
     ksp(libs.hilt.compiler)
@@ -577,7 +579,9 @@ dependencies {
     androidTestImplementation("androidx.compose.ui:ui-test-junit4")
     androidTestImplementation("androidx.test.ext:junit:1.2.1")
     androidTestImplementation("androidx.test:runner:1.6.2")
-    debugImplementation("androidx.compose.ui:ui-test-manifest")
+    if (!shrinkDebug) {
+        debugImplementation("androidx.compose.ui:ui-test-manifest")
+    }
 
     // Bit-perfect USB exclusive output: audio_engine UsbAudioDriver.
     implementation(project(":audio:decent-usb-audio-driver"))

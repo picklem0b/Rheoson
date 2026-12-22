@@ -1,5 +1,27 @@
 # Changelog
 
+## [3.5.0] - 2026-12-23
+
+### ✨ Added
+
+* First v3 release with the full Android app: YouTube Music streaming and downloads, local files, lyrics with sharing, stats and Wrapped, playlists, podcasts, Jam, Equalizer/DSP, USB audio, widgets, Android Auto and CarPlay-style controls.
+* About shows the creator as Lethabo Khedama. Restored the root `NOTICE` and added `.mailmap` for the canonical name.
+
+### ⚡ Performance
+
+* Home/Stats no longer rebuilds rows while the tab is off screen, skips the redundant 30 s Room reload in local mode (Room changes stream in already), pauses and coalesces silent refreshes while the list scrolls, and drops unused IDE tooling jars from the shrunk debug APK.
+* Track rows resolve the primary artist once per artist instead of twice per binding.
+
+### 🐛 Fixed
+
+* Lyrics fullscreen: guarded the system-bar hide/show calls against window/insets failures and reset fullscreen and controls state explicitly on exit and back.
+* Settings About flag accessibility label now reads South Africa (Afrikaans: Suid-Afrika) instead of India.
+
+### 🌍 Changed
+
+* South Africa is the default InnerTube content region for English/System selections when no supported device country applies, replacing the US fallback.
+* JioSaavn is now opt-in (off by default) instead of default-on, because it is an India-only catalogue.
+
 ## [3.4.12] - 2026-12-21
 
 ### 🐛 Fixed
