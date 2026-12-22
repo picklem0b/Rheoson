@@ -214,6 +214,11 @@ fun HomeScreen(
 
         // Hoisted so the stats header can tell when the list is back at its top.
         val listState = rememberLazyListState()
+        LaunchedEffect(viewModel, listState) {
+            snapshotFlow { listState.isScrollInProgress }.collect { scrolling ->
+                viewModel.setListScrolling(scrolling)
+            }
+        }
         val statsCollapse = rememberStatsHeaderCollapse()
         val statsScrollConnection = remember(statsCollapse, listState) { statsCollapse.connection(listState) }
         Box(

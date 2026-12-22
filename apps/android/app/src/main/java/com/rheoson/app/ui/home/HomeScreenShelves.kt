@@ -154,6 +154,9 @@ internal fun TrackRow(
     onMenuClick: () -> Unit,
 ) {
     val isNowPlaying = track.isNowPlaying
+    val displayArtist = remember(track.artist) {
+        com.rheoson.app.util.ArtistHelper.primaryArtist(track.artist)
+    }
     val secondaryTextColor =
         if (isNowPlaying) MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
         else MaterialTheme.colorScheme.onSurfaceVariant
@@ -200,7 +203,7 @@ internal fun TrackRow(
             ) {
                 ArtworkImage(
                     name = track.name,
-                    artist = com.rheoson.app.util.ArtistHelper.primaryArtist(track.artist),
+                    artist = displayArtist,
                     embeddedUrl = track.artworkUrl,
                     fallbackIcon = if (isNowPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote,
                     modifier = Modifier.fillMaxSize(),
@@ -221,7 +224,6 @@ internal fun TrackRow(
                     softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
-                val displayArtist = com.rheoson.app.util.ArtistHelper.primaryArtist(track.artist)
                 if (displayArtist.isNotBlank()) {
                     Spacer(Modifier.height(1.dp))
                     Text(

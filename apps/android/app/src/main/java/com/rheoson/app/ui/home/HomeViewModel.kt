@@ -299,6 +299,9 @@ class HomeViewModel @Inject constructor(
     private var cachedTopTracks: List<HomeTrack> = emptyList()
     private var profileLoadJob: Job? = null
     @Volatile private var pendingSilentRefresh: Boolean = false
+    @Volatile private var homeActive: Boolean = false
+    @Volatile private var listScrolling: Boolean = false
+    private var silentFallbackJob: Job? = null
     private var fallbackForcedMostPlayed: Boolean = false
 
     private val _rows = MutableStateFlow<List<HomeRow>>(emptyList())
@@ -385,7 +388,7 @@ class HomeViewModel @Inject constructor(
             extraScrobblers.scrobbleEvents.collect { service ->
                 if (activeExtra?.first == service) {
                     delay(1200L)
-                    refreshSilently()
+                    if (homeActive) refreshSilently()
                 }
             }
         }
@@ -407,7 +410,7 @@ class HomeViewModel @Inject constructor(
         viewModelScope.launch {
             localStatsRepository.observeChanges().collect {
                 val state = _uiState.value
-                if (state.statsSource == HomeStatsSource.LOCAL || state.isLocalStatsMode) {
+                if (homeActive && (state.statsSource == HomeStatsSource.LOCAL || state.isLocalStatsMode)) {
                     refreshSilently()
                 }
             }
@@ -419,7 +422,7 @@ class HomeViewModel @Inject constructor(
                 if (state.statsSource != HomeStatsSource.LOCAL && !state.isLocalStatsMode) {
                     delay(1200L)
                 }
-                refreshSilently()
+                if (homeActive) refreshSilently()
             }
         }
         viewModelScope.launch {
@@ -1150,7 +1153,19 @@ class HomeViewModel @Inject constructor(
         }
     }
 
+    fun setListScrolling(scrolling: Boolean) {
+        listScrolling = scrolling
+        if (!scrolling && homeActive && pendingSilentRefresh) {
+            pendingSilentRefresh = false
+            refreshSilently()
+        }
+    }
+
     fun refreshSilently() {
+        if (listScrolling) {
+            pendingSilentRefresh = true
+            return
+        }
         if (_uiState.value.statsSource == HomeStatsSource.LOCAL) {
             loadLocalStats(refresh = true, silent = true)
             return
@@ -1162,7 +1177,8 @@ class HomeViewModel @Inject constructor(
         // Recover automatically to Last.fm when signed in if earlier cold-start
         // fell back to local stats; otherwise refresh Room aggregates cheaply.
         if (_uiState.value.isLocalStatsMode) {
-            statsScope.launch(Dispatchers.IO) {
+            if (silentFallbackJob?.isActive == true) return
+            silentFallbackJob = statsScope.launch(Dispatchers.IO) {
                 val session = sessionPreferences.awaitLoadedSession()
                 val connected = isLastFmUsername(session.username) && session.apiKey.isNotBlank()
                 if (connected) {
@@ -1184,7 +1200,8 @@ class HomeViewModel @Inject constructor(
         }
         val target = _uiState.value.viewingUsername
         if (target.isBlank() || target.equals("Guest User", ignoreCase = true)) return
-        statsScope.launch(Dispatchers.IO) {
+        if (silentFallbackJob?.isActive == true) return
+        silentFallbackJob = statsScope.launch(Dispatchers.IO) {
             runCatching {
                 var recentTotalScrobbles = 0L
                 val recent = homeRepository.fetchRecentTracks(username = target, forceRefresh = true)
@@ -1231,30 +1248,41 @@ class HomeViewModel @Inject constructor(
     /** Call from a lifecycle-aware LaunchedEffect(repeatOnLifecycle(STARTED)) so it stops
      *  the moment the screen backgrounds. */
     suspend fun pollWhileActive() = coroutineScope {
-        // Retry Last.fm automatically when Home resumes while stuck in an
-        // offline fallback for a signed-in user; already-loaded Last.fm sessions
-        // stay manual-refresh only.
-        val current = _uiState.value
-        if (current.extraService != null && !current.isLoading) refreshSilently()
-        if (!current.isLoading &&
-            (current.statsSource == HomeStatsSource.LOCAL ||
-                (current.isLocalStatsMode && current.statsSource == HomeStatsSource.LAST_FM))
-        ) {
-            refreshSilently()
-        }
-        launch {
-            while (true) {
-                delay(30_000L)
-                if (!_uiState.value.isLoading && !_uiState.value.isRefreshing) refreshSilently()
+        homeActive = true
+        try {
+            // Retry Last.fm automatically when Home resumes while stuck in an
+            // offline fallback for a signed-in user; already-loaded Last.fm sessions
+            // stay manual-refresh only.
+            val current = _uiState.value
+            if (current.extraService != null && !current.isLoading) refreshSilently()
+            if (!current.isLoading &&
+                (current.statsSource == HomeStatsSource.LOCAL ||
+                    (current.isLocalStatsMode && current.statsSource == HomeStatsSource.LAST_FM))
+            ) {
+                refreshSilently()
             }
-        }
-        // Counts your own listening on top of the lifetime estimate. Keyed on the
-        // stale Last.fm nowPlaying (no longer polled) it kept counting after playback stopped.
-        musicPlayer.state.map { it.isPlaying }.distinctUntilChanged().collectLatest { counting ->
-            while (counting) {
-                delay(LISTEN_TICK_MS)
-                _listenElapsedSeconds.update { it + 1 }
+            // Local mode is event-driven (Room change flow); only remote sources
+            // need a 30 s poll. Skip ticks while the list is being scrolled.
+            if (current.statsSource != HomeStatsSource.LOCAL) {
+                launch {
+                    while (true) {
+                        delay(30_000L)
+                        if (listScrolling) continue
+                        val state = _uiState.value
+                        if (!state.isLoading && !state.isRefreshing) refreshSilently()
+                    }
+                }
             }
+            // Counts your own listening on top of the lifetime estimate. Keyed on the
+            // stale Last.fm nowPlaying (no longer polled) it kept counting after playback stopped.
+            musicPlayer.state.map { it.isPlaying }.distinctUntilChanged().collectLatest { counting ->
+                while (counting) {
+                    delay(LISTEN_TICK_MS)
+                    _listenElapsedSeconds.update { it + 1 }
+                }
+            }
+        } finally {
+            homeActive = false
         }
     }
 
