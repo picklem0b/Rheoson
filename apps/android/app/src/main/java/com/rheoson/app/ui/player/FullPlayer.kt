@@ -534,18 +534,25 @@ internal fun FullPlayer(
     val view = LocalView.current
     // One owner prevents fullscreen cleanup from revealing bars while the header is hidden.
     DisposableEffect(view, hiddenSystemBars) {
+        if (hiddenSystemBars == 0 || !view.isAttachedToWindow) return@DisposableEffect onDispose {}
         val activity = generateSequence(view.context) { (it as? android.content.ContextWrapper)?.baseContext }
             .filterIsInstance<android.app.Activity>().firstOrNull()
-        val controller = activity?.window?.let { WindowCompat.getInsetsController(it, view) }
-        val previousBehavior = controller?.systemBarsBehavior
-        if (hiddenSystemBars != 0) {
-            controller?.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            controller?.hide(hiddenSystemBars)
+        val controller = activity?.window?.let { window ->
+            runCatching { WindowCompat.getInsetsController(window, view) }.getOrNull()
+        }
+        val previousBehavior = controller?.let { runCatching { it.systemBarsBehavior }.getOrNull() }
+        if (controller != null) {
+            runCatching {
+                controller.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
+                controller.hide(hiddenSystemBars)
+            }
         }
         onDispose {
-            if (hiddenSystemBars != 0) {
-                controller?.show(hiddenSystemBars)
-                previousBehavior?.let { controller?.systemBarsBehavior = it }
+            if (controller != null) {
+                runCatching {
+                    controller.show(hiddenSystemBars)
+                    previousBehavior?.let { controller.systemBarsBehavior = it }
+                }
             }
         }
     }
@@ -1543,6 +1550,7 @@ internal fun FullPlayer(
                                 onBack = {
                                     if (lyricsFullscreen) {
                                         lyricsFullscreen = false
+                                        lyricsControlsVisible = true
                                     } else {
                                         onTabChange(FullPlayerTab.NOW_PLAYING)
                                     }
@@ -1601,7 +1609,9 @@ internal fun FullPlayer(
                                     // to Player Lyrics. The two-column landscape has no Player Lyrics,
                                     // so it lands on its Now Playing.
                                     onToggleFullscreen = {
+                                        lyricsControlsVisible = true
                                         if (lyricsFullscreen) {
+                                            lyricsFullscreen = false
                                             if (!isTabletLandscape) onPlayerLyricsChange(true)
                                             onTabChange(FullPlayerTab.NOW_PLAYING)
                                         } else {
