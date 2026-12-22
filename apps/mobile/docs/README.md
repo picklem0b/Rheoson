@@ -5,8 +5,8 @@
 > This folder is the guideline for the full UI-first remake of the Rheoson
 > Android app in React Native (Expo), for iOS and Android.
 
-Source of truth: the native Android app at `apps/android/` (version **3.4.9**,
-code 20), package `com.rheoson.app`. Every behavior described here was read
+Source of truth: the native Android app at `apps/android/` (version **3.5.0**,
+code 24), package `com.rheoson.app`. Every behavior described here was read
 from that code. When this document and the Android code disagree, the Android
 code is the reference for behavior and this document is the reference for the
 new design, motion and quality bar.
@@ -53,6 +53,7 @@ Read in this order:
 | 06 | [06-performance.md](06-performance.md) | Frame budget, RN performance rules, lessons from Android, checklists |
 | 07 | [07-code-quality.md](07-code-quality.md) | Architecture, state, typing, testing, accessibility, i18n, review checklist |
 | 08 | [08-improvements-and-plan.md](08-improvements-and-plan.md) | Improvements over Android, phased roadmap, definition of done |
+| 10 | [10-gap-review.md](10-gap-review.md) | Gap review: lyric sharing, extra data sources, missing screens, Expo/RN platform and licensing gaps |
 
 Supporting reference:
 
