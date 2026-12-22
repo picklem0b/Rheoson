@@ -14,7 +14,7 @@ class StreamResolveCoordinator(
     private val extract: suspend (youtubeVideoId: String) -> YouTubeAudioStream,
     private val logger: ResolverLogger = AndroidResolverLogger,
 ) {
-    val cache = PlaybackStreamCache(cacheDir)
+    val cache = PlaybackStreamCache(cacheDir, asyncLoad = true)
     val playback = PlaybackResolver(cache, logger)
     val prefetch = PrefetchResolver(cache, logger)
     private val extraction = StreamExtraction(scope, cache, extract)

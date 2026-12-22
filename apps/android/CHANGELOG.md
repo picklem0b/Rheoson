@@ -11,6 +11,7 @@
 
 * Home/Stats no longer rebuilds rows while the tab is off screen, skips the redundant 30 s Room reload in local mode (Room changes stream in already), pauses and coalesces silent refreshes while the list scrolls, and drops unused IDE tooling jars from the shrunk debug APK.
 * Track rows resolve the primary artist once per artist instead of twice per binding.
+* Startup no longer blocks the main thread on the stream cache disk load or the DataStore cache-limit read, and delays the InnerTube/WebView playback warmup by 5 seconds so Home's first frames paint without the 2.2 s cipher warmup competing for CPU and GC.
 
 ### 🐛 Fixed
 

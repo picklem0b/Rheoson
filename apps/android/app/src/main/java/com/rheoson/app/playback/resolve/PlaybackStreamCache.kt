@@ -1,6 +1,10 @@
 package com.rheoson.app.playback.resolve
 
 import android.util.Log
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.launch
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import java.io.File
@@ -15,6 +19,9 @@ class PlaybackStreamCache(
     private val directory: File,
     private val nowMs: () -> Long = { System.currentTimeMillis() },
     private val maxEntries: Int = MAX_ENTRIES,
+    /** App startup loads the disk cache on IO so the constructor never reads
+     *  a file or parses JSON on the main thread. Tests keep the sync default. */
+    asyncLoad: Boolean = false,
 ) {
     private val memory = ConcurrentHashMap<String, StreamCache>()
     private val order = ArrayDeque<String>()
@@ -23,7 +30,11 @@ class PlaybackStreamCache(
     private val json = Json { ignoreUnknownKeys = true; encodeDefaults = true }
 
     init {
-        load()
+        if (asyncLoad) {
+            CoroutineScope(SupervisorJob() + Dispatchers.IO).launch { load() }
+        } else {
+            load()
+        }
     }
 
     fun get(identity: TrackIdentity): StreamCache? {
@@ -116,8 +127,8 @@ class PlaybackStreamCache(
             json.decodeFromString(ListSerializer(StreamCache.serializer()), encoded)
         }.getOrNull() ?: return
         synchronized(lock) {
-            memory.clear()
-            order.clear()
+            // Merge instead of clearing: an async load can finish after a
+            // playback/prefetch entry was already stored.
             entries.forEach { entry ->
                 if (entry.trackId.isBlank() || entry.youtubeVideoId.isBlank() || entry.streamUrl.isBlank()) return@forEach
                 if (entry.isExpired(nowMs())) {
@@ -130,9 +141,9 @@ class PlaybackStreamCache(
                 }
                 val previous = memory[entry.youtubeVideoId]
                 if (previous != null && previous.expiresAt >= entry.expiresAt) return@forEach
+                if (previous == null) order.addLast(entry.youtubeVideoId)
                 memory[entry.youtubeVideoId] = entry
             }
-            memory.keys.forEach { order.addLast(it) }
             trimLocked()
         }
     }

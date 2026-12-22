@@ -25,8 +25,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.runBlocking
-import kotlinx.coroutines.flow.first
 import java.util.concurrent.atomic.AtomicLong
 import javax.inject.Inject
 
@@ -98,10 +96,23 @@ class RheosonApplication : Application(), ImageLoaderFactory {
         applicationScope.launch(Dispatchers.IO) {
             runCatching { themeRepository.get().reconcileAppIcon() }
         }
+        // Delay the InnerTube/WebView warmup past the first frames: loading
+        // the WebView and compiling the QuickJS cipher scripts took ~2.2 s of
+        // CPU and GC and caused skipped frames on the Home screen at launch.
         applicationScope.launch(Dispatchers.IO) {
+            delay(PREWARM_PLAYBACK_DELAY_MS)
             // Warm the InnerTube web config (visitor data) so the first
             // playback's direct-URL fast path can attach it immediately.
             runCatching { innerTubeMusicApi.get().preWarmPlayback() }
+        }
+        // Restore the saved combined cache budget off the main thread; the
+        // startup image loader no longer blocks on DataStore for it.
+        applicationScope.launch(Dispatchers.IO) {
+            runCatching {
+                settingsPreferences.storageCacheLimitMb.collect { limitMb ->
+                    CacheStoragePolicy.setLimitMb(limitMb)
+                }
+            }
         }
         applicationScope.launch(Dispatchers.IO) {
             delay(OPTIONAL_STARTUP_DELAY_MS)
@@ -256,14 +267,6 @@ class RheosonApplication : Application(), ImageLoaderFactory {
                     .build()
             }
             .diskCache {
-                val cacheLimitMb = runCatching {
-                    if (::settingsPreferences.isInitialized) {
-                        runBlocking(Dispatchers.IO) { settingsPreferences.storageCacheLimitMb.first() }
-                    } else {
-                        CacheStoragePolicy.DEFAULT_LIMIT_MB
-                    }
-                }.getOrDefault(CacheStoragePolicy.DEFAULT_LIMIT_MB)
-                CacheStoragePolicy.setLimitMb(cacheLimitMb)
                 val imageCacheLimitBytes = CacheStoragePolicy.imageCacheBytes(lowRamDevice)
                 DiskCache.Builder()
                     .directory(cacheDir.resolve("image_cache"))
@@ -317,5 +320,6 @@ class RheosonApplication : Application(), ImageLoaderFactory {
     private companion object {
         const val ORPHAN_TEMP_MAX_AGE_MS = 6L * 60 * 60 * 1000
         const val OPTIONAL_STARTUP_DELAY_MS = 2_500L
+        const val PREWARM_PLAYBACK_DELAY_MS = 5_000L
     }
 }
