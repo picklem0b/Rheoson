@@ -1,20 +1,46 @@
-import { StyleSheet, Text, useColorScheme, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
-import { colors } from '@/theme/colors.tokens';
+import { fontWeightFor } from '@/theme/typography.tokens';
+import { useTheme } from '@/theme/useTheme';
 
 export function ShellScreen() {
-  const scheme = useColorScheme() === 'dark' ? 'dark' : 'light';
-  const palette = colors[scheme];
+  const theme = useTheme();
+  const title = theme.typography.scale.headlineLarge;
+  const body = theme.typography.scale.bodyLarge;
 
   return (
-    <View style={[styles.screen, { backgroundColor: palette.background }]}>
+    <View
+      style={[
+        styles.screen,
+        {
+          backgroundColor: theme.colors.background,
+          gap: theme.space[3],
+          padding: theme.space[7],
+        },
+      ]}
+    >
       <Text
         accessibilityRole="header"
-        style={[styles.title, { color: palette.text }]}
+        style={[
+          styles.title,
+          {
+            color: theme.colors.onSurface,
+            fontSize: title.fontSize,
+            letterSpacing: title.letterSpacing,
+            lineHeight: title.lineHeight,
+            fontWeight: fontWeightFor(title.weight),
+          },
+        ]}
       >
         Rheoson
       </Text>
-      <Text style={[styles.subtitle, { color: palette.textSecondary }]}>
+      <Text
+        style={{
+          color: theme.colors.onSurfaceVariant,
+          fontSize: body.fontSize,
+          lineHeight: body.lineHeight,
+        }}
+      >
         Mobile shell
       </Text>
     </View>
@@ -26,15 +52,8 @@ const styles = StyleSheet.create({
     flex: 1,
     alignItems: 'center',
     justifyContent: 'center',
-    gap: 8,
-    padding: 24,
   },
   title: {
-    fontSize: 32,
-    fontWeight: '700',
-    letterSpacing: -0.5,
-  },
-  subtitle: {
-    fontSize: 15,
+    textAlign: 'center',
   },
 });

@@ -30,11 +30,14 @@ Android reference files (relative to
 
 ### 1.2 Theme modes
 
-- `system` (default) → follow OS light/dark. -> edit: id rather include 2 more themes and instead of putting system as a default we check which on the system uses and automatically set it to dark or light mode maybe Blue city and dark amber
-- `light` → forced light.
-- `dark` → forced dark.
+There is no visible `system` theme option. On first launch the app reads the
+OS scheme and selects the matching mode automatically.
+
+- OS light → **Rheoson Signature Light** (`light`).
+- OS dark → **Rheoson Signature Dark** (`dark`).
+- `blueCity` → **Blue City** (cool light blue scheme).
+- `darkAmber` → **Dark Amber** (warm dark amber scheme).
 - Plus an **AMOLED** toggle for true black surfaces in dark mode.
-- Plus a **"Rheoson Signature"** theme option (pink brand scheme).
 
 ### 1.3 Accent modes
 
