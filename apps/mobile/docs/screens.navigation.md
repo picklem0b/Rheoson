@@ -678,7 +678,7 @@ library. **Defer.**
 - App scheme in Android is `com.rheoson.app` deep link handled by routing;
   Jam supports `?code=` route parameter. Wrapped opened from account sheet /
   tile.
-- RN: `app.json` scheme currently `"mobile"` — change to `"rheoson"`.
+- RN: `app.json` scheme is `"rheoson"` (set in Phase 0).
   Define Expo Router routes so links open `/search?q=`, `/artist/...`,
   `/album/...`, `/playlist/...`, `/jam?code=...` directly. `typedRoutes`
   gives compile-time path checks.

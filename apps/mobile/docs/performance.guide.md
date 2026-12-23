@@ -157,7 +157,7 @@ dimensions exactly to avoid layout jumps.
 ## 5. Animation performance
 
 - Reanimated worklets only for transform/opacity. `withSpring` configs from
-  `motion.ts`. Prefer `useDerivedValue` over `useAnimatedReaction` when a
+  `motion.tokens.ts`. Prefer `useDerivedValue` over `useAnimatedReaction` when a
   derived style can be computed directly.
 - Do not animate layout props (`width`, `height`, margins) in JS; use
   `scaleX/scaleY`, `translateX/Y`, or Reanimated layout animations on

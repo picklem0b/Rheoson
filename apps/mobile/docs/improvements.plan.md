@@ -187,7 +187,7 @@ and the order to build them.
 
 Things to watch: JS main-thread cost, bridge overuse, blur cost on Android,
 image memory, audio module feature gaps, background download limitations.
-Rules are in `06-performance.md`.
+Rules are in `performance.guide.md`.
 
 ---
 

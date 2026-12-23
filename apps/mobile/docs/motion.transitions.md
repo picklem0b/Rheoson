@@ -244,7 +244,7 @@ worklet (FlashList / Animated.ScrollView) — never `useState` per scroll.
 - On release: if action resolved → call it, then spring drag offsets back to
   0 (`spatialDefault`); otherwise spring back only.
 - Thresholds computed by `miniPlayerSwipeThresholds(density)` from screen
-  size/density; RN: define constants in `motion.ts` (e.g. action distance ≈
+  size/density; RN: define constants in `motion.tokens.ts` (e.g. action distance ≈
   25–30% of width, dismiss ≈ 56–72 dp; port exact formula from
   `MiniPlayer.kt` lines ~330–400 if needed).
 - Haptics: ContextClick on tap/expand/play/next/prev, GestureEnd on dismiss.
@@ -854,7 +854,7 @@ through the haptics setting.
 
 1. All continuous/gesture animations live in worklets
    (`react-native-reanimated`). Never `setState` on scroll/gesture frames.
-2. Use `withSpring` with `dampingRatio` + `stiffness` from `motion.ts`
+2. Use `withSpring` with `dampingRatio` + `stiffness` from `motion.tokens.ts`
    (verify Reanimated 4 config names in SDK 58 docs). Use `withTiming` +
    `Easing.bezier` for the Wrapped bezier curves and fades.
 3. Layout animations (`entering`/`exiting`/`layout`) only for discrete

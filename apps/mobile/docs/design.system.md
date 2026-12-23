@@ -418,7 +418,7 @@ spring; each row min 56 dp, icon badge 36 dp, 16 dp horizontal padding.
   fallback. Define one `Icon` component that takes `name`, `size`, `color`,
   `weight` and resolves platform glyphs.
 - **Android:** use rounded Material-style vectors; avoid mixing icon packs.
-- **Icon animations** (see `02-motion-and-transitions.md`):
+- **Icon animations** (see `motion.transitions.md`):
   - Play/pause: crossfade + scale + slight rotation (mini player), pulse on
     press (transport), animated content swap.
   - Like heart: fill + spring pop + burst particles; double-tap on artwork
@@ -536,7 +536,7 @@ Rules:
 
 ## 9. Motion tokens
 
-Full behavior list in `02-motion-and-transitions.md`. Tokens:
+Full behavior list in `motion.transitions.md`. Tokens:
 
 ### 9.1 Durations (ExpressiveMotion)
 
@@ -641,7 +641,7 @@ src/theme/
   schemes.ts         // signature + dynamic scheme builders (HCT)
   typography.ts      // Figtree styles + text presets + tnum
   shapes.ts          // radius tokens + squircle path helper
-  motion.ts          // springs, timing, shared transitions
+  motion.tokens.ts   // springs, timing, shared transitions
   glass.ts           // glass capability gate + recipe
   ThemeProvider.tsx  // context + useTheme() + useFittedScale()
   index.ts

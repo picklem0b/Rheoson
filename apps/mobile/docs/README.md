@@ -1,9 +1,8 @@
 # Rheoson Mobile (React Native) — Port Documentation
 
-> **Status: documentation only.** No app code is written yet. The existing
-> `apps/mobile/src` files are the Expo starter template and are ignored for now.
-> This folder is the guideline for the full UI-first remake of the Rheoson
-> Android app in React Native (Expo), for iOS and Android.
+> **Status: implementation started.** Phase 0 scaffold is in place: the app
+> starts to a themed empty shell. This folder is the guideline for the
+> React Native (Expo) remake of the Rheoson Android app for iOS and Android.
 
 Source of truth: the native Android app at `apps/android/` (version **3.5.0**,
 code 24), package `com.rheoson.app`. Every behavior described here was read
@@ -24,7 +23,7 @@ A full UI remake of Rheoson in Expo / React Native.
 - **Priority 2:** performance (cold start, scroll, player open, lyrics,
   memory, battery).
 - **Priority 3:** feature coverage. Core music flows first. Native-heavy
-  features from Android can wait (see `05-feature-map.md`).
+  features from Android can wait (see `features.map.md`).
 - **Not in scope for the first pass:** C++ audio engine, DSP/EQ, USB
   bit-perfect output, Android Auto, Wear OS, Google Cast, home-screen widgets,
   Discord RPC, Canvas/synced-video downloads. The RN app uses Expo's audio
@@ -45,15 +44,16 @@ Read in this order:
 | # | File | What it covers |
 |---|------|----------------|
 | 00 | [README.md](README.md) | Scope, principles, target stack, how to use the docs |
-| 01 | [01-design-system.md](01-design-system.md) | Colors, themes, type scale, shapes, spacing, glass, icons, haptics, motion tokens |
-| 02 | [02-motion-and-transitions.md](02-motion-and-transitions.md) | Every animation and transition in the app, with timings and spring values |
-| 03 | [03-components.md](03-components.md) | Every UI component: anatomy, sizes, states, behavior, RN mapping |
-| 04 | [04-screens-and-navigation.md](04-screens-and-navigation.md) | Screen map, routes, navigation graph, per-screen layout and connections |
-| 05 | [05-feature-map.md](05-feature-map.md) | Full feature inventory, data sources, priority tiers, what to skip |
-| 06 | [06-performance.md](06-performance.md) | Frame budget, RN performance rules, lessons from Android, checklists |
-| 07 | [07-code-quality.md](07-code-quality.md) | Architecture, state, typing, testing, accessibility, i18n, review checklist |
-| 08 | [08-improvements-and-plan.md](08-improvements-and-plan.md) | Improvements over Android, phased roadmap, definition of done |
-| 10 | [10-gap-review.md](10-gap-review.md) | Gap review: lyric sharing, extra data sources, missing screens, Expo/RN platform and licensing gaps |
+| 01 | [design.system.md](design.system.md) | Colors, themes, type scale, shapes, spacing, glass, icons, haptics, motion tokens |
+| 02 | [motion.transitions.md](motion.transitions.md) | Every animation and transition in the app, with timings and spring values |
+| 03 | [components.guide.md](components.guide.md) | Every UI component: anatomy, sizes, states, behavior, RN mapping |
+| 04 | [screens.navigation.md](screens.navigation.md) | Screen map, routes, navigation graph, per-screen layout and connections |
+| 05 | [features.map.md](features.map.md) | Full feature inventory, data sources, priority tiers, what to skip |
+| 06 | [performance.guide.md](performance.guide.md) | Frame budget, RN performance rules, lessons from Android, checklists |
+| 07 | [codeQuality.guide.md](codeQuality.guide.md) | Architecture, state, typing, testing, accessibility, i18n, review checklist |
+| 08 | [improvements.plan.md](improvements.plan.md) | Improvements over Android, definition of done, risks |
+| — | [execution.plan.md](execution.plan.md) | Agreed phases, exit checks, breakpoints and save-point tags |
+| 10 | [gaps.review.md](gaps.review.md) | Gap review: lyric sharing, extra data sources, missing screens, Expo/RN platform and licensing gaps |
 
 Supporting reference:
 
@@ -75,7 +75,8 @@ Supporting reference:
 3. Use `05` to decide scope. Anything tagged **P0** is needed for the first
    usable app. **P3** items are explicitly deferred.
 4. Every PR checks against `06` (performance) and `07` (code quality).
-5. Use `08` as the roadmap.
+5. Use `execution.plan.md` as the delivery roadmap and `improvements.plan.md`
+   for the design bar and definition of done.
 
 **Priority tags used in all docs**
 
@@ -97,16 +98,16 @@ Supporting reference:
 
 ## 4. Target stack
 
-From `apps/mobile/package.json` (current starter — verify versions before
+From `apps/mobile/package.json` (Phase 0 scaffold — verify versions before
 using an API; per `apps/mobile/AGENTS.md`, always check the Expo SDK 58 docs
 at `https://docs.expo.dev/versions/v58.0.0/`):
 
 | Area | Package | Version |
 |------|---------|---------|
-| Framework | `expo` | ~58.1.4 |
+| Framework | `expo` | ~58.1.5 |
 | Runtime | `react-native` | 0.88.2 |
 | React | `react` / `react-dom` | 19.3.0 |
-| Routing | `expo-router` | ~58.1.1 |
+| Routing | `expo-router` | ~58.1.2 |
 | Animation | `react-native-reanimated` + `react-native-worklets` | 4.7.1 / 0.13.3 |
 | Gestures | `react-native-gesture-handler` | ~3.3.0 |
 | Navigation primitives | `react-native-screens`, `react-native-safe-area-context` | ~4.31.0 / ~5.11.1 |
@@ -114,14 +115,15 @@ at `https://docs.expo.dev/versions/v58.0.0/`):
 | Fonts | `expo-font` | ~58.0.12 |
 | Glass | `expo-glass-effect` | ~58.0.6 |
 | Icons (iOS) | `expo-symbols` | ~58.0.5 |
-| Native UI pieces | `@expo/ui` | ~58.2.0 |
+| Native UI pieces | `@expo/ui` | ~58.2.1 |
 | System UI | `expo-system-ui`, `expo-status-bar` | ~58.0.7 / ~58.0.6 |
-| Splash | `expo-splash-screen` | ~58.0.15 |
+| Splash | `expo-splash-screen` | ~58.0.16 |
 | Web | `react-native-web` | ~0.21.4 |
 | TypeScript | `typescript` | ~6.0.3 |
 
-Already enabled in `app.json`: `expo-router`, `typedRoutes`,
-`reactCompiler`, `userInterfaceStyle: automatic`.
+Enabled in `app.json`: `expo-router`, `typedRoutes`, `reactCompiler`,
+`userInterfaceStyle: automatic`, scheme `rheoson`, brand icon and dark splash
+(`#080809`), predictive back on Android, and app IDs `com.rheoson.mobile`.
 
 Suggested additions (add with `npx expo install <pkg>` so versions match SDK
 58; verify each against the SDK 58 docs before first use):
@@ -150,10 +152,11 @@ Suggested additions (add with `npx expo install <pkg>` so versions match SDK
 APIs. Before writing code for a library, read the SDK 58 docs. Expo changes
 APIs between SDKs.
 
-**State of the starter:** `apps/mobile/app.json` currently uses name "mobile",
-the default Expo colors (`#208AEF`), portrait lock, and `predictiveBackGestureEnabled: false`.
-All of that is placeholder and should be replaced when implementation starts
-(app name "Rheoson", bundle id, scheme, icons, splash, predictive back on).
+**Phase 0 app config:** `apps/mobile/app.json` uses name `Rheoson`, slug
+`rheoson`, scheme `rheoson`, iOS bundle ID `com.rheoson.mobile`, Android
+package `com.rheoson.mobile` (installable beside the native app
+`com.rheoson.app`), brand icon and dark splash `#080809`, automatic light/dark
+appearance, and predictive back on. Orientation follows the device.
 
 ---
 

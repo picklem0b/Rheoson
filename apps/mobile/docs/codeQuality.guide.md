@@ -11,16 +11,16 @@ Feature-first, with a shared design system. Keep route files thin.
 
 ```
 apps/mobile/
-├── app.json                 # expo config (name Rheoson, scheme rheoson, plugins)
-├── docs/                    # these documents (source of truth for the port)
+├── app.json                 # Expo config (name Rheoson, scheme rheoson, plugins)
+├── docs/                    # design docs, suffix-style names (design.system.md, ...)
 ├── assets/
 │   ├── fonts/               # Figtree variable (+ lazy decorative fonts)
-│   ├── images/              # logos, wrapped art (WebP), placeholders
+│   ├── images/              # app icon, adaptive icon, splash, wrapped art
 │   └── icons/               # SVG icons if not using SF Symbols/vectors
 └── src/
-    ├── app/                 # Expo Router routes ONLY (thin screens)
+    ├── app/                 # Expo Router routes ONLY (thin route files)
     │   ├── _layout.tsx      # providers, fonts, splash, theme, query client
-    │   ├── index.tsx        # splash gate / redirect
+    │   ├── index.tsx        # shell / splash gate
     │   ├── login.tsx
     │   ├── (tabs)/
     │   │   ├── _layout.tsx  # custom tab bar + player overlay
@@ -29,19 +29,21 @@ apps/mobile/
     │   │   └── library.tsx
     │   ├── search.tsx
     │   ├── playlist/[id].tsx
-    │   ├── feed-playlist/[id].tsx
+    │   ├── feed/playlist/[id].tsx   # nested folder, no kebab-case
     │   ├── artist/[name].tsx
     │   ├── album/[title].tsx
     │   ├── discover.tsx
     │   ├── genres.tsx
     │   ├── moods/...
     │   ├── podcasts/...
-    │   ├── new-releases.tsx
-    │   ├── listening-stats.tsx
+    │   ├── releases.tsx
+    │   ├── listeningStats.tsx
     │   ├── wrapped/...
     │   ├── settings/...
     │   └── ...
     ├── features/            # domain UI + logic (screens composed here)
+    │   ├── shell/           # themed empty shell (Phase 0)
+    │   │   └── __tests__/   # colocated tests (shellScreen.test.tsx)
     │   ├── player/          # PlayerLayer, MiniPlayer, FullPlayer, tabs, sheets
     │   ├── lyrics/
     │   ├── queue/
@@ -54,6 +56,7 @@ apps/mobile/
     │   ├── settings/
     │   ├── downloads/
     │   ├── imports/
+    │   ├── discovery/
     │   └── ...
     ├── components/          # shared design-system components
     │   ├── ui/              # Button, IconButton, Group, Segmented, Sheet, ...
@@ -77,9 +80,16 @@ Rules:
   `api/`, `db/`. Features should not reach into each other's internals;
   move shared pieces to `components/` or `lib/`.
 - Every screen lives in a feature folder with its components, hooks, and
-  tests colocated.
-- One primary export per file; file name = component name
-  (`MiniPlayer.tsx`). Hooks `useThing.ts`.
+  tests colocated. Tests live in a `__tests__/` folder inside the feature or
+  module folder, e.g. `src/features/shell/__tests__/shellScreen.test.tsx`.
+- One primary export per file. Components use PascalCase file names
+  (`MiniPlayer.tsx`). Hooks use camelCase starting with `use` (`usePlayer.ts`).
+  Other files use a named suffix (`colors.tokens.ts`, `api.client.ts`,
+  `shellScreen.test.tsx`). No kebab-case in file or folder names; use nested
+  folders such as `features/player/controls/`.
+- Expo Router files in `src/app/` use framework route names (`_layout.tsx`,
+  `index.tsx`, `[id].tsx`). Feature screens use PascalCase under
+  `src/features/<domain>/`.
 - Keep files under ~300 lines where practical; split large screens into
   subcomponents in the same feature folder.
 - Path alias `@/*` → `src/*` (already configured).
@@ -124,7 +134,7 @@ Rules:
   For object/array selections use `useShallow`.
 - Never store derived values (e.g. `progress` as state) — derive or keep in
   a shared value.
-- Query keys are centralized in `src/api/queryKeys.ts` (like Android's
+- Query keys are centralized in `src/api/queryKeys.api.ts` (like Android's
   agent-level rule for web: never inline keys). Invalidations are helpers
   (`invalidateLibrary`, `invalidatePlaylists`) so every surface refreshes.
 - Mutations use TanStack Query `useMutation` with optimistic updates where
@@ -140,18 +150,18 @@ Rules:
 
 ## 4. Data and API layer
 
-- `src/api/client.ts`: one fetch/axios wrapper with base URL from env config
+- `src/api/api.client.ts`: one fetch/axios wrapper with base URL from env config
   (`EXPO_PUBLIC_API_URL`), auth headers when present, timeout, JSON parse,
   error normalization (`ApiError` with status + message), retry policy.
 - `src/api/endpoints/*.ts`: typed functions per domain
   (`searchTracks`, `getHome`, `getStreamUrl`, `getLyrics`, ...).
-- `src/api/queryKeys.ts`: hierarchical keys, e.g.
+- `src/api/queryKeys.api.ts`: hierarchical keys, e.g.
   `['search', query, filters]`, `['artist', name, browseId]`,
   `['playlist', id]`, `['lyrics', videoId, provider]`.
 - Validate critical responses with zod (or runtime checks) at the boundary.
 - Stream URLs: resolve through API; never embed keys/secrets. Track signed
   URL expiry and refresh when expired.
-- SQLite: migrations in `src/db/migrations.ts`, schema version pragma,
+- SQLite: migrations in `src/db/db.migrations.ts`, schema version pragma,
   typed query helpers per table, transactions for multi-step writes.
   Async only. Never block the JS thread with big reads; paginate lists.
 - Offline: queries read cache; mutations queue when offline if needed
@@ -194,7 +204,7 @@ interface AudioAdapter {
 - Styling: `StyleSheet.create` + theme tokens (`useTheme()`); no raw hex,
   no magic durations. Inline style only for dynamic values.
 - Animation: Reanimated in components; shared motion tokens from
-  `theme/motion.ts`.
+  `theme/motion.tokens.ts`.
 - Composition over configuration: small building blocks (`Group`,
   `GroupRow`, `IconButton`, `Chip`) instead of one 500-line `Card` with 20
   boolean props.
@@ -215,7 +225,7 @@ interface AudioAdapter {
 - No raw colors/spacing/radii outside `src/theme` (ESLint rule/check).
 - `useTheme()` returns semantic tokens. Dark/light must both be tested.
 - Platform differences belong in small helpers/components:
-  - `platform.ts`: `isIOS`, `isAndroid`, `supportsGlass`, `haptics`.
+  - `src/lib/platform.detect.ts`: `isIOS`, `isAndroid`, `supportsGlass`, `haptics`.
   - `Icon`: SF Symbols on iOS, vector glyphs on Android.
   - Navigation: Expo Router native stack; iOS swipe back; Android
     predictive back.
@@ -251,7 +261,7 @@ interface AudioAdapter {
 
 ## 9. Internationalization
 
-- All user-visible strings in `src/i18n/locales/en.json` via a `t('key')`
+- All user-visible strings in `src/i18n/locales/en.locale.json` via a `t('key')`
   function. No literals in components (except debug/dev).
 - Keys mirror Android string names where meaningful
   (`player_time_elapsed`, `login_guest`, etc.) to ease porting 1,425
@@ -269,7 +279,7 @@ interface AudioAdapter {
 
 ## 10. Logging, errors, diagnostics
 
-- `lib/log.ts`: dev console logger; production ring buffer (last 500
+- `src/lib/log.service.ts`: dev console logger; production ring buffer (last 500
   lines) + optional Sentry (`@sentry/react-native` — verify Expo SDK 58
   install) with crash reporting off unless DSN configured (matches
   Android).
@@ -329,8 +339,8 @@ interface AudioAdapter {
 
 ## 13. Code review checklist
 
-- [ ] Follows `01-design-system.md` tokens (no raw colors/durations).
-- [ ] Matches `02-motion-and-transitions.md` motion values/gates.
+- [ ] Follows `design.system.md` tokens (no raw colors/durations).
+- [ ] Matches `motion.transitions.md` motion values/gates.
 - [ ] Uses documented component primitives (`03`).
 - [ ] Route and navigation match `04` (kept tabs, safe back, params).
 - [ ] Feature priority/scope matches `05` (no dead settings/controls).

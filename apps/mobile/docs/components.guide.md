@@ -24,7 +24,7 @@ mapping.
 
 ### Liquid glass (`theme/LiquidGlass.kt`) — P1, Adapted
 - `isDeviceGlassCapable()`: API 31+, hardware accelerated, not low-RAM.
-- `Modifier.liquidGlass(...)` with the recipes in `01-design-system.md`.
+- `Modifier.liquidGlass(...)` with the recipes in `design.system.md`.
 - `LiquidGlassContainer`, `LiquidGlassActionPill`, `LiquidGlassIconButton`,
   `LiquidGlassSurface`, `LiquidGlassCard`, `headerLiquidGlass`.
 - `SquircleShape` continuous corner path.
@@ -66,7 +66,7 @@ mapping.
   bottom inset.
 
 ### Predictive back wrapper (`common/PredictiveBackScreen.kt`) — P1, Adapted
-- See `02-motion-and-transitions.md` §2.4.
+- See `motion.transitions.md` §2.4.
 - RN: native stack handles Android predictive back (enable in `app.json`);
   iOS swipe-back built in. Custom overlay screens implement the transform
   manually.
@@ -80,7 +80,7 @@ mapping.
 ### Icons — P0, Redesign
 - `RheosonIcon` wrapper mapping a semantic name to SF Symbol (iOS) or
   rounded vector (Android). Sizes 16/20/22/23/24/26/28. See
-  `01-design-system.md` §5.
+  `design.system.md` §5.
 
 ### Loading indicators (`common/ExpressiveLoadingIndicator.kt`) — P1, Direct
 - Expressive loading indicator + inline small variant.
