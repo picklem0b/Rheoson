@@ -13,7 +13,7 @@ This is an Expo/React Native mobile application. Prioritize mobile-first pattern
 ## Save-point workflow
 
 - Commit and tag each work item as its own save point. Do not batch work into one commit.
-- Tags use `v3.6.PHASE.N`. `N` starts at 1 for the first work commit in a phase and goes up by 1 for each next work commit (for example `v3.6.0.1` docs through `v3.6.0.4` checks).
+- Tags use `v3.6.PHASE.N`. `N` starts at 1 for the first work commit in a phase and goes up by 1 for each next work commit. There is no cap: a phase can need 4, 12, or more work commits (for example `v3.6.0.1` docs through `v3.6.0.4` checks, and Phase 7 can reach `v3.6.7.12` or higher).
 - Use conventional, imperative commit messages. No footers and no AI mention.
 - Push the commit and annotated tag with `git push origin rheoson-v3 --follow-tags`.
 

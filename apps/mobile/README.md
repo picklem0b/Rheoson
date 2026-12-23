@@ -102,9 +102,10 @@ when implemented.
 Each work item gets its own commit and annotated tag, both pushed together. Use
 conventional imperative commit messages with no footer.
 
-Tag format: `v3.6.PHASE.N`. `N` starts at 1 and goes up for each work commit in
-the phase. Example Phase 0: `v3.6.0.1` docs, `v3.6.0.2` scaffold,
-`v3.6.0.3` config, `v3.6.0.4` checks.
+Tag format: `v3.6.PHASE.N`. `N` starts at 1 and goes up by 1 for each work
+commit in the phase. There is no upper limit; keep counting for every work item
+the phase needs. Example Phase 0: `v3.6.0.1` docs, `v3.6.0.2` scaffold,
+`v3.6.0.3` config, `v3.6.0.4` checks. Phase 7 may go to `v3.6.7.12` or past it.
 
 Push with:
 
