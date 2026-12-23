@@ -1,0 +1,41 @@
+{
+  "expo": {
+    "name": "Rheoson",
+    "slug": "rheoson",
+    "version": "3.6.0",
+    "orientation": "default",
+    "icon": "./assets/images/appIcon.image.png",
+    "scheme": "rheoson",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "bundleIdentifier": "com.rheoson.mobile",
+      "buildNumber": "1",
+      "icon": "./assets/images/appIcon.image.png"
+    },
+    "android": {
+      "package": "com.rheoson.mobile",
+      "versionCode": 1,
+      "adaptiveIcon": {
+        "backgroundColor": "#FF1477",
+        "foregroundImage": "./assets/images/androidIcon.foreground.png",
+        "monochromeImage": "./assets/images/androidIcon.monochrome.png"
+      },
+      "predictiveBackGestureEnabled": true
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#080809",
+          "image": "./assets/images/splashIcon.image.png",
+          "imageWidth": 120
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true,
+      "reactCompiler": true
+    }
+  }
+}
