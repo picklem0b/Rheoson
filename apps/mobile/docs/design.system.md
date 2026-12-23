@@ -197,8 +197,10 @@ Never use raw Tailwind palette colors. Define semantic tokens:
   ~64 KB, single `wght` axis 300–900). It replaced the 4 MB Google Sans Flex.
 - Chosen because it carries Spotify's Circular/Mix feel: geometric, round,
   confident bold titles, tight tracking.
-- RN: bundle `Figtree[wght].ttf` via `expo-font` (variable font support on
-  RN 0.88 / New Architecture). Keep the license file. Fallback stack:
+- RN: bundle `assets/fonts/figtree.ttf` via `expo-font` runtime loading
+  (`useFonts` in the root layout); license at
+  `assets/fonts/figtree.license.txt`. Variable font support on RN 0.88 / New
+  Architecture. Web fallback stack:
   `Figtree, -apple-system, "SF Pro Text", Roboto, sans-serif`.
 - **Settings off-switch:** "Use Application Font" off = platform system font
   with the **same sizes and line heights**. The scale never changes, only the
