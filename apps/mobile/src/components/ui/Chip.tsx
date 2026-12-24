@@ -1,0 +1,85 @@
+import { StyleSheet, View } from 'react-native';
+
+import { withAlpha } from '@/theme/color.util';
+import { layout } from '@/theme/layout.tokens';
+import { radii } from '@/theme/radius.tokens';
+import { spacing } from '@/theme/spacing.tokens';
+import { useTheme } from '@/theme/useTheme';
+
+import { AppText } from './AppText';
+import { Icon } from './Icon';
+import { PressableScale } from './PressableScale';
+import type { IconName } from './icon.map';
+
+export interface ChipProps {
+  label: string;
+  onPress: () => void;
+  selected?: boolean;
+  icon?: IconName;
+  disabled?: boolean;
+  accessibilityLabel?: string;
+  testID?: string;
+}
+
+export function Chip({
+  label,
+  onPress,
+  selected = false,
+  icon,
+  disabled = false,
+  accessibilityLabel,
+  testID,
+}: ChipProps) {
+  const theme = useTheme();
+  const foreground = selected ? 'primary' : 'onSurfaceVariant';
+  const background = selected
+    ? withAlpha(theme.colors.primary, 0.16)
+    : withAlpha(theme.colors.surfaceContainerHigh, 0.65);
+
+  return (
+    <PressableScale
+      testID={testID}
+      onPress={onPress}
+      disabled={disabled}
+      haptic="selection"
+      accessibilityLabel={accessibilityLabel ?? label}
+      accessibilityState={{ selected, disabled }}
+      style={styles.touch}
+    >
+      <View
+        style={[
+          styles.pill,
+          {
+            backgroundColor: background,
+            borderRadius: radii.pill,
+            gap: spacing[2],
+            paddingHorizontal: spacing[4],
+          },
+          disabled ? styles.disabled : undefined,
+        ]}
+      >
+        {icon ? <Icon name={icon} size={16} color={foreground} /> : null}
+        <AppText variant="labelLarge" color={foreground} numberOfLines={1}>
+          {label}
+        </AppText>
+      </View>
+    </PressableScale>
+  );
+}
+
+const styles = StyleSheet.create({
+  touch: {
+    minHeight: layout.minTouchTarget,
+    justifyContent: 'center',
+    alignSelf: 'flex-start',
+  },
+  pill: {
+    minHeight: layout.chipHeight,
+    flexDirection: 'row',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  disabled: {
+    opacity: layout.disabledOpacity,
+  },
+});
