@@ -2,16 +2,20 @@
 
 React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 
-**Status: Phase 1 design system.** The app starts to a themed shell and an
-interactive UI gallery at `/gallery` (themes, typography, color tokens,
-controls, and feedback states). Waiting for look and token approval before
-Phase 2.
+**Status: Phase 2 app shell complete.** The app opens on a gated four-tab shell
+(Feed, Stats, Library, Search) with a floating glass tab bar, offline banner,
+and a root player overlay slot. The Appearance sheet in the Feed header
+switches themes, AMOLED, and haptic feedback; settings persist across restarts.
+The design gallery at `/gallery` stays reachable from the Appearance sheet and
+by direct link.
 
 ## Stack
 
 - Expo SDK 58, React Native 0.88, React 19, TypeScript (strict)
 - Expo Router with typed routes and React Compiler
 - Reanimated 4, Gesture Handler, Safe Area Context
+- Zustand stores; settings persisted with `expo-sqlite/kv-store`
+- Network status from `expo-network`
 - Figtree variable font (OFL) loaded with `expo-font`; design tokens in `src/theme/`
 - ESLint (Expo config), Jest with `jest-expo`, React Native Testing Library
 - CI workflow: `.github/workflows/mobile.yml`
@@ -34,10 +38,25 @@ npm run export       # bundle check
 ## Design system
 
 - Themes: Signature Light, Signature Dark, Blue City, Dark Amber.
-- First launch picks light or dark from the OS scheme. A manual pick overrides
-  it until the app restarts.
+- On first launch the app follows the OS light or dark scheme. There is no
+  visible System option in the Appearance sheet. A manual pick is saved and
+  survives restarts.
+- The AMOLED toggle appears only while a dark theme is active. Haptic feedback
+  can be turned off in the same sheet.
 - Token modules live in `src/theme/`; primitives live in `src/components/ui/`.
-- Open the gallery from the shell, or route to `/gallery`.
+- Open the gallery from the Appearance sheet, or route to `/gallery`.
+
+## App shell
+
+- Root layout waits for fonts and settings hydration behind the splash screen.
+- Tabs keep their state when you switch tabs or open and close pushed screens.
+  They live in `src/app/(tabs)/`: Feed (`index`), Stats, Library, Search.
+- A floating glass dock uses 48 dp targets, roving selected tint, and tab
+  history back behavior.
+- The offline banner floats below the status bar when the device is offline or
+  the internet is unreachable, with reduced-motion support.
+- `PlayerOverlaySlot` is an absolute-fill, touch-transparent host above the
+  navigator for the player UI in later phases.
 
 ## App config
 
@@ -67,18 +86,23 @@ apps/mobile/
 │   └── images/              # app icon, adaptive icon, splash
 ├── docs/                    # design and behavior docs
 ├── src/
-│   ├── app/                 # Expo Router routes only (_layout, index, ...)
+│   ├── app/                 # Expo Router routes only
+│   │   ├── _layout.tsx      # splash gate, providers, overlays
+│   │   ├── (tabs)/          # Feed, Stats, Library, Search routes
+│   │   └── gallery.tsx      # pushed design gallery route
 │   ├── features/            # domain UI and logic, one folder per domain
-│   │   ├── shell/           # themed shell with gallery entry
-│   │   │   └── __tests__/   # colocated tests
+│   │   ├── feed/            # Feed tab placeholder + Appearance entry
+│   │   ├── stats/           # Stats tab placeholder
+│   │   ├── library/         # Library tab placeholder
+│   │   ├── search/          # Search tab placeholder
+│   │   ├── settings/        # Appearance sheet
 │   │   └── gallery/         # UI gallery screen (Phase 1)
-│   │       └── __tests__/   # colocated tests
 │   ├── components/
-│   │   ├── layout/          # shared header, screen, header stack
+│   │   ├── layout/          # AppTabBar, TabScaffold, OfflineBanner, PlayerOverlaySlot
 │   │   ├── media/           # artwork, covers, waveforms
 │   │   └── ui/              # shared design-system primitives
 │   ├── theme/               # color, type, motion, spacing tokens
-│   ├── stores/              # Zustand stores
+│   ├── stores/              # Zustand stores + settings schema/storage
 │   ├── api/                 # HTTP client, endpoints, query keys
 │   ├── db/                  # SQLite schema and migrations
 │   ├── audio/               # AudioAdapter and playback engine
@@ -91,18 +115,17 @@ apps/mobile/
 CI lives at the repository root in `.github/workflows/mobile.yml`.
 
 Planned feature folders under `src/features/`: `player`, `lyrics`, `queue`,
-`feed`, `library`, `playlists`, `search`, `stats`, `wrapped`, `settings`,
-`downloads`, `imports`, `discovery`. Each domain gets its own nested folders
-when implemented.
+`playlists`, `wrapped`, `downloads`, `imports`, `discovery`. Each domain gets
+its own nested folders when implemented.
 
 ## Naming rules
 
-- Components: PascalCase, e.g. `ShellScreen.tsx`.
+- Components: PascalCase, e.g. `FeedScreen.tsx`.
 - Hooks: camelCase starting with `use`, e.g. `useAppTheme.ts`.
 - All other files: subject plus named suffix, e.g. `colors.tokens.ts`,
-  `api.client.ts`, `shellScreen.test.tsx`.
+  `api.client.ts`, `feedScreen.test.tsx`.
 - Tests live in `__tests__/` folders next to their subject, e.g.
-  `src/features/shell/__tests__/shellScreen.test.tsx`.
+  `src/features/feed/__tests__/feedScreen.test.tsx`.
 - No kebab-case in file or folder names. Use nested folders instead, e.g.
   `features/player/controls/`.
 - Expo Router special names (`_layout.tsx`, `index.tsx`, `[id].tsx`) stay as

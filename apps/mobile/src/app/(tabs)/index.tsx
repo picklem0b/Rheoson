@@ -1,5 +1,9 @@
+import { useRouter } from 'expo-router';
+
 import { FeedScreen } from '@/features/feed/FeedScreen';
 
 export default function FeedRoute() {
-  return <FeedScreen />;
+  const router = useRouter();
+
+  return <FeedScreen onOpenGallery={() => router.push('/gallery')} />;
 }

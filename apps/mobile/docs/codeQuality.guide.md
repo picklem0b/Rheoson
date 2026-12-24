@@ -42,8 +42,8 @@ apps/mobile/
     │   ├── settings/...
     │   └── ...
     ├── features/            # domain UI + logic (screens composed here)
-    │   ├── shell/           # themed empty shell (Phase 0)
-    │   │   └── __tests__/   # colocated tests (shellScreen.test.tsx)
+    │   ├── feed/            # Feed tab placeholder + Appearance entry (Phase 2)
+    │   │   └── __tests__/   # colocated tests (feedScreen.test.tsx)
     │   ├── player/          # PlayerLayer, MiniPlayer, FullPlayer, tabs, sheets
     │   ├── lyrics/
     │   ├── queue/
@@ -81,7 +81,7 @@ Rules:
   move shared pieces to `components/` or `lib/`.
 - Every screen lives in a feature folder with its components, hooks, and
   tests colocated. Tests live in a `__tests__/` folder inside the feature or
-  module folder, e.g. `src/features/shell/__tests__/shellScreen.test.tsx`.
+  module folder, e.g. `src/features/feed/__tests__/feedScreen.test.tsx`.
 - One primary export per file. Components use PascalCase file names
   (`MiniPlayer.tsx`). Hooks use camelCase starting with `use` (`usePlayer.ts`).
   Other files use a named suffix (`colors.tokens.ts`, `api.client.ts`,

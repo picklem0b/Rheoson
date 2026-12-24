@@ -7,7 +7,7 @@ Android reference files:
 
 - `ui/navigation/Screen.kt` — route constants
 - `ui/navigation/NavGraph.kt` — all destinations, transitions, kept shell
-- `ui/shell/MainShell.kt` — the 3-tab shell, account sheet, nav bars
+- `ui/shell/MainShell.kt` — the main shell, account sheet, nav bars
 - `ui/player/PlayerHost.kt` — overlays that sit above every screen
 - `ui/moods/MoodsRoutes.kt` — extra routes
 - Each screen file listed below
@@ -25,7 +25,8 @@ Root
 └── MainShell                   (kept mounted; visible under pushed routes)
     ├── Tab 0: FEED             (FeedScreen)
     ├── Tab 1: STATS            (HomeScreen — listening stats/podium/history)
-    └── Tab 2: PLAYLISTS        (PlaylistScreen — playlists + local + downloads)
+    ├── Tab 2: LIBRARY          (PlaylistScreen — playlists, likes + downloads)
+    └── Tab 3: SEARCH           (SearchScreen — search entry point)
     └── Pushed screens on the root stack (slide in from right)
         Search, Discover, Genres, Moods, MoodsCategory, NewReleases,
         Podcasts, PodcastShow, FeedPlaylistDetail, PlaylistDetail,
@@ -66,8 +67,8 @@ Root
 |---------------|-----------|------------------------------|---|
 | `splash` | — | `src/app/index.tsx` (gate) or root layout gate | P0 |
 | `login` | — | `/login` | P0 |
-| `main_shell` | — | `/(tabs)/feed`, `/(tabs)/stats`, `/(tabs)/library` | P0 |
-| `search?q=` | `q` | `/search?q=` | P0 |
+| `main_shell` | — | `/(tabs)` with `index` (Feed), `stats`, `library`, `search` | P0 |
+| `search?q=` | `q` | `/(tabs)/search?q=` | P0 |
 | `discover` | — | `/discover` | P1 |
 | `genres` | — | `/genres` | P1 |
 | moods: `moods_groups`, `moods_category` | `browseId`, `params`, `title` | `/moods`, `/moods/category` | P1 |
@@ -116,10 +117,11 @@ flowchart TD
     Login -->|Restore backup| BackupFile[(JSON backup file)]
     Login --> Downloads
 
-    subgraph Shell[MainShell — 3 tabs + bottom nav]
+    subgraph Shell[MainShell — 4 tabs + bottom nav]
         Feed[Feed tab]
-        Stats[Stats/Home tab]
-        Library[Playlists tab]
+        Stats[Stats tab]
+        Library[Library tab]
+        Search[Search tab]
     end
 
     Feed -->|greeting avatar/menu| AccountSheet
@@ -243,7 +245,7 @@ flowchart TD
 |-------------------|---------------------------|--------------|
 | Playback queue + player | `PlayerHost` (root overlay) | MiniPlayer, any track tap, context menu |
 | Lyrics | Full player Lyrics tab + NowPlayingMiniLyrics / PlayerLyrics | Player controls, track menu |
-| Search | SearchScreen | Feed/Stats headers |
+| Search | SearchScreen | Search tab; Feed/Stats headers later |
 | Feed shelves + community | FeedScreen | Tab 0 |
 | Listening stats / history | HomeScreen + ListeningStatsScreen | Tab 1, account sheet |
 | Playlists (user, generated, Spotify, YouTube, Liked) | PlaylistScreen + PlaylistDetailScreen | Tab 2, feed cards, search |
@@ -253,7 +255,7 @@ flowchart TD
 | Wrapped | WrappedRoute | Account sheet, feed tile, stats |
 | Jam | JamScreen / RheosonJamSheet | Account sheet, Settings |
 | Settings | SettingsScreen + sub-screens | Account sheet |
-| Appearance / themes | Settings + ThemeProvider (global) | Settings |
+| Appearance / themes | AppearanceSheet + ThemeProvider (global) | Feed header, Settings later |
 | Master search / voice recognition | RecognitionSheet | (player/search surfaces) |
 | Cast | Cast framework (P3) | Account sheet |
 
@@ -279,9 +281,14 @@ flowchart TD
   inline.
 
 ### 3.3 MainShell
-- `HorizontalPager` of 3 tabs (FEED, STATS, PLAYLISTS), bottom nav variant
-  selected in Settings (floating dock / liquid nav / MD3 bar), optional
-  collapsing chrome on scroll.
+- Four tabs (FEED, STATS, LIBRARY, SEARCH) with a custom floating glass dock
+  in Phase 2; later phases add the Settings-selected bottom nav variants
+  (floating dock / liquid nav / MD3 bar) and optional collapsing chrome.
+- Tab history supports back, and each tab keeps its state while pushed screens
+  open above the shell.
+- The Appearance sheet opens from the Feed header: theme chips (Signature Light,
+  Signature Dark, Blue City, Dark Amber; no visible system option), AMOLED on
+  dark themes, haptic feedback, and the design gallery link.
 - Top-level overlays in shell: account menu (ModalBottomSheet), personalization
   prompt dialog ("Get better recommendations" → YouTube login / don't show
   again / OK), Cast setup, Onboarding/profile picture change.
@@ -293,9 +300,19 @@ flowchart TD
   search, discover; quick tiles; feed sections (`04` §4.1).
 - Stats tab: header + collapsing stats summary, podium, history.
 - Playlists tab: library hero cards, filter track, search, sort, list/grid.
-- RN: `(tabs)/_layout.tsx` with custom tab bar component (same variants),
-  Expo Router Tabs or `react-native-tab-view`-style pager (verify SDK 58 /
-  library support); shared overlays in root layout.
+- RN: `(tabs)/_layout.tsx` uses Expo Router Tabs with `AppTabBar`; shared
+  overlays sit in the root layout.
+
+### 3.4 Phase 2 shell chrome
+- Root `_layout.tsx` holds the native splash until fonts and the settings store
+  hydrate, then mounts providers, the stack, `PlayerOverlaySlot`, and
+  `OfflineBanner`.
+- `OfflineBanner` floats below the status bar when `expo-network` reports no
+  connection or unreachable internet; it respects reduced motion.
+- `PlayerOverlaySlot` is an absolute-fill, `pointerEvents="box-none"` host above
+  the navigator for the future MiniPlayer and FullPlayer.
+- `/gallery` remains a pushed route above the tabs, reachable from the
+  Appearance sheet.
 
 ---
 

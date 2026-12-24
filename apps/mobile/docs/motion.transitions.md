@@ -150,7 +150,7 @@ RN: guard `router.back()` with a 300 ms lock and route depth check.
 
 ### 3.1 Tabs
 
-- 3 tabs: **FEED**, **STATS** (Home), **PLAYLISTS**.
+- 4 tabs: **FEED**, **STATS** (Home), **LIBRARY**, **SEARCH**.
 - `HorizontalPager` with `rememberPagerState(pageCount = 3)`; tabs animate
   horizontally with the swipe; nav indicator follows selection.
 - Tab state survives pushes (kept shell).

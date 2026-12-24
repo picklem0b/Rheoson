@@ -99,5 +99,27 @@ describe('shell tab navigation', () => {
       { timeout: 3000 },
     );
     expect(screen.getByText('Searching for "jazz"')).toBeTruthy();
-  }, 15000);
+
+    await fireEvent.press(screen.getByRole('tab', { name: 'Feed' }));
+    await waitFor(
+      () => {
+        expect(screen.getByTestId('feed.screen')).toBeTruthy();
+      },
+      { timeout: 3000 },
+    );
+    await fireEvent.press(screen.getByTestId('feed.appearanceButton'));
+    await waitFor(
+      () => {
+        expect(screen.getByTestId('appearance.theme.blueCity')).toBeTruthy();
+      },
+      { timeout: 3000 },
+    );
+    await fireEvent.press(screen.getByTestId('appearance.theme.blueCity'));
+
+    expect(mockSave).toHaveBeenLastCalledWith({
+      theme: 'blueCity',
+      amoled: false,
+      hapticsEnabled: true,
+    });
+  }, 20000);
 });

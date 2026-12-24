@@ -66,7 +66,7 @@ export function GalleryScreen({ onBack }: GalleryScreenProps) {
   };
 
   return (
-    <View style={[styles.root, { backgroundColor: theme.colors.background }]}>
+    <View testID="gallery.screen" style={[styles.root, { backgroundColor: theme.colors.background }]}>
       <ScrollView
         showsVerticalScrollIndicator={false}
         keyboardShouldPersistTaps="handled"

@@ -38,6 +38,8 @@ OS scheme and selects the matching mode automatically.
 - `blueCity` → **Blue City** (cool light blue scheme).
 - `darkAmber` → **Dark Amber** (warm dark amber scheme).
 - Plus an **AMOLED** toggle for true black surfaces in dark mode.
+- Theme, AMOLED, and haptic choices persist in `rheoson.settings.v1`
+  (`expo-sqlite/kv-store`) and are restored in the root splash gate.
 
 ### 1.3 Accent modes
 
