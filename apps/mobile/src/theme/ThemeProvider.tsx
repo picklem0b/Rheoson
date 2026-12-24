@@ -26,6 +26,9 @@ import { typography } from './typography.tokens';
 export interface ThemeProviderProps {
   children: ReactNode;
   initialTheme?: ThemeName;
+  /** Controlled theme override. `null` follows the OS light or dark scheme. */
+  themeOverride?: ThemeName | null;
+  onThemeChange?: (name: ThemeName) => void;
   amoled?: boolean;
   fontsReady?: boolean;
   hapticsEnabled?: boolean;
@@ -34,19 +37,30 @@ export interface ThemeProviderProps {
 export function ThemeProvider({
   children,
   initialTheme,
+  themeOverride,
+  onThemeChange,
   amoled = false,
   fontsReady = true,
   hapticsEnabled = true,
 }: ThemeProviderProps) {
   const systemScheme = useColorScheme();
-  const [themeOverride, setThemeOverride] = useState<ThemeName | null>(
+  const isControlled = themeOverride !== undefined;
+  const [localTheme, setLocalTheme] = useState<ThemeName | null>(
     initialTheme ?? null,
   );
   const reduceMotion = useAppReducedMotion();
-  const activeTheme = themeOverride ?? resolveSystemThemeName(systemScheme);
-  const setTheme = useCallback((name: ThemeName) => {
-    setThemeOverride(name);
-  }, []);
+  const activeOverride = isControlled ? themeOverride : localTheme;
+  const activeTheme = activeOverride ?? resolveSystemThemeName(systemScheme);
+  const setTheme = useCallback(
+    (name: ThemeName) => {
+      if (isControlled) {
+        onThemeChange?.(name);
+        return;
+      }
+      setLocalTheme(name);
+    },
+    [isControlled, onThemeChange],
+  );
   const glassCapable = Platform.OS === 'ios' && isLiquidGlassAvailable();
 
   const value = useMemo<ThemeContextValue>(() => {

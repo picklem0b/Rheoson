@@ -1,7 +1,9 @@
 import { fireEvent, render } from '@testing-library/react-native';
+import { useState } from 'react';
 import { Pressable, Text } from 'react-native';
 
 import { ThemeProvider } from '@/theme/ThemeProvider';
+import type { ThemeName } from '@/theme/colors.tokens';
 import { useTheme } from '@/theme/useTheme';
 
 function ThemeProbe() {
@@ -41,6 +43,25 @@ describe('ThemeProvider', () => {
 
     expect(getByTestId('theme-name').props.children).toBe('darkAmber');
     expect(getByTestId('theme-dark').props.children).toBe('dark');
+  });
+
+  it('supports a controlled theme override', async () => {
+    function ControlledHost() {
+      const [theme, setTheme] = useState<ThemeName | null>('blueCity');
+      return (
+        <ThemeProvider themeOverride={theme} onThemeChange={setTheme}>
+          <ThemeProbe />
+        </ThemeProvider>
+      );
+    }
+
+    const { getByTestId } = await render(<ControlledHost />);
+
+    expect(getByTestId('theme-name').props.children).toBe('blueCity');
+
+    await fireEvent.press(getByTestId('choose-amber'));
+
+    expect(getByTestId('theme-name').props.children).toBe('darkAmber');
   });
 
   it('throws when useTheme is used outside the provider', async () => {

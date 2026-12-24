@@ -31,7 +31,8 @@
           "image": "./assets/images/splashIcon.image.png",
           "imageWidth": 120
         }
-      ]
+      ],
+      "expo-sqlite"
     ],
     "experiments": {
       "typedRoutes": true,
