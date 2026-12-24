@@ -143,3 +143,31 @@ Home/Stats lag root causes found in the Android code and applied there:
 - Keep the debug APK small by excluding IDE tooling jars from shrunk builds;
   release shrinking still keeps `-dontobfuscate`/`-dontoptimize` until R8
   behavior is verified on a device.
+
+## 7. Design system alignment backlog (deferred)
+
+The current RN look is accepted for now. These items are saved for later before
+screen-by-screen visual matching or if the design drifts.
+
+- **Theme model:** Android uses `ThemeMode` (SYSTEM/LIGHT/DARK), `AccentMode`
+  (DYNAMIC wallpaper / MANUAL / MONOCHROME), artwork accent while playing,
+  AMOLED, liquid glass, MD3 nav bar, hide tabs, bold/custom font, and app icon.
+  RN currently has four fixed theme chips, AMOLED, and haptics only.
+- **Extra palettes:** Blue City and Dark Amber do not exist in Android theme
+  code. Decide later whether to keep them as RN extras or remove them for an
+  exact copy.
+- **Exact token values:** Android Signature Dark uses background `#09070C`,
+  surface `#0D0A10`, and containers `#120C16` / `#1B131F` / `#231A28`; RN dark
+  uses `#0C0C0E`, `#161619`, `#1C1C20`, `#232328`. Android light secondary/
+  tertiary are `#A23F63` / `#7D5260`; RN uses `#8F4A64` / `#7A5068`.
+- **Android accent presets to port later:** Crimson `#E03030`, Violet
+  `#7C4DFF`, Ocean `#2196C6`, Sage `#6B9E6B`, Amber `#E0A030`, Rose
+  `#E0507A`, Vanilla Gold `#D9BD82`, plus custom accent and monochrome.
+- **Font weights:** Android uses Figtree variable `wght` values (760, 740,
+  720, 650, ...). RN currently maps them to the nearest standard weight.
+  Recheck when adding exact variable weight support.
+- **Components:** primitives approximate Android Material 3 Expressive
+  components. Compare each component against its Android source while porting
+  screens.
+- **Defaults to verify:** Android defaults are dynamic color and custom font
+  on; confirm which defaults RN should inherit when the theme model is ported.
