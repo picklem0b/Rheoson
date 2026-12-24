@@ -14,5 +14,6 @@ export const layout = {
   toastMinHeight: 52,
   emptyStateBadge: 80,
   emptyStateIcon: 44,
+  shellBrandMark: 64,
   disabledOpacity: 0.38,
 } as const;

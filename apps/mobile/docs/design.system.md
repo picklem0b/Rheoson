@@ -641,36 +641,40 @@ Buttons: enabled, pressed, focused, disabled (38% content alpha), loading
 
 ```
 src/theme/
-  tokens.ts          // palette, spacing, radii, sizes, durations, springs
-  color.ts           // theme resolution: mode, accent, artwork, AMOLED
-  schemes.ts         // signature + dynamic scheme builders (HCT)
-  typography.ts      // Figtree styles + text presets + tnum
-  shapes.ts          // radius tokens + squircle path helper
-  motion.tokens.ts   // springs, timing, shared transitions
-  glass.ts           // glass capability gate + recipe
-  ThemeProvider.tsx  // context + useTheme() + useFittedScale()
-  index.ts
+  color.util.ts        // hex mixing, alpha, contrast, luminous helper
+  colors.tokens.ts     // four themes, AMOLED blend, OS scheme resolution
+  typography.tokens.ts // Figtree type scale, weights, bold boost
+  spacing.tokens.ts    // space.0–space.9
+  radius.tokens.ts     // shape scale, named shapes, segments
+  motion.tokens.ts     // durations, springs, press scale, easings
+  glass.tokens.ts      // liquid glass recipe and fallback values
+  layout.tokens.ts     // touch targets, content width, sheet geometry
+  theme.context.ts     // theme value and context types
+  ThemeProvider.tsx    // context provider
+  useTheme.ts          // theme hook
 ```
+
+Hooks live in `src/hooks/` (`useAppReducedMotion.ts`, `useFittedScale.ts`).
 
 `useTheme()` returns:
 
 ```ts
 type Theme = {
+  name: 'light' | 'dark' | 'blueCity' | 'darkAmber';
   isDark: boolean;
-  mode: 'system' | 'light' | 'dark';
-  amoled: boolean;
-  colors: {
-    background, surface, surfaceContainerLowest/Low/Container/High/Highest,
-    surfaceVariant, surfaceBright, primary, onPrimary, primaryContainer,
-    onPrimaryContainer, secondary, tertiary, onSurface, onSurfaceVariant,
-    outline, outlineVariant, error, success, warning, scrim, ...
-  };
-  type: typeof typography;
+  isAmoled: boolean;
+  colors: ThemeColors;
+  typography: typeof typography;
   space: typeof spacing;
-  radius: typeof radii;
-  glass: { enabled: boolean; capable: boolean };
-  reduceMotion: boolean;
+  radii: typeof radii;
+  motion: typeof motion;
+  glass: typeof glass;
+  fontsReady: boolean;
   hapticsEnabled: boolean;
+  reduceMotion: boolean;
+  glassCapable: boolean;
+  themeNames: readonly ThemeName[];
+  setTheme: (name: ThemeName) => void;
 };
 ```
 

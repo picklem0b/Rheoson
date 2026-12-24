@@ -2,14 +2,17 @@
 
 React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 
-**Status: Phase 0 scaffold.** The app starts to a themed empty shell. Feature
-work starts in Phase 1.
+**Status: Phase 1 design system.** The app starts to a themed shell and an
+interactive UI gallery at `/gallery` (themes, typography, color tokens,
+controls, and feedback states). Waiting for look and token approval before
+Phase 2.
 
 ## Stack
 
 - Expo SDK 58, React Native 0.88, React 19, TypeScript (strict)
 - Expo Router with typed routes and React Compiler
 - Reanimated 4, Gesture Handler, Safe Area Context
+- Figtree variable font (OFL) loaded with `expo-font`; design tokens in `src/theme/`
 - ESLint (Expo config), Jest with `jest-expo`, React Native Testing Library
 - CI workflow: `.github/workflows/mobile.yml`
 
@@ -27,6 +30,14 @@ npm run typecheck    # tsc --noEmit
 npm test             # Jest
 npm run export       # bundle check
 ```
+
+## Design system
+
+- Themes: Signature Light, Signature Dark, Blue City, Dark Amber.
+- First launch picks light or dark from the OS scheme. A manual pick overrides
+  it until the app restarts.
+- Token modules live in `src/theme/`; primitives live in `src/components/ui/`.
+- Open the gallery from the shell, or route to `/gallery`.
 
 ## App config
 
@@ -51,15 +62,17 @@ apps can be installed side by side.
 apps/mobile/
 ├── app.json                 # Expo config
 ├── assets/
-│   ├── fonts/               # Figtree and decorative fonts (Phase 1)
+│   ├── fonts/               # Figtree variable font and OFL license
 │   ├── icons/               # custom SVG icons (when needed)
 │   └── images/              # app icon, adaptive icon, splash
 ├── docs/                    # design and behavior docs
 ├── src/
 │   ├── app/                 # Expo Router routes only (_layout, index, ...)
 │   ├── features/            # domain UI and logic, one folder per domain
-│   │   └── shell/           # themed empty shell (Phase 0)
-│   │       └── __tests__/   # colocated tests (shellScreen.test.tsx)
+│   │   ├── shell/           # themed shell with gallery entry
+│   │   │   └── __tests__/   # colocated tests
+│   │   └── gallery/         # UI gallery screen (Phase 1)
+│   │       └── __tests__/   # colocated tests
 │   ├── components/
 │   │   ├── layout/          # shared header, screen, header stack
 │   │   ├── media/           # artwork, covers, waveforms

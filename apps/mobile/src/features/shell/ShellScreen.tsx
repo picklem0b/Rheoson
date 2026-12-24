@@ -1,12 +1,20 @@
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
-import { fontWeightFor } from '@/theme/typography.tokens';
+import { AppText } from '@/components/ui/AppText';
+import { Icon } from '@/components/ui/Icon';
+import { PillButton } from '@/components/ui/PillButton';
+import { withAlpha } from '@/theme/color.util';
+import { layout } from '@/theme/layout.tokens';
+import { radii } from '@/theme/radius.tokens';
+import { spacing } from '@/theme/spacing.tokens';
 import { useTheme } from '@/theme/useTheme';
 
-export function ShellScreen() {
+export interface ShellScreenProps {
+  onOpenGallery?: () => void;
+}
+
+export function ShellScreen({ onOpenGallery }: ShellScreenProps) {
   const theme = useTheme();
-  const title = theme.typography.scale.headlineLarge;
-  const body = theme.typography.scale.bodyLarge;
 
   return (
     <View
@@ -14,35 +22,37 @@ export function ShellScreen() {
         styles.screen,
         {
           backgroundColor: theme.colors.background,
-          gap: theme.space[3],
-          padding: theme.space[7],
+          gap: spacing[4],
+          padding: spacing[7],
         },
       ]}
     >
-      <Text
-        accessibilityRole="header"
+      <View
         style={[
-          styles.title,
+          styles.brandMark,
           {
-            color: theme.colors.onSurface,
-            fontSize: title.fontSize,
-            letterSpacing: title.letterSpacing,
-            lineHeight: title.lineHeight,
-            fontWeight: fontWeightFor(title.weight),
+            backgroundColor: withAlpha(theme.colors.primary, 0.16),
+            borderRadius: radii.pill,
           },
         ]}
       >
-        Rheoson
-      </Text>
-      <Text
-        style={{
-          color: theme.colors.onSurfaceVariant,
-          fontSize: body.fontSize,
-          lineHeight: body.lineHeight,
-        }}
-      >
-        Mobile shell
-      </Text>
+        <Icon name="equalizer" size={28} color="primary" />
+      </View>
+      <View style={[styles.copy, { gap: spacing[2] }]}>
+        <AppText variant="displaySmall" align="center" accessibilityRole="header">
+          Rheoson
+        </AppText>
+        <AppText variant="bodyLarge" color="onSurfaceVariant" align="center">
+          Mobile shell
+        </AppText>
+      </View>
+      {onOpenGallery ? (
+        <PillButton
+          label="Open UI gallery"
+          icon="palette"
+          onPress={onOpenGallery}
+        />
+      ) : null}
     </View>
   );
 }
@@ -53,7 +63,13 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
-  title: {
-    textAlign: 'center',
+  brandMark: {
+    width: layout.shellBrandMark,
+    height: layout.shellBrandMark,
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  copy: {
+    alignItems: 'center',
   },
 });
