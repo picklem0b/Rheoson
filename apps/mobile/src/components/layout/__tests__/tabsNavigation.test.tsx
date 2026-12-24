@@ -16,6 +16,13 @@ jest.mock('@/stores/settings.storage', () => ({
   },
 }));
 
+jest.mock('expo-network', () => ({
+  useNetworkState: () => ({
+    isConnected: true,
+    isInternetReachable: true,
+  }),
+}));
+
 describe('shell tab navigation', () => {
   beforeEach(() => {
     mockLoad.mockReset();
@@ -38,6 +45,11 @@ describe('shell tab navigation', () => {
       },
       { timeout: 3000 },
     );
+    expect(
+      screen.getByTestId('shell.playerOverlaySlot', {
+        includeHiddenElements: true,
+      }),
+    ).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('tab', { name: 'Search' }));
     await waitFor(

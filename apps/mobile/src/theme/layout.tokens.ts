@@ -20,5 +20,11 @@ export const layout = {
   tabBarDockShadowOffsetY: 6,
   tabBarDockElevation: 8,
   shellContentBottomPadding: spacing[9],
+  offlineBannerShadowOpacity: 0.16,
+  offlineBannerShadowRadius: 10,
+  offlineBannerShadowOffsetY: 4,
+  offlineBannerElevation: 6,
+  offlineBannerZIndex: 20,
+  playerOverlayZIndex: 10,
   disabledOpacity: 0.38,
 } as const;

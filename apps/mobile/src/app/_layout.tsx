@@ -8,6 +8,8 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { OfflineBanner } from '@/components/layout/OfflineBanner';
+import { PlayerOverlaySlot } from '@/components/layout/PlayerOverlaySlot';
 import { useSettingsStore } from '@/stores/settings.store';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { durations } from '@/theme/motion.tokens';
@@ -33,6 +35,8 @@ function RootNavigator() {
           contentStyle: { backgroundColor: theme.colors.background },
         }}
       />
+      <PlayerOverlaySlot />
+      <OfflineBanner />
     </View>
   );
 }
