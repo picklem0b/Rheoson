@@ -33,8 +33,11 @@ export function Chip({
   const theme = useTheme();
   const foreground = selected ? 'primary' : 'onSurfaceVariant';
   const background = selected
-    ? withAlpha(theme.colors.primary, 0.16)
-    : withAlpha(theme.colors.surfaceContainerHigh, 0.65);
+    ? withAlpha(theme.colors.primary, 0.22)
+    : theme.colors.surfaceContainerHighest;
+  const borderColor = selected
+    ? withAlpha(theme.colors.primary, 0.48)
+    : theme.colors.outlineVariant;
 
   return (
     <PressableScale
@@ -51,6 +54,8 @@ export function Chip({
           styles.pill,
           {
             backgroundColor: background,
+            borderColor,
+            borderWidth: 1,
             borderRadius: radii.pill,
             gap: spacing[2],
             paddingHorizontal: spacing[4],

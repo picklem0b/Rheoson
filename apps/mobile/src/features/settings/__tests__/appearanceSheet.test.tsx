@@ -22,14 +22,9 @@ const METRICS = {
 interface HarnessProps {
   visible?: boolean;
   onClose?: () => void;
-  onOpenGallery?: () => void;
 }
 
-function AppearanceHarness({
-  visible = true,
-  onClose = jest.fn(),
-  onOpenGallery,
-}: HarnessProps) {
+function AppearanceHarness({ visible = true, onClose = jest.fn() }: HarnessProps) {
   const themeOverride = useSettingsStore((state) => state.theme);
   const setTheme = useSettingsStore((state) => state.setTheme);
   const amoled = useSettingsStore((state) => state.amoled);
@@ -43,11 +38,7 @@ function AppearanceHarness({
         amoled={amoled}
         hapticsEnabled={hapticsEnabled}
       >
-        <AppearanceSheet
-          visible={visible}
-          onClose={onClose}
-          onOpenGallery={onOpenGallery}
-        />
+        <AppearanceSheet visible={visible} onClose={onClose} />
       </ThemeProvider>
     </SafeAreaProvider>
   );
@@ -100,7 +91,7 @@ describe('AppearanceSheet', () => {
     await fireEvent.press(getByTestId('appearance.theme.dark'));
     expect(getByTestId('appearance.amoledSwitch')).toBeTruthy();
 
-    await fireEvent(getByTestId('appearance.amoledSwitch'), 'valueChange', true);
+    await fireEvent.press(getByTestId('appearance.amoledSwitch'));
 
     expect(useSettingsStore.getState().amoled).toBe(true);
     expect(mockSave).toHaveBeenLastCalledWith({
@@ -113,30 +104,18 @@ describe('AppearanceSheet', () => {
     expect(queryByTestId('appearance.amoledSwitch')).toBeNull();
   });
 
-  it('toggles haptics and follows the gallery link', async () => {
-    const onClose = jest.fn();
-    const onOpenGallery = jest.fn();
-    const { getByTestId } = await render(
-      <AppearanceHarness
-        onClose={onClose}
-        onOpenGallery={onOpenGallery}
-      />,
-    );
+  it('toggles haptics as a switch and saves the change', async () => {
+    const { getByTestId } = await render(<AppearanceHarness />);
 
-    await fireEvent(
-      getByTestId('appearance.hapticsSwitch'),
-      'valueChange',
-      false,
-    );
+    await fireEvent.press(getByTestId('appearance.hapticsSwitch'));
     expect(useSettingsStore.getState().hapticsEnabled).toBe(false);
     expect(mockSave).toHaveBeenLastCalledWith({
       theme: 'light',
       amoled: false,
       hapticsEnabled: false,
     });
-
-    await fireEvent.press(getByTestId('appearance.galleryButton'));
-    expect(onClose).toHaveBeenCalledTimes(1);
-    expect(onOpenGallery).toHaveBeenCalledTimes(1);
+    expect(
+      getByTestId('appearance.hapticsSwitch').props.accessibilityState.checked,
+    ).toBe(false);
   });
 });

@@ -1,9 +1,9 @@
-import { StyleSheet, Switch, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
 import { Chip } from '@/components/ui/Chip';
-import { PillButton } from '@/components/ui/PillButton';
 import { Sheet } from '@/components/ui/Sheet';
+import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
 import { useSettingsStore } from '@/stores/settings.store';
 import { themeLabels } from '@/theme/colors.tokens';
 import { spacing } from '@/theme/spacing.tokens';
@@ -12,7 +12,6 @@ import { useTheme } from '@/theme/useTheme';
 export interface AppearanceSheetProps {
   visible: boolean;
   onClose: () => void;
-  onOpenGallery?: () => void;
 }
 
 interface ToggleRowProps {
@@ -30,8 +29,6 @@ function ToggleRow({
   onValueChange,
   testID,
 }: ToggleRowProps) {
-  const theme = useTheme();
-
   return (
     <View style={[styles.toggleRow, { gap: spacing[4] }]}>
       <View style={[styles.toggleCopy, { gap: spacing[1] }]}>
@@ -40,17 +37,11 @@ function ToggleRow({
           {description}
         </AppText>
       </View>
-      <Switch
+      <ToggleSwitch
         testID={testID}
         value={value}
         onValueChange={onValueChange}
         accessibilityLabel={label}
-        trackColor={{
-          false: theme.colors.surfaceContainerHighest,
-          true: theme.colors.primary,
-        }}
-        thumbColor={value ? theme.colors.onPrimary : theme.colors.outline}
-        ios_backgroundColor={theme.colors.surfaceContainerHighest}
       />
     </View>
   );
@@ -59,7 +50,6 @@ function ToggleRow({
 export function AppearanceSheet({
   visible,
   onClose,
-  onOpenGallery,
 }: AppearanceSheetProps) {
   const theme = useTheme();
   const amoled = useSettingsStore((state) => state.amoled);
@@ -68,11 +58,6 @@ export function AppearanceSheet({
   const setHapticsEnabled = useSettingsStore(
     (state) => state.setHapticsEnabled,
   );
-
-  const handleOpenGallery = () => {
-    onClose();
-    onOpenGallery?.();
-  };
 
   return (
     <Sheet
@@ -122,17 +107,6 @@ export function AppearanceSheet({
         />
       </View>
 
-      {onOpenGallery ? (
-        <View style={{ marginTop: spacing[4] }}>
-          <PillButton
-            testID="appearance.galleryButton"
-            label="Open design gallery"
-            icon="palette"
-            variant="tonal"
-            onPress={handleOpenGallery}
-          />
-        </View>
-      ) : null}
     </Sheet>
   );
 }
