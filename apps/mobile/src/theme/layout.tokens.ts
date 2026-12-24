@@ -15,5 +15,10 @@ export const layout = {
   emptyStateBadge: 80,
   emptyStateIcon: 44,
   shellBrandMark: 64,
+  tabBarDockShadowOpacity: 0.18,
+  tabBarDockShadowRadius: 12,
+  tabBarDockShadowOffsetY: 6,
+  tabBarDockElevation: 8,
+  shellContentBottomPadding: spacing[9],
   disabledOpacity: 0.38,
 } as const;
