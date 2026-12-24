@@ -24,6 +24,7 @@ jobs:
   checks:
     name: Lint, typecheck, tests, bundle
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     defaults:
       run:
         working-directory: apps/mobile
@@ -48,7 +49,7 @@ jobs:
         run: npm run typecheck
 
       - name: Unit tests
-        run: npm test -- --runInBand
+        run: npm run test:ci
 
       - name: Bundle check
         run: npm run export

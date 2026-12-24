@@ -39,7 +39,6 @@ describe('AppText', () => {
 
     expect(style.fontWeight).toBe('700');
     expect(style.fontVariant).toEqual(['tabular-nums']);
-    expect(style.fontFeatureSettings).toBe('"tnum"');
     expect(node.props.numberOfLines).toBe(1);
     expect(node.props.ellipsizeMode).toBe('tail');
     expect(node.props.maxFontSizeMultiplier).toBe(1.3);

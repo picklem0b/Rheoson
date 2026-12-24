@@ -7,9 +7,10 @@
     "start": "expo start",
     "android": "expo start --android",
     "ios": "expo start --ios",
-    "lint": "expo lint",
+    "lint": "expo lint --max-warnings=0",
     "typecheck": "tsc --noEmit",
     "test": "jest",
+    "test:ci": "jest --ci --runInBand --coverage",
     "export": "expo export --platform all"
   },
   "dependencies": {

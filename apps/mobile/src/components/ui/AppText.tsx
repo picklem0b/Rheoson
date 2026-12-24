@@ -49,7 +49,6 @@ export function AppText({
           lineHeight: token.lineHeight,
           textAlign: align,
           fontVariant: tabular ? ['tabular-nums'] : undefined,
-          fontFeatureSettings: tabular ? '"tnum"' : undefined,
         },
         style,
       ]}

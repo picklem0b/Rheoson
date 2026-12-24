@@ -8,4 +8,20 @@ module.exports = {
     '^@/(.*)$': '<rootDir>/src/$1',
   },
   testMatch: ['**/*.test.ts', '**/*.test.tsx'],
+  clearMocks: true,
+  forbidOnly: true,
+  collectCoverageFrom: [
+    'src/**/*.{ts,tsx}',
+    '!src/app/**',
+    '!src/**/*.d.ts',
+    '!src/**/__tests__/**',
+  ],
+  coverageThreshold: {
+    global: {
+      statements: 80,
+      branches: 70,
+      functions: 80,
+      lines: 80,
+    },
+  },
 };

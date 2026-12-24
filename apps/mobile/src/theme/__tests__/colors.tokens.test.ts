@@ -8,7 +8,13 @@ import {
   themes,
   type ThemeColors,
 } from '@/theme/colors.tokens';
-import { contrastRatio, mixHex, withAlpha } from '@/theme/color.util';
+import {
+  contrastRatio,
+  ensureLuminousForDarkBackground,
+  mixHex,
+  relativeLuminance,
+  withAlpha,
+} from '@/theme/color.util';
 
 const BODY_PAIRS: readonly [keyof ThemeColors, keyof ThemeColors][] = [
   ['onSurface', 'background'],
@@ -93,5 +99,17 @@ describe('color tokens', () => {
   it('formats transparent theme colors', () => {
     expect(withAlpha('#FF1477', 0.5)).toBe('rgba(255, 20, 119, 0.5)');
     expect(withAlpha('#000000', 0)).toBe('rgba(0, 0, 0, 0)');
+  });
+
+  it('lifts dark colors for dark backgrounds without changing bright ones', () => {
+    const lifted = ensureLuminousForDarkBackground('#000000');
+    expect(relativeLuminance(lifted)).toBeGreaterThanOrEqual(0.38);
+    expect(ensureLuminousForDarkBackground('#FFFFFF')).toBe('#FFFFFF');
+  });
+
+  it('rejects malformed hex colors', () => {
+    expect(() => mixHex('red', '#FFFFFF', 0.5)).toThrow(
+      'Expected a 6-digit hex color',
+    );
   });
 });
