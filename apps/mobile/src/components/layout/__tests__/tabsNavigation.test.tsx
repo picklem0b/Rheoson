@@ -35,7 +35,7 @@ describe('shell tab navigation', () => {
     });
   });
 
-  it('keeps tab state across tab switches and back from a pushed screen', async () => {
+  it('keeps tab state across tab switches and back navigation', async () => {
     await renderRouter('./src/app', { initialUrl: '/' });
     jest.useRealTimers();
 
@@ -73,23 +73,6 @@ describe('shell tab navigation', () => {
     );
     await fireEvent.press(screen.getByRole('tab', { name: 'Playlists' }));
     expect(screen.getByText('No playlists yet')).toBeTruthy();
-
-    await testRouter.back('/search');
-    await waitFor(
-      () => {
-        expect(screen.getByTestId('search.screen')).toBeTruthy();
-      },
-      { timeout: 3000 },
-    );
-    expect(screen.getByText('Searching for "jazz"')).toBeTruthy();
-
-    await testRouter.push('/gallery');
-    await waitFor(
-      () => {
-        expect(screen.getByTestId('gallery.screen')).toBeTruthy();
-      },
-      { timeout: 3000 },
-    );
 
     await testRouter.back('/search');
     await waitFor(

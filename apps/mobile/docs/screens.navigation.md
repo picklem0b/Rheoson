@@ -288,7 +288,7 @@ flowchart TD
   open above the shell.
 - The Appearance sheet opens from the Feed header: theme chips (Signature Light,
   Signature Dark, Blue City, Dark Amber; no visible system option), AMOLED on
-  dark themes, haptic feedback, and the design gallery link.
+  dark themes, and haptic feedback.
 - Top-level overlays in shell: account menu (ModalBottomSheet), personalization
   prompt dialog ("Get better recommendations" → YouTube login / don't show
   again / OK), Cast setup, Onboarding/profile picture change.
@@ -311,8 +311,6 @@ flowchart TD
   connection or unreachable internet; it respects reduced motion.
 - `PlayerOverlaySlot` is an absolute-fill, `pointerEvents="box-none"` host above
   the navigator for the future MiniPlayer and FullPlayer.
-- `/gallery` remains a pushed route above the tabs, reachable from the
-  Appearance sheet.
 
 ---
 

@@ -6,8 +6,7 @@ React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 (Feed, Stats, Library, Search) with a floating glass tab bar, offline banner,
 and a root player overlay slot. The Appearance sheet in the Feed header
 switches themes, AMOLED, and haptic feedback; settings persist across restarts.
-The design gallery at `/gallery` stays reachable from the Appearance sheet and
-by direct link.
+Screens stay free of developer notes; the port follows the Android app 1:1.
 
 ## Stack
 
@@ -32,6 +31,7 @@ npm run ios          # open on iOS
 npm run lint         # Expo ESLint
 npm run typecheck    # tsc --noEmit
 npm test             # Jest
+npm run test:ci      # Jest with coverage gate (CI)
 npm run export       # bundle check
 ```
 
@@ -44,7 +44,6 @@ npm run export       # bundle check
 - The AMOLED toggle appears only while a dark theme is active. Haptic feedback
   can be turned off in the same sheet.
 - Token modules live in `src/theme/`; primitives live in `src/components/ui/`.
-- Open the gallery from the Appearance sheet, or route to `/gallery`.
 
 ## App shell
 
@@ -88,15 +87,13 @@ apps/mobile/
 ├── src/
 │   ├── app/                 # Expo Router routes only
 │   │   ├── _layout.tsx      # splash gate, providers, overlays
-│   │   ├── (tabs)/          # Feed, Stats, Library, Search routes
-│   │   └── gallery.tsx      # pushed design gallery route
+│   │   └── (tabs)/          # Feed, Stats, Library, Search routes
 │   ├── features/            # domain UI and logic, one folder per domain
 │   │   ├── feed/            # Feed tab placeholder + Appearance entry
 │   │   ├── stats/           # Stats tab placeholder
 │   │   ├── library/         # Library tab placeholder
 │   │   ├── search/          # Search tab placeholder
-│   │   ├── settings/        # Appearance sheet
-│   │   └── gallery/         # UI gallery screen (Phase 1)
+│   │   └── settings/        # Appearance sheet
 │   ├── components/
 │   │   ├── layout/          # AppTabBar, TabScaffold, OfflineBanner, PlayerOverlaySlot
 │   │   ├── media/           # artwork, covers, waveforms

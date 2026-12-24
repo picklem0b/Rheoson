@@ -12,11 +12,7 @@ import { radii } from '@/theme/radius.tokens';
 import { spacing } from '@/theme/spacing.tokens';
 import { useTheme } from '@/theme/useTheme';
 
-export interface FeedScreenProps {
-  onOpenGallery?: () => void;
-}
-
-export function FeedScreen({ onOpenGallery }: FeedScreenProps) {
+export function FeedScreen() {
   const theme = useTheme();
   const [appearanceOpen, setAppearanceOpen] = useState(false);
 
@@ -55,7 +51,6 @@ export function FeedScreen({ onOpenGallery }: FeedScreenProps) {
       <AppearanceSheet
         visible={appearanceOpen}
         onClose={() => setAppearanceOpen(false)}
-        onOpenGallery={onOpenGallery}
       />
     </>
   );

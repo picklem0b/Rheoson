@@ -34,16 +34,13 @@ describe('FeedScreen', () => {
     expect(getByTestId('feed.appearanceButton')).toBeTruthy();
   });
 
-  it('opens the appearance sheet and follows the gallery link', async () => {
-    const onOpenGallery = jest.fn();
-    const { getByTestId, getByText } = await renderScreen(
-      <FeedScreen onOpenGallery={onOpenGallery} />,
+  it('opens the appearance sheet from the feed header', async () => {
+    const { getByTestId, getByText, queryByTestId } = await renderScreen(
+      <FeedScreen />,
     );
 
     await fireEvent.press(getByTestId('feed.appearanceButton'));
     expect(getByText('Appearance')).toBeTruthy();
-
-    await fireEvent.press(getByTestId('appearance.galleryButton'));
-    expect(onOpenGallery).toHaveBeenCalledTimes(1);
+    expect(queryByTestId('appearance.galleryButton')).toBeNull();
   });
 });
