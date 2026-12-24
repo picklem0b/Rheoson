@@ -1,0 +1,86 @@
+import type { ReactNode } from 'react';
+import { ScrollView, StyleSheet, View } from 'react-native';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+
+import { AppText } from '@/components/ui/AppText';
+import { layout } from '@/theme/layout.tokens';
+import { spacing } from '@/theme/spacing.tokens';
+import { useTheme } from '@/theme/useTheme';
+
+export interface TabScaffoldProps {
+  title: string;
+  subtitle?: string;
+  headerRight?: ReactNode;
+  children: ReactNode;
+  testID?: string;
+}
+
+export function TabScaffold({
+  title,
+  subtitle,
+  headerRight,
+  children,
+  testID,
+}: TabScaffoldProps) {
+  const theme = useTheme();
+  const insets = useSafeAreaInsets();
+
+  return (
+    <ScrollView
+      testID={testID}
+      style={[styles.root, { backgroundColor: theme.colors.background }]}
+      contentContainerStyle={styles.scroll}
+      keyboardShouldPersistTaps="handled"
+      showsVerticalScrollIndicator={false}
+    >
+      <View
+        style={[
+          styles.content,
+          {
+            gap: spacing[6],
+            paddingTop: insets.top + spacing[5],
+            paddingHorizontal: spacing[5],
+            paddingBottom: insets.bottom + layout.shellContentBottomPadding,
+          },
+        ]}
+      >
+        <View style={[styles.header, { gap: spacing[4] }]}>
+          <View style={[styles.headerCopy, { gap: spacing[1] }]}>
+            <AppText variant="headlineMedium" accessibilityRole="header">
+              {title}
+            </AppText>
+            {subtitle ? (
+              <AppText variant="bodySmall" color="onSurfaceVariant">
+                {subtitle}
+              </AppText>
+            ) : null}
+          </View>
+          {headerRight}
+        </View>
+        {children}
+      </View>
+    </ScrollView>
+  );
+}
+
+const styles = StyleSheet.create({
+  root: {
+    flex: 1,
+  },
+  scroll: {
+    flexGrow: 1,
+  },
+  content: {
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
+    flexGrow: 1,
+  },
+  header: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  headerCopy: {
+    flex: 1,
+  },
+});

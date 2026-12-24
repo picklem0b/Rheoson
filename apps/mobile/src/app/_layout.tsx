@@ -1,3 +1,4 @@
+import { isRunningInExpoGo } from 'expo';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
@@ -7,6 +8,7 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { useSettingsStore } from '@/stores/settings.store';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { durations } from '@/theme/motion.tokens';
 import { figtreeFontFamily } from '@/theme/typography.tokens';
@@ -14,7 +16,9 @@ import { useTheme } from '@/theme/useTheme';
 
 if (Platform.OS !== 'web') {
   void SplashScreen.preventAutoHideAsync().catch(() => undefined);
-  SplashScreen.setOptions({ duration: durations.standard, fade: true });
+  if (!isRunningInExpoGo()) {
+    SplashScreen.setOptions({ duration: durations.standard, fade: true });
+  }
 }
 
 function RootNavigator() {
@@ -38,21 +42,40 @@ export default function RootLayout() {
     [figtreeFontFamily]: require('../../assets/fonts/figtree.ttf'),
   });
   const fontsReady = fontsLoaded || Boolean(fontError);
+  const hydrated = useSettingsStore((state) => state.hydrated);
+  const hydrate = useSettingsStore((state) => state.hydrate);
+  const themeOverride = useSettingsStore((state) => state.theme);
+  const amoled = useSettingsStore((state) => state.amoled);
+  const hapticsEnabled = useSettingsStore((state) => state.hapticsEnabled);
+  const setTheme = useSettingsStore((state) => state.setTheme);
+  const ready = fontsReady && hydrated;
 
   useEffect(() => {
-    if (fontsReady && Platform.OS !== 'web') {
+    if (!hydrated) {
+      void hydrate();
+    }
+  }, [hydrate, hydrated]);
+
+  useEffect(() => {
+    if (ready && Platform.OS !== 'web') {
       SplashScreen.hide();
     }
-  }, [fontsReady]);
+  }, [ready]);
 
-  if (!fontsReady) {
+  if (!ready) {
     return null;
   }
 
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
-        <ThemeProvider fontsReady={fontsLoaded}>
+        <ThemeProvider
+          themeOverride={themeOverride}
+          onThemeChange={setTheme}
+          amoled={amoled}
+          hapticsEnabled={hapticsEnabled}
+          fontsReady={fontsLoaded}
+        >
           <RootNavigator />
         </ThemeProvider>
       </SafeAreaProvider>
