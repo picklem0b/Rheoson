@@ -26,7 +26,7 @@ downloads and offline playback need the engine.
 | 2 — App shell | starts at `v3.6.2.1` | Root layout, tabs (Feed, Home/Stats, Library, Search), custom tab bar, splash gate, offline banner, player overlay slot, theme/settings stores, persisted settings. | Tabs keep state on back; both themes work; saved settings survive restart. |
 | 3 — Data layer (Android 1:1) | starts at `v3.6.3.1` | Port the Android standalone data layer to TypeScript: models, InnerTube/YouTube Music client and parsers, repositories, local SQLite stores (likes, history, playlists, cache), secure storage, test fixtures. Guest use first; no `apps/api` dependency. | **Data source approved:** use the Android standalone layer. Exit: lint, typecheck, tests with coverage, export; tests use recorded fixtures. |
 | 4 — Feed and search | starts at `v3.6.4.1` | Feed shelves, pull-to-refresh, skeletons, cached first paint. Search suggestions, recent items, filters, results, top result. Track menu, add to playlist, Liked Songs. | Feed and search are usable end to end. |
-| 5 — Player UI | starts at `v3.6.5.1` | Mini player, full player, Now Playing v1, open/close animation, seek bar, transport, like v1, queue with reorder and swipe remove, sleep timer. | Player open, seek and queue work on device. |
+| 5 — Player UI | starts at `v3.6.5.1` | Floating glass dock, mini player with swipe/expand and play/pause morph, full player with blurred artwork, gesture artwork, scrub seek bar, transport, utility rail, track options sheet, queue tab with save/clear/lock, swipe actions, drag reorder, row menu, and Undo, sleep timer. | Player open, seek and queue work on device. |
 | 6 — Lyrics | starts at `v3.6.6.1` | Synced and plain lyrics, karaoke renderer, tap-to-seek, offset/size, translation and romanization where available. | **Breakpoint:** review lyrics smoothness and look. |
 | 7 — Library and playlists | starts at `v3.6.7.1` | Library tab, filters, grid/list, playlist detail, create/edit/reorder, pinned items, play and shuffle. | Playlists and likes survive restart. |
 | 8 — Stats and history | starts at `v3.6.8.1` | Home/Stats tab, count-up stats, podium, history list, listening charts. | Charts and history match stored data. |
@@ -50,12 +50,17 @@ downloads and offline playback need the engine.
   cards, Feed shelves, chips and continuation pages, Search suggestions,
   recent searches, tabs and top result, track menu, add to playlist, and Liked
   Songs.
-- Phase 5 (Player UI) is complete in code through `v3.6.5.2`: mini player,
-  full player, stub progress clock, seek bar, transport, shuffle, repeat,
-  like, queue panel with reorder and remove controls, and sleep timer.
-  Device playback waits for Phase 11; swipe-to-remove and morph polish stay
-  for later phases. Next is Phase 6 (Lyrics). The real audio engine lands in
-  Phase 11 after the UI phases.
+- Phase 5 (Player UI) is expanded and complete in code through `v3.6.5.6`:
+  `v3.6.5.3` floating glass dock and mini player with swipe math, artwork
+  scale, and play/pause morph; `v3.6.5.4` full player expansion with blurred
+  artwork background, gesture artwork, scrub seek bar with remaining-time
+  toggle, transport controls, and utility rail; `v3.6.5.5` track options sheet
+  with artwork header, album chip, quick actions, share, copy, sleep timer, and
+  remove-from-queue; `v3.6.5.6` embedded queue tab with save-as-playlist,
+  clear-upcoming, lock, swipe left remove with Undo, swipe right playlist
+  picker, drag handle reorder, and row menu. Device playback waits for Phase 11;
+  device gesture feel still needs a real build. Next is Phase 6 (Lyrics). The
+  real audio engine lands in Phase 11 after the UI phases.
 
 ## Out of scope for the first pass
 

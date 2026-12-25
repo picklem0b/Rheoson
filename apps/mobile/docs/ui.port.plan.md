@@ -30,7 +30,7 @@ Status values: **done**, **in progress**, **placeholder**, **todo**, **deferred*
 | Library tab | `playlist/PlaylistScreen.kt` | `src/features/library/LibraryScreen.tsx` | placeholder |
 | Mini player | `player/MiniPlayer.kt` | `src/features/player/MiniPlayer.tsx` | done |
 | Full player | `player/FullPlayer.kt`, `player/NowPlaying*.kt`, `player/QueuePanel.kt` | `src/features/player/FullPlayer.tsx`, `src/features/queue/QueuePanel.tsx` | done |
-| Player sheets | `player/AudioControlsSheet.kt`, `player/SleepTimer.kt`, `common/TrackContextMenuSheet.kt` | `src/features/player/SleepTimerSheet.tsx`, `src/features/player/TrackMenuSheet.tsx` | in progress |
+| Player sheets | `player/AudioControlsSheet.kt`, `player/SleepTimer.kt`, `common/TrackContextMenuSheet.kt` | `src/features/player/SleepTimerSheet.tsx`, `src/features/player/TrackMenuSheet.tsx` | in progress (sleep timer and track menu done; audio controls later) |
 | Playlist detail | `playlist/PlaylistDetailScreen.kt` | `src/features/playlists/PlaylistDetailScreen.tsx` | todo |
 | Feed playlist detail | `feed/FeedPlaylistDetailScreen.kt` | `src/features/playlists/FeedPlaylistDetailScreen.tsx` | todo |
 | Artist detail | `artist/ArtistDetailScreen.kt`, `artist/ArtistDetailCards.kt` | `src/features/discovery/ArtistDetailScreen.tsx` | todo |
@@ -56,7 +56,7 @@ Status values: **done**, **in progress**, **placeholder**, **todo**, **deferred*
 | Phase | Save-point tags | Scope | Exit check |
 | --- | --- | --- | --- |
 | 4 — Feed and search | `v3.6.4.x` | `.1` Audit, shared media cards, Feed shelves from real data, Search songs from real data, loading/error/empty/refresh states. `.2` Feed chips and continuation pages. `.3` Search filter tabs, top result, suggestions, recent searches. `.4` Track menu, add to playlist, Liked Songs. | Feed and search are usable end to end. |
-| 5 — Player UI | `v3.6.5.x` | Mini player, full player, Now Playing, queue, seek, transport, like, sleep timer against the stub adapter. | Player opens, seeks, and changes queue state; device playback confirmed in Phase 11. |
+| 5 — Player UI | `v3.6.5.x` | Floating dock and mini player with swipe/expand and play/pause morph; full player with blurred artwork, gesture artwork, scrub seek bar, transport, utility rail; track options sheet; embedded queue tab with save/clear/lock, swipe actions, drag reorder, row menu, and Undo; sleep timer against the stub adapter. | Player opens, seeks, and changes queue state; device playback confirmed in Phase 11. |
 | 6 — Lyrics | `v3.6.6.x` | Synced/plain lyrics UI, karaoke renderer, tap-to-seek, offset/size, provider stub, share lyric screens. | Review lyrics smoothness and look with sample/stored lyrics. |
 | 7 — Library and playlists | `v3.6.7.x` | Library tab, filters, grid/list, playlist detail, feed playlist detail, create/edit/reorder, pinned items, play and shuffle. | Playlists and likes survive restart. |
 | 8 — Stats and history | `v3.6.8.x` | Home/Stats tab, count-up stats, podium, history list, listening charts. | Charts and history match stored data. |

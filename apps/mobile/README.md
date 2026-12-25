@@ -2,18 +2,21 @@
 
 React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 
-**Status: Phase 5 (Player UI) complete in code; Phase 6 (Lyrics) is next.** The
-app opens on a gated four-tab shell (Feed, Stats, Library, Search) with a
-floating glass tab bar, offline banner, and a root player overlay slot.
-The Appearance sheet in the Feed header switches themes, AMOLED, and haptic
-feedback; settings persist across restarts. The guest data layer covers the
-InnerTube client and parsers, local SQLite repositories, secure storage,
-TanStack Query hooks, and a cached home feed. Feed shelves, chips, and Search
-suggestions, recent searches, top result, and tabbed results use real InnerTube
-data with loading, error, empty, and refresh states. Track options, Add to
-playlist, and Liked Songs use local SQLite stores. Mini and full player UI,
-seek bar, transport, shuffle, repeat, like, queue panel, and sleep timer run
-against the engine-free player store; real audio playback lands in Phase 11.
+**Status: Phase 5 (Player UI) complete in code through `v3.6.5.6`; Phase 6
+(Lyrics) is next.** The app opens on a gated four-tab shell (Feed, Stats,
+Library, Search) with a floating glass dock, offline banner, and a root player
+overlay slot. The Appearance sheet in the Feed header switches themes, AMOLED,
+and haptic feedback; settings persist across restarts. The guest data layer
+covers the InnerTube client and parsers, local SQLite repositories, secure
+storage, TanStack Query hooks, and a cached home feed. Feed shelves, chips, and
+Search suggestions, recent searches, top result, and tabbed results use real
+InnerTube data with loading, error, empty, and refresh states. Track options,
+Add to playlist, and Liked Songs use local SQLite stores. The player UI
+includes a floating dock mini player with swipe gestures and play/pause morph,
+and an expanded full player with blurred artwork, gesture artwork, scrub seek
+bar, transport controls, utility rail, sleep timer, and a queue tab with save,
+clear, lock, swipe actions, drag reorder, and Undo. Everything runs against the
+engine-free player store; real audio playback lands in Phase 11.
 
 ## Stack
 
@@ -92,15 +95,21 @@ Link the Expo project once with `npx eas-cli init` before running a cloud build.
 - Root layout waits for fonts and settings hydration behind the splash screen.
 - Tabs keep their state when you switch tabs or open and close pushed screens.
   They live in `src/app/(tabs)/`: Feed (`index`), Stats, Library, Search.
-- A floating glass dock uses 48 dp targets, roving selected tint, and tab
-  history back behavior.
+- A floating glass dock uses 48 dp targets, a selected pill label, roving
+  selected tint, and tab history back behavior. Content scaffolds reserve dock
+  and mini-player clearance.
 - The offline banner floats below the status bar when the device is offline or
   the internet is unreachable, with reduced-motion support.
 - `PlayerOverlaySlot` is an absolute-fill, touch-transparent host above the
-  navigator for the mini player. The full player opens as a modal route at
-  `/player`; Liked Songs opens at `/liked`.
-- The player store drives the mini player, full player, queue panel, and
-  sleep timer. A stub progress clock fills in for audio until Phase 11.
+  navigator for the mini player. The mini player sits on the dock, supports
+  horizontal prev/next, downward stop-and-clear, and upward expand gestures.
+  The full player opens as a modal route at `/player`; Liked Songs opens at
+  `/liked`.
+- The player store drives the mini player, full player, queue tab, track options
+  sheet, and sleep timer. The queue stores a lock state, keeps the current track
+  on clear, and supports insert/Undo. Saving a queue writes a custom playlist
+  through the shared playlist hook. A stub progress clock fills in for audio
+  until Phase 11.
 
 ## App config
 
@@ -139,8 +148,8 @@ apps/mobile/
     │   ├── stats/           # Stats tab placeholder
     │   ├── library/         # Library tab placeholder
     │   ├── search/          # Search, suggestions, recent searches, results
-    │   ├── player/          # Mini/full player, seek bar, track and sleep sheets
-    │   ├── queue/           # Queue panel with reorder and remove
+    │   ├── player/          # Mini/full player, seek bar, transport, track options
+    │   ├── queue/           # Queue tab, save queue sheet, swipe/drag helpers
     │   ├── playlists/       # Liked Songs and add-to-playlist sheet
     │   └── settings/        # Appearance sheet
     ├── components/
