@@ -99,6 +99,7 @@ describe('FullPlayer', () => {
     expect(getByTestId('player.artist').props.children).toBe('Daft Punk');
     expect(getByTestId('player.album').props.children).toBe('Discovery');
     expect(getByText('Now Playing')).toBeTruthy();
+    expect(getByTestId('player.headerSubtitle').props.children).toBe('1 of 2');
 
     await fireEvent.press(getByTestId('player.playPause'));
     expect(usePlayerStore.getState().isPlaying).toBe(false);
@@ -164,19 +165,53 @@ describe('FullPlayer', () => {
 
   it('likes and unlikes the current track', async () => {
     usePlayerStore.getState().playQueue([TRACK_A], 0);
-    const { getByTestId, getByText, rerender } = await render(screenTree());
+    const { getByTestId, rerender } = await render(screenTree());
 
     expect(getByTestId('player.like').props.accessibilityLabel).toBe('Like');
-    expect(getByText('Like')).toBeTruthy();
+    expect(getByTestId('player.like').props.accessibilityState).toMatchObject({
+      selected: false,
+    });
     await fireEvent.press(getByTestId('player.like'));
     expect(mutate).toHaveBeenCalledWith({ track: TRACK_A, liked: true });
 
     mockUseLikedSongs.mockReturnValue({ data: [TRACK_A] } as never);
     await rerender(screenTree());
     expect(getByTestId('player.like').props.accessibilityLabel).toBe('Unlike');
-    expect(getByText('Liked')).toBeTruthy();
+    expect(getByTestId('player.like').props.accessibilityState).toMatchObject({
+      selected: true,
+    });
     await fireEvent.press(getByTestId('player.like'));
     expect(mutate).toHaveBeenLastCalledWith({ track: TRACK_A, liked: false });
+  });
+
+  it('likes on center double tap and seeks on edge double tap of the artwork', async () => {
+    usePlayerStore.getState().playQueue([TRACK_A], 0);
+    const { getByTestId } = await render(screenTree());
+    const artwork = getByTestId('player.artworkTouch');
+    const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
+
+    await fireEvent.press(artwork, { nativeEvent: { locationX: 170 } });
+    await fireEvent.press(artwork, { nativeEvent: { locationX: 170 } });
+    expect(mutate).toHaveBeenCalledWith({ track: TRACK_A, liked: true });
+
+    await fireEvent.press(artwork, { nativeEvent: { locationX: 330 } });
+    await fireEvent.press(artwork, { nativeEvent: { locationX: 330 } });
+    expect(usePlayerStore.getState().positionMs).toBe(5000);
+    expect(getByTestId('player.seekFeedback').props.children).toBeTruthy();
+
+    await fireEvent.press(artwork, { nativeEvent: { locationX: 5 } });
+    await fireEvent.press(artwork, { nativeEvent: { locationX: 5 } });
+    expect(usePlayerStore.getState().positionMs).toBe(0);
+    now.mockRestore();
+  });
+
+  it('opens the track options menu from the header', async () => {
+    usePlayerStore.getState().playQueue([TRACK_A], 0);
+    const { getByTestId } = await render(screenTree());
+
+    await fireEvent.press(getByTestId('player.moreButton'));
+    expect(getByTestId('trackMenu.sheet')).toBeTruthy();
+    expect(getByTestId('trackMenu.playNow')).toBeTruthy();
   });
 
   it('opens the queue panel and switches tracks from it', async () => {
@@ -197,9 +232,7 @@ describe('FullPlayer', () => {
 
   it('opens the sleep timer sheet and updates the active label', async () => {
     usePlayerStore.getState().playQueue([TRACK_A], 0);
-    const { getByTestId, getByText, queryByTestId } = await render(
-      screenTree(),
-    );
+    const { getByTestId, queryByTestId } = await render(screenTree());
 
     expect(getByTestId('player.sleepTimer').props.accessibilityLabel).toBe(
       'Sleep timer',
@@ -213,7 +246,9 @@ describe('FullPlayer', () => {
     expect(getByTestId('player.sleepTimer').props.accessibilityLabel).toBe(
       'Sleep timer, 15 minutes',
     );
-    expect(getByText('Sleep timer \u00b7 15 min')).toBeTruthy();
+    expect(getByTestId('player.sleepTimer').props.accessibilityState).toMatchObject(
+      { selected: true },
+    );
 
     await fireEvent.press(getByTestId('player.sleepTimer'));
     await fireEvent.press(getByTestId('sleepTimer.option.off'));

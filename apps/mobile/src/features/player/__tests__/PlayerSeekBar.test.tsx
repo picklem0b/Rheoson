@@ -85,6 +85,26 @@ describe('PlayerSeekBar', () => {
     expect(onSeek).not.toHaveBeenCalled();
   });
 
+  it('toggles the right time label between total and remaining', async () => {
+    const { getByTestId } = await renderBar();
+
+    expect(getByTestId('player.seekBar.total').props.children).toBe('2:00');
+    expect(
+      getByTestId('player.seekBar.remainingToggle').props.accessibilityLabel,
+    ).toBe('Total time, tap to show remaining');
+
+    await fireEvent.press(getByTestId('player.seekBar.remainingToggle'));
+    expect(getByTestId('player.seekBar.total').props.children).toBe(
+      '\u22121:30',
+    );
+    expect(
+      getByTestId('player.seekBar.remainingToggle').props.accessibilityLabel,
+    ).toBe('Remaining time, tap to show total');
+
+    await fireEvent.press(getByTestId('player.seekBar.remainingToggle'));
+    expect(getByTestId('player.seekBar.total').props.children).toBe('2:00');
+  });
+
   it('handles zero duration and clamps positions above duration', async () => {
     const onSeek = jest.fn();
     const zero = await renderBar({ onSeek, durationMs: 0, positionMs: 0 });
