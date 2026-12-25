@@ -2,13 +2,15 @@
 
 React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 
-**Status: Phase 3 data layer complete.** The app opens on a gated four-tab shell
+**Status: Phase 4 (Feed and search) in progress.** The app opens on a gated four-tab shell
 (Feed, Stats, Library, Search) with a floating glass tab bar, offline banner,
 and a root player overlay slot. The Appearance sheet in the Feed header
 switches themes, AMOLED, and haptic feedback; settings persist across restarts.
-The guest data layer now covers the InnerTube client and parsers, local SQLite
+The guest data layer covers the InnerTube client and parsers, local SQLite
 repositories, secure storage, TanStack Query hooks, and a cached home feed.
-Screens stay free of developer notes; the port follows the Android app 1:1.
+Feed shelves and Search song results now use real InnerTube data with loading,
+error, empty, and refresh states. Screens stay free of developer notes; the
+port follows the Android app 1:1.
 
 ## Stack
 
@@ -68,7 +70,8 @@ Link the Expo project once with `npx eas-cli init` before running a cloud build.
 - Tests use recorded InnerTube fixtures and a real in-memory SQLite database
   through Node's built-in `node:sqlite`.
 - Stream extraction stays behind the `StreamResolver` interface in
-  `src/audio/resolver/`; the native resolver arrives in Phase 4.
+  `src/audio/resolver/`; the native resolver arrives in Phase 11, after the UI
+  phases.
 
 ## Design system
 
@@ -126,14 +129,14 @@ apps/mobile/
     │   ├── _layout.tsx      # splash gate, providers, overlays
     │   └── (tabs)/          # Feed, Stats, Library, Search routes
     ├── features/            # domain UI and logic, one folder per domain
-    │   ├── feed/            # Feed tab placeholder + Appearance entry
+    │   ├── feed/            # Feed shelves, card layout, loading skeleton
     │   ├── stats/           # Stats tab placeholder
     │   ├── library/         # Library tab placeholder
-    │   ├── search/          # Search tab placeholder
+    │   ├── search/          # Search screen and song results
     │   └── settings/        # Appearance sheet
     ├── components/
     │   ├── layout/          # AppTabBar, TabScaffold, OfflineBanner, PlayerOverlaySlot
-    │   ├── media/           # artwork, covers, waveforms
+    │   ├── media/           # Artwork, ShelfCard, TrackRow (covers, waveforms later)
     │   └── ui/              # shared design-system primitives
     ├── api/
     │   ├── innertube/       # client, constants, JSON helpers, parsers, fixtures

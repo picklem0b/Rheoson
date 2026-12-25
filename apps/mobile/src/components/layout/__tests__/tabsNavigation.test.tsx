@@ -23,6 +23,43 @@ jest.mock('expo-network', () => ({
   }),
 }));
 
+jest.mock('@/hooks/feed/useHomeFeed', () => ({
+  useHomeFeed: () => ({
+    data: {
+      page: {
+        shelves: [],
+        chips: [],
+        continuationToken: null,
+        backgroundUrl: null,
+      },
+      savedAtMillis: null,
+      fromCache: true,
+    },
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+}));
+
+jest.mock('@/hooks/search/useSearchTracks', () => ({
+  useSearchTracks: (query: string) => ({
+    data: query.trim()
+      ? [
+          {
+            videoId: 'track000001',
+            title: 'Jazz Song',
+            artist: 'Miles Davis',
+          },
+        ]
+      : [],
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+}));
+
 describe('shell tab navigation', () => {
   beforeEach(() => {
     mockLoad.mockReset();
@@ -62,7 +99,7 @@ describe('shell tab navigation', () => {
       screen.getByLabelText('Search music'),
       'jazz',
     );
-    expect(screen.getByText('Searching for "jazz"')).toBeTruthy();
+    expect(screen.getByText('Jazz Song')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('tab', { name: 'Library' }));
     await waitFor(
@@ -81,7 +118,7 @@ describe('shell tab navigation', () => {
       },
       { timeout: 3000 },
     );
-    expect(screen.getByText('Searching for "jazz"')).toBeTruthy();
+    expect(screen.getByText('Jazz Song')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('tab', { name: 'Feed' }));
     await waitFor(

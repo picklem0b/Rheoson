@@ -10,6 +10,7 @@ export const radii = {
   statPill: 16,
   listContainer: 28,
   artwork: 12,
+  cardCover: 4,
   nowPlayingCard: 18,
   trackRow: 16,
   miniPlayer: 24,

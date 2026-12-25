@@ -1,6 +1,6 @@
 /** Shared screen scaffold with safe-area insets, content width cap, and a scrolling body. */
 import type { ReactNode } from 'react';
-import { ScrollView, StyleSheet, View } from 'react-native';
+import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
@@ -14,6 +14,8 @@ export interface TabScaffoldProps {
   headerRight?: ReactNode;
   children: ReactNode;
   testID?: string;
+  refreshing?: boolean;
+  onRefresh?: () => void;
 }
 
 export function TabScaffold({
@@ -22,6 +24,8 @@ export function TabScaffold({
   headerRight,
   children,
   testID,
+  refreshing = false,
+  onRefresh,
 }: TabScaffoldProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
@@ -33,6 +37,16 @@ export function TabScaffold({
       contentContainerStyle={styles.scroll}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
+      refreshControl={
+        onRefresh ? (
+          <RefreshControl
+            refreshing={refreshing}
+            onRefresh={onRefresh}
+            tintColor={theme.colors.primary}
+            colors={[theme.colors.primary]}
+          />
+        ) : undefined
+      }
     >
       <View
         style={[

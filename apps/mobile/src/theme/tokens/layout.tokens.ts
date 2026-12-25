@@ -34,4 +34,13 @@ export const layout = {
   offlineBannerZIndex: 20,
   playerOverlayZIndex: 10,
   disabledOpacity: 0.38,
+  feedCardCoverRatio: 0.42,
+  feedCardMinCoverHeight: 132,
+  feedCardMaxCoverHeight: 200,
+  feedCardGap: spacing[4],
+  feedCardTextHeight: 42,
+  feedCardPeekWidth: 20,
+  feedCardRowReserve: 48,
+  trackRowArtworkSize: 48,
+  trackRowMinHeight: 64,
 } as const;
