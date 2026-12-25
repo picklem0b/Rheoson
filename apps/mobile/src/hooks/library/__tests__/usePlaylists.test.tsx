@@ -12,6 +12,7 @@ import {
   useAddTrackToPlaylist,
   useCreatePlaylist,
   useSavedPlaylists,
+  useSaveQueueAsPlaylist,
 } from '@/hooks/library/usePlaylists';
 import type { GeneratedTrack } from '@/types/library/library.types';
 
@@ -116,6 +117,39 @@ describe('saved playlist hooks', () => {
       });
       expect(missing.added).toBe(false);
       expect(missing.playlistTitle).toBe('playlist');
+    });
+  });
+
+  it('saves the queue as a custom playlist in order', async () => {
+    const secondTrack = { ...TRACK, name: 'Song B', url: 'https://www.youtube.com/watch?v=abc12345678' };
+    const { result } = await renderHook(
+      () => ({
+        saved: useSavedPlaylists(),
+        save: useSaveQueueAsPlaylist(),
+      }),
+      { wrapper },
+    );
+    await waitFor(() => expect(result.current.saved.isSuccess).toBe(true));
+
+    let createdId = 0;
+    await act(async () => {
+      const created = await result.current.save.mutateAsync({
+        title: 'Queue Mix',
+        tracks: [TRACK, secondTrack],
+      });
+      createdId = created.id;
+      expect(created.title).toBe('Queue Mix');
+      expect(created.subtitle).toBe('Saved from queue');
+      expect(created.mode).toBe('custom');
+    });
+    await waitFor(() => {
+      const playlist = result.current.saved.data?.find(
+        (item) => item.id === createdId,
+      );
+      expect(playlist?.tracks.map((track) => track.name)).toEqual([
+        'Song A',
+        'Song B',
+      ]);
     });
   });
 });

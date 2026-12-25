@@ -182,6 +182,47 @@ describe('player store', () => {
     usePlayerStore.getState().removeFromQueue(5);
   });
 
+  it('inserts into the queue, clears upcoming songs, and toggles the lock', () => {
+    usePlayerStore.getState().playQueue([TRACK_A, TRACK_B, TRACK_C], 1);
+    usePlayerStore.getState().insertIntoQueue(0, TRACK_C);
+    expect(usePlayerStore.getState().queue).toEqual([
+      TRACK_C,
+      TRACK_A,
+      TRACK_B,
+      TRACK_C,
+    ]);
+    expect(usePlayerStore.getState().currentIndex).toBe(2);
+    expect(
+      usePlayerStore.getState().queue[usePlayerStore.getState().currentIndex],
+    ).toEqual(TRACK_B);
+
+    usePlayerStore.getState().insertIntoQueue(99, TRACK_A);
+    expect(usePlayerStore.getState().queue).toHaveLength(5);
+    expect(usePlayerStore.getState().currentIndex).toBe(2);
+
+    usePlayerStore.getState().clearQueueKeepCurrent();
+    expect(usePlayerStore.getState()).toMatchObject({
+      queue: [TRACK_B],
+      currentIndex: 0,
+      durationMs: 240000,
+    });
+
+    usePlayerStore.getState().toggleQueueLocked();
+    expect(usePlayerStore.getState().queueLocked).toBe(true);
+    usePlayerStore.getState().toggleQueueLocked();
+    expect(usePlayerStore.getState().queueLocked).toBe(false);
+
+    resetPlayerStoreForTests();
+    usePlayerStore.getState().clearQueueKeepCurrent();
+    expect(usePlayerStore.getState().queue).toEqual([]);
+    usePlayerStore.getState().insertIntoQueue(0, TRACK_A);
+    expect(usePlayerStore.getState()).toMatchObject({
+      queue: [TRACK_A],
+      currentIndex: 0,
+      durationMs: 180000,
+    });
+  });
+
   it('stops playback and clears the queue', () => {
     usePlayerStore.getState().playQueue([TRACK_A, TRACK_B], 1);
     usePlayerStore.getState().stopAndClear();

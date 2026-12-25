@@ -60,6 +60,32 @@ export function useAddTrackToPlaylist() {
   });
 }
 
+export interface SaveQueuePlaylistVariables {
+  title: string;
+  tracks: GeneratedTrack[];
+}
+
+export function useSaveQueueAsPlaylist() {
+  const services = useDataServices();
+  const queryClient = useQueryClient();
+
+  return useMutation<SavedPlaylist, Error, SaveQueuePlaylistVariables>({
+    mutationFn: async ({ title, tracks }) => {
+      const repositories = await services.repositories();
+      return repositories.playlists.savePlaylist({
+        title,
+        subtitle: 'Saved from queue',
+        mode: 'custom',
+        tracks,
+      });
+    },
+    onSettled: () => {
+      void queryClient.invalidateQueries({ queryKey: queryKeys.playlists.all() });
+      void queryClient.invalidateQueries({ queryKey: queryKeys.liked() });
+    },
+  });
+}
+
 export function useCreatePlaylist() {
   const services = useDataServices();
   const queryClient = useQueryClient();

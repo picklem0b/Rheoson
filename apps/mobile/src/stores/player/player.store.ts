@@ -18,6 +18,7 @@ export interface PlayerStateData {
   durationMs: number;
   repeatMode: RepeatMode;
   shuffleEnabled: boolean;
+  queueLocked: boolean;
   sleepTimerMinutes: number | null;
   sleepTimerEndsAtMillis: number | null;
 }
@@ -38,6 +39,9 @@ export interface PlayerStore extends PlayerStateData {
   cycleRepeat: () => void;
   reorderQueue: (fromIndex: number, toIndex: number) => void;
   removeFromQueue: (index: number) => void;
+  insertIntoQueue: (index: number, track: GeneratedTrack) => void;
+  clearQueueKeepCurrent: () => void;
+  toggleQueueLocked: () => void;
   stopAndClear: () => void;
   startSleepTimer: (minutes: number) => void;
   clearSleepTimer: () => void;
@@ -51,6 +55,7 @@ export const INITIAL_PLAYER_STATE: PlayerStateData = {
   durationMs: 0,
   repeatMode: 'off',
   shuffleEnabled: false,
+  queueLocked: false,
   sleepTimerMinutes: null,
   sleepTimerEndsAtMillis: null,
 };
@@ -279,6 +284,43 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
         ? { positionMs: 0, durationMs: durationOf(next[nextIndex]) }
         : {}),
     });
+  },
+
+  insertIntoQueue: (index, track) => {
+    const { queue, currentIndex } = get();
+    const insertAt = Math.min(Math.max(0, index), queue.length);
+    if (queue.length === 0) {
+      set({
+        queue: [track],
+        currentIndex: 0,
+        positionMs: 0,
+        durationMs: durationOf(track),
+      });
+      return;
+    }
+    const next = queue.slice();
+    next.splice(insertAt, 0, track);
+    set({
+      queue: next,
+      currentIndex: insertAt <= currentIndex ? currentIndex + 1 : currentIndex,
+    });
+  },
+
+  clearQueueKeepCurrent: () => {
+    const { queue, currentIndex, durationMs } = get();
+    const current = queue[currentIndex];
+    if (!current) {
+      return;
+    }
+    set({
+      queue: [current],
+      currentIndex: 0,
+      durationMs: durationMs > 0 ? durationMs : durationOf(current),
+    });
+  },
+
+  toggleQueueLocked: () => {
+    set((state) => ({ queueLocked: !state.queueLocked }));
   },
 
   stopAndClear: () => {

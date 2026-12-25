@@ -78,7 +78,7 @@ export function FullPlayer() {
   const cycleRepeat = usePlayerStore((state) => state.cycleRepeat);
   const likedSongs = useLikedSongs();
   const setLiked = useSetTrackLiked();
-  const [queueOpen, setQueueOpen] = useState(false);
+  const [tab, setTab] = useState<'nowPlaying' | 'queue'>('nowPlaying');
   const [sleepOpen, setSleepOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [playlistTarget, setPlaylistTarget] = useState<GeneratedTrack | null>(
@@ -228,22 +228,30 @@ export function FullPlayer() {
           },
         ]}
       >
-        <View style={[styles.header, { gap: spacing[3] }]}>
-          <PressableScale
-            testID="player.close"
-            accessibilityLabel="Close player"
-            onPress={handleClose}
-            haptic="light"
-            style={[
-              styles.headerButton,
-              {
-                backgroundColor: theme.colors.surfaceContainerHigh,
-                borderRadius: radii.pill,
-              },
-            ]}
-          >
-            <Icon name="chevronDown" size={24} color="onSurface" />
-          </PressableScale>
+        <View style={[styles.header, { gap: spacing[2] }]}>
+          <View style={styles.headerSlot}>
+            <PressableScale
+              testID="player.close"
+              accessibilityLabel={
+                tab === 'queue' ? 'Back to Now Playing' : 'Close player'
+              }
+              onPress={tab === 'queue' ? () => setTab('nowPlaying') : handleClose}
+              haptic="light"
+              style={[
+                styles.headerButton,
+                {
+                  backgroundColor: theme.colors.surfaceContainerHigh,
+                  borderRadius: radii.pill,
+                },
+              ]}
+            >
+              <Icon
+                name={tab === 'queue' ? 'back' : 'chevronDown'}
+                size={24}
+                color="onSurface"
+              />
+            </PressableScale>
+          </View>
           <View style={styles.headerCopy}>
             <AppText
               variant="labelMedium"
@@ -251,7 +259,7 @@ export function FullPlayer() {
               align="center"
               style={styles.headerTitle}
             >
-              Now Playing
+              {tab === 'queue' ? 'Playing queue' : 'Now Playing'}
             </AppText>
             {track ? (
               <AppText
@@ -265,24 +273,32 @@ export function FullPlayer() {
               </AppText>
             ) : null}
           </View>
-          <View style={[styles.headerActions, { gap: spacing[3] }]}>
+          <View
+            style={[
+              styles.headerSlot,
+              styles.headerSlotRight,
+              { gap: spacing[3] },
+            ]}
+          >
             {track ? (
               <>
-                <PressableScale
-                  testID="player.queueButton"
-                  accessibilityLabel="Open queue"
-                  onPress={() => setQueueOpen(true)}
-                  haptic="light"
-                  style={[
-                    styles.headerButton,
-                    {
-                      backgroundColor: theme.colors.surfaceContainerHigh,
-                      borderRadius: radii.pill,
-                    },
-                  ]}
-                >
-                  <Icon name="queue" size={22} color="onSurface" />
-                </PressableScale>
+                {tab === 'nowPlaying' ? (
+                  <PressableScale
+                    testID="player.queueButton"
+                    accessibilityLabel="Open queue"
+                    onPress={() => setTab('queue')}
+                    haptic="light"
+                    style={[
+                      styles.headerButton,
+                      {
+                        backgroundColor: theme.colors.surfaceContainerHigh,
+                        borderRadius: radii.pill,
+                      },
+                    ]}
+                  >
+                    <Icon name="queue" size={22} color="onSurface" />
+                  </PressableScale>
+                ) : null}
                 <PressableScale
                   testID="player.moreButton"
                   accessibilityLabel="Track options"
@@ -299,9 +315,7 @@ export function FullPlayer() {
                   <Icon name="moreVert" size={22} color="onSurface" />
                 </PressableScale>
               </>
-            ) : (
-              <View style={styles.headerButton} />
-            )}
+            ) : null}
           </View>
         </View>
       </View>
@@ -314,6 +328,10 @@ export function FullPlayer() {
             title="Nothing playing"
             message="Play a song to start listening."
           />
+        </View>
+      ) : tab === 'queue' ? (
+        <View style={[styles.queueWrap, { paddingBottom: insets.bottom }]}>
+          <QueuePanel />
         </View>
       ) : (
         <ScrollView
@@ -446,9 +464,6 @@ export function FullPlayer() {
           </View>
         </ScrollView>
       )}
-      {queueOpen && track ? (
-        <QueuePanel onClose={() => setQueueOpen(false)} />
-      ) : null}
       {sleepOpen && track ? (
         <SleepTimerSheet onClose={() => setSleepOpen(false)} />
       ) : null}
@@ -495,6 +510,14 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     justifyContent: 'center',
   },
+  headerSlot: {
+    width: 112,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  headerSlotRight: {
+    justifyContent: 'flex-end',
+  },
   headerCopy: {
     flex: 1,
     alignItems: 'center',
@@ -502,9 +525,13 @@ const styles = StyleSheet.create({
   headerTitle: {
     letterSpacing: 0.6,
   },
-  headerActions: {
-    flexDirection: 'row',
-    alignItems: 'center',
+  queueWrap: {
+    flex: 1,
+    width: '100%',
+    maxWidth: layout.maxContentWidth,
+    alignSelf: 'center',
+    paddingTop: spacing[2],
+    paddingHorizontal: spacing[4],
   },
   emptyWrap: {
     flex: 1,

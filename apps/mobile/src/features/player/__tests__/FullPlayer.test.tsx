@@ -215,20 +215,26 @@ describe('FullPlayer', () => {
     expect(getByTestId('player.moreButton')).toBeTruthy();
   });
 
-  it('opens the queue panel and switches tracks from it', async () => {
+  it('opens the queue tab and switches tracks from it', async () => {
     usePlayerStore.getState().playQueue([TRACK_A, TRACK_B], 0);
     const { getByTestId, getByText, queryByTestId } = await render(
       screenTree(),
     );
 
     await fireEvent.press(getByTestId('player.queueButton'));
-    expect(getByTestId('queuePanel.sheet')).toBeTruthy();
+    expect(getByTestId('queuePanel.root')).toBeTruthy();
     expect(getByText('Up next')).toBeTruthy();
+    expect(getByText('Playing queue')).toBeTruthy();
+    expect(queryByTestId('player.queueButton')).toBeNull();
 
     await fireEvent.press(getByTestId('queue.row.1.main'));
     expect(usePlayerStore.getState().currentIndex).toBe(1);
+    expect(getByTestId('queuePanel.root')).toBeTruthy();
+
+    await fireEvent.press(getByTestId('player.close'));
+    expect(queryByTestId('queuePanel.root')).toBeNull();
     expect(getByTestId('player.title').props.children).toBe('Aerodynamic');
-    expect(queryByTestId('queuePanel.sheet')).toBeNull();
+    expect(getByText('Now Playing')).toBeTruthy();
   });
 
   it('opens the sleep timer sheet and updates the active label', async () => {
