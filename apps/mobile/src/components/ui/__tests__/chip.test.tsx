@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { Chip } from '@/components/ui/Chip';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 describe('Chip', () => {
   it('exposes the selected state and fires onPress', async () => {

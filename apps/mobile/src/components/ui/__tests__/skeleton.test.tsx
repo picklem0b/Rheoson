@@ -2,8 +2,8 @@ import { render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { Skeleton } from '@/components/ui/Skeleton';
-import { ThemeProvider } from '@/theme/ThemeProvider';
-import { themes } from '@/theme/colors.tokens';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
+import { themes } from '@/theme/tokens/colors.tokens';
 
 describe('Skeleton', () => {
   it('renders a themed placeholder with custom size', async () => {

@@ -9,15 +9,15 @@ import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
-import { createQueryClient } from '@/api/query.client';
+import { createQueryClient } from '@/api/query/query.client';
 import { OfflineBanner } from '@/components/layout/OfflineBanner';
 import { PlayerOverlaySlot } from '@/components/layout/PlayerOverlaySlot';
-import { DataServicesProvider } from '@/data/DataServicesProvider';
-import { useSettingsStore } from '@/stores/settings.store';
-import { ThemeProvider } from '@/theme/ThemeProvider';
-import { durations } from '@/theme/motion.tokens';
-import { figtreeFontFamily } from '@/theme/typography.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { DataServicesProvider } from '@/data/provider/DataServicesProvider';
+import { useSettingsStore } from '@/stores/settings/settings.store';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
+import { durations } from '@/theme/tokens/motion.tokens';
+import { figtreeFontFamily } from '@/theme/tokens/typography.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 if (Platform.OS !== 'web') {
   void SplashScreen.preventAutoHideAsync().catch(() => undefined);

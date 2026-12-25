@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 
-import { layout } from '@/theme/layout.tokens';
+import { layout } from '@/theme/tokens/layout.tokens';
 
 export interface PlayerOverlaySlotProps {
   children?: ReactNode;

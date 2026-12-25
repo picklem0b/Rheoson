@@ -8,9 +8,9 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { layout } from '@/theme/layout.tokens';
-import { radii } from '@/theme/radius.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { radii } from '@/theme/tokens/radius.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 import { Icon } from './Icon';
 import { PressableScale } from './PressableScale';

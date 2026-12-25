@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { StyleSheet, TextInput, View } from 'react-native';
 
-import { withAlpha } from '@/theme/color.util';
-import { layout } from '@/theme/layout.tokens';
-import { radii } from '@/theme/radius.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { fontWeightFor } from '@/theme/typography.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { withAlpha } from '@/theme/tokens/color.util';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { radii } from '@/theme/tokens/radius.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { fontWeightFor } from '@/theme/tokens/typography.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 import { Icon } from './Icon';
 import { PressableScale } from './PressableScale';

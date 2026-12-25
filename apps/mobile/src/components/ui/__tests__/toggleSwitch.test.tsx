@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 function renderSwitch(value: boolean, onValueChange = jest.fn(), disabled = false) {
   return render(

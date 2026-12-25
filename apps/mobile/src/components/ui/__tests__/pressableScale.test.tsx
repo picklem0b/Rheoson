@@ -2,7 +2,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { Text } from 'react-native';
 
 import { PressableScale } from '@/components/ui/PressableScale';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 describe('PressableScale', () => {
   it('fires onPress and uses the button role', async () => {

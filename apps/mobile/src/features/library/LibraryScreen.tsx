@@ -5,7 +5,7 @@ import { GlassSurface } from '@/components/ui/GlassSurface';
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
 import type { IconName } from '@/components/ui/icon.map';
 import { TabScaffold } from '@/components/layout/TabScaffold';
-import { spacing } from '@/theme/spacing.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
 
 const LIBRARY_FILTERS = [
   { value: 'all', label: 'All' },

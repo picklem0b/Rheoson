@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { AppTabBar } from '@/components/layout/AppTabBar';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 
 const ROUTES = [

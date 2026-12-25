@@ -10,11 +10,11 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
 import { Icon } from '@/components/ui/Icon';
-import { withAlpha } from '@/theme/color.util';
-import { layout } from '@/theme/layout.tokens';
-import { radii } from '@/theme/radius.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { withAlpha } from '@/theme/tokens/color.util';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { radii } from '@/theme/tokens/radius.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 export interface OfflineBannerProps {
   testID?: string;

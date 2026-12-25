@@ -1,9 +1,9 @@
 import { StyleSheet, View } from 'react-native';
 
-import { layout } from '@/theme/layout.tokens';
-import { radii } from '@/theme/radius.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { radii } from '@/theme/tokens/radius.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';

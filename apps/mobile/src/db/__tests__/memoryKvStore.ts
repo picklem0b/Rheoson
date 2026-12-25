@@ -1,4 +1,4 @@
-import type { KeyValueStore } from '@/db/feed.cache';
+import type { KeyValueStore } from '@/db/cache/feed.cache';
 
 export interface MemoryKeyValueStore extends KeyValueStore {
   values: Map<string, string>;

@@ -12,8 +12,8 @@ import Animated, {
   withSpring,
 } from 'react-native-reanimated';
 
-import { springConfig } from '@/theme/motion.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { springConfig } from '@/theme/tokens/motion.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 const AnimatedPressable = Animated.createAnimatedComponent(Pressable);
 

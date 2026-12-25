@@ -3,7 +3,7 @@ import { Text } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { Sheet } from '@/components/ui/Sheet';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },

@@ -2,9 +2,9 @@ import { render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
-import { ThemeProvider } from '@/theme/ThemeProvider';
-import { themes } from '@/theme/colors.tokens';
-import { typeScale } from '@/theme/typography.tokens';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
+import { themes } from '@/theme/tokens/colors.tokens';
+import { typeScale } from '@/theme/tokens/typography.tokens';
 
 describe('AppText', () => {
   it('applies a typography preset and semantic color', async () => {

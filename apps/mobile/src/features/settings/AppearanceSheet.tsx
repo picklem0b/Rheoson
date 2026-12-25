@@ -4,10 +4,10 @@ import { AppText } from '@/components/ui/AppText';
 import { Chip } from '@/components/ui/Chip';
 import { Sheet } from '@/components/ui/Sheet';
 import { ToggleSwitch } from '@/components/ui/ToggleSwitch';
-import { useSettingsStore } from '@/stores/settings.store';
-import { themeLabels } from '@/theme/colors.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { useSettingsStore } from '@/stores/settings/settings.store';
+import { themeLabels } from '@/theme/tokens/colors.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 export interface AppearanceSheetProps {
   visible: boolean;

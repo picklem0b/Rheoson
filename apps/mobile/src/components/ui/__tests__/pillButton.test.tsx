@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { PillButton } from '@/components/ui/PillButton';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 describe('PillButton', () => {
   it('renders its label and fires onPress', async () => {

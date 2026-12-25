@@ -51,20 +51,24 @@ Link the Expo project once with `npx eas-cli init` before running a cloud build.
 
 ## Data layer
 
-- `src/api/` holds the guest InnerTube client, parsers, HTTP transport, query
-  client, and centralized query keys.
-- `src/db/` mirrors the Android Room v17 tables and repositories for likes,
-  history, playlists, downloads, artwork, exclusions, related edges, and
-  podcast progress. The home feed cache stores the last good page for offline
-  first paint.
-- `src/data/` wires the InnerTube client, SQLite repositories, feed cache, and
-  stream resolver contract into one lazy services container.
-- `src/hooks/` exposes typed TanStack Query hooks such as `useHomeFeed`,
-  `useSearchTracks`, `useLikedSongs`, and the optimistic `useSetTrackLiked`.
+- `src/api/` is split by role: `innertube/` holds the guest client, parsers,
+  JSON helpers, constants, and recorded fixtures; `http/` holds the fetch
+  transport; `query/` holds the TanStack Query client and query keys.
+- `src/db/client/` holds the SQLite wrapper, schema, migrations, and SQL
+  adapter. `src/db/repositories/` mirrors the Android Room v17 tables for
+  likes, history, playlists, downloads, artwork, exclusions, related edges,
+  and podcast progress. `src/db/cache/` stores the last good home feed page
+  for offline first paint.
+- `src/data/services/` wires the InnerTube client, SQLite repositories, feed
+  cache, and stream resolver contract into one lazy services container.
+  `src/data/provider/` exposes it to React through context.
+- `src/hooks/feed/`, `src/hooks/search/`, and `src/hooks/library/` expose
+  typed TanStack Query hooks such as `useHomeFeed`, `useSearchTracks`,
+  `useLikedSongs`, and the optimistic `useSetTrackLiked`.
 - Tests use recorded InnerTube fixtures and a real in-memory SQLite database
   through Node's built-in `node:sqlite`.
-- Stream extraction stays behind the `StreamResolver` interface; the native
-  resolver arrives in Phase 4.
+- Stream extraction stays behind the `StreamResolver` interface in
+  `src/audio/resolver/`; the native resolver arrives in Phase 4.
 
 ## Design system
 
@@ -74,7 +78,8 @@ Link the Expo project once with `npx eas-cli init` before running a cloud build.
   survives restarts.
 - The AMOLED toggle appears only while a dark theme is active. Haptic feedback
   can be turned off in the same sheet.
-- Token modules live in `src/theme/`; primitives live in `src/components/ui/`.
+- Token modules live in `src/theme/tokens/`; the provider and hook live in
+  `src/theme/provider/`. Primitives live in `src/components/ui/`.
 
 ## App shell
 
@@ -110,35 +115,61 @@ apps can be installed side by side.
 ```text
 apps/mobile/
 ├── app.json                 # Expo config
+├── eas.json                 # EAS build profiles
 ├── assets/
 │   ├── fonts/               # Figtree variable font and OFL license
 │   ├── icons/               # custom SVG icons (when needed)
 │   └── images/              # app icon, adaptive icon, splash
 ├── docs/                    # design and behavior docs
-├── src/
-│   ├── app/                 # Expo Router routes only
-│   │   ├── _layout.tsx      # splash gate, providers, overlays
-│   │   └── (tabs)/          # Feed, Stats, Library, Search routes
-│   ├── features/            # domain UI and logic, one folder per domain
-│   │   ├── feed/            # Feed tab placeholder + Appearance entry
-│   │   ├── stats/           # Stats tab placeholder
-│   │   ├── library/         # Library tab placeholder
-│   │   ├── search/          # Search tab placeholder
-│   │   └── settings/        # Appearance sheet
-│   ├── components/
-│   │   ├── layout/          # AppTabBar, TabScaffold, OfflineBanner, PlayerOverlaySlot
-│   │   ├── media/           # artwork, covers, waveforms
-│   │   └── ui/              # shared design-system primitives
-│   ├── theme/               # color, type, motion, spacing tokens
-│   ├── stores/              # Zustand stores + settings schema/storage
-│   ├── api/                 # HTTP client, endpoints, query keys
-│   ├── db/                  # SQLite schema and migrations
-│   ├── audio/               # AudioAdapter and playback engine
-│   ├── lib/                 # pure helpers
-│   ├── hooks/               # shared hooks
-│   ├── i18n/                # translations and locale helpers
-│   └── types/               # shared TypeScript types
+└── src/
+    ├── app/                 # Expo Router routes only
+    │   ├── _layout.tsx      # splash gate, providers, overlays
+    │   └── (tabs)/          # Feed, Stats, Library, Search routes
+    ├── features/            # domain UI and logic, one folder per domain
+    │   ├── feed/            # Feed tab placeholder + Appearance entry
+    │   ├── stats/           # Stats tab placeholder
+    │   ├── library/         # Library tab placeholder
+    │   ├── search/          # Search tab placeholder
+    │   └── settings/        # Appearance sheet
+    ├── components/
+    │   ├── layout/          # AppTabBar, TabScaffold, OfflineBanner, PlayerOverlaySlot
+    │   ├── media/           # artwork, covers, waveforms
+    │   └── ui/              # shared design-system primitives
+    ├── api/
+    │   ├── innertube/       # client, constants, JSON helpers, parsers, fixtures
+    │   ├── http/            # fetch transport
+    │   └── query/           # Query client and centralized query keys
+    ├── audio/
+    │   └── resolver/        # StreamResolver contract
+    ├── data/
+    │   ├── provider/        # DataServicesProvider context
+    │   └── services/        # lazy data service container
+    ├── db/
+    │   ├── client/          # database wrapper, schema, migrations, SQL adapter
+    │   ├── repositories/    # Android Room v17 equivalent repositories
+    │   ├── cache/           # offline feed cache
+    │   └── __tests__/       # shared SQLite and key-value test helpers
+    ├── hooks/
+    │   ├── feed/            # Feed queries
+    │   ├── search/          # Search queries
+    │   ├── library/         # Likes and library mutations
+    │   └── ui/              # motion and layout hooks
+    ├── lib/
+    │   ├── crypto/          # hashing helpers
+    │   ├── storage/         # secure storage wrapper
+    │   └── track/           # track identity and text helpers
+    ├── stores/
+    │   └── settings/        # settings schema, storage, Zustand store
+    ├── theme/
+    │   ├── tokens/          # color, type, space, radius, motion, glass tokens
+    │   └── provider/        # theme context, provider, useTheme
+    ├── i18n/                # translations and locale helpers
+    └── types/
+        ├── music/           # track, stream, and feed types
+        └── library/         # stored track and library types
 ```
+
+Tests sit in `__tests__/` folders next to the files they cover.
 
 CI lives at the repository root in `.github/workflows/mobile.yml`.
 
@@ -151,7 +182,7 @@ its own nested folders when implemented.
 - Components: PascalCase, e.g. `FeedScreen.tsx`.
 - Hooks: camelCase starting with `use`, e.g. `useAppTheme.ts`.
 - All other files: subject plus named suffix, e.g. `colors.tokens.ts`,
-  `api.client.ts`, `feedScreen.test.tsx`.
+  `innertube.client.ts`, `feedScreen.test.tsx`.
 - Tests live in `__tests__/` folders next to their subject, e.g.
   `src/features/feed/__tests__/feedScreen.test.tsx`.
 - No kebab-case in file or folder names. Use nested folders instead, e.g.

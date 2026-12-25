@@ -2,10 +2,10 @@ import { render } from '@testing-library/react-native';
 import { StyleSheet, Text } from 'react-native';
 
 import { GlassSurface } from '@/components/ui/GlassSurface';
-import { ThemeProvider } from '@/theme/ThemeProvider';
-import { glass } from '@/theme/glass.tokens';
-import { withAlpha } from '@/theme/color.util';
-import { themes } from '@/theme/colors.tokens';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
+import { glass } from '@/theme/tokens/glass.tokens';
+import { withAlpha } from '@/theme/tokens/color.util';
+import { themes } from '@/theme/tokens/colors.tokens';
 
 jest.mock('expo-glass-effect', () => {
   const actual = jest.requireActual<Record<string, unknown>>('expo-glass-effect');

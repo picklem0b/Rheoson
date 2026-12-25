@@ -1,8 +1,8 @@
 import { Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 
-import type { ThemeColors } from '@/theme/colors.tokens';
-import { fontWeightFor, type TypographyVariant } from '@/theme/typography.tokens';
-import { useTheme } from '@/theme/useTheme';
+import type { ThemeColors } from '@/theme/tokens/colors.tokens';
+import { fontWeightFor, type TypographyVariant } from '@/theme/tokens/typography.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 export interface AppTextProps extends TextProps {
   variant?: TypographyVariant;

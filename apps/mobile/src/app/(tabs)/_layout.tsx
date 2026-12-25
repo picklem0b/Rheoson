@@ -1,7 +1,7 @@
 import { Tabs } from 'expo-router/js-tabs';
 
 import { AppTabBar } from '@/components/layout/AppTabBar';
-import { useTheme } from '@/theme/useTheme';
+import { useTheme } from '@/theme/provider/useTheme';
 
 export default function TabsLayout() {
   const theme = useTheme();

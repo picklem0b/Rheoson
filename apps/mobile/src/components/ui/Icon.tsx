@@ -1,7 +1,7 @@
 import { SymbolView } from 'expo-symbols';
 
-import type { ThemeColors } from '@/theme/colors.tokens';
-import { useTheme } from '@/theme/useTheme';
+import type { ThemeColors } from '@/theme/tokens/colors.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 import { iconMap, type IconName } from './icon.map';
 

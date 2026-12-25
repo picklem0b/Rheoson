@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { EmptyState } from '@/components/ui/EmptyState';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 describe('EmptyState', () => {
   it('renders copy and fires the optional action', async () => {

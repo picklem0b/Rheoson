@@ -2,12 +2,12 @@ import { fireEvent, render } from '@testing-library/react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { AppearanceSheet } from '@/features/settings/AppearanceSheet';
-import { useSettingsStore } from '@/stores/settings.store';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { useSettingsStore } from '@/stores/settings/settings.store';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 const mockSave = jest.fn();
 
-jest.mock('@/stores/settings.storage', () => ({
+jest.mock('@/stores/settings/settings.storage', () => ({
   settingsStorage: {
     load: jest.fn(async () => null),
     save: (...args: unknown[]) => mockSave(...args),

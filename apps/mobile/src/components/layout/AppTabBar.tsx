@@ -5,11 +5,11 @@ import { AppText } from '@/components/ui/AppText';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { withAlpha } from '@/theme/color.util';
-import { layout } from '@/theme/layout.tokens';
-import { radii } from '@/theme/radius.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { withAlpha } from '@/theme/tokens/color.util';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { radii } from '@/theme/tokens/radius.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 import { getShellTabMeta } from './tabMeta.map';
 

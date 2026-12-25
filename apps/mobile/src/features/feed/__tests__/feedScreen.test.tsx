@@ -3,9 +3,9 @@ import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FeedScreen } from '@/features/feed/FeedScreen';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
-jest.mock('@/stores/settings.storage', () => ({
+jest.mock('@/stores/settings/settings.storage', () => ({
   settingsStorage: {
     load: jest.fn(async () => null),
     save: jest.fn(async () => undefined),

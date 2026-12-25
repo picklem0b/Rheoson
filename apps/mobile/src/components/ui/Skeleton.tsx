@@ -17,8 +17,8 @@ import Animated, {
   withTiming,
 } from 'react-native-reanimated';
 
-import { withAlpha } from '@/theme/color.util';
-import { useTheme } from '@/theme/useTheme';
+import { withAlpha } from '@/theme/tokens/color.util';
+import { useTheme } from '@/theme/provider/useTheme';
 
 export interface SkeletonProps {
   width?: DimensionValue;

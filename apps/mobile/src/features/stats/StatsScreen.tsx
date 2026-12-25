@@ -1,7 +1,7 @@
 import { EmptyState } from '@/components/ui/EmptyState';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { TabScaffold } from '@/components/layout/TabScaffold';
-import { spacing } from '@/theme/spacing.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
 
 export function StatsScreen() {
   return (

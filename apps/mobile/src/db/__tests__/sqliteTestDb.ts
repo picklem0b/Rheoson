@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 
-import { migrateDatabase } from '@/db/schema';
-import type { SqlBindValue, SqlDatabase } from '@/db/sql.database';
+import { migrateDatabase } from '@/db/client/schema';
+import type { SqlBindValue, SqlDatabase } from '@/db/client/sql.database';
 
 interface NodeStatement {
   run(...params: SqlBindValue[]): { changes: number; lastInsertRowid: number };

@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { ErrorState } from '@/components/ui/ErrorState';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 describe('ErrorState', () => {
   it('renders the message and calls onRetry', async () => {

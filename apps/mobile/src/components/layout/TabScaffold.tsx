@@ -3,9 +3,9 @@ import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
-import { layout } from '@/theme/layout.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 export interface TabScaffoldProps {
   title: string;

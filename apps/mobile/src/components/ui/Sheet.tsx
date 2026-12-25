@@ -14,12 +14,12 @@ import Animated, {
 } from 'react-native-reanimated';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { withAlpha } from '@/theme/color.util';
-import { layout } from '@/theme/layout.tokens';
-import { radii } from '@/theme/radius.tokens';
-import { spacing } from '@/theme/spacing.tokens';
-import { springConfig } from '@/theme/motion.tokens';
-import { useTheme } from '@/theme/useTheme';
+import { withAlpha } from '@/theme/tokens/color.util';
+import { layout } from '@/theme/tokens/layout.tokens';
+import { radii } from '@/theme/tokens/radius.tokens';
+import { spacing } from '@/theme/tokens/spacing.tokens';
+import { springConfig } from '@/theme/tokens/motion.tokens';
+import { useTheme } from '@/theme/provider/useTheme';
 
 import { AppText } from './AppText';
 import { Icon } from './Icon';

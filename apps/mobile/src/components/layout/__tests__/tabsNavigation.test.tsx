@@ -9,7 +9,7 @@ import {
 const mockLoad = jest.fn();
 const mockSave = jest.fn();
 
-jest.mock('@/stores/settings.storage', () => ({
+jest.mock('@/stores/settings/settings.storage', () => ({
   settingsStorage: {
     load: (...args: unknown[]) => mockLoad(...args),
     save: (...args: unknown[]) => mockSave(...args),

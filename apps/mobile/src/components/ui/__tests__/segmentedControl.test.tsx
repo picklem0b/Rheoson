@@ -1,7 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
 
 import { SegmentedControl } from '@/components/ui/SegmentedControl';
-import { ThemeProvider } from '@/theme/ThemeProvider';
+import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 
 const OPTIONS = [
   { value: 'overview', label: 'Overview' },

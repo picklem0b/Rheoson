@@ -642,7 +642,7 @@ Buttons: enabled, pressed, focused, disabled (38% content alpha), loading
 ## 12. RN theme implementation sketch
 
 ```
-src/theme/
+src/theme/tokens/
   color.util.ts        // hex mixing, alpha, contrast, luminous helper
   colors.tokens.ts     // four themes, AMOLED blend, OS scheme resolution
   typography.tokens.ts // Figtree type scale, weights, bold boost
@@ -651,12 +651,13 @@ src/theme/
   motion.tokens.ts     // durations, springs, press scale, easings
   glass.tokens.ts      // liquid glass recipe and fallback values
   layout.tokens.ts     // touch targets, content width, sheet geometry
+src/theme/provider/
   theme.context.ts     // theme value and context types
   ThemeProvider.tsx    // context provider
   useTheme.ts          // theme hook
 ```
 
-Hooks live in `src/hooks/` (`useAppReducedMotion.ts`, `useFittedScale.ts`).
+Hooks live in `src/hooks/ui/` (`useAppReducedMotion.ts`, `useFittedScale.ts`).
 
 `useTheme()` returns:
 
