@@ -17,6 +17,7 @@
     "@expo/ui": "~58.2.1",
     "@tanstack/react-query": "^5.108.9",
     "expo": "~58.1.5",
+    "expo-clipboard": "~58.0.4",
     "expo-constants": "~58.0.16",
     "expo-dev-client": "~58.0.23",
     "expo-device": "~58.0.5",

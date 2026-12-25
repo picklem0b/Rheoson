@@ -1,5 +1,7 @@
 import { fireEvent, render } from '@testing-library/react-native';
+import * as Clipboard from 'expo-clipboard';
 import type { ReactElement } from 'react';
+import { Share } from 'react-native';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { TrackMenuSheet } from '@/features/player/TrackMenuSheet';
@@ -17,6 +19,9 @@ jest.mock('@/hooks/library/useLikedSongs', () => ({
 }));
 jest.mock('@/hooks/library/useSetTrackLiked', () => ({
   useSetTrackLiked: jest.fn(),
+}));
+jest.mock('expo-clipboard', () => ({
+  setStringAsync: jest.fn(async () => true),
 }));
 
 const mockUseLikedSongs = jest.mocked(useLikedSongs);
@@ -153,5 +158,69 @@ describe('TrackMenuSheet', () => {
     await fireEvent.press(getByTestId('trackMenu.addToPlaylist'));
     expect(onAddToPlaylist).toHaveBeenCalledWith(TRACK_B);
     expect(onClose).toHaveBeenCalledTimes(1);
+  });
+
+  it('shows the album chip and hides Play now when requested', async () => {
+    const { getByTestId, queryByTestId, getByText } = await renderSheet(
+      <TrackMenuSheet
+        track={TRACK_A}
+        showPlayAction={false}
+        onClose={onClose}
+        onAddToPlaylist={onAddToPlaylist}
+      />,
+    );
+
+    expect(getByTestId('trackMenu.album')).toBeTruthy();
+    expect(getByText('Discovery')).toBeTruthy();
+    expect(queryByTestId('trackMenu.playNow')).toBeNull();
+  });
+
+  it('shares the track and copies the song credit', async () => {
+    const shareSpy = jest
+      .spyOn(Share, 'share')
+      .mockResolvedValue({ action: 'sharedAction' } as never);
+    const clipboardMock = jest.mocked(Clipboard.setStringAsync);
+    clipboardMock.mockClear();
+    const { getByTestId } = await renderSheet(
+      <TrackMenuSheet
+        track={TRACK_A}
+        onClose={onClose}
+        onAddToPlaylist={onAddToPlaylist}
+      />,
+    );
+
+    await fireEvent.press(getByTestId('trackMenu.share'));
+    expect(shareSpy).toHaveBeenCalledWith({
+      message: `One More Time \u2014 Daft Punk\n${TRACK_A.url}`,
+    });
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    await fireEvent.press(getByTestId('trackMenu.copy'));
+    expect(clipboardMock).toHaveBeenCalledWith('One More Time \u2014 Daft Punk');
+    expect(onClose).toHaveBeenCalledTimes(2);
+    shareSpy.mockRestore();
+  });
+
+  it('opens the sleep timer and removes the track from the queue', async () => {
+    const onOpenSleepTimer = jest.fn();
+    const onRemoveFromQueue = jest.fn();
+    const { getByTestId, getByText } = await renderSheet(
+      <TrackMenuSheet
+        track={TRACK_A}
+        onClose={onClose}
+        onAddToPlaylist={onAddToPlaylist}
+        onOpenSleepTimer={onOpenSleepTimer}
+        onRemoveFromQueue={onRemoveFromQueue}
+      />,
+    );
+
+    expect(getByText('Remove from Queue')).toBeTruthy();
+    await fireEvent.press(getByTestId('trackMenu.sleepTimer'));
+    expect(onOpenSleepTimer).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(1);
+
+    await fireEvent.press(getByTestId('trackMenu.removeFromQueue'));
+    expect(onRemoveFromQueue).toHaveBeenCalledTimes(1);
+    expect(onClose).toHaveBeenCalledTimes(2);
   });
 });

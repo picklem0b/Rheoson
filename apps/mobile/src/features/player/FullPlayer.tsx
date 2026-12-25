@@ -455,7 +455,9 @@ export function FullPlayer() {
       {menuOpen && track ? (
         <TrackMenuSheet
           track={track}
+          showPlayAction={false}
           onClose={() => setMenuOpen(false)}
+          onOpenSleepTimer={() => setSleepOpen(true)}
           onAddToPlaylist={(nextTrack) => {
             setMenuOpen(false);
             setPlaylistTarget(nextTrack);

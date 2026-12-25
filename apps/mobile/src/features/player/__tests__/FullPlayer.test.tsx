@@ -211,7 +211,8 @@ describe('FullPlayer', () => {
 
     await fireEvent.press(getByTestId('player.moreButton'));
     expect(getByTestId('trackMenu.sheet')).toBeTruthy();
-    expect(getByTestId('trackMenu.playNow')).toBeTruthy();
+    expect(getByTestId('trackMenu.share')).toBeTruthy();
+    expect(getByTestId('player.moreButton')).toBeTruthy();
   });
 
   it('opens the queue panel and switches tracks from it', async () => {
