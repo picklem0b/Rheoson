@@ -14,6 +14,20 @@ describe('query keys', () => {
   it('builds stable keys for every data surface', () => {
     expect(queryKeys.feed.all()).toEqual(['feed']);
     expect(queryKeys.feed.home()).toEqual(['feed', 'home']);
+    expect(queryKeys.feed.chip('Chill', 'FEchill', 'params')).toEqual([
+      'feed',
+      'chip',
+      'Chill',
+      'FEchill',
+      'params',
+    ]);
+    expect(queryKeys.feed.chip('Chill')).toEqual([
+      'feed',
+      'chip',
+      'Chill',
+      null,
+      null,
+    ]);
     expect(queryKeys.search.all()).toEqual(['search']);
     expect(queryKeys.search.songs('  Never   Gonna ')).toEqual([
       'search',

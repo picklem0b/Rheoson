@@ -17,6 +17,11 @@ export const queryKeys = {
   feed: {
     all: () => ['feed'] as const,
     home: () => ['feed', 'home'] as const,
+    chip: (
+      title: string,
+      browseId?: string | null,
+      params?: string | null,
+    ) => ['feed', 'chip', title, browseId ?? null, params ?? null] as const,
   },
   search: {
     all: () => ['search'] as const,

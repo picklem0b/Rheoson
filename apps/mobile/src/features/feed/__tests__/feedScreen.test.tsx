@@ -3,9 +3,13 @@ import type { ReactElement } from 'react';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
 import { FeedScreen } from '@/features/feed/FeedScreen';
+import {
+  useHomeChipFeed,
+  useHomeContinuationFeed,
+} from '@/hooks/feed/useHomeChips';
 import { useHomeFeed } from '@/hooks/feed/useHomeFeed';
 import { ThemeProvider } from '@/theme/provider/ThemeProvider';
-import type { HomePage } from '@/types/music/music.types';
+import type { HomeChip, HomePage } from '@/types/music/music.types';
 
 jest.mock('@/stores/settings/settings.storage', () => ({
   settingsStorage: {
@@ -16,9 +20,16 @@ jest.mock('@/stores/settings/settings.storage', () => ({
 jest.mock('@/hooks/feed/useHomeFeed', () => ({
   useHomeFeed: jest.fn(),
 }));
+jest.mock('@/hooks/feed/useHomeChips', () => ({
+  useHomeChipFeed: jest.fn(),
+  useHomeContinuationFeed: jest.fn(),
+}));
 
 const mockUseHomeFeed = jest.mocked(useHomeFeed);
+const mockUseHomeChipFeed = jest.mocked(useHomeChipFeed);
+const mockUseHomeContinuationFeed = jest.mocked(useHomeContinuationFeed);
 type HomeFeedQuery = ReturnType<typeof useHomeFeed>;
+type HomeChipQuery = ReturnType<typeof useHomeChipFeed>;
 
 const METRICS = {
   frame: { x: 0, y: 0, width: 390, height: 844 },
@@ -133,6 +144,29 @@ function feedResult(overrides: Partial<HomeFeedQuery>): HomeFeedQuery {
   } as unknown as HomeFeedQuery;
 }
 
+function chipResult(overrides: Partial<HomeChipQuery>): HomeChipQuery {
+  return {
+    data: undefined,
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+    ...overrides,
+  } as unknown as HomeChipQuery;
+}
+
+function continuationResult(
+  overrides: Partial<ReturnType<typeof useHomeContinuationFeed>> = {},
+) {
+  return {
+    shelves: [],
+    hasMore: false,
+    loadingMore: false,
+    loadMore: jest.fn(async () => undefined),
+    ...overrides,
+  };
+}
+
 function renderScreen(screen: ReactElement) {
   return render(
     <SafeAreaProvider initialMetrics={METRICS}>
@@ -144,6 +178,10 @@ function renderScreen(screen: ReactElement) {
 describe('FeedScreen', () => {
   beforeEach(() => {
     mockUseHomeFeed.mockReset();
+    mockUseHomeChipFeed.mockReset();
+    mockUseHomeChipFeed.mockReturnValue(chipResult({}));
+    mockUseHomeContinuationFeed.mockReset();
+    mockUseHomeContinuationFeed.mockReturnValue(continuationResult());
   });
 
   it('shows a loading skeleton while the first feed request runs', async () => {
@@ -206,6 +244,116 @@ describe('FeedScreen', () => {
 
     expect(getByTestId('feed.empty')).toBeTruthy();
     expect(getByText('Your feed is empty')).toBeTruthy();
+  });
+
+  it('shows chips, loads a chip feed, and returns to All', async () => {
+    const chip: HomeChip = { title: 'Chill', params: 'chill-params' };
+    const basePage: HomePage = { ...HOME_PAGE, chips: [chip] };
+    const chipPage: HomePage = {
+      shelves: [
+        {
+          title: 'Chill shelf',
+          items: [
+            {
+              kind: 'track',
+              track: {
+                videoId: 'chill000001',
+                title: 'Chill Track',
+                artist: 'Calm Artist',
+              },
+            },
+          ],
+        },
+      ],
+      chips: [],
+      continuationToken: null,
+      backgroundUrl: null,
+    };
+    mockUseHomeFeed.mockReturnValue(
+      feedResult({
+        data: { page: basePage, savedAtMillis: null, fromCache: false },
+      }),
+    );
+    mockUseHomeChipFeed.mockImplementation((selected) =>
+      selected ? chipResult({ data: chipPage }) : chipResult({}),
+    );
+    const { getByTestId, getByText, queryByText } = await renderScreen(
+      <FeedScreen />,
+    );
+
+    expect(getByTestId('feed.chips')).toBeTruthy();
+    expect(queryByText('Chill Track')).toBeNull();
+    await fireEvent.press(getByTestId('feed.chip.0'));
+
+    expect(mockUseHomeChipFeed).toHaveBeenLastCalledWith(chip);
+    expect(getByText('Chill shelf')).toBeTruthy();
+    expect(getByText('Chill Track')).toBeTruthy();
+    expect(queryByText('Quick picks')).toBeNull();
+
+    await fireEvent.press(getByTestId('feed.chip.0'));
+    expect(mockUseHomeChipFeed).toHaveBeenLastCalledWith(null);
+    expect(getByText('Quick picks')).toBeTruthy();
+  });
+
+  it('loads more shelves and shows a spinner while the next page loads', async () => {
+    const loadMore = jest.fn(async () => undefined);
+    mockUseHomeFeed.mockReturnValue(
+      feedResult({
+        data: { page: HOME_PAGE, savedAtMillis: null, fromCache: false },
+      }),
+    );
+    mockUseHomeContinuationFeed.mockReturnValue(
+      continuationResult({ hasMore: true, loadMore }),
+    );
+    const { getByTestId, rerender } = await renderScreen(<FeedScreen />);
+
+    expect(mockUseHomeContinuationFeed).toHaveBeenCalledWith(null);
+    await fireEvent.press(getByTestId('feed.loadMore'));
+    expect(loadMore).toHaveBeenCalledTimes(1);
+
+    mockUseHomeFeed.mockReturnValue(
+      feedResult({
+        data: { page: HOME_PAGE, savedAtMillis: null, fromCache: false },
+      }),
+    );
+    mockUseHomeContinuationFeed.mockReturnValue(
+      continuationResult({ hasMore: true, loadingMore: true, loadMore }),
+    );
+    await rerender(
+      <SafeAreaProvider initialMetrics={METRICS}>
+        <ThemeProvider initialTheme="dark">
+          <FeedScreen />
+        </ThemeProvider>
+      </SafeAreaProvider>,
+    );
+    expect(getByTestId('feed.loadingMore')).toBeTruthy();
+  });
+
+  it('shows a chip empty state when the selected chip has no shelves', async () => {
+    const chip: HomeChip = { title: 'Focus', browseId: 'FEfocus' };
+    const basePage: HomePage = { ...HOME_PAGE, chips: [chip] };
+    mockUseHomeFeed.mockReturnValue(
+      feedResult({
+        data: { page: basePage, savedAtMillis: null, fromCache: false },
+      }),
+    );
+    mockUseHomeChipFeed.mockImplementation((selected) =>
+      selected
+        ? chipResult({
+            data: {
+              shelves: [],
+              chips: [],
+              continuationToken: null,
+              backgroundUrl: null,
+            },
+          })
+        : chipResult({}),
+    );
+    const { getByTestId, getByText } = await renderScreen(<FeedScreen />);
+
+    await fireEvent.press(getByTestId('feed.chip.0'));
+    expect(getByTestId('feed.empty')).toBeTruthy();
+    expect(getByText('Nothing in this chip yet')).toBeTruthy();
   });
 
   it('opens the appearance sheet from the feed header', async () => {

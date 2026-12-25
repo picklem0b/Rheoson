@@ -42,6 +42,22 @@ jest.mock('@/hooks/feed/useHomeFeed', () => ({
   }),
 }));
 
+jest.mock('@/hooks/feed/useHomeChips', () => ({
+  useHomeChipFeed: () => ({
+    data: undefined,
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+  useHomeContinuationFeed: () => ({
+    shelves: [],
+    hasMore: false,
+    loadingMore: false,
+    loadMore: jest.fn(),
+  }),
+}));
+
 jest.mock('@/hooks/search/useSearchTracks', () => ({
   useSearchTracks: (query: string) => ({
     data: query.trim()
