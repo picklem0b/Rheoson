@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the app's dark base background so the splash screen never flashes a mismatched color. -->
+    <color name="splash_background">#FF080809</color>
+
+    <!-- Rheoson app icon palette: pink circle with the white logo mark. -->
+    <color name="ic_launcher_background">#FFFF1477</color>
+    <color name="splash_logo_foreground">#FFFFFFFF</color>
+    <color name="ic_launcher_background_desktop">#FF14101A</color>
+    <color name="ic_launcher_background_white">#FFFFFFFF</color>
+    <color name="ic_launcher_background_black">#FF000000</color>
+    <color name="splash_logo_foreground_desktop">#FFFF1477</color>
+    <color name="splash_logo_foreground_white">#FFFF1477</color>
+    <color name="splash_logo_foreground_black">#FFFF1477</color>
+</resources>

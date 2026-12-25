@@ -8,7 +8,7 @@ The backend is one Python process with a layered interior: HTTP shells at the ed
 
 ## 9.1 One object to serve
 
-Everything starts in `api/app/main.py`:
+Everything starts in `apps/api/app/main.py`:
 
 ```python
 app = FastAPI(...)
@@ -24,7 +24,7 @@ The subtlety that has broken real deployments: the process serves `socket_app`, 
 A router function does three things — validate, delegate, respond — and nothing else:
 
 ```python
-# api/app/routers/track_router.py (abridged)
+# apps/api/app/routers/track_router.py (abridged)
 @router.get("/{track_id}", response_model=TrackSchema)
 async def get_track(track_id: str, user: User | None = Depends(get_optional_user)):
     return await track_service.get(track_id)

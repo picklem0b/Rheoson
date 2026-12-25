@@ -1,0 +1,106 @@
+# Built application files
+*.apk
+*.aar
+*.ap_
+*.aab
+
+# Files for the ART/Dalvik VM
+*.dex
+
+# Java and Python compiled files
+*.class
+__pycache__/
+*.pyc
+
+# Generated build files
+build/
+**/build/
+.gradle/
+
+# Android Studio / IntelliJ IDEA
+.idea/
+*.iml
+.navigation/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Local configuration file (contains SDK location, private tokens)
+local.properties
+
+# Log files
+*.log
+
+# Keystore files
+*.jks
+*.keystore
+*.p12
+*.pem
+
+# OS & Tooling
+.DS_Store
+Thumbs.db
+.acside/
+.codex/
+.codex*
+*.codex
+*.codex*
+*.pid
+*.exe
+*.raw
+*.obj
+
+# Credentials & Environment
+Screenshot/release.jks
+keystore_credentials.txt
+.env
+.wrangler/
+.gradle_home/
+# Bundled provider modules (.lwp packages)
+app/src/main/assets/modules/
+*.lwp
+tools/*
+provider.js
+# Single raw provider source at repo base only (plaintext JSON, encrypted at build)
+provider.json
+# Local Kotlin daemon state
+.kotlin/
+# Native generated secrets (CI only, never commit)
+app/src/main/cpp/SecretsBridge_generated.h
+
+
+# Addon service & credentials (never commit)
+rheoson-addon-service/
+*.zip
+credentials_backup*
+
+# Isolated git worktrees (never commit their contents)
+.worktrees/
+
+# Standalone Telemetry Repository (separated to Clash-Projects/Rheoson-Telemetry)
+rheoson-live/
+
+# Standalone Jam Sync Repository (separated to Clash-Projects/Rheoson-Jam)
+rheoson-jam/
+
+# Superpowers artifacts and documentation
+docs/superpowers/
+.superpowers/
+
+# Reference screenshots and zip archives
+reference screenshot/
+reference zip/
+reference apk/
+
+
+320kbps-addon/
+plan.md
+
+.agents/
+builds/
+
+.impeccable/
+scratch/
+
+# Wrapped web prototype (reference only, do not commit)
+wrapped-prototype/

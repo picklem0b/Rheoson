@@ -5,12 +5,20 @@
 
 Rheoson is a self-hosted music streaming + download app (Termux/Android APK first, Render cloud second). FastAPI + Socket.IO backend, React 18 + Vite + Capacitor frontend, MongoDB (Motor) for accounts/recommendations/analytics, JSON/SQLite sidecars for library state.
 
+## Repo layout (monorepo)
+
+- `apps/android/` — native Android app (Kotlin + Compose); its own guide is `apps/android/AGENTS.md`.
+- `apps/api/` — current FastAPI + Socket.IO backend (`app/`, `tests/`, `scripts/`).
+- `apps/web/` — current React + Vite website (`src/`, `public/`, Capacitor wrapper in `android/`).
+- `docs/` — long-form docs, architecture notes, handbook.
+- `.github/` — active CI workflows, issue templates and Dependabot config.
+
 ## Version sync (all 5, always together)
 
-- `api/pyproject.toml` → `version = "2.19.14"` (then run `uv lock` — `uv.lock` carries it too)
-- `web/package.json` → `"version": "2.19.14"`
-- `web/src/lib/constants.ts` → `APP_VERSION = "2.19.14"`
-- `api/app/main.py` → `VERSION = "2.19.14"`
+- `apps/api/pyproject.toml` → `version = "2.19.14"` (then run `uv lock` — `uv.lock` carries it too)
+- `apps/web/package.json` → `"version": "2.19.14"`
+- `apps/web/src/lib/constants.ts` → `APP_VERSION = "2.19.14"`
+- `apps/api/app/main.py` → `VERSION = "2.19.14"`
 
 ## Non-negotiables
 
@@ -20,7 +28,7 @@ Rheoson is a self-hosted music streaming + download app (Termux/Android APK firs
 - **Cache invalidation chain**: a completed download must call both `invalidate_stream_cache()` (stream router) and `invalidate_track_index()` (track router), or new files stay invisible until restart.
 - **Never reference the AI agent** in commits, docs, tags, or code comments. Commit style: conventional, imperative, no footers (see `git log`).
 
-## Backend layout (api/)
+## Backend layout (apps/api/)
 
 - `app/main.py` — FastAPI + `socketio.ASGIApp`, routers under `/api/*`, cron jobs (library scan 30 min, yt-dlp update daily, job cleanup 6 h).
 - `app/core/config.py` — pydantic-settings; `MUSIC_DIR`, `EXTRA_MUSIC_DIRS`, Clerk keys, `MONGODB_URL`, rate limits. `all_music_dirs` returns only dirs that exist.
@@ -39,7 +47,7 @@ Rheoson is a self-hosted music streaming + download app (Termux/Android APK firs
   - `smart_search.py` — natural-language intent → "answers" over current playback/library context.
 - `app/routers/` — thin handlers; `auth_router.py` also exposes `GET/PUT /auth/me/preferences` (+ `/defaults`), `artist_router.py` the follow endpoints.
 
-## Frontend layout (web/src/)
+## Frontend layout (apps/web/src/)
 
 - **Two-shell layout** — `hooks/useDeviceClass.ts` classifies the device from pointer modality + viewport width (+ Capacitor native override, `display-mode: standalone`); `RootLayout` renders the desktop sidebar or the mobile bottom nav from it. The APK always renders the mobile shell, even on tablets. Design tokens live in `index.css` (primitive → semantic → component layers); status colors are semantic tokens (`--danger`, `--success`, `--warning` families) — never raw Tailwind palette colors.
 - **Stores** (`store/`, Zustand): `player`, `queue`, `auth` (persisted token; `ready` flips after session validation), `ui` (nav style/position/font), `theme`, `download`. Read them, don't mirror them into component state.
@@ -80,7 +88,7 @@ Current baseline: 158 frontend + 406 backend tests, lint/tsc/pyflakes clean. Bac
 - Render free tier: ephemeral disk → streaming-only there; downloads and JSON sidecars are Termux features. Backup/restore exists because of this.
 - yt-dlp breaks regularly; keep the daily update cron and the Doctor's "update yt-dlp" repair.
 - A downloaded track keeps its videoId identity after download (track_identity resolves it) — don't reintroduce MD5-vs-videoId dual lists on the frontend; key on `normalize.ts` output.
-- `.gitignore` anchors: `downloads/` (unanchored) once shadowed `web/src/pages/downloads/` — keep path-specific patterns anchored.
+- `.gitignore` anchors: `downloads/` (unanchored) once shadowed `apps/web/src/pages/downloads/` — keep path-specific patterns anchored.
 - Termux: after `npm ci`/git operations, Vite may fail with `Cannot find module @rollup/rollup-android-arm64` (npm/cli#4828 drops platform-optional deps). Fix: `npm install` once (never delete package-lock.json — the lockfile is correct and contains all platform binaries), then re-verify with `npm ci`-compatible state. Also: `npm run dev -- host 0.0.0.0` is wrong — `--host` takes no value (vite.config.ts already sets `host: true`); passing `host` as a value causes `ENOTFOUND host`.
-- Termux: `uv run uvicorn …` failing with `Failed to spawn … No such file or directory` (or `uv run python` falling through to system python) means the `.venv` is stale/partial. Fix: `cd api && uv sync --extra dev`; smoke-boot with `.venv/bin/python -m uvicorn app.main:socket_app --host 127.0.0.1 --port 8000`.
+- Termux: `uv run uvicorn …` failing with `Failed to spawn … No such file or directory` (or `uv run python` falling through to system python) means the `.venv` is stale/partial. Fix: `cd apps/api && uv sync --extra dev`; smoke-boot with `.venv/bin/python -m uvicorn app.main:socket_app --host 127.0.0.1 --port 8000`.
 - `reference/` (design screenshots) and `notes.txt` are local-only, never commit them.

@@ -12,14 +12,14 @@ This chapter is the map: every major directory, what each part owns, where state
 ┌──────────────────────────────────────────────────────────────┐
 │  Android APK (Capacitor WebView)   ·   any desktop browser    │
 │                                                              │
-│   React SPA (web/src)                                        │
-│    pages → components → hooks → stores → api/*               │
+│   React SPA (apps/web/src)                                   │
+│    pages → components → hooks → stores → api/*                 │
 │         │                                    │               │
 └─────────┼────────────────────────────────────┼───────────────┘
           │ HTTP /api/*          Socket.IO /socket.io
           ▼                                    ▲
 ┌──────────────────────────────────────────────────────────────┐
-│   FastAPI backend (api/app)                                  │
+│   FastAPI backend (apps/api/app)                             │
 │    routers → services → core         websocket/ ── push ──►  │
 │         │                │                                   │
 │         ▼                ▼                                   │
@@ -36,16 +36,17 @@ Two programs, three channels between them: request/response over HTTP for everyt
 | Path | Owns |
 |---|---|
 | `AGENTS.md` | the codebase's own map, versioned with the code — the fastest orientation read |
-| `ARCHITECTURE.md` / `docs/` | long-form documentation, including this handbook |
+| `docs/` | long-form documentation, including `ARCHITECTURE.md` and this handbook |
 | `GIT_WORKFLOW.md` | branches, tags, releases — the process contract |
 | `docker-compose*.yml`, `render.yaml`, `Caddyfile`, `nginx/` | the three deployment shapes (dev, prod, VPS) — Chapter 18 |
 | `Makefile`, `scripts/` | task automation shared across environments |
-| `api/`, `web/` | the two programs — everything else exists to build or run them |
+| `apps/api/`, `apps/web/` | the backend and website — everything else exists to build or run them |
+| `apps/android/` | the native Android app (Kotlin + Compose) — separate from the web SPA |
 
-**`api/` — the backend.**
+**`apps/api/` — the backend.**
 
 ```
-api/
+apps/api/
 ├── app/
 │   ├── main.py            # assembly: FastAPI app, Socket.IO wrapper, routers, cron
 │   ├── core/              # config, logging, exceptions, deps — no business logic
@@ -58,10 +59,10 @@ api/
 └── pyproject.toml         # dependencies, entry point
 ```
 
-**`web/` — the frontend.**
+**`apps/web/` — the frontend.**
 
 ```
-web/src/
+apps/web/src/
 ├── main.tsx / App.tsx     # React entry: providers, router
 ├── router.tsx             # URL → page mapping
 ├── pages/                 # route-level screens; one folder per page
@@ -74,7 +75,7 @@ web/src/
 └── themes/                # CSS variable sets for theming
 ```
 
-The layering rules that keep both trees navigable, stated as the review checks they enable: pages import hooks and components, never each other; components never import pages; `api/` is the only module that touches `fetch`; stores never import components; `lib/` imports nothing above it. A cycle or a shortcut through these arrows is a finding, because each arrow crossing is what makes a feature findable later.
+The layering rules that keep both trees navigable, stated as the review checks they enable: pages import hooks and components, never each other; components never import pages; `apps/web/src/api/` is the only module that touches `fetch`; stores never import components; `lib/` imports nothing above it. A cycle or a shortcut through these arrows is a finding, because each arrow crossing is what makes a feature findable later.
 
 ## 8.3 Where state lives
 
@@ -118,15 +119,15 @@ And the variant with push — "a download completes": backend `download_service`
 
 Three mechanisms span layers and deserve naming before the deep dives:
 
-**The API client** (`web/src/api/client.ts`) — every request passes through one module that attaches the base URL and auth header, parses responses, converts failures to `ApiError`, and supports abort. It is the single point that knows what "the backend" means, which is why environment mistakes are one-file fixes.
+**The API client** (`apps/web/src/api/client.ts`) — every request passes through one module that attaches the base URL and auth header, parses responses, converts failures to `ApiError`, and supports abort. It is the single point that knows what "the backend" means, which is why environment mistakes are one-file fixes.
 
-**The WebSocket singleton** (`web/src/lib/websocket.lib.ts`) — one connection for the whole app, lazily connected and reference-counted so it disconnects when the last consumer unmounts; a registry deduplicates handlers across re-renders. Any code needing server push goes through it rather than opening sockets, and the history of the "duplicate handler" bug class is why the registry exists.
+**The WebSocket singleton** (`apps/web/src/lib/websocket.lib.ts`) — one connection for the whole app, lazily connected and reference-counted so it disconnects when the last consumer unmounts; a registry deduplicates handlers across re-renders. Any code needing server push goes through it rather than opening sockets, and the history of the "duplicate handler" bug class is why the registry exists.
 
 **The dependency graph's hubs.** A handful of nodes dominate: `cn()` (used by every component), `formatDuration` (every track row), `playerStore` (all playback), the API client (all data). Blast radius follows: a change to a hub is a change everywhere, so hubs earn their stability with tests and conservative APIs. The project's "critical files" list in `AGENTS.md` is exactly this graph made explicit.
 
 ## 8.6 Tests and configuration
 
-Tests mirror the programs, each suite testing *inside* its layer: `api/tests/` exercises services and routers with a fake database (no MongoDB required) and pins the auth/guest policy; `web/src/__tests__/` runs Vitest over pure utilities (`formatters`, `utils`, `haptics`) and frontend contracts. The deeper material — how to read and write both suites — is Chapter 16.
+Tests mirror the programs, each suite testing *inside* its layer: `apps/api/tests/` exercises services and routers with a fake database (no MongoDB required) and pins the auth/guest policy; `apps/web/src/__tests__/` runs Vitest over pure utilities (`formatters`, `utils`, `haptics`) and frontend contracts. The deeper material — how to read and write both suites — is Chapter 16.
 
 Configuration follows the boundary rule from Chapter 3.7: everything that varies per environment enters through `.env` files (backend, runtime) or `VITE_*` variables (frontend, build time), is typed in `core/config.py` or `vite-env.d.ts`, and is documented in `.env.example` templates. Nothing reads `process.env` or `os.environ` ad hoc; a new setting joins the typed config or it does not exist.
 

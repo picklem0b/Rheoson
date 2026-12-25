@@ -1,6 +1,6 @@
 # Deep Dive — Streaming Pipeline
 
-> Read [Architecture](ARCHITECTURE.md) first for the system map. This page explains how audio gets from "track tapped" to "sound in your ears", including the failure paths. Tunable numbers mentioned here live in `api/app/routers/stream_router.py` and `api/app/core/config.py`.
+> Read [Architecture](ARCHITECTURE.md) first for the system map. This page explains how audio gets from "track tapped" to "sound in your ears", including the failure paths. Tunable numbers mentioned here live in `apps/api/app/routers/stream_router.py` and `apps/api/app/core/config.py`.
 
 ```mermaid
 flowchart TD
@@ -82,7 +82,7 @@ Range headers are parsed strictly (`bytes=START-END`, `bytes=START-`, suffix `by
 
 - Music directories scanned for the local index: `MUSIC_DIR` + `EXTRA_MUSIC_DIRS` (see [config.py](../api/app/core/config.py) for defaults)
 - Cache TTLs, caps, slot limits, and timeouts: constants at the top of `stream_router.py`
-- Cache maintenance: cron jobs in `api/app/main.py` (see [Operations](OPERATIONS.md))
+- Cache maintenance: cron jobs in `apps/api/app/main.py` (see [Operations](OPERATIONS.md))
 
 ---
 

@@ -18,7 +18,7 @@
 ## **🏗️ Architecture**
 
 ```
-FRONTEND (web/)                          BACKEND (api/)
+FRONTEND (apps/web/)                          BACKEND (apps/api/)
 ─────────────────                       ─────────────────
 React 18 + TypeScript + Vite              FastAPI + Python 3.13
 Zustand (state management)               yt-dlp + ffmpeg
@@ -44,7 +44,7 @@ Tailwind CSS + Framer Motion              APScheduler (cron jobs)
 
 ### **1. Stream Cache Invalidation Race Condition**
 
-**Location**: `api/app/routers/stream.py:95-105`
+**Location**: `apps/api/app/routers/stream.py:95-105`
 **Severity**: **CRITICAL**
 **Description**:
 The `_ensure_cache()` function uses a global `_cache_built` flag with an async lock, but there's a race condition where multiple concurrent requests can see `_cache_built=False` and all attempt to rebuild the cache simultaneously. The comment on line 30-32 acknowledges this was a problem ("appearing 2-3 times in the logs"), but the fix is incomplete.
@@ -64,7 +64,7 @@ The `_ensure_cache()` function uses a global `_cache_built` flag with an async l
 
 ### **2. yt-dlp Process Leak in Streaming**
 
-**Location**: `api/app/routers/stream.py:270-285`
+**Location**: `apps/api/app/routers/stream.py:270-285`
 **Severity**: **CRITICAL**
 **Description**:
 In `_serve_ytdlp()`, when a client disconnects or an error occurs, the yt-dlp subprocess is killed but there's no guarantee all resources are cleaned up. The `finally` block kills the process, but if the process was already killed by a previous error, it might not be properly waited on.
@@ -88,7 +88,7 @@ finally:
 
 ### **3. No Range Request Support for yt-dlp Streams**
 
-**Location**: `api/app/routers/stream.py:220-305`
+**Location**: `apps/api/app/routers/stream.py:220-305`
 **Severity**: **CRITICAL**
 **Description**:
 The `_serve_ytdlp()` function does NOT support HTTP Range requests (for seeking). It only handles range requests for local files in `_serve_local()`. This means:
@@ -112,7 +112,7 @@ The `_serve_ytdlp()` function does NOT support HTTP Range requests (for seeking)
 
 ### **4. WebSocket Connection Not Verified Before Use**
 
-**Location**: `api/app/websocket/manager.py:25-30`
+**Location**: `apps/api/app/websocket/manager.py:25-30`
 **Severity**: **HIGH**
 **Description**:
 The `emit()` method in `ConnectionManager` silently fails if `_sio` is None (not initialized). There's no check to ensure the Socket.IO server is ready before emitting events.
@@ -134,7 +134,7 @@ async def emit(self, event: str, data: dict, room: str | None = None) -> None:
 
 ### **5. Download Job Cleanup Doesn't Handle Running Tasks**
 
-**Location**: `api/app/services/download_service.py:340-350`
+**Location**: `apps/api/app/services/download_service.py:340-350`
 **Severity**: **HIGH**
 **Description**:
 The `cancel_job()` function cancels the task but doesn't properly clean up the `_tasks` dictionary if the task is still running. The `retry_job()` function creates a new job with the same ID but doesn't ensure the old task is fully stopped.
@@ -190,7 +190,7 @@ getStreamUrl: (id: string) => `${API_BASE}/stream/${id}/audio`,
 
 ### **7. No Error Recovery for Failed yt-dlp Streams**
 
-**Location**: `api/app/routers/stream.py:220-305`
+**Location**: `apps/api/app/routers/stream.py:220-305`
 **Severity**: **HIGH**
 **Description**:
 When all yt-dlp attempts fail (line 299-305), the function raises an HTTPException with status 502. However, there's no mechanism to:
@@ -218,7 +218,7 @@ raise HTTPException(
 
 ### **8. WebSocket Listener Duplication (FIXED but needs verification)**
 
-**Location**: `web/src/lib/websocket.ts:54-70`
+**Location**: `apps/web/src/lib/websocket.ts:54-70`
 **Severity**: **MEDIUM**
 **Description**:
 The comment indicates this was previously a bug where listeners were pushed into an array with no deduplication. The fix uses a `Map<event, Set<handler>>` pattern. However, the handler comparison uses object reference equality, which might not work correctly if handlers are recreated on each render.
@@ -237,7 +237,7 @@ The comment indicates this was previously a bug where listeners were pushed into
 
 ### **9. Download Progress Stuck at 82%**
 
-**Location**: `api/app/services/download_service.py:125-135`
+**Location**: `apps/api/app/services/download_service.py:125-135`
 **Severity**: **MEDIUM**
 **Description**:
 The progress reporting has hardcoded values:
@@ -265,7 +265,7 @@ _update(job_id, status='tagging', progress=90.0)
 
 ### **10. No Content-Length for yt-dlp Streams**
 
-**Location**: `api/app/routers/stream.py:290-298`
+**Location**: `apps/api/app/routers/stream.py:290-298`
 **Severity**: **MEDIUM**
 **Description**:
 The `_serve_ytdlp()` StreamingResponse doesn't include a Content-Length header because yt-dlp streams are of unknown length. This prevents:
@@ -296,7 +296,7 @@ return StreamingResponse(
 
 ### **11. Track Index Not Invalidated on Manual File Changes**
 
-**Location**: `api/app/routers/tracks.py:25-45`
+**Location**: `apps/api/app/routers/tracks.py:25-45`
 **Severity**: **MEDIUM**
 **Description**:
 The `_build_index()` function scans MUSIC_DIR and caches results in `_track_index`. However, if users manually add/remove files to MUSIC_DIR, the index isn't invalidated until:
@@ -319,7 +319,7 @@ The `_build_index()` function scans MUSIC_DIR and caches results in `_track_inde
 
 ### **12. No Error Handling for Stale Local Cache Entries**
 
-**Location**: `api/app/routers/stream.py:75-85`
+**Location**: `apps/api/app/routers/stream.py:75-85`
 **Severity**: **MEDIUM**
 **Description**:
 The `_find_local()` function checks if a cached path exists, but if the file was deleted, it only removes that one entry. There's no mechanism to scan and remove all stale entries periodically.
@@ -345,7 +345,7 @@ def _find_local(track_id: str) -> Optional[Path]:
 
 ### **13. WebSocket Reconnection Doesn't Re-subscribe to Events**
 
-**Location**: `web/src/hooks/useDownloads.ts:40-65`
+**Location**: `apps/web/src/hooks/useDownloads.ts:40-65`
 **Severity**: **MEDIUM**
 **Description**:
 The `useDownloads` hook sets up WebSocket event listeners in a `useEffect`. If the WebSocket disconnects and reconnects, the listeners are not automatically re-subscribed because the effect doesn't have a dependency on the connection state.
@@ -373,7 +373,7 @@ useEffect(() => {
 
 ### **14. Stream Cache Not Invalidated on File Deletion**
 
-**Location**: `api/app/routers/stream.py:70-75`
+**Location**: `apps/api/app/routers/stream.py:70-75`
 **Severity**: **MEDIUM**
 **Description**:
 The `invalidate_stream_cache()` function only sets `_cache_built = False`, but it doesn't remove stale entries from `_local_cache`. This means deleted files can still appear in the cache until the next full rebuild.
@@ -396,7 +396,7 @@ def invalidate_stream_cache() -> None:
 
 ### **15. No Timeout for yt-dlp Stream Spawn**
 
-**Location**: `api/app/routers/stream.py:230-245`
+**Location**: `apps/api/app/routers/stream.py:230-245`
 **Severity**: **MEDIUM**
 **Description**:
 When spawning yt-dlp for streaming, there's no timeout on the `create_subprocess_exec()` call. If yt-dlp hangs during startup, the request will hang indefinitely.
@@ -420,7 +420,7 @@ proc = await asyncio.create_subprocess_exec(
 
 ### **16. Download Job Status Inconsistency**
 
-**Location**: `api/app/services/download_service.py:320-360`
+**Location**: `apps/api/app/services/download_service.py:320-360`
 **Severity**: **MEDIUM**
 **Description**:
 The `_download_task()` function updates job status through various states (downloading, converting, tagging, done, error), but there's no guarantee these updates are atomic or consistent. If an error occurs during tagging, the job might be left in an intermediate state.
@@ -449,7 +449,7 @@ except Exception as e:
 
 ### **17. Hardcoded Audio Format in Stream**
 
-**Location**: `api/app/routers/stream.py:225-230`
+**Location**: `apps/api/app/routers/stream.py:225-230`
 **Severity**: **LOW**
 **Description**:
 The yt-dlp command for streaming hardcodes `-x --audio-format mp3 --audio-quality 192K`. There's no way to configure this or match the user's download preferences.
@@ -473,7 +473,7 @@ base_cmd = [
 
 ### **18. No User-Agent Rotation for ytmusicapi**
 
-**Location**: `api/app/services/ytmusic_service.py:15-40`
+**Location**: `apps/api/app/services/ytmusic_service.py:15-40`
 **Severity**: **LOW**
 **Description**:
 The YTMusic singleton doesn't rotate user agents or handle rate limiting. If YouTube blocks the current user agent, all ytmusicapi calls will fail.
@@ -493,7 +493,7 @@ _ytm = await loop.run_in_executor(None, YTMusic)
 
 ### **19. WebSocket Ping/Pong Not Implemented**
 
-**Location**: `api/app/websocket/events.py:1-20`
+**Location**: `apps/api/app/websocket/events.py:1-20`
 **Severity**: **LOW**
 **Description**:
 The WebSocket events only handle connect/disconnect and a basic ping/pong. There's no keepalive mechanism to detect dead connections.
@@ -515,7 +515,7 @@ async def ping(sid, data):
 
 ### **20. No CORS Configuration for WebSocket**
 
-**Location**: `api/app/main.py:145-150`
+**Location**: `apps/api/app/main.py:145-150`
 **Severity**: **LOW**
 **Description**:
 The Socket.IO server is created with CORS settings, but there's no explicit CORS configuration for the WebSocket path. This might cause issues in some browser configurations.
@@ -539,7 +539,7 @@ sio = socketio.AsyncServer(
 
 ### **21. Download Progress Not Persisted Across Server Restarts**
 
-**Location**: `api/app/services/download_service.py:20-25`
+**Location**: `apps/api/app/services/download_service.py:20-25`
 **Severity**: **LOW**
 **Description**:
 Download jobs are stored in-memory only (`_jobs: dict[str, dict]`). If the server restarts, all job state is lost.
@@ -560,7 +560,7 @@ _tasks: dict[str, asyncio.Task]  = {}
 
 ### **22. No Validation of MUSIC_DIR Existence**
 
-**Location**: `api/app/routers/stream.py:40-50`
+**Location**: `apps/api/app/routers/stream.py:40-50`
 **Severity**: **LOW**
 **Description**:
 The `_build_cache_sync()` function iterates over `settings.all_music_dirs` but doesn't validate that these directories exist or are accessible before scanning.
@@ -585,7 +585,7 @@ def _build_cache_sync() -> None:
 
 ### **23. Hardcoded Chunk Size in Stream**
 
-**Location**: `api/app/routers/stream.py:17`
+**Location**: `apps/api/app/routers/stream.py:17`
 **Severity**: **LOW**
 **Description**:
 The chunk size for streaming is hardcoded to 64KB (`CHUNK = 65_536`). This might not be optimal for all network conditions.
@@ -604,7 +604,7 @@ CHUNK = 65_536  # 64 KB - hardcoded
 
 ### **24. No Error Handling for Howler.js in Frontend**
 
-**Location**: `web/src/hooks/usePlayer.ts:150-160`
+**Location**: `apps/web/src/hooks/usePlayer.ts:150-160`
 **Severity**: **LOW**
 **Description**:
 The `onplayerror` handler in usePlayer only handles suspended AudioContext. Other Howler.js errors (network errors, decode errors) are logged but not handled.
@@ -633,7 +633,7 @@ onplayerror(_id, err) {
 
 ### **25. No Cleanup of Aborted Howl Instances**
 
-**Location**: `web/src/hooks/usePlayer.ts:60-70`
+**Location**: `apps/web/src/hooks/usePlayer.ts:60-70`
 **Severity**: **LOW**
 **Description**:
 The `_destroy()` function stops and unloads the Howl instance, but if a new track is loaded while the previous one is still loading, there might be race conditions where multiple Howl instances briefly exist.

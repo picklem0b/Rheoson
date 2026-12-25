@@ -11,7 +11,7 @@ React is a library for building interfaces out of **components** — functions t
 A component is a function from props to a description of UI. The description language is **JSX** — HTML-like syntax inside TypeScript that compiles to function calls:
 
 ```tsx
-// web/src/components/ui/QualityBadge.tsx (abridged)
+// apps/web/src/components/ui/QualityBadge.tsx (abridged)
 export function QualityBadge({ format }: { format: AudioFormat }) {
   return (
     <span className="rounded-full bg-white/10 px-2 py-0.5 text-xs uppercase">
@@ -67,7 +67,7 @@ The no-mutation rule is React's most commonly broken one: React compares *refere
 An **effect** synchronizes the component with the outside world — network, timers, subscriptions, the audio engine. Its signature is `useEffect(fn, dependencies)`: run `fn` after render, and re-run whenever anything in `dependencies` changes since last time.
 
 ```tsx
-// web/src/hooks/lyrics.hook.ts (abridged)
+// apps/web/src/hooks/lyrics.hook.ts (abridged)
 useEffect(() => {
   if (!trackId) return;
   let cancelled = false;                      // ① guard for stale results
@@ -115,7 +115,7 @@ The distinction worth internalizing: state for data the *render* shows; refs for
 A **custom hook** is any function named `use…` that calls other hooks — the unit of reusable *behavior*, as components are the unit of reusable UI. The codebase is hook-heavy by design; the player, queue, downloads, search, and lyrics are each a hook over a store:
 
 ```ts
-// web/src/hooks/player.hook.ts — the thin-wrapper pattern
+// apps/web/src/hooks/player.hook.ts — the thin-wrapper pattern
 export function usePlayer() {
   const currentTrack = usePlayerStore((s) => s.currentTrack);
   const play = usePlayerStore((s) => s.play);
@@ -175,7 +175,7 @@ The layout shell (`RootLayout`) wraps every routed page and renders the player b
 
 ## 7.11 Routing
 
-Routing maps URLs to components. The app uses React Router with a route table in `web/src/router.tsx`: pages nested under `RootLayout`, the fullscreen player route outside it, redirects for legacy paths. Route parameters (`/playlist/:id`) arrive via the `useParams()` hook; navigation is programmatic (`useNavigate()`) or declarative (`<Link>`). One structural fact with visible consequences: the NowPlaying route renders *without* the layout shell, which is why it can go fullscreen — routes own their chrome.
+Routing maps URLs to components. The app uses React Router with a route table in `apps/web/src/router.tsx`: pages nested under `RootLayout`, the fullscreen player route outside it, redirects for legacy paths. Route parameters (`/playlist/:id`) arrive via the `useParams()` hook; navigation is programmatic (`useNavigate()`) or declarative (`<Link>`). One structural fact with visible consequences: the NowPlaying route renders *without* the layout shell, which is why it can go fullscreen — routes own their chrome.
 
 ## 7.12 Loading, error, and empty states
 
@@ -189,7 +189,7 @@ A page that renders only its happy path is incomplete in review — the Download
 
 ## 7.13 State management: the store layer
 
-Component state covers local concerns; everything shared or durable lives in **Zustand** stores (`web/src/store/`). A store is a function that creates a state container with actions; components subscribe with selectors:
+Component state covers local concerns; everything shared or durable lives in **Zustand** stores (`apps/web/src/store/`). A store is a function that creates a state container with actions; components subscribe with selectors:
 
 ```ts
 const volume = usePlayerStore((s) => s.volume);          // subscribe to one field
@@ -215,7 +215,7 @@ export default function Downloads() {
 }
 ```
 
-State from the right layer (①②), effects doing exactly one job (③), derivation cached (④), every non-happy state handled (⑤), and the map with stable keys (⑥). That skeleton, with variations, is nearly every page in `web/src/pages/` — and Chapter 17 builds new pages by filling it in.
+State from the right layer (①②), effects doing exactly one job (③), derivation cached (④), every non-happy state handled (⑤), and the map with stable keys (⑥). That skeleton, with variations, is nearly every page in `apps/web/src/pages/` — and Chapter 17 builds new pages by filling it in.
 
 ## Exercises
 

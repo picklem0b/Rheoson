@@ -66,7 +66,7 @@ one operationId per registered route, so `stream_audio` and `health_api_health`
 each appeared twice and the generated schema broke OpenAPI's uniqueness rule.
 
 **Deployment that serves what it claims.** The Search Console verification file
-sat at the repository root, outside `web/public/` — the only directory Vite
+sat at the repository root, outside `apps/web/public/` — the only directory Vite
 copies into the build — so it was never in `dist/` and the verification could
 not have succeeded.
 
@@ -360,7 +360,7 @@ The landing page's mini app preview showed gradient tiles with a single
 letter standing in for album art. The real app never does that — its
 placeholder for missing artwork is the Rheoson logo itself. The preview now
 uses the actual logo asset (copied to `docs/assets/` so Pages serves it
-without touching `web/`), framed like the app's placeholder tiles: rounded,
+without touching `apps/web/`), framed like the app's placeholder tiles: rounded,
 hairline border, cover-fit. Same fix across all eleven tiles on the Home,
 Search and Library tabs.
 

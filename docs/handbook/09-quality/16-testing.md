@@ -18,7 +18,7 @@ A **unit test** exercises one function or module in isolation; an **integration 
 
 ## 16.2 What a good test looks like
 
-Three properties, all visible in the suite's strongest file (`api/tests/test_guest_policy.py`, Chapter 9.9's matrix):
+Three properties, all visible in the suite's strongest file (`apps/api/tests/test_guest_policy.py`, Chapter 9.9's matrix):
 
 ```python
 async def test_search_is_available_to_guests(client_anon):
@@ -30,7 +30,7 @@ async def test_search_is_available_to_guests(client_anon):
 
 The naming convention in both suites encodes the sentence: `test_<subject>_<behavior>_<condition>`.
 
-## 16.3 The backend suite (`api/tests/`)
+## 16.3 The backend suite (`apps/api/tests/`)
 
 **The fixture layer** (`conftest.py`) is the part to understand first. It provides an async `client` (HTTPX against the FastAPI app), a `client_anon` (the same, auth stripped), a fake database (a dict-shaped object standing in for Motor collections), and a token registry that lets a test *play* any identity. With those, an integration test reads like a unit test:
 
@@ -44,12 +44,12 @@ No MongoDB, no Clerk, no network — the app's *policies* are tested, its provid
 
 **What the suite pins**, file by file: the guest/strict matrix endpoint by endpoint; the endpoint inventory (every route's access class is declared — a new endpoint without one fails the inventory test); route order (static before parameterized); the cache-invalidation chain; job persistence and cleanup; range-request semantics; and the pure services (`metadata`, `lyrics` parsing). The structure mirrors Chapter 9's layering deliberately: services are testable without HTTP because routers are thin.
 
-## 16.4 The frontend suite (`web/src/__tests__/`)
+## 16.4 The frontend suite (`apps/web/src/__tests__/`)
 
 Vitest runs the frontend tests — same runner family as Jest, wired into Vite so imports resolve exactly as the app's do:
 
 ```ts
-// web/src/__tests__/formatters.test.ts
+// apps/web/src/__tests__/formatters.test.ts
 import { formatDuration } from "@/lib/formatters";
 
 describe("formatDuration", () => {
@@ -67,10 +67,10 @@ The `describe`/`it` nesting is the organization; each `it` is one behavior. The 
 ## 16.5 Running the gates
 
 ```bash
-cd api && uv run pytest -q                 # backend — the full suite
-cd web && npx vitest run                   # frontend — the full suite
-cd web && npx tsc --noEmit                 # types compile (Chapter 5.8's gate)
-cd web && npm run build                    # production build + verify gate
+cd apps/api && uv run pytest -q                 # backend — the full suite
+cd apps/web && npx vitest run                   # frontend — the full suite
+cd apps/web && npx tsc --noEmit                 # types compile (Chapter 5.8's gate)
+cd apps/web && npm run build                    # production build + verify gate
 ```
 
 These four are **the gates**: every change passes them before merge, CI runs them on every push, and a release (17.9) runs them on the release commit. They are also the fastest feedback loop a change has — running them *before* every push is the difference between "CI failed" and "I know it passes."

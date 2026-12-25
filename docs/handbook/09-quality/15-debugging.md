@@ -22,7 +22,7 @@ The discipline that separates professionals: at every step, the current belief i
 
 Three message shapes cover most of what this codebase produces:
 
-**A stack trace** (backend, and uncaught frontend errors) reads innermost-last-up: the *bottom* frame is where execution started, the *top* frame is where it failed, and the frames between are the path. Skip library frames; the first frame in project code (`api/app/...`, `web/src/...`) is usually where to look first.
+**A stack trace** (backend, and uncaught frontend errors) reads innermost-last-up: the *bottom* frame is where execution started, the *top* frame is where it failed, and the frames between are the path. Skip library frames; the first frame in project code (`apps/api/app/...`, `apps/web/src/...`) is usually where to look first.
 
 ```
 Traceback (most recent call last):
@@ -71,7 +71,7 @@ Level `warning` so it is unmissable in dev, and *remove it after* — a probe th
 **The isolated experiment.** Services are importable without HTTP (9.2's layering exists for this):
 
 ```bash
-cd api && uv run python - <<'PY'
+cd apps/api && uv run python - <<'PY'
 import asyncio
 from app.services import search_service
 print(asyncio.run(search_service.search("ray charles")))

@@ -2,10 +2,10 @@ services:
 
   # ── FastAPI + Socket.IO backend ───────────────────────────
   api:
-    build: ./api
+    build: ./apps/api
     ports:
       - "8000:8000"
-    env_file: ./api/.env
+    env_file: ./apps/api/.env
     environment:
       - ENV=development
     volumes:
@@ -15,7 +15,7 @@ services:
       - ./downloads:/downloads
       # Mount source code for hot-reload in development.
       # uvicorn --reload watches /app/app/ for changes.
-      - ./api/app:/app/app
+      - ./apps/api/app:/app/app
     command: >
       uvicorn app.main:socket_app
       --host 0.0.0.0
@@ -33,13 +33,13 @@ services:
   # In development we run `npm run dev` directly (with HMR) rather
   # than serving a pre-built dist — much faster iteration.
   web:
-    build: ./web
+    build: ./apps/web
     ports:
       - "3000:3000"
     environment:
       - VITE_API_URL=http://localhost:8000
     volumes:
-      - ./web/src:/app/src
+      - ./apps/web/src:/app/src
     command: npm run dev -- --host 0.0.0.0
 
   # ── nginx reverse proxy ───────────────────────────────────

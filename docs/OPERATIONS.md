@@ -30,7 +30,7 @@ What to watch in `/api/health`:
 
 ## Cron reference
 
-All jobs are registered in `api/app/main.py` and listed (with next-run) in `/api/health`:
+All jobs are registered in `apps/api/app/main.py` and listed (with next-run) in `/api/health`:
 
 | Job | Cadence | Effect |
 |-----|---------|--------|
@@ -75,7 +75,7 @@ The music directory contains everything file-backed (likes/history/playlists mir
 1. Read the [changelog](CHANGELOG.md) for breaking notes.
 2. `git pull` the release tag; rebuild (pip/npm) and restart.
 3. Bump-check: `/api/health` shows the new `version`.
-4. yt-dlp updates itself daily; to pin it instead, constrain it in `api/pyproject.toml`.
+4. yt-dlp updates itself daily; to pin it instead, constrain it in `apps/api/pyproject.toml`.
 
 ## Secret rotation
 
@@ -85,7 +85,7 @@ Rotate independently, zero-downtime:
 - `CLERK_SECRET_KEY` / `CLERK_PUBLISHABLE_KEY` — rotate in Clerk dashboard, update env, restart.
 - `CLERK_WEBHOOK_SECRET` — add the new secret in Clerk (overlapping secrets supported), then remove the old one.
 
-Never commit secrets; `.env` files are git-ignored (verify with `git check-ignore api/.env`).
+Never commit secrets; `.env` files are git-ignored (verify with `git check-ignore apps/api/.env`).
 
 ---
 
