@@ -1,0 +1,18 @@
+import { useQuery } from '@tanstack/react-query';
+
+import { queryKeys } from '@/api/query.keys';
+import { useDataServices } from '@/data/DataServicesProvider';
+import type { GeneratedTrack } from '@/types/library.types';
+
+export function useLikedSongs() {
+  const services = useDataServices();
+
+  return useQuery<GeneratedTrack[]>({
+    queryKey: queryKeys.likedSongs(),
+    queryFn: async () => {
+      const repositories = await services.repositories();
+      const liked = await repositories.playlists.getLikedSongs();
+      return liked?.tracks ?? [];
+    },
+  });
+}

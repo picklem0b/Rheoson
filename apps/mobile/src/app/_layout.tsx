@@ -1,15 +1,18 @@
+import { QueryClientProvider } from '@tanstack/react-query';
 import { isRunningInExpoGo } from 'expo';
 import { useFonts } from 'expo-font';
 import { Stack } from 'expo-router';
 import * as SplashScreen from 'expo-splash-screen';
 import { StatusBar } from 'expo-status-bar';
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { Platform, StyleSheet, View } from 'react-native';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 
+import { createQueryClient } from '@/api/query.client';
 import { OfflineBanner } from '@/components/layout/OfflineBanner';
 import { PlayerOverlaySlot } from '@/components/layout/PlayerOverlaySlot';
+import { DataServicesProvider } from '@/data/DataServicesProvider';
 import { useSettingsStore } from '@/stores/settings.store';
 import { ThemeProvider } from '@/theme/ThemeProvider';
 import { durations } from '@/theme/motion.tokens';
@@ -42,6 +45,7 @@ function RootNavigator() {
 }
 
 export default function RootLayout() {
+  const [queryClient] = useState(() => createQueryClient());
   const [fontsLoaded, fontError] = useFonts({
     [figtreeFontFamily]: require('../../assets/fonts/figtree.ttf'),
   });
@@ -73,15 +77,19 @@ export default function RootLayout() {
   return (
     <GestureHandlerRootView style={styles.root}>
       <SafeAreaProvider>
-        <ThemeProvider
-          themeOverride={themeOverride}
-          onThemeChange={setTheme}
-          amoled={amoled}
-          hapticsEnabled={hapticsEnabled}
-          fontsReady={fontsLoaded}
-        >
-          <RootNavigator />
-        </ThemeProvider>
+        <QueryClientProvider client={queryClient}>
+          <DataServicesProvider>
+            <ThemeProvider
+              themeOverride={themeOverride}
+              onThemeChange={setTheme}
+              amoled={amoled}
+              hapticsEnabled={hapticsEnabled}
+              fontsReady={fontsLoaded}
+            >
+              <RootNavigator />
+            </ThemeProvider>
+          </DataServicesProvider>
+        </QueryClientProvider>
       </SafeAreaProvider>
     </GestureHandlerRootView>
   );
