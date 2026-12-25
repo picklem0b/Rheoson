@@ -1,16 +1,16 @@
-/** Floating glass tab bar with roving selection and tab-history back behavior. */
+/** Floating glass tab dock with roving selection and tab-history back behavior. */
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { StyleSheet, View } from 'react-native';
+import Animated, { FadeIn, FadeOut } from 'react-native-reanimated';
 
 import { AppText } from '@/components/ui/AppText';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
-import { withAlpha } from '@/theme/tokens/color.util';
+import { useTheme } from '@/theme/provider/useTheme';
 import { layout } from '@/theme/tokens/layout.tokens';
 import { radii } from '@/theme/tokens/radius.tokens';
 import { spacing } from '@/theme/tokens/spacing.tokens';
-import { useTheme } from '@/theme/provider/useTheme';
 
 import { getShellTabMeta } from './tabMeta.map';
 
@@ -25,24 +25,26 @@ export function AppTabBar({
 
   return (
     <View
+      pointerEvents="box-none"
       style={[
         styles.outer,
         {
-          backgroundColor: theme.colors.background,
-          paddingBottom: insets.bottom + spacing[3],
-          paddingHorizontal: spacing[5],
-          paddingTop: spacing[2],
+          paddingBottom:
+            insets.bottom + layout.tabBarDockMarginVertical,
+          paddingHorizontal: layout.tabBarDockMarginHorizontal,
+          paddingTop: layout.tabBarDockMarginVertical,
         },
       ]}
     >
       <GlassSurface
         testID="shell.tabBar"
-        radius={radii.pill}
+        radius={layout.tabBarDockRadius}
         style={[
           styles.dock,
           {
             maxWidth: layout.maxContentWidth,
-            padding: spacing[2],
+            paddingHorizontal: spacing[3],
+            paddingVertical: spacing[3],
             shadowColor: theme.colors.scrim,
             shadowOffset: { width: 0, height: layout.tabBarDockShadowOffsetY },
             shadowOpacity: layout.tabBarDockShadowOpacity,
@@ -53,7 +55,7 @@ export function AppTabBar({
       >
         <View
           accessibilityRole="tablist"
-          style={[styles.row, { gap: spacing[1] }]}
+          style={[styles.row, { gap: layout.tabBarDockGap }]}
         >
           {state.routes.map((route, index) => {
             const focused = state.index === index;
@@ -96,28 +98,32 @@ export function AppTabBar({
                   styles.item,
                   {
                     backgroundColor: focused
-                      ? withAlpha(theme.colors.primary, 0.16)
+                      ? theme.colors.primaryContainer
                       : undefined,
-                    borderRadius: radii.pill,
-                    gap: spacing[1],
-                    paddingHorizontal: spacing[2],
-                    paddingVertical: spacing[2],
+                    paddingHorizontal: focused ? spacing[6] : spacing[4],
                   },
                 ]}
               >
                 <Icon
                   name={icon}
-                  size={22}
-                  color={focused ? 'primary' : 'onSurfaceVariant'}
+                  size={24}
+                  color={focused ? 'onPrimaryContainer' : 'onSurfaceVariant'}
                 />
-                <AppText
-                  variant="labelSmall"
-                  color={focused ? 'primary' : 'onSurfaceVariant'}
-                  numberOfLines={1}
-                  align="center"
-                >
-                  {label}
-                </AppText>
+                {focused ? (
+                  <Animated.View
+                    entering={theme.reduceMotion ? undefined : FadeIn.duration(180)}
+                    exiting={theme.reduceMotion ? undefined : FadeOut.duration(110)}
+                    style={{ marginLeft: spacing[2] }}
+                  >
+                    <AppText
+                      variant="labelLarge"
+                      color="onPrimaryContainer"
+                      numberOfLines={1}
+                    >
+                      {label}
+                    </AppText>
+                  </Animated.View>
+                ) : null}
               </PressableScale>
             );
           })}
@@ -129,6 +135,10 @@ export function AppTabBar({
 
 const styles = StyleSheet.create({
   outer: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
     alignItems: 'center',
   },
   dock: {
@@ -136,11 +146,13 @@ const styles = StyleSheet.create({
   },
   row: {
     flexDirection: 'row',
-    alignItems: 'stretch',
+    alignItems: 'center',
+    justifyContent: 'center',
   },
   item: {
-    flex: 1,
-    minHeight: layout.androidTouchTarget,
+    height: layout.tabBarItemHeight,
+    borderRadius: radii.pill,
+    flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
   },

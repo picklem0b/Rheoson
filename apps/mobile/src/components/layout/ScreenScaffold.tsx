@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { AppText } from '@/components/ui/AppText';
 import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
+import { usePlayerStore } from '@/stores/player/player.store';
 import { useTheme } from '@/theme/provider/useTheme';
 import { layout } from '@/theme/tokens/layout.tokens';
 import { spacing } from '@/theme/tokens/spacing.tokens';
@@ -38,6 +39,9 @@ export function ScreenScaffold({
 }: ScreenScaffoldProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const hasMiniPlayer = usePlayerStore(
+    (state) => state.queue.length > 0 && state.currentIndex >= 0,
+  );
 
   return (
     <View
@@ -66,7 +70,10 @@ export function ScreenScaffold({
               gap: spacing[5],
               paddingTop: insets.top + spacing[4],
               paddingHorizontal: spacing[5],
-              paddingBottom: insets.bottom + spacing[9],
+              paddingBottom:
+                insets.bottom +
+                spacing[9] +
+                (hasMiniPlayer ? layout.miniPlayerClearance : 0),
             },
           ]}
         >

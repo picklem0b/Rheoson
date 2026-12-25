@@ -6,11 +6,14 @@ export type IconName =
   | 'artist'
   | 'back'
   | 'check'
+  | 'checkCircle'
   | 'chevronDown'
   | 'chevronRight'
   | 'clock'
   | 'close'
+  | 'copy'
   | 'delete'
+  | 'dragHandle'
   | 'download'
   | 'edit'
   | 'equalizer'
@@ -22,8 +25,11 @@ export type IconName =
   | 'home'
   | 'inbox'
   | 'info'
+  | 'lock'
+  | 'lockOpen'
   | 'lyrics'
   | 'more'
+  | 'moreVert'
   | 'music'
   | 'moon'
   | 'next'
@@ -34,6 +40,7 @@ export type IconName =
   | 'plus'
   | 'previous'
   | 'queue'
+  | 'queuePlayNext'
   | 'refresh'
   | 'repeat'
   | 'search'
@@ -45,6 +52,7 @@ export type IconName =
   | 'star'
   | 'starFilled'
   | 'sun'
+  | 'timer'
   | 'tune'
   | 'warning';
 
@@ -58,11 +66,14 @@ export const iconMap: Record<IconName, IconGlyph> = {
   artist: { ios: 'music.mic', android: 'artist' },
   back: { ios: 'chevron.left', android: 'arrow_back' },
   check: { ios: 'checkmark', android: 'check' },
+  checkCircle: { ios: 'checkmark.circle.fill', android: 'check_circle' },
   chevronDown: { ios: 'chevron.down', android: 'expand_more' },
   chevronRight: { ios: 'chevron.right', android: 'chevron_right' },
   clock: { ios: 'clock', android: 'schedule' },
   close: { ios: 'xmark', android: 'close' },
+  copy: { ios: 'doc.on.doc', android: 'content_copy' },
   delete: { ios: 'trash', android: 'delete' },
+  dragHandle: { ios: 'line.3.horizontal', android: 'drag_handle' },
   download: { ios: 'arrow.down.circle', android: 'download' },
   edit: { ios: 'pencil', android: 'edit' },
   equalizer: { ios: 'waveform', android: 'equalizer' },
@@ -74,8 +85,11 @@ export const iconMap: Record<IconName, IconGlyph> = {
   home: { ios: 'house.fill', android: 'home' },
   inbox: { ios: 'tray', android: 'inbox' },
   info: { ios: 'info.circle', android: 'info' },
+  lock: { ios: 'lock.fill', android: 'lock' },
+  lockOpen: { ios: 'lock.open.fill', android: 'lock_open' },
   lyrics: { ios: 'quote.bubble', android: 'lyrics' },
   more: { ios: 'ellipsis', android: 'more_horiz' },
+  moreVert: { ios: 'ellipsis', android: 'more_vert' },
   music: { ios: 'music.note', android: 'music_note' },
   moon: { ios: 'moon.fill', android: 'dark_mode' },
   next: { ios: 'forward.end.fill', android: 'skip_next' },
@@ -86,6 +100,7 @@ export const iconMap: Record<IconName, IconGlyph> = {
   plus: { ios: 'plus', android: 'add' },
   previous: { ios: 'backward.end.fill', android: 'skip_previous' },
   queue: { ios: 'list.bullet', android: 'queue_music' },
+  queuePlayNext: { ios: 'text.append', android: 'queue_play_next' },
   refresh: { ios: 'arrow.clockwise', android: 'refresh' },
   repeat: { ios: 'repeat', android: 'repeat' },
   search: { ios: 'magnifyingglass', android: 'search' },
@@ -97,6 +112,7 @@ export const iconMap: Record<IconName, IconGlyph> = {
   star: { ios: 'star', android: 'star_border' },
   starFilled: { ios: 'star.fill', android: 'star' },
   sun: { ios: 'sun.max.fill', android: 'light_mode' },
+  timer: { ios: 'timer', android: 'timer' },
   tune: { ios: 'slider.horizontal.3', android: 'tune' },
   warning: { ios: 'exclamationmark.triangle.fill', android: 'warning' },
 };

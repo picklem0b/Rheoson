@@ -182,6 +182,19 @@ describe('player store', () => {
     usePlayerStore.getState().removeFromQueue(5);
   });
 
+  it('stops playback and clears the queue', () => {
+    usePlayerStore.getState().playQueue([TRACK_A, TRACK_B], 1);
+    usePlayerStore.getState().stopAndClear();
+
+    expect(usePlayerStore.getState()).toMatchObject({
+      queue: [],
+      currentIndex: -1,
+      isPlaying: false,
+      positionMs: 0,
+      durationMs: 0,
+    });
+  });
+
   it('sets and clears a sleep timer and rejects invalid minutes', () => {
     const now = jest.spyOn(Date, 'now').mockReturnValue(1000);
     usePlayerStore.getState().startSleepTimer(15);

@@ -4,6 +4,7 @@ import { RefreshControl, ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
 import { AppText } from '@/components/ui/AppText';
+import { usePlayerStore } from '@/stores/player/player.store';
 import { layout } from '@/theme/tokens/layout.tokens';
 import { spacing } from '@/theme/tokens/spacing.tokens';
 import { useTheme } from '@/theme/provider/useTheme';
@@ -29,6 +30,9 @@ export function TabScaffold({
 }: TabScaffoldProps) {
   const theme = useTheme();
   const insets = useSafeAreaInsets();
+  const hasMiniPlayer = usePlayerStore(
+    (state) => state.queue.length > 0 && state.currentIndex >= 0,
+  );
 
   return (
     <ScrollView
@@ -55,7 +59,10 @@ export function TabScaffold({
             gap: spacing[6],
             paddingTop: insets.top + spacing[5],
             paddingHorizontal: spacing[5],
-            paddingBottom: insets.bottom + layout.shellContentBottomPadding,
+            paddingBottom:
+              insets.bottom +
+              layout.shellContentBottomPadding +
+              (hasMiniPlayer ? layout.miniPlayerClearance : 0),
           },
         ]}
       >

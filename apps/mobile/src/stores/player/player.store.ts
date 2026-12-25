@@ -38,6 +38,7 @@ export interface PlayerStore extends PlayerStateData {
   cycleRepeat: () => void;
   reorderQueue: (fromIndex: number, toIndex: number) => void;
   removeFromQueue: (index: number) => void;
+  stopAndClear: () => void;
   startSleepTimer: (minutes: number) => void;
   clearSleepTimer: () => void;
 }
@@ -277,6 +278,16 @@ export const usePlayerStore = create<PlayerStore>((set, get) => ({
       ...(currentChanged
         ? { positionMs: 0, durationMs: durationOf(next[nextIndex]) }
         : {}),
+    });
+  },
+
+  stopAndClear: () => {
+    set({
+      queue: [],
+      currentIndex: -1,
+      isPlaying: false,
+      positionMs: 0,
+      durationMs: 0,
     });
   },
 

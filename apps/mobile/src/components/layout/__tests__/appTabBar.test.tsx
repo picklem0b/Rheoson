@@ -36,16 +36,20 @@ function makeProps(overrides?: Partial<BottomTabBarProps>) {
 }
 
 describe('AppTabBar', () => {
-  it('renders four tabs and marks the focused tab selected', async () => {
+  it('renders four tabs, shows the selected label, and marks the focused tab selected', async () => {
     const { props } = makeProps();
-    const { getByRole, getByText } = await render(
+    const { getByRole, getByText, queryByText } = await render(
       <ThemeProvider initialTheme="dark">
         <AppTabBar {...props} />
       </ThemeProvider>,
     );
 
+    expect(getByText('Feed')).toBeTruthy();
+    expect(queryByText('Stats')).toBeNull();
+    expect(queryByText('Library')).toBeNull();
+    expect(queryByText('Search')).toBeNull();
     for (const label of ['Feed', 'Stats', 'Library', 'Search']) {
-      expect(getByText(label)).toBeTruthy();
+      expect(getByRole('tab', { name: label })).toBeTruthy();
     }
     expect(getByRole('tab', { name: 'Feed' }).props.accessibilityState).toEqual({
       selected: true,
