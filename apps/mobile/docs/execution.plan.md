@@ -32,6 +32,13 @@ git push origin rheoson-v3 --follow-tags
 | 13 — Hardening and preview | starts at `v3.6.13.1` | Performance pass, FlashList/TanStack checks, tests, EAS build profiles, Android and iOS preview builds. | **Breakpoint:** release candidate review and signing decision. |
 | 14+ — Later | starts at `v3.6.14.1` | Jam, YouTube/Spotify/Last.fm connections, widgets, Live Activities, Auto/CarPlay, Wear, Cast, recognition. | Only after core is stable. |
 
+## Progress
+
+- Phase 3 data layer is complete: `v3.6.3.1` models and SQLite stores,
+  `v3.6.3.2` InnerTube client and stream resolver contract, `v3.6.3.3` query
+  layer, feed cache, services, and hooks, `v3.6.3.4` EAS profiles and exit
+  checks. Next up is Phase 4, the audio engine spike on a real device.
+
 ## Out of scope for the first pass
 
 C++ audio engine, DSP/EQ, USB bit-perfect output, DSD, Android Auto, Wear OS,

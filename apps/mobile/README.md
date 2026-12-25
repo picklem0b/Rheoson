@@ -2,10 +2,12 @@
 
 React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 
-**Status: Phase 2 app shell complete.** The app opens on a gated four-tab shell
+**Status: Phase 3 data layer complete.** The app opens on a gated four-tab shell
 (Feed, Stats, Library, Search) with a floating glass tab bar, offline banner,
 and a root player overlay slot. The Appearance sheet in the Feed header
 switches themes, AMOLED, and haptic feedback; settings persist across restarts.
+The guest data layer now covers the InnerTube client and parsers, local SQLite
+repositories, secure storage, TanStack Query hooks, and a cached home feed.
 Screens stay free of developer notes; the port follows the Android app 1:1.
 
 ## Stack
@@ -14,6 +16,8 @@ Screens stay free of developer notes; the port follows the Android app 1:1.
 - Expo Router with typed routes and React Compiler
 - Reanimated 4, Gesture Handler, Safe Area Context
 - Zustand stores; settings persisted with `expo-sqlite/kv-store`
+- TanStack Query for remote data; SQLite repositories for local library state
+- `expo-secure-store` for account secrets; `expo-dev-client` for development builds
 - Network status from `expo-network`
 - Figtree variable font (OFL) loaded with `expo-font`; design tokens in `src/theme/`
 - ESLint (Expo config), Jest with `jest-expo`, React Native Testing Library
@@ -34,6 +38,33 @@ npm test             # Jest
 npm run test:ci      # Jest with coverage gate (CI)
 npm run export       # bundle check
 ```
+
+## EAS build profiles
+
+`eas.json` defines three profiles:
+
+- `development`: internal development client build for testing native modules.
+- `preview`: internal build, Android APK, for device checks without stores.
+- `production`: store build with automatic version increment.
+
+Link the Expo project once with `npx eas-cli init` before running a cloud build.
+
+## Data layer
+
+- `src/api/` holds the guest InnerTube client, parsers, HTTP transport, query
+  client, and centralized query keys.
+- `src/db/` mirrors the Android Room v17 tables and repositories for likes,
+  history, playlists, downloads, artwork, exclusions, related edges, and
+  podcast progress. The home feed cache stores the last good page for offline
+  first paint.
+- `src/data/` wires the InnerTube client, SQLite repositories, feed cache, and
+  stream resolver contract into one lazy services container.
+- `src/hooks/` exposes typed TanStack Query hooks such as `useHomeFeed`,
+  `useSearchTracks`, `useLikedSongs`, and the optimistic `useSetTrackLiked`.
+- Tests use recorded InnerTube fixtures and a real in-memory SQLite database
+  through Node's built-in `node:sqlite`.
+- Stream extraction stays behind the `StreamResolver` interface; the native
+  resolver arrives in Phase 4.
 
 ## Design system
 
