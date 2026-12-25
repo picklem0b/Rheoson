@@ -16,6 +16,10 @@ import {
 } from '@/hooks/search/useSearchEntities';
 import { useSearchSuggestions } from '@/hooks/search/useSearchSuggestions';
 import { useSearchTracks } from '@/hooks/search/useSearchTracks';
+import {
+  resetPlayerStoreForTests,
+  usePlayerStore,
+} from '@/stores/player/player.store';
 import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 import type {
   YouTubeMusicEntity,
@@ -41,6 +45,17 @@ jest.mock('@/features/search/search.history', () => ({
     remove: jest.fn(async () => []),
     clear: jest.fn(async () => []),
   },
+}));
+jest.mock('@/hooks/library/useLikedSongs', () => ({
+  useLikedSongs: () => ({
+    data: [],
+    isPending: false,
+    isError: false,
+    refetch: jest.fn(),
+  }),
+}));
+jest.mock('@/hooks/library/useSetTrackLiked', () => ({
+  useSetTrackLiked: () => ({ mutate: jest.fn() }),
 }));
 
 const mockUseSearchTracks = jest.mocked(useSearchTracks);
@@ -154,6 +169,7 @@ async function submitSearch(
 
 describe('SearchScreen', () => {
   beforeEach(() => {
+    resetPlayerStoreForTests();
     mockUseSearchTracks.mockReset().mockReturnValue(queryResult());
     mockUseSearchSuggestions.mockReset().mockReturnValue(queryResult());
     mockUseSearchArtists.mockReset().mockReturnValue(queryResult());
@@ -400,5 +416,43 @@ describe('SearchScreen', () => {
     await fireEvent(input, 'submitEditing');
 
     expect(mockAdd).toHaveBeenCalledWith('keyboard query');
+  });
+
+  it('plays the top result and a track row into the shared player queue', async () => {
+    mockUseSearchTracks.mockReturnValue(queryResult({ data: TRACKS }));
+    const { getByLabelText, getByTestId } = await renderScreen(<SearchScreen />);
+    await submitSearch(getByLabelText, getByTestId, 'daft');
+
+    await fireEvent.press(getByTestId('search.topResult'));
+    expect(usePlayerStore.getState()).toMatchObject({
+      isPlaying: true,
+      currentIndex: 0,
+    });
+    expect(usePlayerStore.getState().queue.map((track) => track.name)).toEqual([
+      'Harder, Better, Faster, Stronger',
+      'No Artwork Song',
+    ]);
+
+    await fireEvent.press(getByTestId('search.track.track000002.main'));
+    expect(usePlayerStore.getState().currentIndex).toBe(1);
+    expect(usePlayerStore.getState().queue[1]?.name).toBe('No Artwork Song');
+  });
+
+  it('opens the track menu from a search row and plays from it', async () => {
+    mockUseSearchTracks.mockReturnValue(queryResult({ data: TRACKS }));
+    const { getByLabelText, getByTestId, getByText, queryByTestId } =
+      await renderScreen(<SearchScreen />);
+    await submitSearch(getByLabelText, getByTestId, 'daft');
+
+    await fireEvent.press(getByTestId('search.track.track000002.menu'));
+    expect(getByTestId('trackMenu.sheet')).toBeTruthy();
+    expect(getByText('Track options')).toBeTruthy();
+
+    await fireEvent.press(getByTestId('trackMenu.playNow'));
+    expect(usePlayerStore.getState().queue.map((track) => track.name)).toEqual([
+      'No Artwork Song',
+    ]);
+    expect(usePlayerStore.getState().isPlaying).toBe(true);
+    expect(queryByTestId('trackMenu.sheet')).toBeNull();
   });
 });

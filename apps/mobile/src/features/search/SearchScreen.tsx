@@ -21,6 +21,8 @@ import { SearchIdlePanel } from '@/features/search/components/SearchIdlePanel';
 import { SearchSuggestionsPanel } from '@/features/search/components/SearchSuggestionsPanel';
 import { SearchTopResultCard } from '@/features/search/components/SearchTopResultCard';
 import { recentSearchesStore } from '@/features/search/search.history';
+import { AddToPlaylistSheet } from '@/features/playlists/AddToPlaylistSheet';
+import { TrackMenuSheet } from '@/features/player/TrackMenuSheet';
 import {
   useSearchAlbums,
   useSearchArtists,
@@ -28,8 +30,11 @@ import {
 } from '@/hooks/search/useSearchEntities';
 import { useSearchSuggestions } from '@/hooks/search/useSearchSuggestions';
 import { useSearchTracks } from '@/hooks/search/useSearchTracks';
+import { generatedTrackFromSearch } from '@/lib/track/track.generated';
+import { usePlayerStore } from '@/stores/player/player.store';
 import { useTheme } from '@/theme/provider/useTheme';
 import { spacing } from '@/theme/tokens/spacing.tokens';
+import type { GeneratedTrack } from '@/types/library/library.types';
 import type {
   YouTubeMusicEntity,
   YouTubeMusicTrack,
@@ -124,7 +129,16 @@ function resultKey(item: SearchDisplayItem, index: number): string {
   }
 }
 
-function renderResultItem(item: SearchDisplayItem, index: number) {
+interface ResultItemHandlers {
+  onPlayTrack: (queueIndex: number) => void;
+  onMenuTrack: (track: GeneratedTrack) => void;
+}
+
+function renderResultItem(
+  item: SearchDisplayItem,
+  index: number,
+  handlers: ResultItemHandlers,
+) {
   switch (item.type) {
     case 'track':
       return (
@@ -136,6 +150,11 @@ function renderResultItem(item: SearchDisplayItem, index: number) {
           subtitle={item.track.album}
           artworkUrl={item.track.artworkUrl}
           durationSeconds={item.track.durationSeconds}
+          onPress={() => handlers.onPlayTrack(index + 1)}
+          onMenu={() =>
+            handlers.onMenuTrack(generatedTrackFromSearch(item.track))
+          }
+          menuAccessibilityLabel={`More options for ${item.track.title}`}
         />
       );
     case 'artist':
@@ -180,10 +199,15 @@ function renderResultItem(item: SearchDisplayItem, index: number) {
 
 export function SearchScreen() {
   const theme = useTheme();
+  const playQueue = usePlayerStore((state) => state.playQueue);
   const [query, setQuery] = useState('');
   const [selectedTab, setSelectedTab] = useState<SearchTab>('tracks');
   const [suggestionsOpen, setSuggestionsOpen] = useState(false);
   const [recent, setRecent] = useState<string[]>([]);
+  const [menuTrack, setMenuTrack] = useState<GeneratedTrack | null>(null);
+  const [playlistTarget, setPlaylistTarget] = useState<GeneratedTrack | null>(
+    null,
+  );
   const trimmed = query.trim();
   const showSuggestions = trimmed.length > 0 && suggestionsOpen;
   const resultsActive =
@@ -290,8 +314,16 @@ export function SearchScreen() {
   const topItem = items[0];
   const otherItems = items.slice(1);
   const emptyLabel = selectedTab === 'tracks' ? 'songs' : selectedTab;
+  const trackQueue = (tracksQuery.data ?? []).map(generatedTrackFromSearch);
+  const playTrackAt = (queueIndex: number) => {
+    if (trackQueue.length === 0) {
+      return;
+    }
+    playQueue(trackQueue, queueIndex);
+  };
 
   return (
+    <>
     <TabScaffold
       title="Search"
       subtitle="Songs, artists, albums, and playlists."
@@ -386,13 +418,23 @@ export function SearchScreen() {
               <SearchTopResultCard
                 testID="search.topResult"
                 {...topResultInfo(topItem)}
+                onPress={
+                  topItem.type === 'track'
+                    ? () => playTrackAt(0)
+                    : undefined
+                }
               />
               {otherItems.length > 0 ? (
                 <View style={{ gap: spacing[2] }}>
                   <AppText variant="titleMedium" accessibilityRole="header">
                     Results
                   </AppText>
-                  {otherItems.map(renderResultItem)}
+                  {otherItems.map((item, index) =>
+                    renderResultItem(item, index, {
+                      onPlayTrack: playTrackAt,
+                      onMenuTrack: setMenuTrack,
+                    }),
+                  )}
                 </View>
               ) : null}
             </View>
@@ -400,6 +442,23 @@ export function SearchScreen() {
         </View>
       )}
     </TabScaffold>
+      {menuTrack ? (
+        <TrackMenuSheet
+          track={menuTrack}
+          onClose={() => setMenuTrack(null)}
+          onAddToPlaylist={(track) => {
+            setMenuTrack(null);
+            setPlaylistTarget(track);
+          }}
+        />
+      ) : null}
+      {playlistTarget ? (
+        <AddToPlaylistSheet
+          track={playlistTarget}
+          onClose={() => setPlaylistTarget(null)}
+        />
+      ) : null}
+    </>
   );
 }
 

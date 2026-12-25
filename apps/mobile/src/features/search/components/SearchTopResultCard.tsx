@@ -3,6 +3,7 @@ import { StyleSheet, View } from 'react-native';
 
 import { Artwork } from '@/components/media/Artwork';
 import { AppText } from '@/components/ui/AppText';
+import { PressableScale } from '@/components/ui/PressableScale';
 import type { IconName } from '@/components/ui/icon.map';
 import { useTheme } from '@/theme/provider/useTheme';
 import { withAlpha } from '@/theme/tokens/color.util';
@@ -16,6 +17,7 @@ export interface SearchTopResultCardProps {
   artworkUrl?: string | null;
   fallbackIcon?: IconName;
   roundArtwork?: boolean;
+  onPress?: () => void;
   testID?: string;
 }
 
@@ -26,14 +28,14 @@ export function SearchTopResultCard({
   artworkUrl,
   fallbackIcon = 'music',
   roundArtwork = false,
+  onPress,
   testID,
 }: SearchTopResultCardProps) {
   const theme = useTheme();
   const info = subtitle?.trim() ?? '';
 
-  return (
+  const content = (
     <View
-      testID={testID}
       style={[
         styles.card,
         {
@@ -79,9 +81,32 @@ export function SearchTopResultCard({
       </View>
     </View>
   );
+
+  if (!onPress) {
+    return (
+      <View testID={testID} style={styles.root}>
+        {content}
+      </View>
+    );
+  }
+
+  return (
+    <PressableScale
+      testID={testID}
+      accessibilityLabel={`Play ${title}`}
+      onPress={onPress}
+      haptic="selection"
+      style={styles.root}
+    >
+      {content}
+    </PressableScale>
+  );
 }
 
 const styles = StyleSheet.create({
+  root: {
+    width: '100%',
+  },
   card: {
     width: '100%',
   },

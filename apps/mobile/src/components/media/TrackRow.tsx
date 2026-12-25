@@ -1,10 +1,12 @@
 /**
  * Shared track row used by Search and later library lists.
- * Shows 48 dp artwork, title, artist/album subtitle, and duration.
+ * Shows 48 dp artwork, title, artist/album subtitle, duration, and an optional
+ * overflow menu button.
  */
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';
+import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
 import type { IconName } from '@/components/ui/icon.map';
 import { formatDuration } from '@/lib/track/track.format';
@@ -21,6 +23,9 @@ export interface TrackRowProps {
   durationSeconds?: number | null;
   fallbackIcon?: IconName;
   onPress?: () => void;
+  onLongPress?: () => void;
+  onMenu?: () => void;
+  menuAccessibilityLabel?: string;
   testID?: string;
 }
 
@@ -37,25 +42,18 @@ export function TrackRow({
   durationSeconds,
   fallbackIcon = 'music',
   onPress,
+  onLongPress,
+  onMenu,
+  menuAccessibilityLabel,
   testID,
 }: TrackRowProps) {
   const theme = useTheme();
   const info = joinSubtitle(artist, subtitle);
   const duration = formatDuration(durationSeconds);
+  const interactive = Boolean(onPress || onLongPress);
 
-  const content = (
-    <View
-      style={[
-        styles.row,
-        {
-          minHeight: layout.trackRowMinHeight,
-          gap: theme.space[4],
-          padding: theme.space[4],
-          borderRadius: theme.radii.trackRow,
-          backgroundColor: theme.colors.surfaceContainerLow,
-        },
-      ]}
-    >
+  const mainContent = (
+    <>
       <Artwork
         uri={artworkUrl}
         size={layout.trackRowArtworkSize}
@@ -77,33 +75,64 @@ export function TrackRow({
           </AppText>
         ) : null}
       </View>
-      {duration ? (
-        <AppText
-          variant="labelMedium"
-          color="onSurfaceVariant"
-          tabular
-          numberOfLines={1}
-        >
-          {duration}
-        </AppText>
-      ) : null}
-    </View>
+    </>
   );
 
-  if (!onPress) {
-    return <View testID={testID}>{content}</View>;
-  }
-
   const accessibilityLabel = info ? `${title}, ${info}` : title;
+
   return (
-    <PressableScale
-      testID={testID}
-      onPress={onPress}
-      haptic="selection"
-      accessibilityLabel={accessibilityLabel}
-    >
-      {content}
-    </PressableScale>
+    <View testID={testID}>
+      <View
+        style={[
+          styles.row,
+          {
+            minHeight: layout.trackRowMinHeight,
+            gap: theme.space[3],
+            padding: theme.space[4],
+            borderRadius: theme.radii.trackRow,
+            backgroundColor: theme.colors.surfaceContainerLow,
+          },
+        ]}
+      >
+        {interactive ? (
+          <PressableScale
+            testID={testID ? `${testID}.main` : undefined}
+            onPress={onPress}
+            onLongPress={onLongPress}
+            haptic="selection"
+            accessibilityLabel={accessibilityLabel}
+            style={[styles.main, { gap: theme.space[4] }]}
+          >
+            {mainContent}
+          </PressableScale>
+        ) : (
+          <View style={[styles.main, { gap: theme.space[4] }]}>
+            {mainContent}
+          </View>
+        )}
+        {duration ? (
+          <AppText
+            variant="labelMedium"
+            color="onSurfaceVariant"
+            tabular
+            numberOfLines={1}
+          >
+            {duration}
+          </AppText>
+        ) : null}
+        {onMenu ? (
+          <PressableScale
+            testID={testID ? `${testID}.menu` : undefined}
+            onPress={onMenu}
+            haptic="light"
+            accessibilityLabel={menuAccessibilityLabel ?? `More options for ${title}`}
+            style={styles.menuButton}
+          >
+            <Icon name="more" size={20} color="onSurfaceVariant" />
+          </PressableScale>
+        ) : null}
+      </View>
+    </View>
   );
 }
 
@@ -112,7 +141,18 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
   },
+  main: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
   copy: {
     flex: 1,
+  },
+  menuButton: {
+    width: layout.minTouchTarget,
+    height: layout.minTouchTarget,
+    alignItems: 'center',
+    justifyContent: 'center',
   },
 });

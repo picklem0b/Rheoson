@@ -8,9 +8,22 @@ import {
   useHomeContinuationFeed,
 } from '@/hooks/feed/useHomeChips';
 import { useHomeFeed } from '@/hooks/feed/useHomeFeed';
+import {
+  resetPlayerStoreForTests,
+  usePlayerStore,
+} from '@/stores/player/player.store';
 import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 import type { HomeChip, HomePage } from '@/types/music/music.types';
 
+const mockRouter = {
+  push: jest.fn(),
+  replace: jest.fn(),
+  back: jest.fn(),
+  canGoBack: jest.fn(() => true),
+};
+jest.mock('expo-router', () => ({
+  useRouter: () => mockRouter,
+}));
 jest.mock('@/stores/settings/settings.storage', () => ({
   settingsStorage: {
     load: jest.fn(async () => null),
@@ -177,6 +190,8 @@ function renderScreen(screen: ReactElement) {
 
 describe('FeedScreen', () => {
   beforeEach(() => {
+    resetPlayerStoreForTests();
+    mockRouter.push.mockReset();
     mockUseHomeFeed.mockReset();
     mockUseHomeChipFeed.mockReset();
     mockUseHomeChipFeed.mockReturnValue(chipResult({}));
@@ -369,5 +384,31 @@ describe('FeedScreen', () => {
     await fireEvent.press(getByTestId('feed.appearanceButton'));
     expect(getByText('Appearance')).toBeTruthy();
     expect(queryByTestId('appearance.galleryButton')).toBeNull();
+  });
+
+  it('opens Liked Songs from the header and plays track shelf cards', async () => {
+    mockUseHomeFeed.mockReturnValue(
+      feedResult({
+        data: { page: HOME_PAGE, savedAtMillis: null, fromCache: false },
+      }),
+    );
+    const { getByTestId } = await renderScreen(<FeedScreen />);
+
+    await fireEvent.press(getByTestId('feed.likedButton'));
+    expect(mockRouter.push).toHaveBeenCalledWith('/liked');
+
+    await fireEvent.press(getByTestId('feed.shelf.0.item.0'));
+    expect(usePlayerStore.getState()).toMatchObject({
+      isPlaying: true,
+      currentIndex: 0,
+    });
+    expect(usePlayerStore.getState().queue.map((track) => track.name)).toEqual([
+      'One More Time',
+      'Wide Track',
+    ]);
+
+    await fireEvent.press(getByTestId('feed.shelf.0.item.1'));
+    expect(usePlayerStore.getState().currentIndex).toBe(1);
+    expect(usePlayerStore.getState().queue[1]?.name).toBe('Wide Track');
   });
 });

@@ -59,21 +59,29 @@ describe('media components', () => {
     expect(getByText('Wide card')).toBeTruthy();
   });
 
-  it('renders track rows with subtitle and duration and handles press', async () => {
+  it('renders track rows with subtitle, duration, press, and menu actions', async () => {
     const onPress = jest.fn();
-    const { getByText, rerender, queryByText } = await renderWithTheme(
-      <TrackRow
-        title="Harder, Better, Faster, Stronger"
-        artist="Daft Punk"
-        subtitle="Discovery"
-        durationSeconds={225}
-        onPress={onPress}
-      />,
-    );
+    const onMenu = jest.fn();
+    const { getByText, getByTestId, rerender, queryByText, queryByTestId } =
+      await renderWithTheme(
+        <TrackRow
+          testID="row"
+          title="Harder, Better, Faster, Stronger"
+          artist="Daft Punk"
+          subtitle="Discovery"
+          durationSeconds={225}
+          onPress={onPress}
+          onMenu={onMenu}
+          menuAccessibilityLabel="More options for Harder"
+        />,
+      );
     expect(getByText('Daft Punk \u2022 Discovery')).toBeTruthy();
     expect(getByText('3:45')).toBeTruthy();
+    expect(getByTestId('row')).toBeTruthy();
     await fireEvent.press(getByText('Harder, Better, Faster, Stronger'));
     expect(onPress).toHaveBeenCalledTimes(1);
+    await fireEvent.press(getByTestId('row.menu'));
+    expect(onMenu).toHaveBeenCalledTimes(1);
 
     await rerender(
       <ThemeProvider initialTheme="dark">
@@ -81,5 +89,6 @@ describe('media components', () => {
       </ThemeProvider>,
     );
     expect(queryByText('Daft Punk \u2022 Discovery')).toBeNull();
+    expect(queryByTestId('row.menu')).toBeNull();
   });
 });

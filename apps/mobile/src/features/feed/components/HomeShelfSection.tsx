@@ -13,13 +13,15 @@ import type { HomeShelf, HomeShelfItem } from '@/types/music/music.types';
 export interface HomeShelfSectionProps {
   shelf: HomeShelf;
   index: number;
-  onCardPress?: (item: HomeShelfItem) => void;
+  onCardPress?: (item: HomeShelfItem, itemIndex: number) => void;
+  isCardPressable?: (item: HomeShelfItem) => boolean;
 }
 
 export function HomeShelfSection({
   shelf,
   index,
   onCardPress,
+  isCardPressable,
 }: HomeShelfSectionProps) {
   const theme = useTheme();
   const { width } = useWindowDimensions();
@@ -58,6 +60,8 @@ export function HomeShelfSection({
           const card = feedShelfCard(item, itemIndex);
           const cardWidth =
             card.variant === 'wide' ? metrics.wideWidth : metrics.squareWidth;
+          const pressable =
+            Boolean(onCardPress) && (isCardPressable ? isCardPressable(item) : true);
           return (
             <ShelfCard
               key={card.key}
@@ -69,7 +73,11 @@ export function HomeShelfSection({
               coverHeight={metrics.coverHeight}
               textHeight={metrics.textHeight}
               variant={card.variant}
-              onPress={onCardPress ? () => onCardPress(item) : undefined}
+              onPress={
+                pressable && onCardPress
+                  ? () => onCardPress(item, itemIndex)
+                  : undefined
+              }
               testID={`feed.shelf.${index}.item.${itemIndex}`}
             />
           );
