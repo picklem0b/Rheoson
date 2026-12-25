@@ -76,6 +76,49 @@ jest.mock('@/hooks/search/useSearchTracks', () => ({
   }),
 }));
 
+jest.mock('@/hooks/search/useSearchSuggestions', () => ({
+  useSearchSuggestions: () => ({
+    data: [],
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+}));
+
+jest.mock('@/hooks/search/useSearchEntities', () => ({
+  useSearchArtists: () => ({
+    data: [],
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+  useSearchAlbums: () => ({
+    data: [],
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+  useSearchPlaylists: () => ({
+    data: [],
+    isPending: false,
+    isError: false,
+    isRefetching: false,
+    refetch: jest.fn(),
+  }),
+}));
+
+jest.mock('@/features/search/search.history', () => ({
+  recentSearchesStore: {
+    load: jest.fn(async () => []),
+    add: jest.fn(async () => []),
+    remove: jest.fn(async () => []),
+    clear: jest.fn(async () => []),
+  },
+}));
+
 describe('shell tab navigation', () => {
   beforeEach(() => {
     mockLoad.mockReset();
@@ -115,7 +158,7 @@ describe('shell tab navigation', () => {
       screen.getByLabelText('Search music'),
       'jazz',
     );
-    expect(screen.getByText('Jazz Song')).toBeTruthy();
+    expect(screen.getByText('Search for "jazz"')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('tab', { name: 'Library' }));
     await waitFor(
@@ -134,7 +177,7 @@ describe('shell tab navigation', () => {
       },
       { timeout: 3000 },
     );
-    expect(screen.getByText('Jazz Song')).toBeTruthy();
+    expect(screen.getByText('Search for "jazz"')).toBeTruthy();
 
     await fireEvent.press(screen.getByRole('tab', { name: 'Feed' }));
     await waitFor(

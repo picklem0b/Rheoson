@@ -59,6 +59,11 @@ describe('query keys', () => {
       'mix',
       20,
     ]);
+    expect(queryKeys.search.suggestions('  Daft   Punk ')).toEqual([
+      'search',
+      'suggestions',
+      'daft punk',
+    ]);
     expect(queryKeys.playlists.all()).toEqual(['playlists']);
     expect(queryKeys.playlists.saved()).toEqual(['playlists', 'saved']);
     expect(queryKeys.playlists.remote('  PLabc ')).toEqual([

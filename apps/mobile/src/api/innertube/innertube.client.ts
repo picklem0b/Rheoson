@@ -34,6 +34,7 @@ import {
   RELATED_REQUEST_TIMEOUT_MS,
   SEARCH_REQUEST_TIMEOUT_MS,
   SONG_SEARCH_FILTER,
+  SUGGEST_API_URLS,
   VIDEO_SEARCH_FILTER,
   WEB_USER_AGENT,
   YOUTUBE_API,
@@ -585,6 +586,47 @@ export class InnerTubeClient {
       userAgent: WEB_USER_AGENT,
       timeoutMs,
     });
+  }
+
+  /** Fetches YouTube search suggestions, trying both public suggestion hosts. */
+  async fetchSearchSuggestions(query: string): Promise<string[]> {
+    const trimmed = query.trim();
+    if (!trimmed) {
+      return [];
+    }
+    for (const baseUrl of SUGGEST_API_URLS) {
+      try {
+        const response = await this.transport.request(
+          `${baseUrl}${encodeURIComponent(trimmed)}`,
+          {
+            method: 'GET',
+            headers: { 'User-Agent': WEB_USER_AGENT },
+            timeoutMs: SEARCH_REQUEST_TIMEOUT_MS,
+          },
+        );
+        if (response.status < 200 || response.status >= 300) {
+          continue;
+        }
+        const parsed: unknown = JSON.parse(response.body);
+        if (!Array.isArray(parsed) || !Array.isArray(parsed[1])) {
+          continue;
+        }
+        const suggestions = Array.from(
+          new Set(
+            parsed[1]
+              .filter((item): item is string => typeof item === 'string')
+              .map((item) => item.trim())
+              .filter(Boolean),
+          ),
+        ).slice(0, 8);
+        if (suggestions.length > 0) {
+          return suggestions;
+        }
+      } catch {
+        // Try the next suggestion host.
+      }
+    }
+    return [];
   }
 
   /**

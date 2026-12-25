@@ -33,6 +33,8 @@ export const queryKeys = {
       ['search', 'albums', normalizeSearchQuery(query), limit ?? null] as const,
     playlists: (query: string, limit?: number) =>
       ['search', 'playlists', normalizeSearchQuery(query), limit ?? null] as const,
+    suggestions: (query: string) =>
+      ['search', 'suggestions', normalizeSearchQuery(query)] as const,
   },
   playlists: {
     all: () => ['playlists'] as const,

@@ -1025,6 +1025,43 @@ describe('innertube.client browse and home', () => {
     expect(paramsBody.params).toBe('PARAMS');
   });
 
+  it('fetches search suggestions from the first or fallback host', async () => {
+    const direct = createClient((url) =>
+      url.startsWith('https://suggestqueries.google.com/')
+        ? jsonResponse(200, ['daft', ['daft punk', ' daft punk ', 'daft punk playlist', '', 42]])
+        : jsonResponse(500, '{}'),
+    );
+    await expect(direct.client.fetchSearchSuggestions(' daft ')).resolves.toEqual([
+      'daft punk',
+      'daft punk playlist',
+    ]);
+    expect(direct.transport.calls).toHaveLength(1);
+    expect(direct.transport.calls[0]?.request.method).toBe('GET');
+    expect(direct.transport.calls[0]?.url).toContain('q=daft');
+
+    const fallback = createClient((url) =>
+      url.includes('suggestqueries-clients6')
+        ? jsonResponse(200, ['x', ['fallback one', 'fallback two']])
+        : jsonResponse(500, '{}'),
+    );
+    await expect(fallback.client.fetchSearchSuggestions('x')).resolves.toEqual([
+      'fallback one',
+      'fallback two',
+    ]);
+    expect(fallback.transport.calls).toHaveLength(2);
+
+    const empty = createClient(() => jsonResponse(200, ['x', []]));
+    await expect(empty.client.fetchSearchSuggestions('x')).resolves.toEqual([]);
+    expect(empty.transport.calls).toHaveLength(2);
+
+    const invalid = createClient(() => jsonResponse(200, 'not json'));
+    await expect(invalid.client.fetchSearchSuggestions('x')).resolves.toEqual([]);
+
+    const blank = createClient(() => jsonResponse(500, '{}'));
+    await expect(blank.client.fetchSearchSuggestions('   ')).resolves.toEqual([]);
+    expect(blank.transport.calls).toHaveLength(0);
+  });
+
   it('exposes http error metadata', () => {
     const error = new InnerTubeHttpError(429);
     expect(error.responseCode).toBe(429);

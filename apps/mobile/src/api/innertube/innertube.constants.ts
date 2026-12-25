@@ -5,6 +5,10 @@
  * web config cannot be scraped.
  */
 export const YOUTUBE_MUSIC_ORIGIN = 'https://music.youtube.com';
+export const SUGGEST_API_URLS = [
+  'https://suggestqueries.google.com/complete/search?client=firefox&ds=yt&q=',
+  'https://suggestqueries-clients6.youtube.com/complete/search?client=firefox&ds=yt&q=',
+] as const;
 export const YOUTUBE_ORIGIN = 'https://www.youtube.com';
 export const MUSIC_API = `${YOUTUBE_MUSIC_ORIGIN}/youtubei/v1`;
 export const YOUTUBE_API = `${YOUTUBE_ORIGIN}/youtubei/v1`;
