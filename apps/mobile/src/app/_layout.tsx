@@ -17,6 +17,7 @@ import { createQueryClient } from '@/api/query/query.client';
 import { OfflineBanner } from '@/components/layout/OfflineBanner';
 import { PlayerOverlaySlot } from '@/components/layout/PlayerOverlaySlot';
 import { DataServicesProvider } from '@/data/provider/DataServicesProvider';
+import { PlayerHost } from '@/features/player/PlayerHost';
 import { useSettingsStore } from '@/stores/settings/settings.store';
 import { ThemeProvider } from '@/theme/provider/ThemeProvider';
 import { durations } from '@/theme/tokens/motion.tokens';
@@ -41,8 +42,18 @@ function RootNavigator() {
           headerShown: false,
           contentStyle: { backgroundColor: theme.colors.background },
         }}
-      />
-      <PlayerOverlaySlot />
+      >
+        <Stack.Screen
+          name="player"
+          options={{
+            presentation: 'modal',
+            animation: 'slide_from_bottom',
+          }}
+        />
+      </Stack>
+      <PlayerOverlaySlot>
+        <PlayerHost />
+      </PlayerOverlaySlot>
       <OfflineBanner />
     </View>
   );
