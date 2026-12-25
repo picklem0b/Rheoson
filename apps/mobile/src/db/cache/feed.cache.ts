@@ -1,3 +1,8 @@
+/**
+ * Disk cache for the last good home feed page, stored in expo-sqlite kv-store.
+ * The payload is versioned and validated on read so corrupt or outdated JSON
+ * is ignored instead of crashing offline first paint.
+ */
 import Storage from 'expo-sqlite/kv-store';
 
 import type { HomeChip, HomePage, HomeShelf } from '@/types/music/music.types';
@@ -57,6 +62,7 @@ function isValidChip(value: unknown): value is HomeChip {
   );
 }
 
+/** Parses and validates cached JSON. Returns null for missing, corrupt, or old-version data. */
 export function parseFeedCache(raw: string | null): CachedHomeFeed | null {
   if (!raw) {
     return null;
@@ -110,6 +116,7 @@ export function parseFeedCache(raw: string | null): CachedHomeFeed | null {
   };
 }
 
+/** Reads, writes, and clears the home feed cache. Storage errors are swallowed so the feed still loads. */
 export class FeedCache {
   constructor(
     private readonly storage: KeyValueStore = Storage,

@@ -1,3 +1,7 @@
+/**
+ * Root layout: waits for fonts and saved settings behind the splash screen,
+ * mounts query, data, and theme providers, and renders the tab stack.
+ */
 import { QueryClientProvider } from '@tanstack/react-query';
 import { isRunningInExpoGo } from 'expo';
 import { useFonts } from 'expo-font';

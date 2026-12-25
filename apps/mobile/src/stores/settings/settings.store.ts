@@ -1,3 +1,8 @@
+/**
+ * Zustand store for theme, AMOLED, and haptics preferences.
+ * hydrate() loads saved values once at startup; every setter updates state
+ * immediately and mirrors the snapshot to kv-store in the background.
+ */
 import { create } from 'zustand';
 
 import type { ThemeName } from '@/theme/tokens/colors.tokens';
@@ -26,6 +31,7 @@ function snapshot(state: SettingsStore): PersistedSettings {
 }
 
 export const useSettingsStore = create<SettingsStore>((set, get) => {
+  // Persist in the background. A write failure sets storageError but never blocks the UI change.
   const persist = () => {
     settingsStorage.save(snapshot(get())).catch(() => {
       set({ storageError: true });
@@ -37,6 +43,7 @@ export const useSettingsStore = create<SettingsStore>((set, get) => {
     hydrated: false,
     storageError: false,
 
+    /** Loads saved settings once; on a read failure it uses defaults and flags the error. */
     hydrate: async () => {
       try {
         const stored = await settingsStorage.load();

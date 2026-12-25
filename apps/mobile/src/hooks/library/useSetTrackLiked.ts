@@ -1,3 +1,8 @@
+/**
+ * Optimistic like/unlike mutation for a track.
+ * Updates the liked-songs cache immediately, restores the previous list on
+ * failure, and invalidates all liked queries after the write settles.
+ */
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 
 import { queryKeys } from '@/api/query/query.keys';

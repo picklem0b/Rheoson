@@ -1,3 +1,4 @@
+/** Liquid glass surface on supported iOS, with a gradient fallback on other platforms. */
 import { GlassView } from 'expo-glass-effect';
 import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';

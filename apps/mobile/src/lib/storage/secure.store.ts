@@ -1,3 +1,8 @@
+/**
+ * Secure storage wrapper for account secrets such as cookies and API tokens.
+ * Every read, write, or delete fails soft so a broken keychain never crashes
+ * the app; empty values delete the stored secret.
+ */
 import * as SecureStore from 'expo-secure-store';
 
 export const SECRET_KEYS = {
@@ -17,6 +22,7 @@ const SECURE_OPTIONS: SecureStore.SecureStoreOptions = {
   keychainAccessible: SecureStore.AFTER_FIRST_UNLOCK_THIS_DEVICE_ONLY,
 };
 
+/** Reads a secret, returning null when it is missing or storage fails. */
 export async function getSecret(key: SecretKey): Promise<string | null> {
   try {
     return await SecureStore.getItemAsync(key, SECURE_OPTIONS);
@@ -25,6 +31,7 @@ export async function getSecret(key: SecretKey): Promise<string | null> {
   }
 }
 
+/** Trims and stores a secret; an empty value removes it instead. Returns false on storage failure. */
 export async function setSecret(key: SecretKey, value: string): Promise<boolean> {
   const trimmed = value.trim();
   if (!trimmed) {
@@ -39,6 +46,7 @@ export async function setSecret(key: SecretKey, value: string): Promise<boolean>
   }
 }
 
+/** Removes a secret. Returns false when secure storage rejects the request. */
 export async function deleteSecret(key: SecretKey): Promise<boolean> {
   try {
     await SecureStore.deleteItemAsync(key, SECURE_OPTIONS);

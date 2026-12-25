@@ -1,3 +1,4 @@
+/** Tracks the OS reduce-motion accessibility setting and stays in sync with changes. */
 import { useEffect, useState } from 'react';
 import { AccessibilityInfo } from 'react-native';
 

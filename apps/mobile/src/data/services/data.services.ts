@@ -1,3 +1,8 @@
+/**
+ * Composition root for the mobile data layer.
+ * Builds one InnerTube client, stream resolver, feed cache, and a lazy SQLite
+ * repository bundle. Tests can inject fakes or an in-memory database.
+ */
 import { InnerTubeClient } from '@/api/innertube/innertube.client';
 import { UnavailableStreamResolver, type StreamResolver } from '@/audio/resolver/stream.resolver';
 import { ArtworkCacheRepository } from '@/db/repositories/artwork-cache.repository';
@@ -37,6 +42,7 @@ export interface DataServicesDependencies {
   openDatabase?: () => Promise<SqlDatabase>;
 }
 
+/** Creates every repository against one SQL connection. */
 function createRepositories(db: SqlDatabase): Repositories {
   return {
     playlists: new PlaylistRepository(db),
@@ -50,6 +56,7 @@ function createRepositories(db: SqlDatabase): Repositories {
   };
 }
 
+/** Builds a services container; repositories open SQLite on first use and retry after a failed open. */
 export function createDataServices(dependencies: DataServicesDependencies = {}): DataServices {
   const innerTube = dependencies.innerTube ?? new InnerTubeClient();
   const streamResolver = dependencies.streamResolver ?? new UnavailableStreamResolver();
@@ -79,6 +86,7 @@ export function createDataServices(dependencies: DataServicesDependencies = {}):
 
 let sharedServices: DataServices | null = null;
 
+/** Returns the shared process-wide services container. */
 export function getDataServices(): DataServices {
   if (!sharedServices) {
     sharedServices = createDataServices();
@@ -86,6 +94,7 @@ export function getDataServices(): DataServices {
   return sharedServices;
 }
 
+/** Clears the shared singleton so tests can build isolated services. */
 export function resetDataServicesForTests(): void {
   sharedServices = null;
 }

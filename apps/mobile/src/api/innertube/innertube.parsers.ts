@@ -1,3 +1,9 @@
+/**
+ * Pure parsers that convert raw InnerTube renderers into Rheoson models.
+ * They mirror the Android standalone parser quirks (artwork upgrades, artist
+ * lines, shelf cards, playlist headers, and continuation tokens) and are
+ * covered by recorded fixtures.
+ */
 import { isPlayCountOrStat } from '@/lib/track/track.text';
 import type {
   HomeCardData,
@@ -37,6 +43,7 @@ function firstText(node: unknown, key: string): string | null {
   return stringField(objField(node, key), 'simpleText') ?? stringField(node, key);
 }
 
+/** Converts m:ss or h:mm:ss to total seconds; rejects malformed strings. */
 export function parseDuration(value: string): number | null {
   const parts = value
     .trim()
@@ -52,6 +59,7 @@ export function parseDuration(value: string): number | null {
   return parts.reduce((total, part) => total * 60 + part, 0);
 }
 
+/** Normalizes protocol-relative URLs and upgrades Google artwork to a 1200 px square crop. */
 export function highResolutionArtwork(value: string): string {
   const url = value.startsWith('//') ? `https:${value}` : value;
   if (
@@ -63,6 +71,7 @@ export function highResolutionArtwork(value: string): string {
   return url;
 }
 
+/** Walks thumbnail renderers and returns the best artwork URL at high resolution. */
 export function extractThumbnailsUrl(renderer: unknown): string | null {
   const root = asJsonObject(renderer);
   const thumbnailNode =
@@ -244,6 +253,7 @@ function firstDuration(runs: JsonObject[]): number | null {
   return null;
 }
 
+/** Finds the playable video ID from a renderer's navigation endpoints. */
 export function directWatchVideoId(renderer: JsonObject): string | null {
   const overlay = objField(renderer, 'overlay') ?? objField(renderer, 'thumbnailOverlay');
   const overlayContent = objField(

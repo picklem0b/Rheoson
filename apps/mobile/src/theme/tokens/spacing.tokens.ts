@@ -1,3 +1,4 @@
+/** 4 dp-based spacing scale used by layout tokens and components. */
 export const spacing = {
   0: 0,
   1: 2,

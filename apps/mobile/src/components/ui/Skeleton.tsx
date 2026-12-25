@@ -1,3 +1,4 @@
+/** Shimmer placeholder block that falls back to a static tint when motion is reduced. */
 import { LinearGradient } from 'expo-linear-gradient';
 import { useEffect } from 'react';
 import {

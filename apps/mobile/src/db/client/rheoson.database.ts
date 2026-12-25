@@ -1,3 +1,8 @@
+/**
+ * Single SQLite connection for app data.
+ * Adapts the expo-sqlite async API to the small SqlDatabase interface used by
+ * migrations and repositories, and memoizes one open promise per process.
+ */
 import * as SQLite from 'expo-sqlite';
 
 import { migrateDatabase } from './schema';
@@ -10,6 +15,7 @@ type ExpoDatabase = Pick<
   'execAsync' | 'runAsync' | 'getAllAsync' | 'getFirstAsync' | 'withTransactionAsync'
 >;
 
+/** Wraps an expo-sqlite database so repositories and tests share the same interface. */
 export function toSqlDatabase(db: ExpoDatabase): SqlDatabase {
   return {
     async execAsync(sql: string): Promise<void> {
@@ -34,6 +40,7 @@ export function toSqlDatabase(db: ExpoDatabase): SqlDatabase {
   };
 }
 
+/** Opens the app database, enables foreign keys, and runs pending migrations. */
 export async function openRheosonDatabase(
   name: string = DATABASE_NAME,
 ): Promise<SqlDatabase> {
@@ -46,6 +53,7 @@ export async function openRheosonDatabase(
 
 let databasePromise: Promise<SqlDatabase> | null = null;
 
+/** Returns the shared database promise, opening it on first use. */
 export function getRheosonDatabase(): Promise<SqlDatabase> {
   if (!databasePromise) {
     databasePromise = openRheosonDatabase();
@@ -53,6 +61,7 @@ export function getRheosonDatabase(): Promise<SqlDatabase> {
   return databasePromise;
 }
 
+/** Clears the memoized connection so tests can open another database. */
 export function resetRheosonDatabaseForTests(): void {
   databasePromise = null;
 }

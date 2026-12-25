@@ -1,3 +1,4 @@
+/** Renders a logical icon with platform symbol selection and theme tinting. */
 import { SymbolView } from 'expo-symbols';
 
 import type { ThemeColors } from '@/theme/tokens/colors.tokens';

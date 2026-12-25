@@ -1,3 +1,4 @@
+/** Four app themes, semantic color names, AMOLED blending, and OS scheme resolution. */
 import { mixHex } from './color.util';
 
 export const themeNames = ['light', 'dark', 'blueCity', 'darkAmber'] as const;

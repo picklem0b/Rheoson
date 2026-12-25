@@ -1,3 +1,4 @@
+/** Touch targets, screen padding, content width, sheet geometry, and minimum layout width. */
 import { spacing } from './spacing.tokens';
 
 export const layout = {

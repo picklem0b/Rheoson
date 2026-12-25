@@ -1,3 +1,4 @@
+/** Returns the active theme, or throws when called outside ThemeProvider. */
 import { useContext } from 'react';
 
 import { ThemeContext } from './theme.context';

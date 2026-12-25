@@ -1,3 +1,4 @@
+/** Library tab shell with filter segments; real library content arrives in Phase 8. */
 import { useState } from 'react';
 
 import { EmptyState } from '@/components/ui/EmptyState';

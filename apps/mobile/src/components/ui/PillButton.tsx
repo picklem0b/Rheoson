@@ -1,3 +1,4 @@
+/** Rounded button primitive for primary and secondary actions. */
 import {
   StyleSheet,
   type StyleProp,

@@ -1,3 +1,8 @@
+/**
+ * Contract between the data layer and the future native audio extractor.
+ * The app resolves audio streams only through this interface; Phase 4 adds
+ * the native Android resolver without changing callers.
+ */
 import type { AudioStream, StreamResolveOptions } from '@/types/music/music.types';
 
 export interface StreamResolver {
@@ -6,6 +11,7 @@ export interface StreamResolver {
   invalidate?(videoId: string): void;
 }
 
+/** Base error for stream resolution failures that should be shown to the user. */
 export class StreamResolutionError extends Error {
   constructor(message: string) {
     super(message);
@@ -13,6 +19,7 @@ export class StreamResolutionError extends Error {
   }
 }
 
+/** Error for media confirmed unavailable, such as deleted, private, blocked, or claimed videos. */
 export class ConfirmedUnplayableMediaError extends StreamResolutionError {
   constructor(message: string) {
     super(message);
@@ -32,6 +39,7 @@ export const CONFIRMED_UNAVAILABLE_REASONS = [
   'copyright claim',
 ] as const;
 
+/** Checks whether an error message names a permanent unavailability reason. */
 export function isConfirmedUnavailableReason(message: string): boolean {
   const lower = message.toLowerCase();
   return CONFIRMED_UNAVAILABLE_REASONS.some((reason) => lower.includes(reason));

@@ -1,3 +1,4 @@
+/** SQLite store for tracks hidden from recommendation surfaces. */
 import type { RecommendationExclusion } from '@/types/library/library.types';
 
 import type { SqlDatabase } from '../client/sql.database';

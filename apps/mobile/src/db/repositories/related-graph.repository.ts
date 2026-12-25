@@ -1,3 +1,4 @@
+/** SQLite store for related-track edges, referral counts, and edge pruning. */
 import type { RelatedGraphEdge, RelatedReferralStats } from '@/types/library/library.types';
 
 import type { SqlDatabase } from '../client/sql.database';

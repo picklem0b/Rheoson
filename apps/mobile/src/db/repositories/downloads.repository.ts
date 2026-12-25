@@ -1,3 +1,4 @@
+/** SQLite store for downloaded tracks, file metadata, lyrics, and size totals. */
 import type { DownloadedTrack } from '@/types/library/library.types';
 
 import type { SqlDatabase } from '../client/sql.database';

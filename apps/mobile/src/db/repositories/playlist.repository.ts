@@ -1,3 +1,8 @@
+/**
+ * Manages saved playlists plus the special Liked Songs/Downloaded Songs rows.
+ * Liked Songs is stored as a playlist with mode 'liked'; track edits reuse the
+ * same matching rules as the rest of the library (video ID, then text).
+ */
 import {
   decodeStoredTracks,
   distinctSongs,

@@ -1,3 +1,4 @@
+/** Shared screen scaffold with safe-area insets, content width cap, and a scrolling body. */
 import type { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';

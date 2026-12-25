@@ -1,3 +1,8 @@
+/**
+ * Minimal HTTP transport used by the InnerTube client.
+ * Wraps fetch with headers, body, timeouts, and typed errors so real network
+ * calls and tests share one request contract.
+ */
 export interface HttpRequest {
   method: 'GET' | 'POST';
   headers?: Record<string, string>;
@@ -38,6 +43,7 @@ export class RequestTimeoutError extends Error {
   }
 }
 
+/** Default transport. Converts timeouts to RequestTimeoutError and fetch failures to HttpNetworkError. */
 export class FetchHttpTransport implements HttpTransport {
   constructor(private readonly fetchImpl: typeof fetch = fetch) {}
 

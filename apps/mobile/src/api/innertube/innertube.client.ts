@@ -1,3 +1,10 @@
+/**
+ * Guest YouTube Music (InnerTube WEB_REMIX) client.
+ * Scrapes the web config for API key, client version, and visitor data;
+ * retries transient failures; refreshes stale visitor data; falls back to
+ * YouTube WEB search when music search is empty; and walks playlist
+ * continuations with limits. It needs no account cookie.
+ */
 import type {
   HomePage,
   YouTubeMusicEntity,
@@ -106,6 +113,7 @@ interface BrowseOptions {
   timeoutMs?: number;
 }
 
+/** Error carrying the HTTP status returned by an InnerTube request. */
 export class InnerTubeHttpError extends Error {
   constructor(public readonly responseCode: number) {
     super(`InnerTube HTTP ${responseCode}`);
@@ -117,6 +125,7 @@ function escapeRegExp(value: string): string {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
+/** Scrapes a string config value from YouTube Music HTML and unescapes common JSON escapes. */
 export function findConfigValue(html: string, key: string): string | null {
   if (!html.trim()) {
     return null;
@@ -230,6 +239,7 @@ export class InnerTubeClient {
     return { client };
   }
 
+  /** Returns cached web config, loading it on first use and sharing one in-flight load. */
   async getWebConfig(): Promise<WebConfig> {
     if (this.webConfig && isValidVisitorData(this.webConfig.visitorData)) {
       return this.webConfig;
@@ -242,6 +252,7 @@ export class InnerTubeClient {
     return this.configPromise;
   }
 
+  /** Loads web config, refreshes missing visitor data, and falls back to constants with a retry cooldown. */
   private async loadWebConfig(): Promise<WebConfig> {
     const now = this.now();
     if (
@@ -274,6 +285,7 @@ export class InnerTubeClient {
     }
   }
 
+  /** Scrapes the music home page for API key, client version, and visitor data. */
   private async fetchWebConfig(): Promise<WebConfig> {
     const response = await this.transport.request(`${YOUTUBE_MUSIC_ORIGIN}/`, {
       method: 'GET',
@@ -297,6 +309,7 @@ export class InnerTubeClient {
     };
   }
 
+  /** Tries visitor_id, then sw.js_data, then the config scrape for a fresh visitor token. */
   private async fetchFreshVisitorData(): Promise<string | null> {
     try {
       const response = await this.transport.request(`${MUSIC_API}/visitor_id`, {
@@ -359,6 +372,7 @@ export class InnerTubeClient {
     }
   }
 
+  /** Forces a config reload after a rejected request; returns null on failure. */
   private async refreshWebConfig(): Promise<WebConfig | null> {
     this.webConfig = null;
     const fresh = await this.fetchFreshVisitorData();
@@ -374,6 +388,10 @@ export class InnerTubeClient {
     return config;
   }
 
+  /**
+   * Sends a JSON POST to InnerTube. Retries transient errors, strips any user
+   * context, and retries HTTP 400 once with a clean client context.
+   */
   private async post(
     url: string,
     body: Record<string, unknown>,
@@ -452,6 +470,7 @@ export class InnerTubeClient {
     throw lastError instanceof Error ? lastError : new Error('InnerTube request failed');
   }
 
+  /** Starts a WEB_REMIX browse; refreshes visitor data and retries on 400/403 or empty contents. */
   async browseRoot(
     browseId: string,
     options: BrowseOptions = {},
@@ -568,6 +587,11 @@ export class InnerTubeClient {
     });
   }
 
+  /**
+   * Searches songs with WEB_REMIX filters, then unfiltered music search, then
+   * fresh visitor data, then YouTube WEB search. Dedupes and prefers music
+   * artwork and album matches before applying the limit.
+   */
   async searchSongs(query: string, limit: number = 30): Promise<YouTubeMusicTrack[]> {
     if (!query.trim()) {
       return [];
@@ -833,6 +857,11 @@ export class InnerTubeClient {
     return null;
   }
 
+  /**
+   * Loads a playlist and its continuation pages, deduping tracks and stopping
+   * after maxTracks. isComplete stays true when maxTracks is satisfied exactly;
+   * it turns false only when more pages remain or continuations fail.
+   */
   async fetchPlaylist(
     playlistIdOrUrl: string,
     options: FetchPlaylistOptions = {},
@@ -1120,6 +1149,7 @@ export class InnerTubeClient {
     };
   }
 
+  /** Loads and parses the home page; returns an empty page if browsing fails. */
   async fetchHomePage(): Promise<HomePage> {
     try {
       const root = await this.browseRoot(YT_HOME_BROWSE_ID);

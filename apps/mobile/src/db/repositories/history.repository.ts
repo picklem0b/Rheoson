@@ -1,3 +1,8 @@
+/**
+ * SQLite listening history. Event IDs are stable hashes of source, account,
+ * timestamp, and track key, so imports can skip duplicates. Inserts also fold
+ * repeated plays inside the same-play window into one entry.
+ */
 import { sha256Hex } from '@/lib/crypto/sha256';
 import { cleanScrobbleMetadata, listeningTrackKey } from '@/lib/track/track.text';
 import type {

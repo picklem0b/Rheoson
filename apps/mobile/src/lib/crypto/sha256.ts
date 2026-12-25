@@ -1,3 +1,8 @@
+/**
+ * Small dependency-free SHA-256 implementation for stable local IDs.
+ * Used for history event IDs so the same play maps to the same row across
+ * devices and app restarts.
+ */
 const K = [
   0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1,
   0x923f82a4, 0xab1c5ed5, 0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3,
@@ -55,6 +60,7 @@ function rotateRight(value: number, bits: number): number {
 }
 
 /** Synchronous SHA-256 hex digest, matching Android's listeningEventId. */
+/** Returns the lowercase 64-character SHA-256 hex digest of a UTF-8 string. */
 export function sha256Hex(input: string): string {
   const bytes = utf8Bytes(input);
   const bitLength = bytes.length * 8;

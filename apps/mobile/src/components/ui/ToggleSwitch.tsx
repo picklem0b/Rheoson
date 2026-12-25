@@ -1,3 +1,4 @@
+/** Animated on/off switch with theme-aware track and thumb colors. */
 import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, {

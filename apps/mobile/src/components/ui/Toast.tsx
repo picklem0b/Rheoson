@@ -1,3 +1,4 @@
+/** Transient animated toast message with auto-dismiss. */
 import { useEffect } from 'react';
 import { StyleSheet } from 'react-native';
 import Animated, {

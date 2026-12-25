@@ -1,3 +1,7 @@
+/**
+ * expo-sqlite key-value adapter for user settings.
+ * Keeps the storage key and JSON encoding outside the Zustand store.
+ */
 import Storage from 'expo-sqlite/kv-store';
 
 import {

@@ -1,3 +1,8 @@
+/**
+ * Track identity helpers shared by likes, playlists, history, and downloads.
+ * A track matches another by YouTube video ID first, then by normalized
+ * title and artist text, so downloaded and remote copies stay in sync.
+ */
 import type { GeneratedTrack, StoredTrack } from '@/types/library/library.types';
 
 import { normalizeTrackText } from './track.text';
@@ -6,6 +11,7 @@ function isVideoId(value: string): boolean {
   return /^[A-Za-z0-9_-]{11}$/.test(value);
 }
 
+/** Extracts an 11-character YouTube ID from raw IDs, youtu.be, watch, embed, shorts, or live URLs. */
 export function parseYouTubeVideoId(url: string): string | null {
   const value = url.trim();
   if (isVideoId(value)) {
@@ -58,10 +64,12 @@ export function isLocalFile(track: Pick<GeneratedTrack, 'url'>): boolean {
   return isLocalAudioPath(track.url);
 }
 
+/** Stable lowercase key from normalized title and artist, used for generated tracks without a video ID. */
 export function generatedTrackKey(track: Pick<GeneratedTrack, 'name' | 'artist'>): string {
   return `${normalizeTrackText(track.name)}|${normalizeTrackText(track.artist)}`.toLowerCase();
 }
 
+/** Matches two tracks by video ID, then by normalized text or exact case-insensitive name and artist. */
 export function sameSongAs(left: GeneratedTrack, right: GeneratedTrack): boolean {
   const leftId = youtubeVideoIdFromTrack(left);
   const rightId = youtubeVideoIdFromTrack(right);
@@ -80,6 +88,7 @@ export function sameSongAs(left: GeneratedTrack, right: GeneratedTrack): boolean
   );
 }
 
+/** Removes duplicate tracks while keeping the first occurrence in list order. */
 export function distinctSongs(tracks: GeneratedTrack[]): GeneratedTrack[] {
   if (tracks.length < 2) {
     return tracks.slice();
@@ -145,6 +154,7 @@ export function fromStoredTrack(track: StoredTrack): GeneratedTrack {
   };
 }
 
+/** Decodes stored playlist JSON defensively; bad rows are skipped, never thrown. */
 export function decodeStoredTracks(json: string): GeneratedTrack[] {
   const parsed: unknown = JSON.parse(json);
   if (!Array.isArray(parsed)) {
@@ -175,6 +185,7 @@ export function decodeStoredTracks(json: string): GeneratedTrack[] {
   return tracks;
 }
 
+/** Encodes playlist tracks in the compact stored shape kept in saved_playlists.tracksJson. */
 export function encodeStoredTracks(tracks: GeneratedTrack[]): string {
   return JSON.stringify(tracks.map(toStoredTrack));
 }

@@ -1,3 +1,4 @@
+/** Corner radius scale, named shapes, and segmented-control geometry. */
 export const radii = {
   extraSmall: 8,
   small: 12,

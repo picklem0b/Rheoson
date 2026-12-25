@@ -1,3 +1,4 @@
+/** Selectable pill chip for filters and option groups. */
 import { StyleSheet, View } from 'react-native';
 
 import { withAlpha } from '@/theme/tokens/color.util';

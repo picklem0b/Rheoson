@@ -1,3 +1,4 @@
+/** Hex color math: mixing, alpha, luminance, contrast, and dark-background luminance clamping. */
 const HEX_PATTERN = /^#([0-9a-f]{6})$/i;
 
 function parseHex(hex: string): [number, number, number] {

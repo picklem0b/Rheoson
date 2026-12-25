@@ -1,3 +1,4 @@
+/** Error-state panel with message and retry action. */
 import { StyleSheet, View } from 'react-native';
 
 import { layout } from '@/theme/tokens/layout.tokens';

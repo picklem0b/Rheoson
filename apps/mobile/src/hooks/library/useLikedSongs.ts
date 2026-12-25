@@ -1,3 +1,4 @@
+/** Reads the Liked Songs playlist from SQLite through the shared data services. */
 import { useQuery } from '@tanstack/react-query';
 
 import { queryKeys } from '@/api/query/query.keys';

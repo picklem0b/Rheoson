@@ -1,3 +1,4 @@
+/** Route, label, and icon metadata for the four shell tabs. */
 import type { IconName } from '@/components/ui/icon.map';
 
 export interface ShellTabMeta {

@@ -1,3 +1,4 @@
+/** Figtree type scale, weight mapping, bold boost, and font-scale limits. */
 export const figtreeFontFamily = 'Figtree';
 export const BOLD_FONT_BOOST = 120;
 export const MAX_FONT_SCALE = 1.3;

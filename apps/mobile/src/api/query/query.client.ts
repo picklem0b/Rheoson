@@ -1,3 +1,8 @@
+/**
+ * Shared TanStack Query setup for the guest data layer.
+ * Queries stay fresh for 60 s and stay cached for 24 h. Only transient
+ * network, timeout, and InnerTube 408/429/5xx errors retry, at most twice.
+ */
 import { QueryClient } from '@tanstack/react-query';
 
 import { HttpNetworkError, RequestTimeoutError } from '../http/http.transport';
@@ -7,6 +12,7 @@ export const MAX_QUERY_RETRIES = 2;
 export const DEFAULT_QUERY_STALE_TIME_MS = 60_000;
 export const DEFAULT_QUERY_GC_TIME_MS = 24 * 60 * 60 * 1000;
 
+/** Retries transient failures only; client errors such as 400 or 404 fail at once. */
 export function shouldRetryQuery(failureCount: number, error: unknown): boolean {
   if (failureCount >= MAX_QUERY_RETRIES) {
     return false;
@@ -27,6 +33,7 @@ export interface CreateQueryClientOptions {
   gcTime?: number;
 }
 
+/** Builds a query client with the app defaults; tests override retry or cache timers. */
 export function createQueryClient(options: CreateQueryClientOptions = {}): QueryClient {
   return new QueryClient({
     defaultOptions: {

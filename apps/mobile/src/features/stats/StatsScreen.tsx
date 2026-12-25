@@ -1,3 +1,4 @@
+/** Stats tab placeholder; listening charts and history arrive in Phase 9. */
 import { EmptyState } from '@/components/ui/EmptyState';
 import { GlassSurface } from '@/components/ui/GlassSurface';
 import { TabScaffold } from '@/components/layout/TabScaffold';

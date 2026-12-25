@@ -1,3 +1,4 @@
+/** Floating glass tab bar with roving selection and tab-history back behavior. */
 import type { BottomTabBarProps } from 'expo-router/js-tabs';
 import { StyleSheet, View } from 'react-native';
 

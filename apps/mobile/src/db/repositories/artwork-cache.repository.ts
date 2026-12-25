@@ -1,3 +1,4 @@
+/** SQLite cache for artwork URL lookups, with age and size trimming helpers. */
 import type { ArtworkCacheEntry } from '@/types/library/library.types';
 
 import type { SqlDatabase } from '../client/sql.database';

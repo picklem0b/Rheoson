@@ -1,3 +1,4 @@
+/** Tab navigator for Feed, Stats, Library, and Search with the custom glass tab bar. */
 import { Tabs } from 'expo-router/js-tabs';
 
 import { AppTabBar } from '@/components/layout/AppTabBar';

@@ -1,3 +1,4 @@
+/** Theme value shape and React context shared by ThemeProvider and useTheme. */
 import { createContext } from 'react';
 
 import type { ThemeColors, ThemeName } from '../tokens/colors.tokens';

@@ -1,3 +1,9 @@
+/**
+ * Text normalization for track titles and artist lines from YouTube Music.
+ * Removes channel noise such as Topic and VEVO suffixes, detects stat text
+ * (plays, subscribers, durations), splits featured artists safely, and builds
+ * keys for scrobbling and discovery.
+ */
 const TOPIC_SUFFIX = /\s*-\s*topic$/i;
 const VEVO_SUFFIX = /\s*vevo$/i;
 const TITLE_SUFFIX =
@@ -107,6 +113,7 @@ export function normalizeTrackText(value: string): string {
   return value.trim().replace(COLLAPSE_SPACES, ' ');
 }
 
+/** Detects localized play, view, listener, subscriber, duration, and year labels. */
 export function isPlayCountOrStat(raw: string | null | undefined): boolean {
   if (!raw || !raw.trim()) {
     return false;
@@ -192,6 +199,7 @@ export function isPlayCountOrStat(raw: string | null | undefined): boolean {
   return false;
 }
 
+/** Splits featured artists while keeping known band names such as Earth, Wind & Fire intact. */
 export function splitArtists(rawArtist: string | null | undefined): string[] {
   if (!rawArtist || !rawArtist.trim()) {
     return [];
@@ -220,6 +228,7 @@ export function primaryArtist(rawArtist: string | null | undefined): string {
   return splitArtists(rawArtist)[0] ?? '';
 }
 
+/** Removes Topic/VEVO channel suffixes and video-title tags before scrobbling or storing. */
 export function cleanScrobbleMetadata(title: string, artist: string): {
   title: string;
   artist: string;
@@ -235,6 +244,7 @@ export function cleanScrobbleMetadata(title: string, artist: string): {
   };
 }
 
+/** Builds a loose title|artist key for matching the same song across discovery sources. */
 export function normalizedDiscoveryKey(title: string, artist: string): string {
   const cleaned = cleanScrobbleMetadata(title, artist);
   const stripped = cleaned.title
@@ -247,6 +257,7 @@ export function normalizedDiscoveryKey(title: string, artist: string): string {
   return `${titlePart}|${artistPart}`;
 }
 
+/** Builds a cleaned lowercase key for history and play statistics rows. */
 export function listeningTrackKey(title: string, artist: string): string {
   const cleaned = cleanScrobbleMetadata(title, artist);
   return `${cleaned.title.trim()}|${cleaned.artist.trim()}`.toLowerCase();

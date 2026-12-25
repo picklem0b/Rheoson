@@ -1,3 +1,8 @@
+/**
+ * Shared models for InnerTube content, home feed pages, and resolved audio
+ * streams. These types stay free of React Native imports so tests and the
+ * native resolver can use them.
+ */
 export interface YouTubeMusicTrack {
   videoId: string;
   title: string;
@@ -150,10 +155,12 @@ export interface StreamResolveOptions {
 export const DEFAULT_STREAM_USER_AGENT =
   'Mozilla/5.0 (Windows NT 10.0; Win64; x64; rv:140.0) Gecko/20100101 Firefox/140.0';
 
+/** Cache key that changes when URL auth scope or expiry changes, forcing a fresh stream. */
 export function audioStreamMediaCacheKey(stream: AudioStream): string {
   return `youtube:${stream.videoId}:${stream.clientProfile}:${stream.itag ?? -1}:${stream.authScope}:${stream.expiresAtEpochMs ?? 0}`;
 }
 
+/** Checks that a stream is audio-only, HLS-free, and within the optional bitrate cap. */
 export function audioStreamMeetsBitrateLimit(
   stream: AudioStream,
   maxBitrateBps?: number | null,

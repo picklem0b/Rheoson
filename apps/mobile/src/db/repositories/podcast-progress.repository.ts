@@ -1,3 +1,4 @@
+/** SQLite store for per-episode podcast position, duration, and completion state. */
 import type { PodcastProgress } from '@/types/library/library.types';
 
 import type { SqlDatabase } from '../client/sql.database';

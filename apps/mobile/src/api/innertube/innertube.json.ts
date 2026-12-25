@@ -1,3 +1,8 @@
+/**
+ * Defensive readers and walkers for untrusted InnerTube JSON.
+ * YouTube response shapes change often, so parsers use these helpers to read
+ * nested fields, text runs, renderers, and page types without unsafe casts.
+ */
 export type JsonObject = Record<string, unknown>;
 
 export function isJsonObject(value: unknown): value is JsonObject {
@@ -60,6 +65,7 @@ export function objectArray(value: unknown): JsonObject[] {
   return out;
 }
 
+/** Collects every object stored under key in depth-first order. */
 export function collectObjects(root: unknown, key: string): JsonObject[] {
   const output: JsonObject[] = [];
   const walk = (node: unknown): void => {
@@ -83,6 +89,7 @@ export function collectObjects(root: unknown, key: string): JsonObject[] {
   return output;
 }
 
+/** Collects nested objects for several keys, grouped in the order the keys are given. */
 export function collectObjectsForKeys(root: unknown, keys: string[]): JsonObject[] {
   const found = new Map<string, JsonObject[]>();
   for (const key of keys) {
@@ -109,6 +116,7 @@ export function collectObjectsForKeys(root: unknown, keys: string[]): JsonObject
   return keys.flatMap((key) => found.get(key) ?? []);
 }
 
+/** Returns the first string value stored under key anywhere in the tree. */
 export function findStringDeep(element: unknown, key: string): string | null {
   if (Array.isArray(element)) {
     for (const item of element) {
@@ -135,6 +143,7 @@ export function findStringDeep(element: unknown, key: string): string | null {
   return null;
 }
 
+/** Joins text runs with no separator, then falls back to simpleText. */
 export function runsText(node: unknown): string | null {
   const object = asJsonObject(node);
   if (!object) {
@@ -154,6 +163,7 @@ export function runsText(node: unknown): string | null {
   return simple || null;
 }
 
+/** Reads the supported page type from a browse navigation endpoint. */
 export function parsePageType(navEndpoint: JsonObject | null): string | null {
   const browse = objField(navEndpoint, 'browseEndpoint');
   if (!browse) {

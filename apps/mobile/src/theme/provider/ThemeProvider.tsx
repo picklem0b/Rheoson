@@ -1,3 +1,7 @@
+/**
+ * Resolves the active theme from a controlled override, saved choice, or OS
+ * scheme, applies AMOLED and platform glass flags, and provides theme values.
+ */
 import { isLiquidGlassAvailable } from 'expo-glass-effect';
 import {
   useCallback,

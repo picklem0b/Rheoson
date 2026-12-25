@@ -1,3 +1,4 @@
+/** Search tab shell with a search field and empty state; results arrive in Phase 7. */
 import { useState } from 'react';
 
 import { EmptyState } from '@/components/ui/EmptyState';

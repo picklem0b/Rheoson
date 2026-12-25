@@ -1,3 +1,4 @@
+/** Sheet for theme choice, AMOLED on dark themes, and haptics; writes to the settings store. */
 import { StyleSheet, View } from 'react-native';
 
 import { AppText } from '@/components/ui/AppText';

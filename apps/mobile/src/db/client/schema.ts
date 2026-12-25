@@ -1,3 +1,7 @@
+/**
+ * Room v17-equivalent SQLite schema and forward-only migrations.
+ * Tables are created idempotently and PRAGMA user_version tracks the version.
+ */
 import type { SqlDatabase } from './sql.database';
 
 export const SCHEMA_VERSION = 1;
@@ -109,6 +113,7 @@ export const MIGRATIONS: readonly SchemaMigration[] = [
   { version: 1, statements: SCHEMA_V1 },
 ];
 
+/** Thrown when the database was written by a newer app version than this build supports. */
 export class DatabaseVersionError extends Error {
   constructor(public readonly foundVersion: number, public readonly supportedVersion: number) {
     super(
@@ -118,6 +123,7 @@ export class DatabaseVersionError extends Error {
   }
 }
 
+/** Applies each pending migration in a transaction and rejects newer databases. */
 export async function migrateDatabase(db: SqlDatabase): Promise<void> {
   const row = await db.getFirstAsync<{ user_version: number }>('PRAGMA user_version');
   let version = row?.user_version ?? 0;

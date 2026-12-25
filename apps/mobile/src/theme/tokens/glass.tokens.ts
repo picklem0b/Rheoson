@@ -1,3 +1,4 @@
+/** Liquid-glass recipe values shared by GlassSurface and its fallback tinting. */
 export const glass = {
   blurBase: 8,
   blurBright: 12,

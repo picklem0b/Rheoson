@@ -1,3 +1,4 @@
+/** Logical icon names mapped to iOS SF Symbols and Android symbols. */
 import type { AndroidSymbol, SFSymbol } from 'expo-symbols';
 
 export type IconName =

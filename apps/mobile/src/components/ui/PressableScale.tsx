@@ -1,3 +1,4 @@
+/** Pressable wrapper with spring scale animation and optional haptic feedback. */
 import * as Haptics from 'expo-haptics';
 import type { ReactNode } from 'react';
 import {

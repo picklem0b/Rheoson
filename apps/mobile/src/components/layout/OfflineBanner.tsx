@@ -1,3 +1,4 @@
+/** Animated banner below the status bar while offline; respects reduced motion. */
 import { useNetworkState } from 'expo-network';
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';

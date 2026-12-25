@@ -1,3 +1,4 @@
+/** Theme-aware text with typography variants, semantic colors, and font-scale handling. */
 import { Text, type StyleProp, type TextProps, type TextStyle } from 'react-native';
 
 import type { ThemeColors } from '@/theme/tokens/colors.tokens';

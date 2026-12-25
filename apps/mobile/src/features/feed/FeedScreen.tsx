@@ -1,3 +1,4 @@
+/** Feed tab shell with the Appearance entry; real feed shelves arrive in Phase 7. */
 import { useState } from 'react';
 import { StyleSheet } from 'react-native';
 

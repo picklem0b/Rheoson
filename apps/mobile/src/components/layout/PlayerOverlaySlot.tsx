@@ -1,3 +1,4 @@
+/** Touch-transparent absolute host above the navigator for the player UI. */
 import type { ReactNode } from 'react';
 import { StyleSheet, View } from 'react-native';
 

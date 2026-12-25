@@ -1,3 +1,9 @@
+/**
+ * Static InnerTube endpoints, public web keys, client versions, browse IDs,
+ * search filters, limits, and small ID helpers.
+ * Public web keys are used first; fallbacks keep requests working when the
+ * web config cannot be scraped.
+ */
 export const YOUTUBE_MUSIC_ORIGIN = 'https://music.youtube.com';
 export const YOUTUBE_ORIGIN = 'https://www.youtube.com';
 export const MUSIC_API = `${YOUTUBE_MUSIC_ORIGIN}/youtubei/v1`;
@@ -53,6 +59,7 @@ export const CLIENT_IDS: Record<string, string> = {
   VISIONOS: '101',
 };
 
+/** Extracts a playlist ID from a URL or raw value. */
 export function extractPlaylistId(input: string): string {
   const clean = input.trim();
   if (clean.includes('list=')) {
@@ -64,6 +71,7 @@ export function extractPlaylistId(input: string): string {
   return clean;
 }
 
+/** Adds the VL playlist prefix once; already-prefixed IDs pass through. */
 export function playlistBrowseId(rawId: string): string {
   if (
     rawId.startsWith('VL') ||
@@ -76,6 +84,7 @@ export function playlistBrowseId(rawId: string): string {
   return `VL${rawId}`;
 }
 
+/** Checks that a visitor data token is long enough and uses only allowed URL-safe characters. */
 export function isValidVisitorData(token: string | null | undefined): token is string {
   if (!token || !token.trim()) {
     return false;

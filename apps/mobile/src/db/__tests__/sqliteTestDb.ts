@@ -1,3 +1,7 @@
+/**
+ * In-memory SQLite adapter for tests, backed by Node's built-in node:sqlite.
+ * Mirrors the async SqlDatabase interface used by expo-sqlite in the app.
+ */
 import { DatabaseSync } from 'node:sqlite';
 
 import { migrateDatabase } from '@/db/client/schema';
@@ -25,6 +29,7 @@ export interface TestDb {
   close(): void;
 }
 
+/** Opens a fresh in-memory database and runs migrations unless migrate is false. */
 export async function openTestDatabase(options: { migrate?: boolean } = {}): Promise<TestDb> {
   const raw = new DatabaseSync(':memory:') as unknown as NodeDatabase;
   const db: SqlDatabase = {

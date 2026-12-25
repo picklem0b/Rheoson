@@ -1,3 +1,7 @@
+/**
+ * Local library models persisted by SQLite repositories.
+ * Field names follow the Android Room entities so data ports stay predictable.
+ */
 export interface GeneratedTrack {
   name: string;
   artist: string;

@@ -1,3 +1,4 @@
+/** SQLite play statistics: play and skip counts, listening time, and date-window summaries. */
 import type { SongPlayStats, SongPlayStatsSummary } from '@/types/library/library.types';
 
 import type { SqlDatabase } from '../client/sql.database';

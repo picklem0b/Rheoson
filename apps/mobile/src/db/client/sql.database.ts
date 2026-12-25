@@ -1,3 +1,8 @@
+/**
+ * Narrow async SQL interface shared by SQLite-backed code.
+ * Repositories depend on this shape; production uses expo-sqlite and tests
+ * use an in-memory node:sqlite adapter.
+ */
 export type SqlBindValue = string | number | null;
 
 export interface SqlRunResult {

@@ -1,3 +1,4 @@
+/** Modal sheet with backdrop, scrollable body, and header actions. */
 import { useEffect, type ReactNode } from 'react';
 import {
   Modal,

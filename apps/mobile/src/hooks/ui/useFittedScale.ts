@@ -1,3 +1,7 @@
+/**
+ * Clamps system font scaling and computes a layout scale for narrow screens.
+ * Keeps text readable without letting extreme accessibility settings break layout.
+ */
 import { useWindowDimensions } from 'react-native';
 
 import { layout } from '@/theme/tokens/layout.tokens';

@@ -1,7 +1,14 @@
+/**
+ * Central query-key factory. Hooks and mutations use these keys so cache
+ * invalidation reaches every screen that shows the same data.
+ */
+
+/** Lowercases and collapses whitespace so ' Daft  Punk ' and 'daft punk' share one cache entry. */
 export function normalizeSearchQuery(query: string): string {
   return query.trim().replace(/\s+/g, ' ').toLowerCase();
 }
 
+/** Trims remote IDs so equivalent playlist and track keys share cache entries. */
 export function normalizeQueryId(value: string): string {
   return value.trim();
 }

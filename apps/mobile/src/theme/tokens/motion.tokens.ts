@@ -1,3 +1,4 @@
+/** Durations, spring presets, easings, press scale, and Reanimated spring helpers. */
 export const durations = {
   quick: 160,
   standard: 300,

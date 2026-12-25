@@ -1,3 +1,4 @@
+/** Empty-state panel with icon, title, message, and optional action. */
 import { StyleSheet, View } from 'react-native';
 
 import { layout } from '@/theme/tokens/layout.tokens';

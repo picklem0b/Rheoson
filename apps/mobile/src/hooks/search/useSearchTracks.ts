@@ -1,3 +1,7 @@
+/**
+ * Searches YouTube Music tracks through InnerTube.
+ * Blank queries stay disabled. Results remain fresh for 2 minutes.
+ */
 import { useQuery } from '@tanstack/react-query';
 
 import { queryKeys } from '@/api/query/query.keys';

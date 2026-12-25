@@ -1,3 +1,4 @@
+/** Animated segmented selector with a sliding indicator and theme-aware colors. */
 import { useEffect } from 'react';
 import { StyleSheet, View } from 'react-native';
 import Animated, {

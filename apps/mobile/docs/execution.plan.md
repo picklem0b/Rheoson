@@ -37,7 +37,9 @@ git push origin rheoson-v3 --follow-tags
 - Phase 3 data layer is complete: `v3.6.3.1` models and SQLite stores,
   `v3.6.3.2` InnerTube client and stream resolver contract, `v3.6.3.3` query
   layer, feed cache, services, and hooks, `v3.6.3.4` EAS profiles and exit
-  checks. Next up is Phase 4, the audio engine spike on a real device.
+  checks. Source folders were organized in `v3.6.3.5` and module comments were
+  added in `v3.6.3.6`. Next up is Phase 4, the audio engine spike on a real
+  device.
 
 ## Out of scope for the first pass
 

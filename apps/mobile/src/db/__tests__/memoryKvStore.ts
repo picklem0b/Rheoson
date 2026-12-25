@@ -1,3 +1,4 @@
+/** In-memory KeyValueStore used by tests in place of expo-sqlite kv-store. */
 import type { KeyValueStore } from '@/db/cache/feed.cache';
 
 export interface MemoryKeyValueStore extends KeyValueStore {
