@@ -46,9 +46,15 @@ downloads and offline playback need the engine.
   added in `v3.6.3.6`.
 - The plan was reordered so UI phases 4 to 10 run before the audio engine.
   Phase scopes are unchanged.
-- Phase 4 (Feed and search) started at `v3.6.4.1` with the Android screen
-  audit, shared media cards, Feed shelves, and Search song results. Next slices
-  follow [ui.port.plan.md](ui.port.plan.md). The real audio engine lands in
+- Phase 4 (Feed and search) is complete through `v3.6.4.4`: shared media
+  cards, Feed shelves, chips and continuation pages, Search suggestions,
+  recent searches, tabs and top result, track menu, add to playlist, and Liked
+  Songs.
+- Phase 5 (Player UI) is complete in code through `v3.6.5.2`: mini player,
+  full player, stub progress clock, seek bar, transport, shuffle, repeat,
+  like, queue panel with reorder and remove controls, and sleep timer.
+  Device playback waits for Phase 11; swipe-to-remove and morph polish stay
+  for later phases. Next is Phase 6 (Lyrics). The real audio engine lands in
   Phase 11 after the UI phases.
 
 ## Out of scope for the first pass

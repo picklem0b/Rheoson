@@ -24,13 +24,13 @@ Status values: **done**, **in progress**, **placeholder**, **todo**, **deferred*
 | Shell and tabs | `shell/MainShell.kt`, `navigation/NavGraph.kt` | `src/app/(tabs)/_layout.tsx`, `src/components/layout/AppTabBar.tsx` | done |
 | Root boot and overlays | `ui/player/PlayerHost.kt` | `src/app/_layout.tsx`, `src/components/layout/PlayerOverlaySlot.tsx` | done shell |
 | Login and restore | `auth/LoginScreen.kt` | `src/app/login.tsx`, `src/features/auth/LoginScreen.tsx` | todo |
-| Feed | `feed/FeedScreen.kt`, `feed/FeedCards.kt`, `feed/FeedShelves.kt`, `feed/cards/*` | `src/features/feed/FeedScreen.tsx`, `src/features/feed/components/*`, `src/components/media/ShelfCard.tsx` | in progress |
-| Search | `search/SearchScreen.kt`, `search/TopSongBackground.kt` | `src/features/search/SearchScreen.tsx`, `src/components/media/TrackRow.tsx` | in progress |
+| Feed | `feed/FeedScreen.kt`, `feed/FeedCards.kt`, `feed/FeedShelves.kt`, `feed/cards/*` | `src/features/feed/FeedScreen.tsx`, `src/features/feed/components/*`, `src/components/media/ShelfCard.tsx` | done |
+| Search | `search/SearchScreen.kt`, `search/TopSongBackground.kt` | `src/features/search/SearchScreen.tsx`, `src/components/media/TrackRow.tsx` | done |
 | Stats tab (Home) | `home/HomeScreen.kt`, `home/HomeScreenHeader.kt` | `src/features/stats/StatsScreen.tsx` | placeholder |
 | Library tab | `playlist/PlaylistScreen.kt` | `src/features/library/LibraryScreen.tsx` | placeholder |
-| Mini player | `player/MiniPlayer.kt` | `src/features/player/MiniPlayer.tsx` | todo |
-| Full player | `player/FullPlayer.kt`, `player/NowPlaying*.kt`, `player/QueuePanel.kt` | `src/features/player/FullPlayer.tsx`, `src/features/queue/QueuePanel.tsx` | todo |
-| Player sheets | `player/AudioControlsSheet.kt`, `player/SleepTimer.kt`, `common/TrackContextMenuSheet.kt` | `src/features/player/components/*`, `src/features/player/TrackMenuSheet.tsx` | todo |
+| Mini player | `player/MiniPlayer.kt` | `src/features/player/MiniPlayer.tsx` | done |
+| Full player | `player/FullPlayer.kt`, `player/NowPlaying*.kt`, `player/QueuePanel.kt` | `src/features/player/FullPlayer.tsx`, `src/features/queue/QueuePanel.tsx` | done |
+| Player sheets | `player/AudioControlsSheet.kt`, `player/SleepTimer.kt`, `common/TrackContextMenuSheet.kt` | `src/features/player/SleepTimerSheet.tsx`, `src/features/player/TrackMenuSheet.tsx` | in progress |
 | Playlist detail | `playlist/PlaylistDetailScreen.kt` | `src/features/playlists/PlaylistDetailScreen.tsx` | todo |
 | Feed playlist detail | `feed/FeedPlaylistDetailScreen.kt` | `src/features/playlists/FeedPlaylistDetailScreen.tsx` | todo |
 | Artist detail | `artist/ArtistDetailScreen.kt`, `artist/ArtistDetailCards.kt` | `src/features/discovery/ArtistDetailScreen.tsx` | todo |
@@ -55,7 +55,7 @@ Status values: **done**, **in progress**, **placeholder**, **todo**, **deferred*
 
 | Phase | Save-point tags | Scope | Exit check |
 | --- | --- | --- | --- |
-| 4 — Feed and search | `v3.6.4.x` | `.1` Audit, shared media cards, Feed shelves from real data, Search songs from real data, loading/error/empty/refresh states. `.2` Feed chips and continuation pages, Search filter tabs, top result, suggestions, recent searches. `.3` Track menu, add to playlist, Liked Songs. | Feed and search are usable end to end. |
+| 4 — Feed and search | `v3.6.4.x` | `.1` Audit, shared media cards, Feed shelves from real data, Search songs from real data, loading/error/empty/refresh states. `.2` Feed chips and continuation pages. `.3` Search filter tabs, top result, suggestions, recent searches. `.4` Track menu, add to playlist, Liked Songs. | Feed and search are usable end to end. |
 | 5 — Player UI | `v3.6.5.x` | Mini player, full player, Now Playing, queue, seek, transport, like, sleep timer against the stub adapter. | Player opens, seeks, and changes queue state; device playback confirmed in Phase 11. |
 | 6 — Lyrics | `v3.6.6.x` | Synced/plain lyrics UI, karaoke renderer, tap-to-seek, offset/size, provider stub, share lyric screens. | Review lyrics smoothness and look with sample/stored lyrics. |
 | 7 — Library and playlists | `v3.6.7.x` | Library tab, filters, grid/list, playlist detail, feed playlist detail, create/edit/reorder, pinned items, play and shuffle. | Playlists and likes survive restart. |

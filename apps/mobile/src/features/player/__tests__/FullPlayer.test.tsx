@@ -73,11 +73,13 @@ describe('FullPlayer', () => {
   });
 
   it('shows an empty state and closes or replaces to the root', async () => {
-    const { getByTestId, getByText, rerender } = await render(screenTree());
+    const { getByTestId, getByText, queryByTestId, rerender } =
+      await render(screenTree());
 
     expect(getByTestId('player.screen')).toBeTruthy();
     expect(getByTestId('player.empty')).toBeTruthy();
     expect(getByText('Nothing playing')).toBeTruthy();
+    expect(queryByTestId('player.queueButton')).toBeNull();
 
     await fireEvent.press(getByTestId('player.close'));
     expect(mockRouter.back).toHaveBeenCalledTimes(1);
@@ -175,5 +177,49 @@ describe('FullPlayer', () => {
     expect(getByText('Liked')).toBeTruthy();
     await fireEvent.press(getByTestId('player.like'));
     expect(mutate).toHaveBeenLastCalledWith({ track: TRACK_A, liked: false });
+  });
+
+  it('opens the queue panel and switches tracks from it', async () => {
+    usePlayerStore.getState().playQueue([TRACK_A, TRACK_B], 0);
+    const { getByTestId, getByText, queryByTestId } = await render(
+      screenTree(),
+    );
+
+    await fireEvent.press(getByTestId('player.queueButton'));
+    expect(getByTestId('queuePanel.sheet')).toBeTruthy();
+    expect(getByText('Up next')).toBeTruthy();
+
+    await fireEvent.press(getByTestId('queue.row.1.main'));
+    expect(usePlayerStore.getState().currentIndex).toBe(1);
+    expect(getByTestId('player.title').props.children).toBe('Aerodynamic');
+    expect(queryByTestId('queuePanel.sheet')).toBeNull();
+  });
+
+  it('opens the sleep timer sheet and updates the active label', async () => {
+    usePlayerStore.getState().playQueue([TRACK_A], 0);
+    const { getByTestId, getByText, queryByTestId } = await render(
+      screenTree(),
+    );
+
+    expect(getByTestId('player.sleepTimer').props.accessibilityLabel).toBe(
+      'Sleep timer',
+    );
+    await fireEvent.press(getByTestId('player.sleepTimer'));
+    expect(getByTestId('sleepTimer.sheet')).toBeTruthy();
+
+    await fireEvent.press(getByTestId('sleepTimer.option.15'));
+    expect(usePlayerStore.getState().sleepTimerMinutes).toBe(15);
+    expect(queryByTestId('sleepTimer.sheet')).toBeNull();
+    expect(getByTestId('player.sleepTimer').props.accessibilityLabel).toBe(
+      'Sleep timer, 15 minutes',
+    );
+    expect(getByText('Sleep timer \u00b7 15 min')).toBeTruthy();
+
+    await fireEvent.press(getByTestId('player.sleepTimer'));
+    await fireEvent.press(getByTestId('sleepTimer.option.off'));
+    expect(usePlayerStore.getState().sleepTimerMinutes).toBeNull();
+    expect(getByTestId('player.sleepTimer').props.accessibilityLabel).toBe(
+      'Sleep timer',
+    );
   });
 });

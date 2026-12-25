@@ -2,15 +2,18 @@
 
 React Native (Expo SDK 58) port of the Rheoson music app for iOS and Android.
 
-**Status: Phase 4 (Feed and search) in progress.** The app opens on a gated four-tab shell
-(Feed, Stats, Library, Search) with a floating glass tab bar, offline banner,
-and a root player overlay slot. The Appearance sheet in the Feed header
-switches themes, AMOLED, and haptic feedback; settings persist across restarts.
-The guest data layer covers the InnerTube client and parsers, local SQLite
-repositories, secure storage, TanStack Query hooks, and a cached home feed.
-Feed shelves and Search song results now use real InnerTube data with loading,
-error, empty, and refresh states. Screens stay free of developer notes; the
-port follows the Android app 1:1.
+**Status: Phase 5 (Player UI) complete in code; Phase 6 (Lyrics) is next.** The
+app opens on a gated four-tab shell (Feed, Stats, Library, Search) with a
+floating glass tab bar, offline banner, and a root player overlay slot.
+The Appearance sheet in the Feed header switches themes, AMOLED, and haptic
+feedback; settings persist across restarts. The guest data layer covers the
+InnerTube client and parsers, local SQLite repositories, secure storage,
+TanStack Query hooks, and a cached home feed. Feed shelves, chips, and Search
+suggestions, recent searches, top result, and tabbed results use real InnerTube
+data with loading, error, empty, and refresh states. Track options, Add to
+playlist, and Liked Songs use local SQLite stores. Mini and full player UI,
+seek bar, transport, shuffle, repeat, like, queue panel, and sleep timer run
+against the engine-free player store; real audio playback lands in Phase 11.
 
 ## Stack
 
@@ -94,7 +97,10 @@ Link the Expo project once with `npx eas-cli init` before running a cloud build.
 - The offline banner floats below the status bar when the device is offline or
   the internet is unreachable, with reduced-motion support.
 - `PlayerOverlaySlot` is an absolute-fill, touch-transparent host above the
-  navigator for the player UI in later phases.
+  navigator for the mini player. The full player opens as a modal route at
+  `/player`; Liked Songs opens at `/liked`.
+- The player store drives the mini player, full player, queue panel, and
+  sleep timer. A stub progress clock fills in for audio until Phase 11.
 
 ## App config
 
@@ -129,10 +135,13 @@ apps/mobile/
     │   ├── _layout.tsx      # splash gate, providers, overlays
     │   └── (tabs)/          # Feed, Stats, Library, Search routes
     ├── features/            # domain UI and logic, one folder per domain
-    │   ├── feed/            # Feed shelves, card layout, loading skeleton
+    │   ├── feed/            # Feed shelves, chips, card layout, loading skeleton
     │   ├── stats/           # Stats tab placeholder
     │   ├── library/         # Library tab placeholder
-    │   ├── search/          # Search screen and song results
+    │   ├── search/          # Search, suggestions, recent searches, results
+    │   ├── player/          # Mini/full player, seek bar, track and sleep sheets
+    │   ├── queue/           # Queue panel with reorder and remove
+    │   ├── playlists/       # Liked Songs and add-to-playlist sheet
     │   └── settings/        # Appearance sheet
     ├── components/
     │   ├── layout/          # AppTabBar, TabScaffold, OfflineBanner, PlayerOverlaySlot
@@ -155,13 +164,15 @@ apps/mobile/
     ├── hooks/
     │   ├── feed/            # Feed queries
     │   ├── search/          # Search queries
-    │   ├── library/         # Likes and library mutations
+    │   ├── library/         # Likes and playlist mutations
+    │   ├── player/          # Stub progress clock and sleep timer
     │   └── ui/              # motion and layout hooks
     ├── lib/
     │   ├── crypto/          # hashing helpers
     │   ├── storage/         # secure storage wrapper
     │   └── track/           # track identity and text helpers
     ├── stores/
+    │   ├── player/          # queue, playback state, sleep timer store
     │   └── settings/        # settings schema, storage, Zustand store
     ├── theme/
     │   ├── tokens/          # color, type, space, radius, motion, glass tokens
@@ -176,9 +187,9 @@ Tests sit in `__tests__/` folders next to the files they cover.
 
 CI lives at the repository root in `.github/workflows/mobile.yml`.
 
-Planned feature folders under `src/features/`: `player`, `lyrics`, `queue`,
-`playlists`, `wrapped`, `downloads`, `imports`, `discovery`. Each domain gets
-its own nested folders when implemented.
+Planned feature folders under `src/features/`: `lyrics`, `wrapped`,
+`downloads`, `imports`, `discovery`. Each domain gets its own nested folders
+when implemented.
 
 ## Naming rules
 

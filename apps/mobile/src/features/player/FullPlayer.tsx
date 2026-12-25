@@ -3,6 +3,7 @@
  * shuffle/repeat, and like. Uses the engine-free player store.
  */
 import { useRouter } from 'expo-router';
+import { useState } from 'react';
 import { ScrollView, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
@@ -12,6 +13,8 @@ import { EmptyState } from '@/components/ui/EmptyState';
 import { Icon } from '@/components/ui/Icon';
 import { PressableScale } from '@/components/ui/PressableScale';
 import { PlayerSeekBar } from '@/features/player/PlayerSeekBar';
+import { SleepTimerSheet } from '@/features/player/SleepTimerSheet';
+import { QueuePanel } from '@/features/queue/QueuePanel';
 import { useLikedSongs } from '@/hooks/library/useLikedSongs';
 import { useSetTrackLiked } from '@/hooks/library/useSetTrackLiked';
 import { sameSongAs } from '@/lib/track/track.identity';
@@ -32,6 +35,9 @@ export function FullPlayer() {
   const durationMs = usePlayerStore((state) => state.durationMs);
   const repeatMode = usePlayerStore((state) => state.repeatMode);
   const shuffleEnabled = usePlayerStore((state) => state.shuffleEnabled);
+  const sleepTimerMinutes = usePlayerStore(
+    (state) => state.sleepTimerMinutes,
+  );
   const togglePlay = usePlayerStore((state) => state.togglePlay);
   const seekTo = usePlayerStore((state) => state.seekTo);
   const next = usePlayerStore((state) => state.next);
@@ -40,6 +46,8 @@ export function FullPlayer() {
   const cycleRepeat = usePlayerStore((state) => state.cycleRepeat);
   const likedSongs = useLikedSongs();
   const setLiked = useSetTrackLiked();
+  const [queueOpen, setQueueOpen] = useState(false);
+  const [sleepOpen, setSleepOpen] = useState(false);
   const liked =
     track !== null &&
     (likedSongs.data ?? []).some((item) => sameSongAs(item, track));
@@ -102,7 +110,25 @@ export function FullPlayer() {
           >
             Now Playing
           </AppText>
-          <View style={styles.headerButton} />
+          {track ? (
+            <PressableScale
+              testID="player.queueButton"
+              accessibilityLabel="Open queue"
+              onPress={() => setQueueOpen(true)}
+              haptic="light"
+              style={[
+                styles.headerButton,
+                {
+                  backgroundColor: theme.colors.surfaceContainerHigh,
+                  borderRadius: radii.pill,
+                },
+              ]}
+            >
+              <Icon name="queue" size={22} color="onSurface" />
+            </PressableScale>
+          ) : (
+            <View style={styles.headerButton} />
+          )}
         </View>
 
         {!track ? (
@@ -256,7 +282,7 @@ export function FullPlayer() {
                 </PressableScale>
               </View>
 
-              <View style={styles.actions}>
+              <View style={[styles.actions, { gap: spacing[3] }]}>
                 <PressableScale
                   testID="player.like"
                   accessibilityLabel={liked ? 'Unlike' : 'Like'}
@@ -286,11 +312,58 @@ export function FullPlayer() {
                     {liked ? 'Liked' : 'Like'}
                   </AppText>
                 </PressableScale>
+                <PressableScale
+                  testID="player.sleepTimer"
+                  accessibilityLabel={
+                    sleepTimerMinutes === null
+                      ? 'Sleep timer'
+                      : `Sleep timer, ${sleepTimerMinutes} minutes`
+                  }
+                  onPress={() => setSleepOpen(true)}
+                  haptic="selection"
+                  style={[
+                    styles.actionButton,
+                    {
+                      backgroundColor: theme.colors.surfaceContainerLow,
+                      borderRadius: radii.pill,
+                      gap: spacing[3],
+                      paddingHorizontal: spacing[5],
+                    },
+                  ]}
+                >
+                  <Icon
+                    name="clock"
+                    size={20}
+                    color={
+                      sleepTimerMinutes === null
+                        ? 'onSurfaceVariant'
+                        : 'primary'
+                    }
+                  />
+                  <AppText
+                    variant="labelLarge"
+                    color={
+                      sleepTimerMinutes === null
+                        ? 'onSurfaceVariant'
+                        : 'primary'
+                    }
+                  >
+                    {sleepTimerMinutes === null
+                      ? 'Sleep timer'
+                      : `Sleep timer \u00b7 ${sleepTimerMinutes} min`}
+                  </AppText>
+                </PressableScale>
               </View>
             </View>
           </>
         )}
       </ScrollView>
+      {queueOpen && track ? (
+        <QueuePanel onClose={() => setQueueOpen(false)} />
+      ) : null}
+      {sleepOpen && track ? (
+        <SleepTimerSheet onClose={() => setSleepOpen(false)} />
+      ) : null}
     </View>
   );
 }
@@ -362,6 +435,7 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
+    flexWrap: 'wrap',
   },
   actionButton: {
     minHeight: layout.androidTouchTarget,
