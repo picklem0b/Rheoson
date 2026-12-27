@@ -990,6 +990,10 @@ internal suspend fun InnerTubeMusicApi.resolveDirectClientStream(
                 delay(DEFERRED_PROBE_DELAY_MS)
                 // Cool the client down so the player's error retry resolves a fresh URL.
                 if (!probeStream(first, "deferred-probe")) {
+                    com.rheoson.app.playback.PlaybackDiagnostics.event(
+                        "Stream",
+                        "deferred-probe-fail vid=$videoId client=${first.clientProfile} itag=${first.itag}",
+                    )
                     invalidateCache(videoId)
                     reportPlaybackFailure(videoId, first)
                 }
