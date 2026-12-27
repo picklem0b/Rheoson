@@ -244,10 +244,10 @@ android {
         // Crash reporting stays off unless the build environment supplies a DSN.
         val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() } ?: ""
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
-        minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: 29
+        minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 55
-        versionName = "3.5.31"
+        versionCode = 56
+        versionName = "3.5.32"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
