@@ -95,6 +95,7 @@ class PlaylistViewModel @Inject constructor(
     private val trackDownloadManager: com.rheoson.app.data.download.TrackDownloadManager,
     private val routeNavigator: com.rheoson.app.ui.navigation.AppRouteNavigator,
     private val localMusicLibrary: com.rheoson.app.data.localmusic.LocalMusicLibrary,
+    private val localOfflineRepository: com.rheoson.app.data.localmusic.LocalOfflineRepository,
     private val spotifyPlaylistImporter: SpotifyPlaylistImporter,
     private val spotifyPreferences: SpotifyPreferences,
     private val settingsPreferences: SettingsPreferences,
@@ -110,6 +111,24 @@ class PlaylistViewModel @Inject constructor(
         .map { it.size }
         .catch { emit(0) }
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), 0)
+
+    /** Offline-only playlists created from local/downloaded audio files. */
+    val offlinePlaylists: StateFlow<List<com.rheoson.app.data.localmusic.LocalOfflineRepository.OfflinePlaylist>> =
+        localOfflineRepository.playlists
+
+    fun openOfflinePlaylist(localSongsPlaylistId: Long, offlinePlaylistId: String) {
+        routeNavigator.navigateTo(
+            com.rheoson.app.ui.navigation.Screen.PlaylistDetail.createRoute(localSongsPlaylistId, offlinePlaylistId),
+        )
+    }
+
+    fun renameOfflinePlaylist(playlistId: String, newName: String) {
+        viewModelScope.launch { localOfflineRepository.renamePlaylist(playlistId, newName) }
+    }
+
+    fun deleteOfflinePlaylist(playlistId: String) {
+        viewModelScope.launch { localOfflineRepository.deletePlaylist(playlistId) }
+    }
 
     fun openDownloads() {
         routeNavigator.navigateTo(com.rheoson.app.ui.navigation.Screen.Downloads.route)
