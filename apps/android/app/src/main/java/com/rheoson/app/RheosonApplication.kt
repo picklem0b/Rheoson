@@ -99,6 +99,11 @@ class RheosonApplication : Application(), ImageLoaderFactory {
         applicationScope.launch(Dispatchers.IO) {
             runCatching { themeRepository.get().reconcileAppIcon() }
         }
+        applicationScope.launch(Dispatchers.IO) {
+            // Hydrate saved heart keys immediately so Liked Songs show pink on first open.
+            runCatching { likedSongsManager.get().hydrate() }
+                .onFailure { com.rheoson.app.diagnostics.AppLog.e("RheosonStartup", "Liked Songs hydration failed", it) }
+        }
         // Delay the InnerTube/WebView warmup past the first frames: loading
         // the WebView and compiling the QuickJS cipher scripts took ~2.2 s of
         // CPU and GC and caused skipped frames on the Home screen at launch.
