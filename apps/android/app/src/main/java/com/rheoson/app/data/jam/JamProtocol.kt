@@ -72,7 +72,7 @@ fun parseJamCode(raw: String): String {
 data class JamStation(val code: String, val title: String, val blurb: String)
 
 val JamStations = listOf(
-    JamStation("INDIA", "India", "Always-on room for India"),
+    JamStation("INDIA", "South Africa", "Always-on room for South Africa"),
     JamStation("WORLD", "International", "Always-on room for everyone else"),
 )
 

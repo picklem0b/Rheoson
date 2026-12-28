@@ -45,7 +45,7 @@ sealed interface JamSessionState {
         val hostId: String = "",
         val coHostId: String = "",
         val permanent: Boolean = false,
-        /** Friendly title of an always-on room ("India"); empty otherwise. */
+        /** Friendly title of an always-on room ("South Africa"); empty otherwise. */
         val roomName: String = "",
         /** Always-on rooms are 24/7 radio stations driven by the server. */
         val radio: Boolean = false,
@@ -392,7 +392,7 @@ class JamRepository @Inject constructor(
                             hostId = payload.hostId,
                             coHostId = payload.coHostId,
                             permanent = payload.permanent,
-                            roomName = payload.roomName,
+                            roomName = JamStations.firstOrNull { it.code.equals(payload.roomCode, ignoreCase = true) }?.title ?: payload.roomName,
                             radio = payload.radio,
                             stationAuto = payload.stationAuto,
                             queue = payload.playback.queue,

@@ -10,7 +10,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import okhttp3.HttpUrl.Companion.toHttpUrl
 import okhttp3.OkHttpClient
-import java.util.Locale
+import com.rheoson.app.data.local.AppRegion
 
 object TidalCanvas {
 
@@ -23,10 +23,7 @@ object TidalCanvas {
         isLenient = true
     }
 
-    private val regionCode: String by lazy {
-        val code = Locale.getDefault().country
-        if (code.length == 2) code.uppercase(Locale.ROOT) else "US"
-    }
+    private val regionCode: String by lazy { AppRegion.deviceCountry() }
 
     fun search(client: OkHttpClient, title: String, artist: String, album: String?): CanvasArtwork? {
         val searchTerm = if (album.isNullOrBlank()) "$artist $title" else "$album $artist $title"

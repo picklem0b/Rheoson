@@ -308,7 +308,7 @@ fun JamScreen(
 
                         // Mode Specific Form
                         if (setupModeIndex == 0) {
-                            // ALWAYS-ON ROOMS (INDIA / WORLD)
+                            // ALWAYS-ON ROOMS (SOUTH AFRICA / WORLD)
                             JamStationsList(
                                 accent = jamAccent,
                                 onAccent = onJamAccent,

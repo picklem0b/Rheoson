@@ -402,11 +402,7 @@ private fun customFontFamily(font: AppFont, boost: Float): FontFamily {
                 AppFont.PLAYFAIR_DISPLAY -> PlayfairDisplayAppFamily
                 AppFont.SPACE_MONO -> SpaceMonoAppFamily
                 AppFont.SYSTEM -> FontFamily.Default
-                AppFont.GOOGLE_SANS_FLEX -> gsFlex(
-                    weight = (450f + boost).coerceAtMost(1000f),
-                    round = 55f,
-                    opticalSize = 16f,
-                )
+                AppFont.GOOGLE_SANS_FLEX -> spotifySans(weight = (450f + boost).coerceAtMost(900f))
                 else -> VariableSpecs[font]?.let { buildVariableFamily(it, boost) } ?: FontFamily.Default
             }
         }
@@ -417,7 +413,7 @@ private fun customFontFamily(font: AppFont, boost: Float): FontFamily {
 fun appFontPreviewFamily(font: AppFont): FontFamily = synchronized(previewFamilyCache) {
     previewFamilyCache.getOrPut(font) {
         when (font) {
-            AppFont.GOOGLE_SANS_FLEX -> gsFlex(weight = 500f, round = 55f, opticalSize = 16f)
+            AppFont.GOOGLE_SANS_FLEX -> spotifySans(weight = 500f)
             AppFont.SYSTEM -> FontFamily.Default
             AppFont.RALEWAY -> RalewayAppFamily
             AppFont.PLAYFAIR_DISPLAY -> PlayfairDisplayAppFamily
@@ -426,6 +422,8 @@ fun appFontPreviewFamily(font: AppFont): FontFamily = synchronized(previewFamily
         }
     }
 }
+
+private val BaseM3Typography = Typography()
 
 private fun customTypography(font: AppFont, bold: Boolean): Typography {
     val boost = if (bold) BOLD_FONT_BOOST else 0f

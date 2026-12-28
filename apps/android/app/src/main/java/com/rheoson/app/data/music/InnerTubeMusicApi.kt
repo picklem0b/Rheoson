@@ -5,6 +5,7 @@ import android.net.Uri
 import android.os.SystemClock
 import android.util.Base64
 import com.rheoson.app.data.local.AppLanguage
+import com.rheoson.app.data.local.AppRegion
 import com.rheoson.app.data.local.SettingsPreferences
 import com.rheoson.app.data.local.appLocale
 import com.rheoson.app.data.generate.normalizeTrackText
@@ -2727,7 +2728,7 @@ class InnerTubeMusicApi @Inject constructor(
                         put("clientName", "WEB_REMIX")
                         put("clientVersion", webConfig?.clientVersion ?: FALLBACK_WEB_VERSION)
                         put("hl", "en")
-                        put("gl", "US")
+                        put("gl", AppRegion.DEFAULT_COUNTRY)
                     })
                 })
             }
@@ -2820,7 +2821,7 @@ class InnerTubeMusicApi @Inject constructor(
                 .header("X-YouTube-Client-Name", CLIENT_IDS[clientName] ?: clientName)
                 .header("X-YouTube-Client-Version", clientVersion)
                 .apply {
-                    val (hl, gl) = if (cleanContextRetry) "en" to "US" else getEffectiveHlGl()
+                    val (hl, gl) = if (cleanContextRetry) "en" to AppRegion.DEFAULT_COUNTRY else getEffectiveHlGl()
                     header("Accept-Language", "$hl-$gl,$hl;q=0.9,en;q=0.8")
                 }
 
@@ -2925,13 +2926,13 @@ class InnerTubeMusicApi @Inject constructor(
 
     /**
      * The request with `context.client` reset to what every InnerTube client
-     * accepts: hl=en, gl=US and no visitorData. Everything else is unchanged.
+     * accepts: hl=en, gl=ZA and no visitorData. Everything else is unchanged.
      */
     private fun JsonObject.withCleanClientContext(): JsonObject {
         val context = this["context"] as? JsonObject ?: return this
         val client = context["client"] as? JsonObject ?: return this
         val cleanClient = JsonObject(
-            client.filterKeys { it != "visitorData" } + mapOf("hl" to JsonPrimitive("en"), "gl" to JsonPrimitive("US")),
+            client.filterKeys { it != "visitorData" } + mapOf("hl" to JsonPrimitive("en"), "gl" to JsonPrimitive(AppRegion.DEFAULT_COUNTRY)),
         )
         val cleanContext = JsonObject(context + ("client" to cleanClient))
         return JsonObject(this + ("context" to cleanContext))
@@ -3004,23 +3005,27 @@ class InnerTubeMusicApi @Inject constructor(
         }
         // Plain ASCII A-Z only: a localized or pseudo region (digits, "XA",
         // non-Latin letters from isLetter()) is another 400 trigger.
-        val gl = resolveRegionCode(language, locale)
-            .takeIf { it.length == 2 && it.all { c -> c in 'A'..'Z' } && it !in PSEUDO_REGIONS } ?: "ZA"
+        val gl = AppRegion.normalize(resolveRegionCode(language, locale)) ?: AppRegion.DEFAULT_COUNTRY
         return hl to gl
     }
 
     private val LEGACY_LANGUAGE_CODES = mapOf("in" to "id", "iw" to "he", "ji" to "yi")
-    private val PSEUDO_REGIONS = setOf("XA", "XB", "XC", "ZZ")
 
     private val UNSUPPORTED_YT_REGIONS = setOf("CN", "RU", "IR", "KP", "CU", "SY", "BY")
 
     private fun resolveRegionCode(language: AppLanguage, locale: Locale): String {
-        val sysCountry = runCatching { Locale.getDefault().country }.getOrDefault("")
-        val localeCountry = locale.country
-        val resolved = if (localeCountry.length == 2 && localeCountry.all { it.isLetter() }) {
-            localeCountry.uppercase()
-        } else {
-            when (language) {
+        val sysCountry = AppRegion.deviceCountry()
+        val localeCountry = AppRegion.normalize(locale.country)
+        val resolved = when (language) {
+            // South Africa is the default for the English app, even when the
+            // device is set to another English market.
+            AppLanguage.ENGLISH -> AppRegion.DEFAULT_COUNTRY
+            AppLanguage.SYSTEM -> when {
+                locale.language.equals("en", ignoreCase = true) -> AppRegion.DEFAULT_COUNTRY
+                localeCountry != null -> localeCountry
+                else -> sysCountry
+            }
+            else -> localeCountry ?: when (language) {
                 AppLanguage.TURKISH -> "TR"
                 AppLanguage.CHINESE_SIMPLIFIED -> "CN"
                 AppLanguage.RUSSIAN -> "RU"
@@ -3035,13 +3040,10 @@ class InnerTubeMusicApi @Inject constructor(
                 AppLanguage.KOREAN -> "KR"
                 AppLanguage.ARABIC -> if (sysCountry in ARABIC_COUNTRIES) sysCountry else "SA"
                 AppLanguage.VIETNAMESE -> "VN"
-                // South Africa is the default for English/System when the device
-                // country is not one of the English markets.
-                AppLanguage.ENGLISH -> if (sysCountry in ENGLISH_COUNTRIES) sysCountry else "ZA"
-                AppLanguage.SYSTEM -> if (sysCountry.length == 2 && sysCountry.all { it.isLetter() }) sysCountry.uppercase() else "ZA"
+                AppLanguage.ENGLISH, AppLanguage.SYSTEM -> AppRegion.DEFAULT_COUNTRY
             }
         }
-        return if (resolved in UNSUPPORTED_YT_REGIONS || resolved.isBlank()) "ZA" else resolved
+        return if (resolved in UNSUPPORTED_YT_REGIONS || resolved.isBlank()) AppRegion.DEFAULT_COUNTRY else resolved
     }
 
     internal fun context(
@@ -3090,7 +3092,6 @@ class InnerTubeMusicApi @Inject constructor(
         val EP_MARKER = Regex("(^|[^a-z])ep([^a-z]|$)")
         val LATIN_AMERICA_OR_SPAIN = setOf("ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PR", "PA", "UY")
         val ARABIC_COUNTRIES = setOf("SA", "EG", "AE", "IQ", "MA", "DZ", "SD", "YE", "SY", "TN", "JO", "LY", "LB", "OM", "KW", "QA", "BH")
-        val ENGLISH_COUNTRIES = setOf("US", "GB", "CA", "AU", "NZ", "IE", "ZA")
         val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
         const val YOUTUBE_MUSIC_ORIGIN = "https://music.youtube.com"
         const val YOUTUBE_ORIGIN = "https://www.youtube.com"

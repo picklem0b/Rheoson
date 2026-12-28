@@ -1,6 +1,7 @@
 package com.rheoson.app.data.canvas
 
 import android.util.Log
+import com.rheoson.app.data.local.AppRegion
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonObject
@@ -50,10 +51,7 @@ object AppleMusicCanvas {
         val wide: String?,
     )
 
-    val storefront: String by lazy {
-        val region = Locale.getDefault().country
-        if (region.length == 2) region.lowercase(Locale.ROOT) else "us"
-    }
+    val storefront: String by lazy { AppRegion.deviceStorefront() }
 
     @Volatile
     private var activeBearer: String? = null

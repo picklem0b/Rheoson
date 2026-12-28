@@ -338,7 +338,6 @@ internal const val ARTIST_RELEASE_MAX_PAGES = 10
 internal val EP_MARKER = Regex("(^|[^a-z])ep([^a-z]|$)")
 internal val LATIN_AMERICA_OR_SPAIN = setOf("ES", "MX", "AR", "CO", "CL", "PE", "VE", "EC", "GT", "CU", "BO", "DO", "HN", "PY", "SV", "NI", "CR", "PR", "PA", "UY")
 internal val ARABIC_COUNTRIES = setOf("SA", "EG", "AE", "IQ", "MA", "DZ", "SD", "YE", "SY", "TN", "JO", "LY", "LB", "OM", "KW", "QA", "BH")
-internal val ENGLISH_COUNTRIES = setOf("US", "GB", "CA", "AU", "NZ", "IE", "ZA")
 internal val JSON_MEDIA_TYPE = "application/json; charset=utf-8".toMediaType()
 internal val CLIENT_IDS = mapOf(
     "WEB" to "1",

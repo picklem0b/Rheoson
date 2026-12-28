@@ -94,7 +94,7 @@ fun JamNoticeBanner(
     }
 }
 
-/** The always-active rooms (India, International) with one-tap join buttons. */
+/** The always-active rooms (South Africa, International) with one-tap join buttons. */
 @Composable
 fun JamStationsList(
     accent: Color,

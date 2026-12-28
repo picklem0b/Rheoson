@@ -1,6 +1,7 @@
 package com.rheoson.app.data.artwork
 
 import android.util.Log
+import com.rheoson.app.data.local.AppRegion
 import com.rheoson.app.data.local.db.ArtworkCacheDao
 import com.rheoson.app.data.local.db.ArtworkCacheEntity
 import kotlinx.coroutines.CoroutineScope
@@ -291,7 +292,7 @@ class ArtworkRepository @Inject constructor(
 
     private suspend fun queryTidal(name: String, artist: String): String? {
         val query = if (artist.isNotBlank()) "$name $artist" else name
-        val countryCode = java.util.Locale.getDefault().country.takeIf { it.length == 2 }?.uppercase(java.util.Locale.ROOT) ?: "US"
+        val countryCode = AppRegion.deviceCountry()
         val url = "https://api.tidal.com/v1/search?query=${java.net.URLEncoder.encode(query, "UTF-8")}&limit=5&types=TRACKS&countryCode=$countryCode"
         return try {
             val req = okhttp3.Request.Builder()
