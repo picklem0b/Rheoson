@@ -244,10 +244,18 @@ android {
         // Crash reporting stays off unless the build environment supplies a DSN.
         val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() } ?: ""
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
+        // Product analytics stays off unless the build environment supplies a PostHog project token.
+        val posthogToken = (System.getenv("POSTHOG_PROJECT_TOKEN") ?: System.getenv("POSTHOG_API_KEY"))
+            ?.trim()
+            ?.takeIf { it.isNotBlank() } ?: ""
+        buildConfigField("String", "POSTHOG_PROJECT_TOKEN", "\"$posthogToken\"")
+        val posthogHost = System.getenv("POSTHOG_HOST")?.trim()?.takeIf { it.isNotBlank() }
+            ?: "https://us.i.posthog.com"
+        buildConfigField("String", "POSTHOG_HOST", "\"$posthogHost\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 59
-        versionName = "3.5.35"
+        versionCode = 60
+        versionName = "3.5.36"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -507,6 +515,7 @@ dependencies {
 
     implementation(libs.kotlinx.coroutines.android)
     implementation(libs.sentry.android)
+    implementation(libs.posthog.android)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.kotlinx.serialization.protobuf)
 

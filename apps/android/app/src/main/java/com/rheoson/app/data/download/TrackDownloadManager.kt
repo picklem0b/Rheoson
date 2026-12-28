@@ -46,6 +46,7 @@ import com.rheoson.app.data.local.SettingsPreferences
 import com.rheoson.app.data.local.sanitizeDownloadFolderName
 import com.rheoson.app.data.artwork.ArtworkNormalizer
 import com.rheoson.app.data.artwork.ArtworkRepository
+import com.rheoson.app.diagnostics.AnalyticsReporting
 import com.rheoson.app.playback.formatDetailedQualityBadge
 import com.rheoson.app.util.ArtistHelper
 import dagger.hilt.android.qualifiers.ApplicationContext
@@ -541,6 +542,10 @@ class TrackDownloadManager internal constructor(
         qualityOverride: Int? = null,
     ) {
         val key = makeDownloadKey(title, artist)
+        AnalyticsReporting.capture(
+            "download_started",
+            mapOf("quality" to (qualityOverride?.toString() ?: "default")),
+        )
         // Admission and job registration share [admissionLock] with the wipe so a
         // worker cannot start, or publish its handle, after the wipe has snapshotted.
         synchronized(admissionLock) {
@@ -1798,6 +1803,10 @@ class TrackDownloadManager internal constructor(
                 }
             } catch (error: Throwable) {
                 if (error is VirtualMachineError) throw error
+                AnalyticsReporting.capture(
+                    "download_failed",
+                    mapOf("error" to error::class.java.simpleName),
+                )
                 destinationUri?.let { runCatching { context.contentResolver.delete(it, null, null) } }
                 destinationFile?.let { runCatching { if (it.exists()) it.delete() } }
                 updateProgress(
@@ -2048,6 +2057,10 @@ class TrackDownloadManager internal constructor(
                 formatBadge = formatBadge,
                 isFinished = true,
             ),
+        )
+        AnalyticsReporting.capture(
+            "download_completed",
+            mapOf("format" to formatBadge, "lossless" to isLossless),
         )
 
         val missingExtras = buildList {

@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.5.35` / code `59`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.5.36` / code `60`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -154,6 +154,8 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
   them in the same coroutine. Launch them separately.
 
 ## 5. Diagnostics
+
+Product analytics uses PostHog (`com.posthog:posthog-android`). Supply `POSTHOG_PROJECT_TOKEN` (and optional `POSTHOG_HOST`, default `https://us.i.posthog.com`) at build time to enable it. Crash reporting uses `SENTRY_DSN`. Both switches live in Settings > About and default to on. The GitHub Android workflow passes `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST` and `SENTRY_DSN` from repository secrets/vars when present.
 
 User reports come as `rheoson-diagnostics-*.txt`. Extract with `strings`.
 Native-crash tombstones are decoded by `diagnostics/TombstoneSummary.kt`;

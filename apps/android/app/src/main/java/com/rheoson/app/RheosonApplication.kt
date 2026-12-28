@@ -42,6 +42,8 @@ class RheosonApplication : Application(), ImageLoaderFactory {
     @Inject lateinit var autoSaveLikedManager: dagger.Lazy<com.rheoson.app.data.download.AutoSaveLikedManager>
     @Inject lateinit var discordPresenceManager: dagger.Lazy<com.rheoson.app.presence.DiscordPresenceManager>
     @Inject lateinit var appLocaleManager: dagger.Lazy<com.rheoson.app.util.AppLocaleManager>
+    @Inject lateinit var ytMusicAuthManager: dagger.Lazy<com.rheoson.app.data.ytmusic.YtMusicAuthManager>
+    @Inject lateinit var authRepository: dagger.Lazy<com.rheoson.app.data.repository.AuthRepository>
     @Inject lateinit var settingsPreferences: SettingsPreferences
 
     @Volatile private var cacheTrackingImageLoader: ImageLoader? = null
@@ -70,6 +72,31 @@ class RheosonApplication : Application(), ImageLoaderFactory {
         StartupTrail.mark("app.onCreate.start")
         // After Diagnostics (attachBaseContext): Sentry's crash handler chains to its recorder.
         runCatching { com.rheoson.app.diagnostics.SentryReporting.start(this) }
+        runCatching { com.rheoson.app.diagnostics.AnalyticsReporting.start(this) }
+        applicationScope.launch(Dispatchers.IO) {
+            runCatching {
+                kotlinx.coroutines.flow.combine(
+                    ytMusicAuthManager.get().connection,
+                    authRepository.get().authState,
+                ) { yt, auth ->
+                    buildMap<String, Any> {
+                        put("app_version", BuildConfig.VERSION_NAME)
+                        put("device_model", "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim())
+                        put("android_version", android.os.Build.VERSION.RELEASE.orEmpty())
+                        put("youtube_connected", yt.isConnected)
+                        if (yt.isConnected) {
+                            put("youtube_account", yt.accountName)
+                            yt.channelHandle?.takeIf { it.isNotBlank() }?.let { put("youtube_channel", it) }
+                        }
+                        val lastFmUser = (auth as? com.rheoson.app.data.model.AuthState.SignedIn)?.username
+                        put("lastfm_connected", !lastFmUser.isNullOrBlank())
+                        if (!lastFmUser.isNullOrBlank()) put("lastfm_username", lastFmUser)
+                    }
+                }.distinctUntilChanged().collect { properties ->
+                    com.rheoson.app.diagnostics.AnalyticsReporting.updatePerson(properties)
+                }
+            }
+        }
         runCatching { com.rheoson.app.util.AppVisibility.install(this) }
         // Sync per-app locale (Settings -> Language) before any UI is drawn.
         // AppCompat restores the last requested locale itself; the collector

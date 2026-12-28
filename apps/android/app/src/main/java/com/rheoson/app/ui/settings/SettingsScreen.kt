@@ -2756,7 +2756,8 @@ fun SettingsScreen(
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_about))
                     var crashReporting by remember { mutableStateOf(com.rheoson.app.diagnostics.SentryReporting.isEnabled(context)) }
-                    SettingsGroup(rowCount = 2) { index, position ->
+                    var usageAnalytics by remember { mutableStateOf(com.rheoson.app.diagnostics.AnalyticsReporting.isEnabled(context)) }
+                    SettingsGroup(rowCount = 3) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
                                 icon = Icons.Rounded.Code,
@@ -2781,6 +2782,20 @@ fun SettingsScreen(
                                 },
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "about.crash_reporting"),
+                            )
+                            2 -> SettingsToggleCard(
+                                icon = Icons.Rounded.BarChart,
+                                iconContainer = MaterialTheme.colorScheme.secondaryContainer,
+                                iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                title = stringResource(R.string.settings_usage_analytics),
+                                subtitle = stringResource(R.string.settings_usage_analytics_sub),
+                                checked = usageAnalytics,
+                                onCheckedChange = { enabled ->
+                                    usageAnalytics = enabled
+                                    com.rheoson.app.diagnostics.AnalyticsReporting.setEnabled(context, enabled)
+                                },
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "about.usage_analytics"),
                             )
                         }
                     }

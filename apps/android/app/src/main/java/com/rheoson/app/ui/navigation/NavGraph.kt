@@ -151,6 +151,14 @@ fun RheosonNavHost(
     val pendingAppRoute by appRouteBridge.routeNavigator.pendingRoute.collectAsStateWithLifecycle()
     val currentBackStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = currentBackStackEntry?.destination?.route
+    LaunchedEffect(currentRoute) {
+        val route = currentRoute ?: return@LaunchedEffect
+        if (route == Screen.Splash.route || route == Screen.Login.route) return@LaunchedEffect
+        val screenName = route.substringBefore('/').substringBefore('?')
+        if (screenName != Screen.MainShell.route) {
+            com.rheoson.app.diagnostics.AnalyticsReporting.screen(screenName)
+        }
+    }
     LaunchedEffect(pendingAppRoute, currentRoute) {
         val route = pendingAppRoute
         if (route != null && currentRoute != null &&

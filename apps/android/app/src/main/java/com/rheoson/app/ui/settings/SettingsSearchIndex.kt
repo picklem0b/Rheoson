@@ -1785,6 +1785,23 @@ object SettingsSearchIndex {
             )
             add(
                 SettingsEntry(
+                    id = "about.usage_analytics",
+                    title = "Usage analytics",
+                    subtitle = "Send usage events to PostHog to see how the app is used",
+                    keywords = listOf(
+                        "usage analytics", "posthog", "product analytics", "telemetry",
+                        "privacy", "opt out", "usage data", "what users do"
+                    ),
+                    icon = Icons.Rounded.BarChart,
+                    iconContainer = { MaterialTheme.colorScheme.secondaryContainer },
+                    iconTint = { MaterialTheme.colorScheme.onSecondaryContainer },
+                    parentTab = SettingsTab.ABOUT,
+                    section = "About & Community",
+                    type = EntryType.TOGGLE,
+                )
+            )
+            add(
+                SettingsEntry(
                     id = "about.check_updates",
                     title = "Check for Updates",
                     subtitle = "Check GitHub releases for the latest version and changelog",

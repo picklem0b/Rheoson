@@ -134,6 +134,13 @@ class SearchViewModel @Inject constructor(
     fun executeSearch(query: String) {
         val trimmed = query.trim()
         if (trimmed.isBlank()) return
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "search",
+            mapOf(
+                "tab" to _uiState.value.tab.name.lowercase(),
+                "query_length" to trimmed.length,
+            ),
+        )
         debounceJob?.cancel()
         suggestionsJob?.cancel()
         historyRepository.add(trimmed)

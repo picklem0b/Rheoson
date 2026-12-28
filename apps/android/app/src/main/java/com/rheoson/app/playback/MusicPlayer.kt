@@ -1396,6 +1396,16 @@ class MusicPlayer @Inject constructor(
             val currentIndex = player.currentMediaItemIndex
             resetRenderWatchdog()
             val currentTrack = mediaItem.toPlayableTrack()
+            if (reason != Player.MEDIA_ITEM_TRANSITION_REASON_SEEK) {
+                com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                    "track_played",
+                    mapOf(
+                        "source" to _state.value.sourceLabel,
+                        "media_type" to currentTrack.mediaType.name.lowercase(),
+                        "offline" to (currentTrack.isLocalTrack() || mediaItem.mediaId.startsWith("local:")),
+                    ),
+                )
+            }
             val currentQueue = (0 until player.mediaItemCount).map { player.getMediaItemAt(it).toPlayableTrack() }
             // The stream we staged for this exact mediaId, if any. Taken
             // before the reset so the badge survives it.

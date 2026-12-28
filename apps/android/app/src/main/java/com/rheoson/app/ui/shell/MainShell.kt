@@ -255,6 +255,15 @@ fun MainShell(
     // the pager is still moving and clips the dock. Updating immediately on tap and syncing from
     // settledPage on swipe keeps one clean transition.
     var selectedTabIndex by remember { mutableIntStateOf(pagerState.currentPage) }
+    LaunchedEffect(selectedTabIndex) {
+        com.rheoson.app.diagnostics.AnalyticsReporting.screen(
+            when (tabs[selectedTabIndex]) {
+                MainTab.FEED -> "home_feed"
+                MainTab.STATS -> "home_stats"
+                MainTab.PLAYLISTS -> "playlists"
+            },
+        )
+    }
     var liquidNavigationJob by remember { mutableStateOf<Job?>(null) }
     var liquidNavigationRequest by remember { mutableIntStateOf(0) }
     LaunchedEffect(pagerState.settledPage, pagerState.isScrollInProgress, liquidNavigationJob) {
