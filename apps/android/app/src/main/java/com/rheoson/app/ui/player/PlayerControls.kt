@@ -921,8 +921,8 @@ internal fun YouTubeLikeButton(liked: Boolean?, onClick: () -> Unit, size: andro
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Icon(
-                if (liked) androidx.compose.material.icons.AppIcons.CheckCircle
-                else androidx.compose.material.icons.AppIcons.AddCircleOutline,
+                if (liked) AppIcons.CheckCircle
+                else AppIcons.AddCircleOutline,
                 contentDescription = if (liked) textContext.getString(R.string.player_remove_from_youtube_liked) else textContext.getString(R.string.player_add_to_youtube_liked),
                 modifier = Modifier.size(size * 0.5f),
             )
