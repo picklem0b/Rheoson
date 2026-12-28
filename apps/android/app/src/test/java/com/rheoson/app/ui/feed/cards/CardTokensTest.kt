@@ -16,7 +16,7 @@ class CardTokensTest {
     @Test
     fun tokensMatchDesignRequirements() {
         assertThat(CardTokens.coverCornerRadius).isEqualTo(4.dp)
-        assertThat(CardTokens.cardGap).isEqualTo(12.dp)
+        assertThat(CardTokens.cardGap).isEqualTo(16.dp)
         assertThat(CardTokens.sectionGap).isEqualTo(16.dp)
         assertThat(CardTokens.textAreaHeight).isEqualTo(42.dp)
         assertThat(CardTokens.coverToTextGap).isEqualTo(8.dp)

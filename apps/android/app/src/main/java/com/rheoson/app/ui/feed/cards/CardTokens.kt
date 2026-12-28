@@ -39,8 +39,8 @@ object CardTokens {
     /** Small corner radius for covers (YTM-like, around 4dp). */
     val coverCornerRadius: Dp = 4.dp
 
-    /** Consistent horizontal gap between cards in a feed row (10-12dp). */
-    val cardGap: Dp = 12.dp
+    /** Consistent horizontal gap between cards in a feed row. */
+    val cardGap: Dp = 16.dp
 
     /** Reduced vertical gap between feed sections (legacy 40dp, then 16dp). */
     val sectionGap: Dp = 16.dp

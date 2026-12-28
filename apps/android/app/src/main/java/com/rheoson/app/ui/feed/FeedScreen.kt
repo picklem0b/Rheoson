@@ -738,37 +738,8 @@ fun FeedScreen(
                     (combinedQuickPicks.isNotEmpty() || showInitialPlaceholders)
                 val isQuickTilesVisible = showSynthetic && isSectionVisible(HomeSection.QUICK_TILES) &&
                     (quickTiles.isNotEmpty() || showInitialPlaceholders)
-                val hasSectionsBelowQuickTiles = allContainerKeys.isNotEmpty()
-                val quickTilesShape = RoundedCornerShape(
-                    topStart = if (isInfiniteRadioVisible) 0.dp else 28.dp,
-                    topEnd = if (isInfiniteRadioVisible) 0.dp else 28.dp,
-                    bottomStart = if (hasSectionsBelowQuickTiles) 0.dp else 28.dp,
-                    bottomEnd = if (hasSectionsBelowQuickTiles) 0.dp else 28.dp,
-                )
-
-                val spotlightIndex = allContainerKeys.indexOf("spotlight_hero")
-                val hasPermanentContainerAbove = isQuickTilesVisible || isInfiniteRadioVisible
-                val getContainerShape: (String) -> RoundedCornerShape = { key ->
-                    val index = allContainerKeys.indexOf(key)
-                    if (index == -1) {
-                        RoundedCornerShape(0.dp)
-                    } else {
-                        val isFirst = index == 0
-                        val isLast = index == allContainerKeys.size - 1
-                        val isBeforeSpotlight = spotlightIndex != -1 && index == spotlightIndex - 1
-                        val isAfterSpotlight = spotlightIndex != -1 && index == spotlightIndex + 1
-
-                        val topRadius = if ((isFirst && !hasPermanentContainerAbove) || isAfterSpotlight) 28.dp else 0.dp
-                        val bottomRadius = if (isLast || isBeforeSpotlight) 28.dp else 0.dp
-
-                        RoundedCornerShape(
-                            topStart = topRadius,
-                            topEnd = topRadius,
-                            bottomStart = bottomRadius,
-                            bottomEnd = bottomRadius,
-                        )
-                    }
-                }
+                // Each home section is its own card, so every section gets all four rounded corners.
+                val getContainerShape: (String) -> RoundedCornerShape = { _ -> RoundedCornerShape(28.dp) }
 
                 val hasAnyFeedSections = if (allSectionsHidden) false else showSynthetic || allContainerKeys.isNotEmpty()
 
@@ -831,7 +802,7 @@ fun FeedScreen(
                         bottom = FloatingNavDefaults.contentBottomPadding(),
                         top = 8.dp + listTopInset,
                     ),
-                    verticalArrangement = Arrangement.Top,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     if (state.isChipActive) {
                         if (state.isChipLoading) {
@@ -912,14 +883,7 @@ fun FeedScreen(
                             for ((shelfIndex, shelf) in state.chipShelves.withIndex()) {
                                 if (shelf.items.isEmpty()) continue
                                 item(key = "chip_shelf_${shelfIndex}_${shelf.title}", contentType = "shelf") {
-                                    HomeContainerSection(
-                                        shape = RoundedCornerShape(
-                                            topStart = if (shelfIndex == 0) 28.dp else 0.dp,
-                                            topEnd = if (shelfIndex == 0) 28.dp else 0.dp,
-                                            bottomStart = if (shelfIndex == state.chipShelves.size - 1) 28.dp else 0.dp,
-                                            bottomEnd = if (shelfIndex == state.chipShelves.size - 1) 28.dp else 0.dp,
-                                        ),
-                                    ) {
+                                    HomeContainerSection(shape = RoundedCornerShape(28.dp)) {
                                         HomeShelfCard(
                                             shelf = shelf,
                                             onPlayTrack = { track, title -> viewModel.playTrack(track, title) },
@@ -965,7 +929,7 @@ fun FeedScreen(
                         if (isQuickTilesVisible) {
                             feedSectionItem(key = "quick_tiles", contentType = "quick_tiles") {
                                 HomeContainerSection(
-                                    shape = quickTilesShape,
+                                    shape = RoundedCornerShape(28.dp),
                                 ) {
                                     val quickAccessTitle = stringResource(R.string.feed_quick_access)
                                     FeedSectionHeader(
