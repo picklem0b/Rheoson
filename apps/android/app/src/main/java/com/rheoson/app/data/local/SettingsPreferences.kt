@@ -115,10 +115,13 @@ enum class SeekbarStyle(val id: String) {
     companion object {
         fun fromId(id: String?, legacyWavyEnabled: Boolean?): SeekbarStyle {
             if (id != null) {
-                return entries.firstOrNull { it.id == id }
-                    ?: if (legacyWavyEnabled == true) WAVY else DEFAULT
+                entries.firstOrNull { it.id == id }?.let { return it }
             }
-            return if (legacyWavyEnabled == true) WAVY else DEFAULT
+            return when (legacyWavyEnabled) {
+                true -> WAVY
+                false -> DEFAULT
+                null -> WAVEFORM
+            }
         }
     }
 }
@@ -216,12 +219,12 @@ data class MiscSettings(
      *  regular selected accent whenever nothing is playing or artwork
      *  colors can't be extracted — see ThemeRepository.updateNowPlayingArtwork. */
     val dynamicNowPlayingEnabled: Boolean = false,
-    /** "Use Application Font" — on: the bundled Google Sans Flex variable
-     *  font (see ui/theme/Type.kt); off: the device's own system font.
+    /** "Use Application Font" — on: the bundled variable font (see
+     *  ui/theme/Type.kt); off: the device's own system font.
      *  Defaults on so the app ships with its own identity out of the box. */
     val useCustomFont: Boolean = true,
-    /** Selected typeface from [AppFont]; defaults to [AppFont.GOOGLE_SANS_FLEX]. */
-    val appFont: AppFont = AppFont.GOOGLE_SANS_FLEX,
+    /** Selected typeface from [AppFont]; defaults to [AppFont.OUTFIT]. */
+    val appFont: AppFont = AppFont.OUTFIT,
     /** "Use Bold Font": on draws every piece of text, lyrics included, in a heavier weight. */
     val useBoldFont: Boolean = false,
     /** Scrolling a tab shrinks the nav bar to an icon pill with the mini player docked beside it. Off keeps the classic bar. */
@@ -257,8 +260,8 @@ data class MiscSettings(
     /** When true, shows floating button now playing instead of the bottom mini player card (Settings -> Experimental). */
     val buttonNowPlayingEnabled: Boolean = false,
     val miniPlayerTimelineEnabled: Boolean = false,
-    /** Opt-in: show the active synced lyric line above the progress bar on Now Playing. */
-    val nowPlayingMiniLyricsEnabled: Boolean = false,
+    /** Show the active synced lyric line above the progress bar on Now Playing. On by default. */
+    val nowPlayingMiniLyricsEnabled: Boolean = true,
     /** When true, shows synced music video option in the Now Playing menu (Settings -> Experimental). On by default. */
     val musicVideoEnabled: Boolean = true,
     val musicVideoFullBleed: Boolean = false,
@@ -292,7 +295,7 @@ data class MiscSettings(
     val crossfadeSeconds: Int = 5,
     /** Player seekbar visual style (Default, Wavy, Waveform). */
     val lyricsStyle: LyricsStyle = LyricsStyle.WAVE,
-    val seekbarStyle: SeekbarStyle = SeekbarStyle.DEFAULT,
+    val seekbarStyle: SeekbarStyle = SeekbarStyle.WAVEFORM,
     /** Animated wavy seekbar in the player (kept for backward compatibility). */
     val wavySeekbarEnabled: Boolean = (seekbarStyle == SeekbarStyle.WAVY),
     val rotatingBackgroundEnabled: Boolean = true,
@@ -313,8 +316,8 @@ data class MiscSettings(
     /** When true, keeps the screen from turning off when the user has the lyrics view open. */
     val keepLyricsScreenAwake: Boolean = true,
     /** Seconds of inactivity before the floating lyrics buttons (font size,
-     *  fullscreen) fade out on the Lyrics screen; 0 = Never. Default 5. */
-    val lyricsButtonsAutoHideSeconds: Int = 5,
+     *  fullscreen) fade out on the Lyrics screen; 0 = Never. Default 2. */
+    val lyricsButtonsAutoHideSeconds: Int = 2,
     /** Language the lyric translate button turns songs into, spelled as the
      *  translation service expects ("fr", "ja", "zh-TW"…). Blank = follow the
      *  app language. */
@@ -528,9 +531,9 @@ fun sanitizeDownloadFolderName(raw: String?): String {
 }
 
 /** Clamps the lyrics-buttons auto-hide delay: 0 keeps "Never", everything
- *  else is forced into the offered 2..10 second range, null = 5 s default. */
+ *  else is forced into the offered 2..10 second range, null = 2 s default. */
 fun sanitizeLyricsButtonsAutoHideSeconds(raw: Int?): Int = when {
-    raw == null -> 5
+    raw == null -> 2
     raw == 0 -> 0
     else -> raw.coerceIn(2, 10)
 }
@@ -702,7 +705,7 @@ class SettingsPreferences @Inject constructor(
                 systemEffectsMode = p.readSafely(Keys.SYSTEM_EFFECTS_MODE) ?: false,
                 buttonNowPlayingEnabled = p.readSafely(Keys.BUTTON_NOW_PLAYING_ENABLED) ?: false,
                 miniPlayerTimelineEnabled = p.readSafely(Keys.MINI_PLAYER_TIMELINE_ENABLED) ?: false,
-                nowPlayingMiniLyricsEnabled = p.readSafely(Keys.NOW_PLAYING_MINI_LYRICS_ENABLED) ?: false,
+                nowPlayingMiniLyricsEnabled = p.readSafely(Keys.NOW_PLAYING_MINI_LYRICS_ENABLED) ?: true,
                 musicVideoEnabled = p.readSafely(Keys.MUSIC_VIDEO_ENABLED) ?: true,
                 musicVideoFullBleed = p.readSafely(Keys.MUSIC_VIDEO_FULL_BLEED) ?: false,
                 nowPlayingDesign = NowPlayingDesign.fromId(p.readSafely(Keys.NOW_PLAYING_DESIGN)),
@@ -1015,7 +1018,7 @@ class SettingsPreferences @Inject constructor(
     suspend fun setUseCustomFont(enabled: Boolean) {
         dataStore.edit {
             it[Keys.USE_CUSTOM_FONT] = enabled
-            it[Keys.APP_FONT] = (if (enabled) AppFont.GOOGLE_SANS_FLEX else AppFont.SYSTEM).id
+            it[Keys.APP_FONT] = (if (enabled) AppFont.OUTFIT else AppFont.SYSTEM).id
         }
     }
 

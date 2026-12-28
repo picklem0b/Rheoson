@@ -17,19 +17,19 @@ import org.junit.Test
 
 class NavigationAppearancePreferencesTest {
     @Test
-    fun material3IsOffByDefaultAndUsesThePersistedNavigationKey() = runTest {
+    fun material3IsOnByDefaultAndUsesThePersistedNavigationKey() = runTest {
         val store = MemoryPreferences()
         val preferences = ThemePreferences(store)
-        assertFalse(preferences.prefs.first().md3NavBar)
+        assertTrue(preferences.prefs.first().md3NavBar)
         assertFalse(preferences.prefs.first().liquidGlass)
 
-        preferences.setMd3NavBar(true)
-
-        assertEquals(true, store.data.first()[booleanPreferencesKey("lw_md3NavBar")])
-        // A fresh consumer must read the saved choice, not a local switch state.
-        assertTrue(ThemePreferences(store).prefs.first().md3NavBar)
         preferences.setMd3NavBar(false)
+
+        assertEquals(false, store.data.first()[booleanPreferencesKey("lw_md3NavBar")])
+        // A fresh consumer must read the saved choice, not a local switch state.
         assertFalse(ThemePreferences(store).prefs.first().md3NavBar)
+        preferences.setMd3NavBar(true)
+        assertTrue(ThemePreferences(store).prefs.first().md3NavBar)
     }
 
     @Test

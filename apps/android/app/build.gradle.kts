@@ -263,8 +263,8 @@ android {
         buildConfigField("String", "POSTHOG_HOST", "\"$posthogHost\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 65
-        versionName = "3.5.41"
+        versionCode = 66
+        versionName = "3.5.42"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -322,7 +322,39 @@ android {
         else -> null
     }
 
+    // Every CI runner generates a fresh debug keystore, so each debug APK got a
+    // different signature and Android refused to install the next build as an
+    // update (INSTALL_FAILED_UPDATE_INCOMPATIBLE). Use one stable keystore when
+    // the build supplies it; local builds keep their own debug key.
+    val debugBase64Key = resolveSecret("DEBUG_KEYSTORE_BASE64", "DEBUG_KEYSTORE")
+    val debugStorePasswordProp = resolveSecret("DEBUG_KEYSTORE_PASSWORD", "DEBUG_STORE_PASSWORD").ifBlank { "android" }
+    val debugKeyAliasProp = resolveSecret("DEBUG_KEY_ALIAS").ifBlank { "androiddebugkey" }
+    val debugKeyPasswordProp = resolveSecret("DEBUG_KEY_PASSWORD").ifBlank { debugStorePasswordProp }
+    val debugKeystoreFile: File? = if (debugBase64Key.isNotBlank()) {
+        val decoded = runCatching { Base64.getDecoder().decode(debugBase64Key.trim()) }.getOrNull()
+        if (decoded == null || decoded.isEmpty()) {
+            throw GradleException("DEBUG_KEYSTORE_BASE64 is not valid base64.")
+        }
+        val tempKeystore = layout.buildDirectory.file("signing/debug.keystore").get().asFile
+        tempKeystore.parentFile.mkdirs()
+        tempKeystore.writeBytes(decoded)
+        tempKeystore
+    } else {
+        null
+    }
+
     signingConfigs {
+        if (debugKeystoreFile != null && debugKeystoreFile.exists()) {
+            getByName("debug").apply {
+                storeFile = debugKeystoreFile
+                storePassword = debugStorePasswordProp
+                keyAlias = debugKeyAliasProp
+                keyPassword = debugKeyPasswordProp
+                enableV1Signing = true
+                enableV2Signing = true
+                enableV3Signing = true
+            }
+        }
         create("release_config") {
             if (releaseKeystoreFile != null && releaseKeystoreFile.exists() && storePasswordProp.isNotBlank()) {
                 storeFile = releaseKeystoreFile

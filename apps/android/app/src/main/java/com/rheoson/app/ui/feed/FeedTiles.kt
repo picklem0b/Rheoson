@@ -228,11 +228,13 @@ internal fun ExpressiveGreetingHeader(
 }
 
 @Composable
-internal fun InfiniteRadioLoadingSkeleton() {
+internal fun InfiniteRadioLoadingSkeleton(
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
+) {
     Surface(
-        shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
+        shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.5f),
-        modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp).padding(bottom = 3.dp),
+        modifier = Modifier.fillMaxWidth().padding(horizontal = 12.dp),
     ) {
         val placeholderColor = MaterialTheme.colorScheme.surfaceContainerHighest
         Column(
@@ -280,23 +282,17 @@ internal fun QuickTilesLoadingSkeleton() {
 internal fun InfiniteRadioHero(
     quickPicks: List<YouTubeMusicTrack>,
     onPlay: () -> Unit,
+    shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(28.dp),
 ) {
     val haptics = LocalHapticFeedback.current
     val heroArt = quickPicks.firstOrNull { !it.artworkUrl.isNullOrBlank() }?.artworkUrl
-    val heroShape = RoundedCornerShape(
-        topStart = 28.dp,
-        topEnd = 28.dp,
-        bottomStart = 0.dp,
-        bottomEnd = 0.dp,
-    )
     Surface(
-        shape = heroShape,
+        shape = shape,
         color = MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.5f),
         tonalElevation = 2.dp,
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = 8.dp)
-            .padding(bottom = 3.dp),
+            .padding(horizontal = 12.dp),
     ) {
         Box(modifier = Modifier.fillMaxWidth()) {
             if (!heroArt.isNullOrBlank()) {

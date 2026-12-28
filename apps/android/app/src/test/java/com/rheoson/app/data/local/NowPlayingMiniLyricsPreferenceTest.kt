@@ -26,8 +26,8 @@ class NowPlayingMiniLyricsPreferenceTest {
     val tmpDir = TemporaryFolder()
 
     @Test
-    fun miscSettings_defaultsMiniLyricsToOptInFalse() {
-        assertThat(MiscSettings().nowPlayingMiniLyricsEnabled).isFalse()
+    fun miscSettings_defaultsMiniLyricsToOn() {
+        assertThat(MiscSettings().nowPlayingMiniLyricsEnabled).isTrue()
     }
 
     @Test
@@ -40,19 +40,19 @@ class NowPlayingMiniLyricsPreferenceTest {
             )
             val prefs = SettingsPreferences(dataStore, mockk<Context>(relaxed = true))
 
-            assertThat(prefs.settings.first().nowPlayingMiniLyricsEnabled).isFalse()
-
-            prefs.setNowPlayingMiniLyricsEnabled(true)
-            val enabled = withTimeout(5_000L) {
-                prefs.settings.first { it.nowPlayingMiniLyricsEnabled }
-            }
-            assertThat(enabled.nowPlayingMiniLyricsEnabled).isTrue()
+            assertThat(prefs.settings.first().nowPlayingMiniLyricsEnabled).isTrue()
 
             prefs.setNowPlayingMiniLyricsEnabled(false)
             val disabled = withTimeout(5_000L) {
                 prefs.settings.first { !it.nowPlayingMiniLyricsEnabled }
             }
             assertThat(disabled.nowPlayingMiniLyricsEnabled).isFalse()
+
+            prefs.setNowPlayingMiniLyricsEnabled(true)
+            val enabled = withTimeout(5_000L) {
+                prefs.settings.first { it.nowPlayingMiniLyricsEnabled }
+            }
+            assertThat(enabled.nowPlayingMiniLyricsEnabled).isTrue()
         } finally {
             dsScope.cancel()
         }

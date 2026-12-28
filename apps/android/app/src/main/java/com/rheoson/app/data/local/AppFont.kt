@@ -3,9 +3,9 @@ package com.rheoson.app.data.local
 /**
  * In-app typeface selection (Settings -> Appearance -> App Font).
  *
- * [id] is persisted in DataStore (`lw_app_font`). [GOOGLE_SANS_FLEX] keeps the
- * app's signature variable font as the default; [SYSTEM] restores the device's
- * platform font (matching the old "Use Application Font" off-state).
+ * [id] is persisted in DataStore (`lw_app_font`). [OUTFIT] is the default
+ * bundled variable font; [SYSTEM] restores the device's platform font
+ * (matching the old "Use Application Font" off-state).
  */
 enum class AppFont(
     val id: String,
@@ -37,7 +37,7 @@ enum class AppFont(
             if (!raw.isNullOrBlank()) {
                 entries.firstOrNull { it.id == raw }?.let { return it }
             }
-            return if (legacyUseCustomFont) GOOGLE_SANS_FLEX else SYSTEM
+            return if (legacyUseCustomFont) OUTFIT else SYSTEM
         }
     }
 }

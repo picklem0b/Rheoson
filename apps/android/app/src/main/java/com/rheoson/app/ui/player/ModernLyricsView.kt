@@ -178,7 +178,7 @@ fun ModernLyricsPanel(
     /** Manual sync correction (ms, + = lyrics earlier). Applies to lyric
      *  focus/highlight only â€” the seekbar below keeps true position. */
     lyricsOffsetMs: Long = 0L,
-    controlsAutoHideSeconds: Int = 5,
+    controlsAutoHideSeconds: Int = 2,
     /** Controls auto-hide visibility state (hoisted or internally managed). */
     controlsVisibleState: Boolean? = null,
     onControlsVisibleChange: ((Boolean) -> Unit)? = null,

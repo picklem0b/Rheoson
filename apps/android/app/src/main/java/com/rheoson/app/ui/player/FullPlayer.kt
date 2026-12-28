@@ -392,10 +392,10 @@ internal fun FullPlayer(
     lyricsCentered: Boolean = false,
     onSetLyricsCentered: ((Boolean) -> Unit)? = null,
     /** 0 = floating lyrics buttons never auto-hide; 2..10 = idle seconds. */
-    lyricsButtonsAutoHideSeconds: Int = 5,
+    lyricsButtonsAutoHideSeconds: Int = 2,
     /** Language the lyric translate button targets; blank = app language. */
     translationLanguage: String = "",
-    nowPlayingMiniLyricsEnabled: Boolean = false,
+    nowPlayingMiniLyricsEnabled: Boolean = true,
     canvas: com.rheoson.app.data.canvas.CanvasArtwork? = null,
     canvasEnabled: Boolean = true,
     canvasFullBleedEnabled: Boolean = true,

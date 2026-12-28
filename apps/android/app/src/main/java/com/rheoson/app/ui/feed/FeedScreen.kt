@@ -187,6 +187,27 @@ private fun LazyListScope.feedSectionItem(
     }
 }
 
+@Composable
+private fun QuickAccessSection(
+    shape: androidx.compose.ui.graphics.Shape,
+    title: String,
+    tiles: List<FeedQuickTile>,
+    onLongClick: () -> Unit,
+    onTileClick: (FeedQuickTile) -> Unit,
+) {
+    HomeContainerSection(shape = shape) {
+        FeedSectionHeader(
+            title = title,
+            onLongClick = onLongClick,
+        )
+        Spacer(modifier = Modifier.height(12.dp))
+        if (tiles.isEmpty()) QuickTilesLoadingSkeleton() else QuickTilesGrid(
+            tiles = tiles,
+            onTileClick = onTileClick,
+        )
+    }
+}
+
 
 
 @OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
@@ -741,6 +762,34 @@ fun FeedScreen(
                 // Each home section is its own card, so every section gets all four rounded corners.
                 val getContainerShape: (String) -> RoundedCornerShape = { _ -> RoundedCornerShape(28.dp) }
 
+                val onQuickTileClick: (FeedQuickTile) -> Unit = { tile ->
+                    when {
+                        tile.collection == "radio" -> onOpenDiscover()
+                        tile.collection == "discover_mix" || tile.title.contains("Discover Mix", ignoreCase = true) -> {
+                            if (!tile.playlistId.isNullOrBlank()) {
+                                onOpenFeedPlaylist(tile.playlistId)
+                            } else {
+                                viewModel.openDiscoverMixPlaylist(tile) { resolvedId ->
+                                    onOpenFeedPlaylist(resolvedId)
+                                }
+                            }
+                        }
+                        tile.collection == "my_mix" -> {
+                            if (tile.playlistId != null) {
+                                viewModel.playPlaylistById(tile.playlistId, tile.title)
+                            } else {
+                                viewModel.playInfiniteRadio()
+                            }
+                        }
+                        tile.collection == "yt_liked" || tile.playlistId == "yt_liked" -> onOpenFeedPlaylist("yt_liked")
+                        tile.collection == "yt_recent" || tile.playlistId == "yt_recent" -> onOpenFeedPlaylist("yt_recent")
+                        tile.collection == "new_releases" -> onOpenNewReleases()
+                        tile.localPlaylistId != null -> onOpenPlaylist(tile.localPlaylistId)
+                        tile.playlistId != null -> onOpenFeedPlaylist(tile.playlistId)
+                        else -> viewModel.handleQuickTileClick(tile)
+                    }
+                }
+
                 val hasAnyFeedSections = if (allSectionsHidden) false else showSynthetic || allContainerKeys.isNotEmpty()
 
                 LazyColumn(
@@ -913,59 +962,54 @@ fun FeedScreen(
                             }
                         }
 
-                        if (isInfiniteRadioVisible) {
-                            feedSectionItem(key = "infinite_radio", contentType = "infinite_radio") {
-                                if (combinedQuickPicks.isEmpty()) {
-                                    InfiniteRadioLoadingSkeleton()
-                                } else {
-                                    InfiniteRadioHero(
-                                        quickPicks = currentQuickPicks,
-                                        onPlay = viewModel::playInfiniteRadio,
+                        if (isInfiniteRadioVisible && isQuickTilesVisible) {
+                            // Infinite Radio and Quick Access stay joined: no gap
+                            // between them, while every other section keeps its spacing.
+                            feedSectionItem(key = "infinite_radio_quick_tiles", contentType = "infinite_radio") {
+                                Column(modifier = Modifier.fillMaxWidth()) {
+                                    val stackedShape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp)
+                                    if (combinedQuickPicks.isEmpty()) {
+                                        InfiniteRadioLoadingSkeleton(shape = stackedShape)
+                                    } else {
+                                        InfiniteRadioHero(
+                                            quickPicks = currentQuickPicks,
+                                            onPlay = viewModel::playInfiniteRadio,
+                                            shape = stackedShape,
+                                        )
+                                    }
+                                    val quickAccessTitle = stringResource(R.string.feed_quick_access)
+                                    QuickAccessSection(
+                                        shape = RoundedCornerShape(bottomStart = 28.dp, bottomEnd = 28.dp),
+                                        title = quickAccessTitle,
+                                        tiles = quickTiles,
+                                        onLongClick = { sectionMenuTarget = "quick_tiles" to quickAccessTitle },
+                                        onTileClick = onQuickTileClick,
                                     )
                                 }
                             }
-                        }
+                        } else {
+                            if (isInfiniteRadioVisible) {
+                                feedSectionItem(key = "infinite_radio", contentType = "infinite_radio") {
+                                    if (combinedQuickPicks.isEmpty()) {
+                                        InfiniteRadioLoadingSkeleton()
+                                    } else {
+                                        InfiniteRadioHero(
+                                            quickPicks = currentQuickPicks,
+                                            onPlay = viewModel::playInfiniteRadio,
+                                        )
+                                    }
+                                }
+                            }
 
-                        if (isQuickTilesVisible) {
-                            feedSectionItem(key = "quick_tiles", contentType = "quick_tiles") {
-                                HomeContainerSection(
-                                    shape = RoundedCornerShape(28.dp),
-                                ) {
+                            if (isQuickTilesVisible) {
+                                feedSectionItem(key = "quick_tiles", contentType = "quick_tiles") {
                                     val quickAccessTitle = stringResource(R.string.feed_quick_access)
-                                    FeedSectionHeader(
+                                    QuickAccessSection(
+                                        shape = RoundedCornerShape(28.dp),
                                         title = quickAccessTitle,
-                                        onLongClick = { sectionMenuTarget = "quick_tiles" to quickAccessTitle },
-                                    )
-                                    Spacer(modifier = Modifier.height(12.dp))
-                                    if (quickTiles.isEmpty()) QuickTilesLoadingSkeleton() else QuickTilesGrid(
                                         tiles = quickTiles,
-                                        onTileClick = { tile ->
-                                            when {
-                                                tile.collection == "radio" -> onOpenDiscover()
-                                                tile.collection == "discover_mix" || tile.title.contains("Discover Mix", ignoreCase = true) -> {
-                                                    if (!tile.playlistId.isNullOrBlank()) {
-                                                        onOpenFeedPlaylist(tile.playlistId)
-                                                    } else {
-                                                        viewModel.openDiscoverMixPlaylist(tile) { resolvedId ->
-                                                            onOpenFeedPlaylist(resolvedId)
-                                                        }
-                                                    }
-                                                }
-                                                tile.collection == "my_mix" -> {
-                                                    if (tile.playlistId != null) {
-                                                        viewModel.playPlaylistById(tile.playlistId, tile.title)
-                                                    } else {
-                                                        viewModel.playInfiniteRadio()
-                                                    }
-                                                }
-                                                tile.collection == "yt_liked" || tile.playlistId == "yt_liked" -> onOpenFeedPlaylist("yt_liked")
-                                                tile.collection == "yt_recent" || tile.playlistId == "yt_recent" -> onOpenFeedPlaylist("yt_recent")
-                                                tile.collection == "new_releases" -> onOpenNewReleases()
-                                                tile.localPlaylistId != null -> onOpenPlaylist(tile.localPlaylistId)
-                                                tile.playlistId != null -> onOpenFeedPlaylist(tile.playlistId)
-                                                else -> viewModel.handleQuickTileClick(tile)
-                                            }
-                                        },
+                                        onLongClick = { sectionMenuTarget = "quick_tiles" to quickAccessTitle },
+                                        onTileClick = onQuickTileClick,
                                     )
                                 }
                             }

@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.5.41` / code `65`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.5.42` / code `66`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -118,6 +118,11 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
 
 ## 4. Repo facts that bite
 
+- **APK updates need one signature.** CI signs the debug APK with the stable
+  keystore from the `RHEOSON_KEYSTORE_*` secrets (passed as `DEBUG_KEYSTORE_*`).
+  Without those variables Gradle uses a fresh runner debug key, so every build
+  gets a new signature and Android refuses to install it as an update. Builds
+  before 3.5.42 used random debug keys, so those installs need one uninstall.
 - **Line endings are mixed (CRLF and LF).** Preserve each file's existing
   endings. Scripts that read and rewrite files must not convert them — a
   one-line edit must not show up as a whole-file diff. Check with `git diff --stat`.

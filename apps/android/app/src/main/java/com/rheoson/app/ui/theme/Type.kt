@@ -98,21 +98,21 @@ private val LyricsBackingBoldFontFamily: FontFamily = lyricsFamilyWithWeights(
 )
 private val LyricsSubLineBoldFontFamily: FontFamily = spotifySans(weight = (560f + BOLD_FONT_BOOST).coerceAtMost(900f))
 
-fun lyricsLeadFontFamily(bold: Boolean, appFont: AppFont = AppFont.GOOGLE_SANS_FLEX): FontFamily =
+fun lyricsLeadFontFamily(bold: Boolean, appFont: AppFont = AppFont.OUTFIT): FontFamily =
     when (appFont) {
         AppFont.GOOGLE_SANS_FLEX -> if (bold) LyricsLeadBoldFontFamily else LyricsLeadFontFamily
         AppFont.SYSTEM -> FontFamily.Default
         else -> customFontFamily(appFont, if (bold) BOLD_FONT_BOOST else 0f)
     }
 
-fun lyricsBackingFontFamily(bold: Boolean, appFont: AppFont = AppFont.GOOGLE_SANS_FLEX): FontFamily =
+fun lyricsBackingFontFamily(bold: Boolean, appFont: AppFont = AppFont.OUTFIT): FontFamily =
     when (appFont) {
         AppFont.GOOGLE_SANS_FLEX -> if (bold) LyricsBackingBoldFontFamily else LyricsBackingFontFamily
         AppFont.SYSTEM -> FontFamily.Default
         else -> customFontFamily(appFont, if (bold) BOLD_FONT_BOOST else 0f)
     }
 
-fun lyricsSubLineFontFamily(bold: Boolean, appFont: AppFont = AppFont.GOOGLE_SANS_FLEX): FontFamily =
+fun lyricsSubLineFontFamily(bold: Boolean, appFont: AppFont = AppFont.OUTFIT): FontFamily =
     when (appFont) {
         AppFont.GOOGLE_SANS_FLEX -> if (bold) LyricsSubLineBoldFontFamily else LyricsSubLineFontFamily
         AppFont.SYSTEM -> FontFamily.Default

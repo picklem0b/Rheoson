@@ -38,7 +38,7 @@ val LocalIsDarkTheme = staticCompositionLocalOf { true }
 /** Shared composition local indicating whether bottom navigation tabs are hidden. */
 val LocalHideNavTabs = staticCompositionLocalOf { false }
 /** Selected custom app typeface (Settings > Appearance > App Font). */
-val LocalAppFont = staticCompositionLocalOf { AppFont.GOOGLE_SANS_FLEX }
+val LocalAppFont = staticCompositionLocalOf { AppFont.OUTFIT }
 /** Settings "Use Bold Font": every text, lyrics included, drawn heavier. */
 val LocalUseBoldFont = staticCompositionLocalOf { false }
 

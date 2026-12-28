@@ -23,6 +23,12 @@ jobs:
       SENTRY_DSN: ${{ secrets.SENTRY_DSN }}
       POSTHOG_PROJECT_TOKEN: ${{ secrets.POSTHOG_PROJECT_TOKEN }}
       POSTHOG_HOST: ${{ vars.POSTHOG_HOST }}
+      # Stable signing key: without this Gradle generates a random debug key on
+      # every run, so Android rejects each new APK as an update.
+      DEBUG_KEYSTORE_BASE64: ${{ secrets.RHEOSON_KEYSTORE_B64 }}
+      DEBUG_KEYSTORE_PASSWORD: ${{ secrets.RHEOSON_KEYSTORE_PASSWORD }}
+      DEBUG_KEY_ALIAS: ${{ secrets.RHEOSON_KEY_ALIAS }}
+      DEBUG_KEY_PASSWORD: ${{ secrets.RHEOSON_KEY_PASSWORD }}
     steps:
       - name: Checkout repo
         uses: actions/checkout@v4

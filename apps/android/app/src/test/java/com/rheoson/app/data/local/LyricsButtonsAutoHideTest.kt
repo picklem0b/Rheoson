@@ -6,8 +6,8 @@ import org.junit.Test
 class LyricsButtonsAutoHideTest {
 
     @Test
-    fun nullFallsBackToDefaultFiveSeconds() {
-        assertThat(sanitizeLyricsButtonsAutoHideSeconds(null)).isEqualTo(5)
+    fun nullFallsBackToDefaultTwoSeconds() {
+        assertThat(sanitizeLyricsButtonsAutoHideSeconds(null)).isEqualTo(2)
     }
 
     @Test

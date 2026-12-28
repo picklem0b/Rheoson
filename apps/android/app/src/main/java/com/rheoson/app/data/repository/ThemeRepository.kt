@@ -52,13 +52,13 @@ data class ThemeUiState(
     /** Settings' "Use Application Font" toggle — see ui/theme/Type.kt for
      *  what turning it off falls back to. */
     val useCustomFont: Boolean = true,
-    val appFont: AppFont = AppFont.GOOGLE_SANS_FLEX,
+    val appFont: AppFont = AppFont.OUTFIT,
     val useBoldFont: Boolean = false,
     /** Experimental liquid-glass materials (Settings → Experimental). When
      *  true, container roles in [colorScheme] are semi-translucent and the
      *  chrome surfaces get specular glass dressing. */
     val liquidGlass: Boolean = false,
-    val md3NavBar: Boolean = false,
+    val md3NavBar: Boolean = true,
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures (Settings toggle). */
     val uiHaptics: Boolean = true,
@@ -327,8 +327,9 @@ class ThemeRepository @Inject constructor(
             mode = AccentMode.DYNAMIC,
             accentColorHex = "#FF1477",
             useCustomFont = true,
+            appFont = AppFont.OUTFIT,
             liquidGlass = false,
-            md3NavBar = false,
+            md3NavBar = true,
             hideNavTabs = false,
             isRheosonTheme = false,
             useLegacyColors = true,
