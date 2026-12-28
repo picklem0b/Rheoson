@@ -136,7 +136,7 @@ internal fun CardTextArea(
                 fontWeight = FontWeight.Medium,
                 lineHeight = CardTokens.titleLineHeight,
             ),
-            maxLines = 2,
+            maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.fillMaxWidth(),
@@ -149,7 +149,7 @@ internal fun CardTextArea(
                     fontSize = CardTokens.infoFontSize,
                     lineHeight = CardTokens.infoLineHeight,
                 ),
-                maxLines = 2,
+                maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
                 color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.75f),
                 modifier = Modifier.fillMaxWidth(),
@@ -160,7 +160,7 @@ internal fun CardTextArea(
 
 /** Bold card title, ellipsized. */
 @Composable
-internal fun CardTitle(text: String, maxLines: Int = 2, modifier: Modifier = Modifier) {
+internal fun CardTitle(text: String, maxLines: Int = 1, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodyMedium,
@@ -179,7 +179,7 @@ internal fun CardInfoLine(text: String, modifier: Modifier = Modifier) {
     Text(
         text = text,
         style = MaterialTheme.typography.bodySmall.copy(fontSize = 12.sp),
-        maxLines = 2,
+        maxLines = 1,
         overflow = TextOverflow.Ellipsis,
         color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
         modifier = modifier,

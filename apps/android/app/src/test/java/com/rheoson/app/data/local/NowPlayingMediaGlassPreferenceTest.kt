@@ -33,15 +33,16 @@ class NowPlayingMediaGlassPreferenceTest {
             val prefs = SettingsPreferences(store, mockk<Context>(relaxed = true))
             val theme = ThemePreferences(store)
             assertThat(prefs.settings.first().nowPlayingMediaGlassEnabled).isFalse()
+            assertThat(theme.prefs.first().liquidGlass).isFalse()
 
             prefs.setNowPlayingMediaGlassEnabled(true)
             withTimeout(5_000L) { prefs.settings.first { it.nowPlayingMediaGlassEnabled } }
-            assertThat(theme.prefs.first().liquidGlass).isTrue()
+            assertThat(theme.prefs.first().liquidGlass).isFalse()
 
-            theme.setLiquidGlass(false)
+            theme.setLiquidGlass(true)
             prefs.setNowPlayingMediaGlassEnabled(false)
             withTimeout(5_000L) { prefs.settings.first { !it.nowPlayingMediaGlassEnabled } }
-            assertThat(withTimeout(5_000L) { theme.prefs.first { !it.liquidGlass } }.liquidGlass).isFalse()
+            assertThat(withTimeout(5_000L) { theme.prefs.first { it.liquidGlass } }.liquidGlass).isTrue()
         } finally {
             scope.coroutineContext.job.cancelAndJoin()
         }

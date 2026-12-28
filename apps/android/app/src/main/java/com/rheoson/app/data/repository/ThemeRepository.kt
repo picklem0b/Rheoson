@@ -57,8 +57,8 @@ data class ThemeUiState(
     /** Experimental liquid-glass materials (Settings → Experimental). When
      *  true, container roles in [colorScheme] are semi-translucent and the
      *  chrome surfaces get specular glass dressing. */
-    val liquidGlass: Boolean = true,
-    val md3NavBar: Boolean = true,
+    val liquidGlass: Boolean = false,
+    val md3NavBar: Boolean = false,
     val hideNavTabs: Boolean = false,
     /** Haptic feedback on taps, buttons, toggles and gestures (Settings toggle). */
     val uiHaptics: Boolean = true,
@@ -327,8 +327,8 @@ class ThemeRepository @Inject constructor(
             mode = AccentMode.DYNAMIC,
             accentColorHex = "#FF1477",
             useCustomFont = true,
-            liquidGlass = true,
-            md3NavBar = true,
+            liquidGlass = false,
+            md3NavBar = false,
             hideNavTabs = false,
             isRheosonTheme = false,
             useLegacyColors = true,
