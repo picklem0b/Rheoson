@@ -56,6 +56,7 @@ import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material.icons.rounded.BookmarkAdd
 import androidx.compose.material.icons.rounded.Delete
 import androidx.compose.material.icons.rounded.Download
+import androidx.compose.material.icons.rounded.FileDownload
 import androidx.compose.material.icons.rounded.Edit
 import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material.icons.rounded.Share
@@ -189,6 +190,8 @@ private fun connectedShape(index: Int, count: Int): RoundedCornerShape {
 fun PlaylistScreen(
     onOpenPlaylist: (Long) -> Unit = {},
     onOpenFeedPlaylist: (String) -> Unit = {},
+    onOpenExternalImport: () -> Unit = {},
+    onOpenYouTubeImport: () -> Unit = {},
     viewModel: PlaylistViewModel = hiltViewModel(),
 ) {
     val textContext = LocalContext.current
@@ -204,6 +207,7 @@ fun PlaylistScreen(
     var selectedFilter by rememberSaveable { mutableStateOf(PlaylistFilter.ALL) }
     var coverEditorPlaylistId by remember { mutableStateOf<Long?>(null) }
     var coverPickerPlaylistId by remember { mutableStateOf<Long?>(null) }
+    var showImportSheet by remember { mutableStateOf(false) }
     val coverPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         val playlistId = coverPickerPlaylistId
         if (uri != null && playlistId != null) {
@@ -275,6 +279,12 @@ fun PlaylistScreen(
                             modifier = Modifier.size(40.dp),
                         ) {
                             Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.pl_create_cd))
+                        }
+                        IconButton(
+                            onClick = { showImportSheet = true },
+                            modifier = Modifier.size(40.dp),
+                        ) {
+                            Icon(Icons.Rounded.FileDownload, contentDescription = stringResource(R.string.pl_import_title))
                         }
                         Box {
                             Surface(
@@ -665,6 +675,20 @@ fun PlaylistScreen(
                     }
                 }
             }
+        }
+
+        if (showImportSheet) {
+            PlaylistImportSheet(
+                onDismiss = { showImportSheet = false },
+                onOpenExternalImport = {
+                    showImportSheet = false
+                    onOpenExternalImport()
+                },
+                onOpenYouTubeImport = {
+                    showImportSheet = false
+                    onOpenYouTubeImport()
+                },
+            )
         }
 
         if (showMultipleDeleteConfirm) {

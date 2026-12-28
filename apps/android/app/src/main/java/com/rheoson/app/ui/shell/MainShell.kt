@@ -232,6 +232,8 @@ fun MainShell(
     onOpenPlaylist: (Long) -> Unit = {},
     onOpenNewReleases: () -> Unit = {},
     onOpenDownloads: () -> Unit = {},
+    onOpenExternalImport: () -> Unit = {},
+    onOpenYouTubeImport: () -> Unit = {},
     onOpenPodcasts: () -> Unit = {},
     onOpenPodcastShow: (String) -> Unit = {},
     onOpenYouTubeLogin: () -> Unit = {},
@@ -445,6 +447,8 @@ fun MainShell(
                         MainTab.PLAYLISTS -> PlaylistScreen(
                             onOpenPlaylist = onOpenPlaylist,
                             onOpenFeedPlaylist = onOpenFeedPlaylist,
+                            onOpenExternalImport = onOpenExternalImport,
+                            onOpenYouTubeImport = onOpenYouTubeImport,
                         )
                     }
                 }

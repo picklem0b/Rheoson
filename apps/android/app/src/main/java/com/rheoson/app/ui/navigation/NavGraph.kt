@@ -260,6 +260,12 @@ private fun KeptShell(
                 onOpenDownloads = {
                     navController.navigate(Screen.Downloads.route)
                 },
+                onOpenExternalImport = {
+                    navController.navigate(Screen.ExternalPlaylistImport.route)
+                },
+                onOpenYouTubeImport = {
+                    navController.navigate(Screen.YouTubeImport.route)
+                },
                 onOpenPodcasts = {
                     navController.navigate(Screen.Podcasts.route)
                 },
