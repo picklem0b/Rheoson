@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.5.38` / code `62`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.5.39` / code `63`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -49,9 +49,10 @@ Automix transitions, lossless addons, and Bit-Perfect USB DAC output).
     dynamic-icon `<activity-alias>` launcher entries; `MainActivity` class is a
     legacy alias) wraps `RheosonNavHost` (`ui/navigation/NavGraph.kt`, routes in
     `ui/navigation/Screen.kt`) inside the mini/full player overlay `PlayerHost`.
-  - `MainShell` (`ui/shell/MainShell.kt`) hosts a 3-tab `HorizontalPager`
+  - `MainShell` (`ui/shell/MainShell.kt`) hosts a 3-page `HorizontalPager`
     (`FEED` -> `FeedScreen`, `STATS` -> `HomeScreen`, `PLAYLISTS` ->
-    `PlaylistScreen`); detail/search/settings/auth screens push on top.
+    `PlaylistScreen`) and a 4-item dock whose `SETTINGS` tab opens the pushed
+    Settings screen; detail/search/auth screens push on top.
 - **`data/`** — Room (`local/db/AppDatabase.kt`), DataStore prefs, repositories,
   and domain packages: `music/`, `ytmusic/`, `playlist/`, `spotify/`,
   `download/`, `localmusic/`, `lyrics/`, `canvas/`, `lossless/`, `addon/`,

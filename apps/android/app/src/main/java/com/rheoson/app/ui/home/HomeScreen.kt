@@ -161,7 +161,7 @@ internal val HeroInnerShape = RoundedCornerShape(24.dp)
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeScreen(
-    onOpenSettings: () -> Unit,
+    onOpenProfile: () -> Unit,
     onOpenSearch: () -> Unit,
     onOpenDiscover: () -> Unit,
     onOpenGenres: () -> Unit = {},
@@ -192,7 +192,7 @@ fun HomeScreen(
                 title = stringResource(R.string.nav_stats),
                 actions = {
                     HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
-                    IconButton(onClick = onOpenSettings) {
+                    IconButton(onClick = onOpenProfile) {
                         ProfileAvatar(avatarUrl = avatarUrl, modifier = Modifier.size(38.dp))
                     }
                 },

@@ -391,12 +391,12 @@ private fun RootNavHost(navController: NavHostController) {
             )
         }
 
-        // Post-login container: Material3 bottom nav with Home/
-        // Playlists as swipeable tabs. Settings, Search, and Discover are
-        // NOT tabs — they're pushed screens reached from Home's top app bar
-        // (profile icon / search icon / discover icon), on this same root
-        // nav controller, so they can pop back cleanly and (on log out /
-        // clear session) return all the way to Login.
+        // Post-login container: bottom dock with Feed, Stats and Library as
+        // swipeable pager tabs plus a Settings tab that opens the pushed
+        // Settings screen. Search and Discover are pushed screens reached
+        // from Home's top app bar on this same root nav controller, so they
+        // can pop back cleanly and (on log out / clear session) return all
+        // the way to Login.
         // Drawn by RheosonNavHost underneath, so it survives pushes.
         composable(Screen.MainShell.route) {}
 

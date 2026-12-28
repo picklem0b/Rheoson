@@ -59,7 +59,6 @@ import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material.icons.automirrored.rounded.Send
 import com.rheoson.app.R
 import androidx.compose.material.icons.rounded.Cast
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material.icons.rounded.AutoAwesome
@@ -213,10 +212,13 @@ class MainShellViewModel @Inject constructor(
     }
 }
 
-internal enum class MainTab(val labelRes: Int) {
+internal enum class MainTab(val labelRes: Int, val isPagerPage: Boolean = true) {
     FEED(R.string.nav_feed),
     STATS(R.string.nav_stats),
     PLAYLISTS(R.string.nav_playlists),
+
+    /** Opens the pushed Settings screen instead of a pager page. */
+    SETTINGS(R.string.settings, isPagerPage = false),
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -245,7 +247,8 @@ fun MainShell(
     val textContext = LocalContext.current
 
     val tabs = MainTab.entries
-    val pagerState = rememberPagerState(pageCount = { tabs.size })
+    val pagerTabs = tabs.filter(MainTab::isPagerPage)
+    val pagerState = rememberPagerState(pageCount = { pagerTabs.size })
     val feedTapEvents = remember { kotlinx.coroutines.flow.MutableSharedFlow<Unit>(extraBufferCapacity = 1) }
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -257,10 +260,11 @@ fun MainShell(
     var selectedTabIndex by remember { mutableIntStateOf(pagerState.currentPage) }
     LaunchedEffect(selectedTabIndex) {
         com.rheoson.app.diagnostics.AnalyticsReporting.screen(
-            when (tabs[selectedTabIndex]) {
+            when (pagerTabs[selectedTabIndex]) {
                 MainTab.FEED -> "home_feed"
                 MainTab.STATS -> "home_stats"
                 MainTab.PLAYLISTS -> "playlists"
+                MainTab.SETTINGS -> "settings"
             },
         )
     }
@@ -392,16 +396,16 @@ fun MainShell(
     LaunchedEffect(chromeCollapse, pagerState.settledPage) { chromeCollapse?.expand() }
 
     Box(Modifier.fillMaxSize()) {
-        val feedIndex = tabs.indexOf(MainTab.FEED)
+        val feedIndex = pagerTabs.indexOf(MainTab.FEED)
         // Warm adjacent tabs after the launch frame, then retain them. Waiting for
         // the first tap to compose both made the dock's selection visibly stall.
         var warmedTabCount by remember { mutableIntStateOf(0) }
         LaunchedEffect(Unit) {
             delay(100)
-            warmedTabCount = tabs.size - 1
+            warmedTabCount = pagerTabs.size - 1
         }
         val retainedTabCount = if (selectedTabIndex != feedIndex || pagerState.isScrollInProgress) {
-            tabs.size - 1
+            pagerTabs.size - 1
         } else warmedTabCount
         HorizontalPager(
             state = pagerState,
@@ -425,13 +429,14 @@ fun MainShell(
                 derivedStateOf { page == pagerState.currentPage || pagerState.isScrollInProgress }
             }
             AmbientAnimationsGate(visible = { pageShown && isCurrent() }) {
+                val tab = pagerTabs[page]
                 PredictiveBackScreen(
-                    enabled = isCurrent && tabs[page] != MainTab.FEED,
+                    enabled = isCurrent && tab != MainTab.FEED,
                     onBack = { scope.launch { pagerState.animateScrollToPage(feedIndex) } },
                 ) {
-                    when (tabs[page]) {
+                    when (tab) {
                         MainTab.FEED -> FeedScreen(
-                            onOpenSettings = { showAccountMenu = true },
+                            onOpenProfile = { showAccountMenu = true },
                             onOpenSearch = onOpenSearch,
                             onOpenDiscover = onOpenDiscover,
                             onOpenGenres = onOpenGenres,
@@ -445,7 +450,7 @@ fun MainShell(
                             feedTapEvents = feedTapEvents,
                         )
                         MainTab.STATS -> HomeScreen(
-                            onOpenSettings = { showAccountMenu = true },
+                            onOpenProfile = { showAccountMenu = true },
                             onOpenSearch = onOpenSearch,
                             onOpenDiscover = onOpenDiscover,
                             onOpenGenres = onOpenGenres,
@@ -459,6 +464,7 @@ fun MainShell(
                             onOpenExternalImport = onOpenExternalImport,
                             onOpenYouTubeImport = onOpenYouTubeImport,
                         )
+                        MainTab.SETTINGS -> Unit
                     }
                 }
             }
@@ -476,7 +482,11 @@ fun MainShell(
         val navHaptic = androidx.compose.ui.platform.LocalHapticFeedback.current
         val currentOnSelect by androidx.compose.runtime.rememberUpdatedState { index: Int ->
             navHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.SegmentTick)
-            if (tabs[index] == MainTab.FEED) {
+            if (tabs[index] == MainTab.SETTINGS) {
+                onOpenSettings()
+                return@rememberUpdatedState
+            }
+            if (pagerTabs[index] == MainTab.FEED) {
                 val wasOnDetail = onReturnToHome()
                 if (wasOnDetail) {
                     if (selectedTabIndex != feedIndex) selectedTabIndex = feedIndex
@@ -500,7 +510,12 @@ fun MainShell(
         // refresh action, or enqueue a page animation at every crossed tab.
         fun selectLiquidTab(index: Int, refreshIfSelected: Boolean) {
             navHaptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.SegmentTick)
-            val isFeed = tabs[index] == MainTab.FEED
+            if (tabs[index] == MainTab.SETTINGS) {
+                // A scrub across the dock must not open Settings; only a tap does.
+                if (refreshIfSelected) onOpenSettings()
+                return
+            }
+            val isFeed = pagerTabs[index] == MainTab.FEED
             val returnedFromDetail = isFeed && onReturnToHome()
             val alreadySettled = selectedTabIndex == index &&
                 pagerState.settledPage == index && !pagerState.isScrollInProgress
@@ -581,7 +596,7 @@ fun MainShell(
                                 onSelect = currentOnSelect,
                                 modifier = barModifier,
                             )
-                            FloatingNavPill(navigationBackdrop, tabs[currentSelectedIndex], expand, pillModifier)
+                            FloatingNavPill(navigationBackdrop, pagerTabs[currentSelectedIndex], expand, pillModifier)
                         }
                     }
                 }
@@ -748,49 +763,13 @@ fun MainShell(
                     }
                 }
 
-                // 1. Settings
-                Surface(
-                    onClick = {
-                        showAccountMenu = false
-                        onOpenSettings()
-                    },
-                    shape = com.rheoson.app.ui.common.groupShape(com.rheoson.app.ui.common.GroupPosition.TOP),
-                    color = MaterialTheme.colorScheme.surfaceContainerHighest,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 14.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Box(
-                            modifier = Modifier
-                                .size(40.dp)
-                                .clip(CircleShape)
-                                .background(MaterialTheme.colorScheme.surfaceVariant),
-                            contentAlignment = Alignment.Center,
-                        ) {
-                            Icon(
-                                Icons.Rounded.Settings,
-                                contentDescription = null,
-                                tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.size(20.dp),
-                            )
-                        }
-                        Spacer(Modifier.width(14.dp))
-                        Column(Modifier.weight(1f)) {
-                            Text(textContext.getString(R.string.settings), style = MaterialTheme.typography.bodyLarge, fontWeight = FontWeight.Medium)
-                            Text(textContext.getString(R.string.profile_settings_sub), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                        }
-                    }
-                }
-
-                // 2. Jam
+                // 1. Jam
                 Surface(
                     onClick = {
                         showAccountMenu = false
                         showJamSheet = true
                     },
-                    shape = com.rheoson.app.ui.common.groupShape(com.rheoson.app.ui.common.GroupPosition.MIDDLE),
+                    shape = com.rheoson.app.ui.common.groupShape(com.rheoson.app.ui.common.GroupPosition.TOP),
                     color = MaterialTheme.colorScheme.surfaceContainerHighest,
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -820,7 +799,7 @@ fun MainShell(
                     }
                 }
 
-                // 3. Listening stats
+                // 2. Listening stats
                 Surface(
                     onClick = {
                         showAccountMenu = false
@@ -856,7 +835,7 @@ fun MainShell(
                     }
                 }
 
-                // 4. Cast
+                // 3. Cast
                 var castAvailable by remember(musicPlayer) { mutableStateOf(musicPlayer.isCastInitialized) }
                 LaunchedEffect(musicPlayer) {
                     if (!castAvailable) castAvailable = musicPlayer.initializeCastAsync()
