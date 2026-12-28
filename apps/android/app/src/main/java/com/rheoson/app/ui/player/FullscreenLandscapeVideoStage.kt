@@ -1,11 +1,10 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.os.SystemClock
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.sp
@@ -14,7 +13,6 @@ import kotlinx.coroutines.Job
 import android.util.Log
 import android.view.SurfaceView
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.material.icons.rounded.ExpandMore
 import android.view.ViewGroup
 import android.widget.FrameLayout
 import androidx.annotation.OptIn
@@ -51,15 +49,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -106,7 +95,7 @@ import kotlin.math.abs
 /**
  * True Edge-to-Edge Fullscreen Landscape Video Player with YouTube-style controls.
  * - Fits the screen completely in sensor landscape.
- * - Top bar features a prominent Minimize button (`Icons.Rounded.ExpandMore`) to smoothly
+ * - Top bar features a prominent Minimize button (`AppIcons.ExpandMore`) to smoothly
  *   minimize back to the Now Playing screen.
  * - YouTube-style transport: -10s, Master Play/Pause, +10s, interactive scrubbing timeline,
  *   resolution selector, and double-tap seeking.
@@ -406,7 +395,7 @@ fun FullscreenLandscapeVideoStage(
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Rounded.FastRewind, null, tint = Color.White, modifier = Modifier.size(32.dp))
+                    Icon(AppIcons.FastRewind, null, tint = Color.White, modifier = Modifier.size(32.dp))
                     Spacer(Modifier.height(6.dp))
                     Text("-10s", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -430,7 +419,7 @@ fun FullscreenLandscapeVideoStage(
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(32.dp))
+                    Icon(AppIcons.FastForward, null, tint = Color.White, modifier = Modifier.size(32.dp))
                     Spacer(Modifier.height(6.dp))
                     Text("+10s", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -465,7 +454,7 @@ fun FullscreenLandscapeVideoStage(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            imageVector = Icons.Rounded.ExpandMore,
+                            imageVector = AppIcons.ExpandMore,
                             contentDescription = textContext.getString(R.string.player_minimize_to_player),
                             tint = Color.White,
                             modifier = Modifier.size(26.dp),
@@ -534,7 +523,7 @@ fun FullscreenLandscapeVideoStage(
                     modifier = Modifier.size(36.dp),
                 ) {
                     Box(contentAlignment = Alignment.Center) {
-                        Icon(Icons.Rounded.Search, contentDescription = textContext.getString(R.string.player_choose_a_different_video), tint = Color.White, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Search, contentDescription = textContext.getString(R.string.player_choose_a_different_video), tint = Color.White, modifier = Modifier.size(18.dp))
                     }
                 }
 
@@ -553,7 +542,7 @@ fun FullscreenLandscapeVideoStage(
                             modifier = Modifier.padding(horizontal = 9.dp, vertical = 5.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.HighQuality,
+                                AppIcons.HighQuality,
                                 contentDescription = stringResource(R.string.video_quality),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(16.dp),
@@ -580,7 +569,7 @@ fun FullscreenLandscapeVideoStage(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Rounded.Close,
+                            AppIcons.Close,
                             contentDescription = textContext.getString(R.string.player_close_video),
                             tint = Color.White,
                             modifier = Modifier.size(20.dp),
@@ -636,7 +625,7 @@ fun FullscreenLandscapeVideoStage(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Rounded.Replay10,
+                            AppIcons.Replay10,
                             contentDescription = "-10s",
                             tint = Color.White,
                             modifier = Modifier.size(30.dp).graphicsLayer { translationX = rewindNudge.value },
@@ -670,7 +659,7 @@ fun FullscreenLandscapeVideoStage(
                             label = "fsPlayPauseIcon",
                         ) { isPlaying ->
                             Icon(
-                                imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                imageVector = if (isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                 contentDescription = if (isPlaying) textContext.getString(R.string.wave_widget_pause) else textContext.getString(R.string.wave_widget_play),
                                 tint = MaterialTheme.colorScheme.onPrimary,
                                 modifier = Modifier.size(38.dp),
@@ -698,7 +687,7 @@ fun FullscreenLandscapeVideoStage(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Rounded.Forward10,
+                            AppIcons.Forward10,
                             contentDescription = "+10s",
                             tint = Color.White,
                             modifier = Modifier.size(30.dp).graphicsLayer { translationX = forwardNudge.value },
@@ -779,7 +768,7 @@ fun FullscreenLandscapeVideoStage(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                Icons.Rounded.FullscreenExit,
+                                AppIcons.FullscreenExit,
                                 contentDescription = textContext.getString(R.string.player_exit_fullscreen),
                                 tint = Color.White,
                                 modifier = Modifier.size(20.dp),

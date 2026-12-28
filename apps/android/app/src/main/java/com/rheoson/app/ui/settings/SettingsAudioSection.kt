@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.material3.HorizontalDivider
 
 import androidx.activity.compose.BackHandler
@@ -20,12 +21,8 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.KeyboardArrowUp
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Vibration
 import com.rheoson.app.playback.usb.UsbExclusivePrefs
 import com.rheoson.app.data.local.DsdOutputMode
 import com.rheoson.app.data.local.musicHapticsConfig
@@ -34,11 +31,6 @@ import com.rheoson.app.playback.haptics.MusicHapticsEngineMode
 import com.rheoson.app.playback.haptics.MusicHapticsIntensity
 import com.rheoson.app.playback.haptics.MusicHapticsMode
 import com.rheoson.app.ui.player.QualityGlyphs
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.FolderOpen
 import com.rheoson.app.ui.jam.RheosonJamSheet
 import com.rheoson.app.ui.jam.RheosonJamViewModel
 import androidx.compose.material3.IconButton
@@ -98,64 +90,11 @@ import androidx.compose.ui.graphics.Shape
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Check
 import com.rheoson.app.util.BatteryOptimizationHelper
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.Colorize
-import androidx.compose.material.icons.rounded.Contrast
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BubbleChart
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Waves
 import com.rheoson.app.data.local.LyricsProvider
 import com.rheoson.app.ui.player.LyricsOffsetDialog
 import com.rheoson.app.ui.player.LyricsSizeDialog
-import androidx.compose.material.icons.rounded.FormatSize
 import kotlin.math.roundToInt
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Logout
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Usb
-import androidx.compose.material.icons.rounded.SpeakerPhone
-import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.StopCircle
-import androidx.compose.material.icons.rounded.SwitchAccount
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FormatListBulleted
-import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -167,7 +106,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -263,9 +201,6 @@ import com.rheoson.app.ui.common.safeDrawingBottomPadding
 import com.rheoson.app.ui.common.safeHorizontalContentPadding
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.theme.ExpressivePillShape
-import androidx.compose.material.icons.rounded.BrightnessAuto
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
@@ -307,7 +242,7 @@ internal fun CrossfadeDurationRow(
         Column(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 14.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 IconBadge(
-                    Icons.Rounded.Tune,
+                    AppIcons.Tune,
                     MaterialTheme.colorScheme.secondaryContainer,
                     MaterialTheme.colorScheme.onSecondaryContainer,
                 )
@@ -435,7 +370,7 @@ internal fun AutoMixControlsCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconBadge(
-                    icon = Icons.Rounded.Tune,
+                    icon = AppIcons.Tune,
                     container = MaterialTheme.colorScheme.primaryContainer,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -470,7 +405,7 @@ internal fun AutoMixControlsCard(
                     modifier = Modifier.size(48.dp),
                 ) {
                     Icon(
-                        imageVector = if (isExpanded) Icons.Rounded.KeyboardArrowUp else Icons.Rounded.KeyboardArrowDown,
+                        imageVector = if (isExpanded) AppIcons.KeyboardArrowUp else AppIcons.KeyboardArrowDown,
                         contentDescription = if (isExpanded) textContext.getString(R.string.set_collapse_transition_duration) else textContext.getString(R.string.set_expand_transition_duration),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(20.dp),
@@ -572,7 +507,7 @@ internal fun MusicHapticsControlsCard(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        Icon(Icons.Rounded.Info, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Info, contentDescription = null, modifier = Modifier.size(18.dp))
                         Text(
                             text = textContext.getString(R.string.haptics_paused),
                             style = MaterialTheme.typography.bodySmall,
@@ -731,7 +666,7 @@ internal fun MusicHapticsControlsCard(
                     colors = rheosonSwitchColors(),
                     thumbContent = {
                         Icon(
-                            imageVector = if (config.pauseOnBatterySaver) Icons.Rounded.Check else Icons.Rounded.Close,
+                            imageVector = if (config.pauseOnBatterySaver) AppIcons.Check else AppIcons.Close,
                             contentDescription = null,
                             modifier = Modifier.size(SwitchDefaults.IconSize),
                         )
@@ -841,7 +776,7 @@ internal fun LoudnessModeDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.set_loud_title),
         subtitle = stringResource(R.string.set_loud_desc),
-        icon = Icons.Rounded.VolumeUp,
+        icon = AppIcons.VolumeUp,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -871,7 +806,7 @@ internal fun DsdOutputModeDialog(
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_dsd_output_mode),
         subtitle = textContext.getString(R.string.dsd_mode_hint),
-        icon = Icons.Rounded.GraphicEq,
+        icon = AppIcons.GraphicEq,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -901,7 +836,7 @@ internal fun ClarityPresetDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.set_clarity_title),
         subtitle = textContext.getString(R.string.set_clarity_desc),
-        icon = Icons.Rounded.Tune,
+        icon = AppIcons.Tune,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -931,7 +866,7 @@ internal fun UsbVolumeModeDialog(
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_usb_dac_volume_mode),
         subtitle = textContext.getString(R.string.usb_volume_hint),
-        icon = Icons.Rounded.Usb,
+        icon = AppIcons.Usb,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -963,7 +898,7 @@ internal fun BitPerfectDriverDialog(
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_usb_driver_title),
         subtitle = textContext.getString(R.string.usb_driver_dialog_hint),
-        icon = Icons.Rounded.Usb,
+        icon = AppIcons.Usb,
         onDismiss = onDismiss,
         scrollable = true,
     ) {

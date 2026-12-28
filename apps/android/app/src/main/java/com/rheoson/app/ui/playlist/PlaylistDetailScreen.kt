@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.playlist
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.R
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -45,33 +46,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.Checklist
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DragHandle
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.NearMe
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.SwapVert
-import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -519,7 +493,7 @@ fun PlaylistDetailScreen(
                             ),
                             modifier = Modifier.size(50.dp),
                         ) {
-                            Icon(Icons.Rounded.Shuffle, contentDescription = stringResource(R.string.pd_shuffle_cd), modifier = Modifier.size(22.dp))
+                            Icon(AppIcons.Shuffle, contentDescription = stringResource(R.string.pd_shuffle_cd), modifier = Modifier.size(22.dp))
                         }
                         // Prominent Center Play / Playing Pill Button with M3 Expressive shape-morphing
                         Button(
@@ -544,7 +518,7 @@ fun PlaylistDetailScreen(
                                 .padding(horizontal = 4.dp),
                         ) {
                             Icon(
-                                if (isThisPlaylistPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                if (isThisPlaylistPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                 contentDescription = null,
                                 modifier = Modifier.size(26.dp),
                             )
@@ -573,7 +547,7 @@ fun PlaylistDetailScreen(
                             ),
                             modifier = Modifier.size(50.dp),
                         ) {
-                            Icon(Icons.Rounded.MyLocation, contentDescription = stringResource(R.string.pd_locate_cd), modifier = Modifier.size(22.dp))
+                            Icon(AppIcons.MyLocation, contentDescription = stringResource(R.string.pd_locate_cd), modifier = Modifier.size(22.dp))
                         }
                     }
 
@@ -609,7 +583,7 @@ fun PlaylistDetailScreen(
                                         fontWeight = FontWeight.SemiBold,
                                     )
                                     Icon(
-                                        imageVector = if (sortAscending) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                                        imageVector = if (sortAscending) AppIcons.ArrowUpward else AppIcons.ArrowDownward,
                                         contentDescription = null,
                                         modifier = Modifier.size(16.dp),
                                     )
@@ -643,9 +617,9 @@ fun PlaylistDetailScreen(
                                                 Spacer(Modifier.width(16.dp))
                                                 Icon(
                                                     imageVector = when {
-                                                        isSelected && !sortAscending -> Icons.Rounded.ArrowDownward
-                                                        isSelected && sortAscending -> Icons.Rounded.ArrowUpward
-                                                        else -> Icons.Rounded.SwapVert
+                                                        isSelected && !sortAscending -> AppIcons.ArrowDownward
+                                                        isSelected && sortAscending -> AppIcons.ArrowUpward
+                                                        else -> AppIcons.SwapVert
                                                     },
                                                     contentDescription = null,
                                                     tint = if (isSelected) {
@@ -695,7 +669,7 @@ fun PlaylistDetailScreen(
                                 modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
-                                    imageVector = if (isReorderLocked) Icons.Rounded.Lock else Icons.Rounded.LockOpen,
+                                    imageVector = if (isReorderLocked) AppIcons.Lock else AppIcons.LockOpen,
                                     contentDescription = if (isReorderLocked) stringResource(R.string.pd_reorder_locked_cd) else stringResource(R.string.pd_reorder_unlocked_cd),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                     modifier = Modifier.size(20.dp),
@@ -713,11 +687,11 @@ fun PlaylistDetailScreen(
                             value = searchQuery,
                             onValueChange = { searchQuery = it },
                             placeholder = { Text(stringResource(R.string.pd_search_hint)) },
-                            leadingIcon = { Icon(Icons.Rounded.Search, contentDescription = null) },
+                            leadingIcon = { Icon(AppIcons.Search, contentDescription = null) },
                             trailingIcon = {
                                 if (searchQuery.isNotEmpty()) {
                                     IconButton(onClick = { searchQuery = "" }) {
-                                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.pd_clear_search_cd))
+                                        Icon(AppIcons.Close, contentDescription = stringResource(R.string.pd_clear_search_cd))
                                     }
                                 }
                             },
@@ -856,7 +830,7 @@ fun PlaylistDetailScreen(
                             } else {
                                 {
                                     Icon(
-                                        Icons.Rounded.DragHandle,
+                                        AppIcons.DragHandle,
                                         stringResource(R.string.queue_drag_hint),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = if (isDragging) 1f else 0.6f),
                                         modifier = Modifier
@@ -987,7 +961,7 @@ fun PlaylistDetailScreen(
                         ),
                 ) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        AppIcons.ArrowBack,
                         contentDescription = stringResource(R.string.pd_back_cd),
                         tint = if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                         modifier = Modifier.size(22.dp),
@@ -1049,7 +1023,7 @@ fun PlaylistDetailScreen(
                         ),
                         modifier = Modifier.size(38.dp),
                     ) {
-                        Icon(Icons.Rounded.MyLocation, contentDescription = stringResource(R.string.pd_locate_cd), modifier = Modifier.size(16.dp))
+                        Icon(AppIcons.MyLocation, contentDescription = stringResource(R.string.pd_locate_cd), modifier = Modifier.size(16.dp))
                     }
                 }
 
@@ -1070,7 +1044,7 @@ fun PlaylistDetailScreen(
                             modifier = Modifier.size(42.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.Search,
+                                AppIcons.Search,
                                 contentDescription = stringResource(R.string.pd_search_cd),
                                 tint = if (isSearchActive) MaterialTheme.colorScheme.primary else if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                             )
@@ -1084,7 +1058,7 @@ fun PlaylistDetailScreen(
                                 modifier = Modifier.size(42.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.MoreVert,
+                                    AppIcons.MoreVert,
                                     contentDescription = stringResource(R.string.pd_options_cd),
                                     tint = if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                                 )
@@ -1101,7 +1075,7 @@ fun PlaylistDetailScreen(
                             if (!playlist.isYouTubeOnly) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.playlist_rearrange_songs)) },
-                                    leadingIcon = { Icon(Icons.Rounded.DragHandle, contentDescription = null) },
+                                    leadingIcon = { Icon(AppIcons.DragHandle, contentDescription = null) },
                                     enabled = playlist.tracks.size > 1,
                                     onClick = {
                                         haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
@@ -1117,7 +1091,7 @@ fun PlaylistDetailScreen(
                             }
                             if (canMoveTracks && playlist.tracks.isNotEmpty()) DropdownMenuItem(
                                 text = { Text(stringResource(R.string.pd_select_songs)) },
-                                leadingIcon = { Icon(Icons.Rounded.Checklist, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Checklist, contentDescription = null) },
                                 onClick = {
                                     selectedKeys = emptySet()
                                     overflowMenuOpen = false
@@ -1125,7 +1099,7 @@ fun PlaylistDetailScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text(if (playlist.isPinned) stringResource(R.string.pd_unpin) else stringResource(R.string.pd_pin_top)) },
-                                leadingIcon = { Icon(Icons.Rounded.PushPin, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.PushPin, contentDescription = null) },
                                 onClick = {
                                     viewModel.togglePinned(playlistId)
                                     overflowMenuOpen = false
@@ -1133,7 +1107,7 @@ fun PlaylistDetailScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.pl_download_all)) },
-                                leadingIcon = { Icon(Icons.Rounded.Download, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Download, contentDescription = null) },
                                 onClick = {
                                     haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                                     viewModel.downloadPlaylist(playlistId)
@@ -1142,7 +1116,7 @@ fun PlaylistDetailScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.pd_cancel_downloads)) },
-                                leadingIcon = { Icon(Icons.Rounded.Close, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Close, contentDescription = null) },
                                 onClick = {
                                     haptic.performHapticFeedback(HapticFeedbackType.ContextClick)
                                     viewModel.cancelPlaylistDownloads(playlistId)
@@ -1152,7 +1126,7 @@ fun PlaylistDetailScreen(
                             if (playlist.isYouTubeOnly) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.pl_make_local)) },
-                                    leadingIcon = { Icon(Icons.Rounded.BookmarkAdd, contentDescription = null) },
+                                    leadingIcon = { Icon(AppIcons.BookmarkAdd, contentDescription = null) },
                                     onClick = {
                                         viewModel.makeLocal(playlistId)
                                         overflowMenuOpen = false
@@ -1161,7 +1135,7 @@ fun PlaylistDetailScreen(
                             } else {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.pd_change_cover)) },
-                                    leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, contentDescription = null) },
+                                    leadingIcon = { Icon(AppIcons.PhotoLibrary, contentDescription = null) },
                                     onClick = {
                                         coverEditorOpen = true
                                         overflowMenuOpen = false
@@ -1170,7 +1144,7 @@ fun PlaylistDetailScreen(
                                 if (playlist.mode != LIKED_SONGS_MODE) {
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.pl_rename_title)) },
-                                        leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
+                                        leadingIcon = { Icon(AppIcons.Edit, contentDescription = null) },
                                         onClick = {
                                             viewModel.requestRename(playlistId)
                                             overflowMenuOpen = false
@@ -1180,7 +1154,7 @@ fun PlaylistDetailScreen(
                             }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.pd_export_share)) },
-                                leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Share, contentDescription = null) },
                                 onClick = {
                                     viewModel.openExportSheet(playlistId)
                                     overflowMenuOpen = false
@@ -1192,7 +1166,7 @@ fun PlaylistDetailScreen(
                                     text = { Text(if (isSyncedToYt) stringResource(R.string.pd_syncing_yt) else stringResource(R.string.pd_sync_yt)) },
                                     leadingIcon = {
                                         Icon(
-                                            Icons.Rounded.CloudSync,
+                                            AppIcons.CloudSync,
                                             contentDescription = null,
                                             tint = if (isSyncedToYt) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         )
@@ -1206,7 +1180,7 @@ fun PlaylistDetailScreen(
                             }
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.pd_delete_item), color = MaterialTheme.colorScheme.error) },
-                                leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                                leadingIcon = { Icon(AppIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                                 onClick = {
                                     viewModel.requestDelete(playlistId)
                                     overflowMenuOpen = false
@@ -1237,7 +1211,7 @@ fun PlaylistDetailScreen(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     IconButton(onClick = { selectedKeys = null }) {
-                        Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.common_cancel))
+                        Icon(AppIcons.Close, contentDescription = stringResource(R.string.common_cancel))
                     }
                     Text(
                         stringResource(R.string.pl_selected_count, picked.size),
@@ -1483,7 +1457,7 @@ private fun NativeTrackRow(
                     name = track.name,
                     artist = track.artist,
                     embeddedUrl = track.artworkUrl,
-                    fallbackIcon = if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote,
+                    fallbackIcon = if (isPlaying) AppIcons.GraphicEq else AppIcons.MusicNote,
                     modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
                 )
                 if (isPlaying) {

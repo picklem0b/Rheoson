@@ -1,9 +1,9 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.R
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.Share
 import kotlin.math.roundToInt
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -20,15 +20,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -109,7 +100,7 @@ internal fun LyricsOptionsMenuDialog(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                imageVector = Icons.Rounded.Lyrics,
+                                imageVector = AppIcons.Lyrics,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(18.dp),
@@ -130,7 +121,7 @@ internal fun LyricsOptionsMenuDialog(
                         modifier = Modifier.size(36.dp),
                     ) {
                         Icon(
-                            Icons.Rounded.Close,
+                            AppIcons.Close,
                             contentDescription = textContext.getString(R.string.common_close),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(20.dp),
@@ -140,8 +131,8 @@ internal fun LyricsOptionsMenuDialog(
 
                 // Provider and Share sit side by side as one connected pair.
                 val actions = listOfNotNull(
-                    onOpenLyricsSource?.let { Triple(Icons.Rounded.Lyrics, textContext.getString(R.string.details_provider), it) },
-                    if (canShareLyrics) Triple(Icons.Rounded.Share, textContext.getString(R.string.lyshare_title), onShareLyrics) else null,
+                    onOpenLyricsSource?.let { Triple(AppIcons.Lyrics, textContext.getString(R.string.details_provider), it) },
+                    if (canShareLyrics) Triple(AppIcons.Share, textContext.getString(R.string.lyshare_title), onShareLyrics) else null,
                 )
                 if (actions.isNotEmpty()) {
                     Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -232,7 +223,7 @@ internal fun LyricsOptionsMenuDialog(
                                     modifier = Modifier.weight(1f),
                                 ) {
                                     if (selected) {
-                                        Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Icon(AppIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(Modifier.width(8.dp))
                                     }
                                     Text(label, style = MaterialTheme.typography.titleSmall)
@@ -245,7 +236,7 @@ internal fun LyricsOptionsMenuDialog(
                 var showStyleDialog by rememberSaveable { mutableStateOf(false) }
 
                 LyricsOptionsRow(
-                    Icons.Rounded.Palette,
+                    AppIcons.Palette,
                     textContext.getString(R.string.common_lyrics_style),
                     onClick = { showStyleDialog = true },
                 ) {
@@ -256,7 +247,7 @@ internal fun LyricsOptionsMenuDialog(
                     )
                     Spacer(Modifier.width(8.dp))
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                        AppIcons.ArrowForwardIos,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.dp),
@@ -275,13 +266,13 @@ internal fun LyricsOptionsMenuDialog(
                 }
 
                 if (translationAvailable) {
-                    LyricsOptionsRow(Icons.Rounded.Translate, textContext.getString(R.string.ly_translate_cd), onToggleTranslation) {
+                    LyricsOptionsRow(AppIcons.Translate, textContext.getString(R.string.ly_translate_cd), onToggleTranslation) {
                         androidx.compose.material3.Switch(
                             checked = displayMode.showsTranslation,
                             onCheckedChange = { onToggleTranslation() },
                         )
                     }
-                    LyricsOptionsRow(Icons.Rounded.Language, textContext.getString(R.string.ly_romanize_cd), onToggleRomanization) {
+                    LyricsOptionsRow(AppIcons.Language, textContext.getString(R.string.ly_romanize_cd), onToggleRomanization) {
                         androidx.compose.material3.Switch(
                             checked = displayMode.showsRomanization,
                             onCheckedChange = { onToggleRomanization() },
@@ -291,7 +282,7 @@ internal fun LyricsOptionsMenuDialog(
 
                 if (onOpenLyricsOffset != null) {
                     LyricsOptionsRow(
-                        Icons.Rounded.Timer,
+                        AppIcons.Timer,
                         textContext.getString(R.string.player_sync_offset),
                         onClick = {
                             onDismiss()
@@ -305,7 +296,7 @@ internal fun LyricsOptionsMenuDialog(
                         )
                         Spacer(Modifier.width(8.dp))
                         Icon(
-                            Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                            AppIcons.ArrowForwardIos,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                             modifier = Modifier.size(14.dp),

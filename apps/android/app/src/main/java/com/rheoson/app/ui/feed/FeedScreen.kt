@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.feed
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
 import com.rheoson.app.playback.toPlayableTrack
 import androidx.compose.foundation.BorderStroke
@@ -35,36 +36,8 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.ThumbUp
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Mic
 import com.rheoson.app.data.music.toYouTubeMusicTrack
 import com.rheoson.app.data.generate.youtubeVideoIdOrNull
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.NewReleases
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.TrendingUp
-import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -914,7 +887,7 @@ fun FeedScreen(
                                             name = track.title,
                                             artist = track.artist,
                                             embeddedUrl = track.artworkUrl,
-                                            fallbackIcon = Icons.Rounded.MusicNote,
+                                            fallbackIcon = AppIcons.MusicNote,
                                             modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp)),
                                         )
                                     },
@@ -1081,7 +1054,7 @@ fun FeedScreen(
                                                             title = track.name,
                                                             subtitle = ArtistHelper.primaryArtist(track.artist),
                                                             artworkUrl = track.artworkUrl,
-                                                            fallbackIcon = Icons.Rounded.Explore,
+                                                            fallbackIcon = AppIcons.Explore,
                                                             badgeText = "DISCOVER",
                                                             onClick = {
                                                                 val queue = discoveryTracks.map { it.toPlayableTrack() }
@@ -1132,7 +1105,7 @@ fun FeedScreen(
                                                             title = pq.title,
                                                             subtitle = "${pq.currentIndex + 1} / ${pq.tracks.size} songs",
                                                             artworkUrl = pq.artworkUrl,
-                                                            fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+                                                            fallbackIcon = AppIcons.QueueMusic,
                                                             badgeText = if (pq.id == com.rheoson.app.data.queue.NOW_PLAYING_QUEUE_ID) "NOW PLAYING" else "RESUME",
                                                             onClick = { viewModel.playPreviewQueue(pq) },
                                                             onPlayClick = { viewModel.playPreviewQueue(pq) },
@@ -1206,7 +1179,7 @@ fun FeedScreen(
                                                                 title = track.title,
                                                                 subtitle = ArtistHelper.primaryArtist(track.artist),
                                                                 artworkUrl = track.artworkUrl,
-                                                                fallbackIcon = Icons.Rounded.MusicNote,
+                                                                fallbackIcon = AppIcons.MusicNote,
                                                                 onClick = { viewModel.playTrack(track, section.title) },
                                                                 onLongClick = {
                                                                     miniTrayTrack = TrackMiniTrayData(
@@ -1246,7 +1219,7 @@ fun FeedScreen(
                                                             title = track.title,
                                                             subtitle = ArtistHelper.primaryArtist(track.artist),
                                                             artworkUrl = track.artworkUrl,
-                                                            fallbackIcon = Icons.Rounded.Whatshot,
+                                                            fallbackIcon = AppIcons.Whatshot,
                                                             badgeText = "NEW",
                                                             onLongClick = {
                                                                 miniTrayTrack = TrackMiniTrayData(
@@ -1407,7 +1380,7 @@ fun FeedScreen(
                                                             title = track.name,
                                                             subtitle = ArtistHelper.primaryArtist(track.artist),
                                                             artworkUrl = track.artworkUrl,
-                                                            fallbackIcon = Icons.Rounded.MusicNote,
+                                                            fallbackIcon = AppIcons.MusicNote,
                                                             onClick = { viewModel.playGeneratedQueue(state.feedData.heavyRotation, index, "Heavy Rotation") },
                                                             onLongClick = {
                                                                 miniTrayTrack = TrackMiniTrayData(
@@ -1447,7 +1420,7 @@ fun FeedScreen(
                                                             title = album.title,
                                                             subtitle = ArtistHelper.primaryArtist(album.artist),
                                                             artworkUrl = album.artworkUrl,
-                                                            fallbackIcon = Icons.Rounded.Album,
+                                                            fallbackIcon = AppIcons.Album,
                                                             onClick = {
                                                                 artistAlbumNavigator.openAlbum(
                                                                     title = album.title,
@@ -1523,7 +1496,7 @@ fun FeedScreen(
                                                             title = summary.title,
                                                             subtitle = summary.author?.let(ArtistHelper::primaryArtist) ?: "Album",
                                                             artworkUrl = summary.artworkUrl,
-                                                            fallbackIcon = Icons.Rounded.NewReleases,
+                                                            fallbackIcon = AppIcons.NewReleases,
                                                             badgeText = "NEW",
                                                             onClick = {
                                                                 artistAlbumNavigator.openAlbum(
@@ -1568,7 +1541,7 @@ fun FeedScreen(
                                                                 title = show.title,
                                                                 infoLine = show.publisher.orEmpty(),
                                                                 artworkUrl = show.artworkUrl,
-                                                                fallbackIcon = Icons.Rounded.Mic,
+                                                                fallbackIcon = AppIcons.Mic,
                                                                 onClick = { onOpenPodcastShow(show.showId) },
                                                                 cardWidth = com.rheoson.app.ui.feed.cards.rememberSquareCardWidth(),
                                                             )
@@ -1638,7 +1611,7 @@ fun FeedScreen(
                                         ) {
                                             Box(contentAlignment = Alignment.Center) {
                                                 Icon(
-                                                    Icons.Rounded.VisibilityOff,
+                                                    AppIcons.VisibilityOff,
                                                     contentDescription = null,
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(32.dp),
@@ -1700,7 +1673,7 @@ fun FeedScreen(
                 containerColor = if (isPodcastsActive) Color.Transparent else Color.Unspecified,
                 backdrop = if (useFeedGlass) feedBackdrop else null,
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
+                    HeaderActionIcon(AppIcons.Search, "Search", onOpenSearch)
                     IconButton(onClick = onOpenProfile) {
                         com.rheoson.app.ui.home.ProfileAvatar(avatarUrl = state.avatarUrl, modifier = Modifier.size(38.dp))
                     }
@@ -1786,7 +1759,7 @@ fun FeedScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Icon(
-                                if (isPinned) Icons.Rounded.PushPin else Icons.Rounded.PushPin,
+                                if (isPinned) AppIcons.PushPin else AppIcons.PushPin,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                             )
@@ -1812,7 +1785,7 @@ fun FeedScreen(
                             horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.VisibilityOff,
+                                AppIcons.VisibilityOff,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.error,
                             )

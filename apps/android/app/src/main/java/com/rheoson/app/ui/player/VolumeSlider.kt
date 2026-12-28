@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -14,10 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.VolumeDown
-import androidx.compose.material.icons.rounded.VolumeMute
-import androidx.compose.material.icons.rounded.VolumeUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Slider
@@ -151,7 +148,7 @@ fun VolumeSlider(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = if (displayFraction <= 0.001f) Icons.Rounded.VolumeMute else Icons.Rounded.VolumeDown,
+                    imageVector = if (displayFraction <= 0.001f) AppIcons.VolumeMute else AppIcons.VolumeDown,
                     contentDescription = if (displayFraction <= 0.001f) "Unmute" else "Mute",
                     tint = iconColor,
                     modifier = Modifier.size(20.dp),
@@ -261,7 +258,7 @@ fun VolumeSlider(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    imageVector = Icons.Rounded.VolumeUp,
+                    imageVector = AppIcons.VolumeUp,
                     contentDescription = "Max volume",
                     tint = iconColor,
                     modifier = Modifier.size(20.dp),

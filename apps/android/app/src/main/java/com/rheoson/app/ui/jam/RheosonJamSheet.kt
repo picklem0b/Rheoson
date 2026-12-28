@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.jam
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
@@ -23,21 +24,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Send
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SkipNext
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -201,7 +187,7 @@ fun RheosonJamSheet(
                 }
 
                 IconButton(onClick = onDismiss) {
-                    Icon(Icons.Rounded.Close, contentDescription = "Close")
+                    Icon(AppIcons.Close, contentDescription = "Close")
                 }
             }
 
@@ -244,7 +230,7 @@ fun RheosonJamSheet(
                     label = { Text("Your Display Name") },
                     placeholder = { Text("Listener") },
                     leadingIcon = {
-                        Icon(Icons.Rounded.AccountCircle, contentDescription = null, tint = BrandPink)
+                        Icon(AppIcons.AccountCircle, contentDescription = null, tint = BrandPink)
                     },
                     singleLine = true,
                     modifier = Modifier.fillMaxWidth(),
@@ -421,7 +407,7 @@ fun RheosonJamSheet(
                                     contentColor = Obsidian,
                                 ),
                             ) {
-                                Icon(Icons.Rounded.Group, contentDescription = null, modifier = Modifier.size(18.dp))
+                                Icon(AppIcons.Group, contentDescription = null, modifier = Modifier.size(18.dp))
                                 Spacer(Modifier.width(8.dp))
                                 Text(
                                     text = if (uiState.isConnecting) "Creating Room..." else "Start Jam Session",
@@ -446,11 +432,11 @@ fun RheosonJamSheet(
                     horizontalArrangement = Arrangement.SpaceBetween,
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-                        Icon(Icons.Rounded.Settings, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(AppIcons.Settings, contentDescription = null, modifier = Modifier.size(16.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         Text("Custom Server Settings", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     Icon(
-                        if (showAdvancedServer) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                        if (showAdvancedServer) AppIcons.ExpandLess else AppIcons.ExpandMore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -542,7 +528,7 @@ fun RheosonJamSheet(
                                 },
                                 shape = RoundedCornerShape(10.dp),
                             ) {
-                                Icon(Icons.Rounded.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(AppIcons.ContentCopy, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text("Copy Code")
                             }
@@ -555,7 +541,7 @@ fun RheosonJamSheet(
                                     contentColor = Obsidian,
                                 ),
                             ) {
-                                Icon(Icons.Rounded.Share, contentDescription = null, modifier = Modifier.size(16.dp))
+                                Icon(AppIcons.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                                 Spacer(Modifier.width(6.dp))
                                 Text("Share Invite", fontWeight = FontWeight.Bold)
                             }
@@ -641,7 +627,7 @@ fun RheosonJamSheet(
                                     name = uiState.currentTrackTitle,
                                     artist = uiState.currentTrackArtist,
                                     embeddedUrl = uiState.currentArtworkUrl,
-                                    fallbackIcon = Icons.Rounded.MusicNote,
+                                    fallbackIcon = AppIcons.MusicNote,
                                     modifier = Modifier.size(46.dp),
                                 )
                             }
@@ -672,7 +658,7 @@ fun RheosonJamSheet(
                                 enabled = canControl && !(locked && uiState.isPlaying),
                             ) {
                                 Icon(
-                                    imageVector = if (uiState.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                    imageVector = if (uiState.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                     contentDescription = if (uiState.isPlaying) "Pause" else "Play",
                                     tint = if (canControl) BrandPink else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                 )
@@ -682,7 +668,7 @@ fun RheosonJamSheet(
                                 enabled = canControl && !locked,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.SkipNext,
+                                    imageVector = AppIcons.SkipNext,
                                     contentDescription = "Skip",
                                     tint = if (canControl) MaterialTheme.colorScheme.onSurface else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
                                 )
@@ -859,7 +845,7 @@ fun RheosonJamSheet(
                                     }
                                 },
                             ) {
-                                Icon(Icons.Rounded.Send, contentDescription = "Send", tint = BrandPink)
+                                Icon(AppIcons.Send, contentDescription = "Send", tint = BrandPink)
                             }
                         }
                     }

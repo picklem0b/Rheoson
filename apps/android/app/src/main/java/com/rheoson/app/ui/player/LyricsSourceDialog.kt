@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -14,9 +15,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -50,7 +48,7 @@ fun LyricsSourceDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.ly_source_title),
         subtitle = currentSource?.takeIf { it.isNotBlank() }?.let { stringResource(R.string.ly_source_current, it) },
-        icon = Icons.Rounded.Lyrics,
+        icon = AppIcons.Lyrics,
         onDismiss = onDismiss,
     ) {
         FilledTonalButton(
@@ -68,7 +66,7 @@ fun LyricsSourceDialog(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Icon(
-                    Icons.Rounded.Refresh,
+                    AppIcons.Refresh,
                     contentDescription = null,
                     modifier = Modifier.size(20.dp),
                 )

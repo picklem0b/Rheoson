@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -29,17 +30,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -246,7 +236,7 @@ fun ExternalPlaylistImportScreen(
                                         },
                                     ) {
                                         Icon(
-                                            Icons.AutoMirrored.Rounded.ArrowBack,
+                                            AppIcons.ArrowBack,
                                             contentDescription = null,
                                             modifier = Modifier.size(18.dp),
                                         )
@@ -300,7 +290,7 @@ fun ExternalPlaylistImportScreen(
                                         CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                                     } else {
                                         IconButton(onClick = { viewModel.loadUserPlaylists() }, modifier = Modifier.size(28.dp)) {
-                                            Icon(Icons.Rounded.Refresh, contentDescription = "Refresh", modifier = Modifier.size(18.dp))
+                                            Icon(AppIcons.Refresh, contentDescription = "Refresh", modifier = Modifier.size(18.dp))
                                         }
                                     }
                                 }
@@ -336,7 +326,7 @@ fun ExternalPlaylistImportScreen(
                                             ) {
                                                 Box(contentAlignment = Alignment.Center) {
                                                     Icon(
-                                                        imageVector = Icons.Rounded.Favorite,
+                                                        imageVector = AppIcons.Favorite,
                                                         contentDescription = null,
                                                         tint = MaterialTheme.colorScheme.primary,
                                                         modifier = Modifier.size(22.dp),
@@ -359,7 +349,7 @@ fun ExternalPlaylistImportScreen(
                                             }
                                         }
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                                            imageVector = AppIcons.ArrowForwardIos,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.6f),
                                             modifier = Modifier.size(16.dp),
@@ -398,7 +388,7 @@ fun ExternalPlaylistImportScreen(
                                             ) {
                                                 Box(contentAlignment = Alignment.Center) {
                                                     Icon(
-                                                        imageVector = Icons.Rounded.QueueMusic,
+                                                        imageVector = AppIcons.QueueMusic,
                                                         contentDescription = null,
                                                         tint = MaterialTheme.colorScheme.primary,
                                                         modifier = Modifier.size(22.dp),
@@ -423,7 +413,7 @@ fun ExternalPlaylistImportScreen(
                                             }
                                         }
                                         Icon(
-                                            imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                                            imageVector = AppIcons.ArrowForwardIos,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                                             modifier = Modifier.size(16.dp),
@@ -479,12 +469,12 @@ fun ExternalPlaylistImportScreen(
                                     enabled = !state.isImporting,
                                     placeholder = { Text("https://open.spotify.com/playlist/...") },
                                     leadingIcon = {
-                                        Icon(Icons.Rounded.Link, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                        Icon(AppIcons.Link, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                                     },
                                     trailingIcon = {
                                         if (state.link.isNotBlank()) {
                                             IconButton(onClick = { viewModel.onLinkChange("") }, enabled = !state.isImporting) {
-                                                Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.imp_clear_cd))
+                                                Icon(AppIcons.Clear, contentDescription = stringResource(R.string.imp_clear_cd))
                                             }
                                         } else {
                                             IconButton(onClick = {
@@ -493,7 +483,7 @@ fun ExternalPlaylistImportScreen(
                                                     viewModel.onLinkChange(text)
                                                 }
                                             }) {
-                                                Icon(Icons.Rounded.ContentPaste, contentDescription = stringResource(R.string.imp_paste_cd), tint = MaterialTheme.colorScheme.primary)
+                                                Icon(AppIcons.ContentPaste, contentDescription = stringResource(R.string.imp_paste_cd), tint = MaterialTheme.colorScheme.primary)
                                             }
                                         }
                                     },
@@ -530,7 +520,7 @@ fun ExternalPlaylistImportScreen(
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.imp_reading))
                                     } else {
-                                        Icon(Icons.Rounded.QueueMusic, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Icon(AppIcons.QueueMusic, contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.imp_preview), fontWeight = FontWeight.Bold)
                                     }
@@ -636,7 +626,7 @@ fun ExternalPlaylistImportScreen(
                         fontWeight = FontWeight.Bold,
                     )
                 } else {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(AppIcons.Download, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         if (rows.size == 1) "Import 1 track" else "Import ${rows.size} tracks",
@@ -762,7 +752,7 @@ private fun ExternalTrackRowCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                Icons.Rounded.MusicNote,
+                AppIcons.MusicNote,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(18.dp),

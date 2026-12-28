@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -23,8 +24,6 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.rounded.FormatSize
-import androidx.compose.material.icons.rounded.Share
 import com.rheoson.app.ui.player.lyricsshare.ShareLyricsDialog
 import com.rheoson.app.ui.player.lyricsshare.TrackInfo
 import com.rheoson.app.ui.player.lyricsshare.buildLyricsSnapshot
@@ -59,21 +58,6 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.MusicOff
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.SyncDisabled
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Translate
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -208,7 +192,7 @@ internal fun ModernPlainLyricsView(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    Icons.Rounded.SyncDisabled,
+                    AppIcons.SyncDisabled,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = playerForeground.copy(alpha = 0.90f),
@@ -262,7 +246,7 @@ internal fun ModernEmptyLyricsView(
             modifier = Modifier.padding(horizontal = 32.dp),
         ) {
             Icon(
-                imageVector = if (isInstrumental) Icons.Rounded.MusicOff else Icons.Rounded.Lyrics,
+                imageVector = if (isInstrumental) AppIcons.MusicOff else AppIcons.Lyrics,
                 contentDescription = null,
                 modifier = Modifier.size(42.dp),
                 tint = playerForeground.copy(alpha = 0.90f),
@@ -289,7 +273,7 @@ internal fun ModernEmptyLyricsView(
             if (!isInstrumental) {
                 Spacer(Modifier.height(6.dp))
                 TextButton(onClick = onRetry) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, Modifier.size(18.dp))
+                    Icon(AppIcons.Refresh, contentDescription = null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.ly_retry))
                 }

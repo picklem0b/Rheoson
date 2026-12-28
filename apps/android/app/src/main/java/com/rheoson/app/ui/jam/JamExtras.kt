@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.jam
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -11,8 +12,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -212,7 +211,7 @@ fun ReplyPreviewBar(
             )
         }
         IconButton(onClick = onCancel, modifier = Modifier.size(36.dp)) {
-            Icon(Icons.Rounded.Close, contentDescription = "Cancel reply", modifier = Modifier.size(16.dp))
+            Icon(AppIcons.Close, contentDescription = "Cancel reply", modifier = Modifier.size(16.dp))
         }
     }
 }

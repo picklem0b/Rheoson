@@ -1,13 +1,12 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.os.SystemClock
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.sp
@@ -16,9 +15,6 @@ import kotlinx.coroutines.Job
 import android.content.ContextWrapper
 import android.util.Log
 import android.view.SurfaceView
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.runtime.mutableDoubleStateOf
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -53,17 +49,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
@@ -197,7 +182,7 @@ internal fun VideoCandidatePickerDialog(
         is VideoPickerUiState.Results -> ExpressiveModalSheet(
             title = textContext.getString(R.string.player_choose_a_video),
             subtitle = textContext.getString(R.string.video_pick_hint, (track.title).toString()),
-            icon = Icons.Rounded.SmartDisplay,
+            icon = AppIcons.SmartDisplay,
             onDismiss = viewModel::dismissVideoPicker,
         ) {
             Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -336,7 +321,7 @@ internal fun VideoTimelineRow(
             modifier = Modifier.size(34.dp),
         ) {
             Icon(
-                imageVector = if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                imageVector = if (isFullscreen) AppIcons.FullscreenExit else AppIcons.Fullscreen,
                 contentDescription = if (isFullscreen) stringResource(R.string.video_exit_fullscreen) else stringResource(R.string.video_enter_fullscreen),
                 tint = if (isFullscreen) Color.White else MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -361,7 +346,7 @@ internal fun VideoQualityDialog(
 
     ExpressiveModalSheet(
         title = stringResource(R.string.video_quality_title),
-        icon = Icons.Rounded.HighQuality,
+        icon = AppIcons.HighQuality,
         onDismiss = onDismiss,
     ) {
         LazyColumn(

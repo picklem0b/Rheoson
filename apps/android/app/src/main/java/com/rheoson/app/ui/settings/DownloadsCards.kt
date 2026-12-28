@@ -2,6 +2,7 @@
 
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.ui.common.swipeToQueue
 import com.rheoson.app.ui.common.PredictiveBackScreen
 import androidx.compose.animation.AnimatedVisibility
@@ -38,27 +39,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.FormatQuote
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -167,7 +147,7 @@ internal fun ActiveDownloadCard(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.Download,
+                        AppIcons.Download,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimary,
                         modifier = Modifier.size(22.dp),
@@ -193,7 +173,7 @@ internal fun ActiveDownloadCard(
                     )
                 }
                 IconButton(onClick = onCancel, modifier = Modifier.size(32.dp)) {
-                    Icon(Icons.Rounded.Close, contentDescription = stringResource(com.rheoson.app.R.string.dl_cancel_dl_cd), tint = MaterialTheme.colorScheme.error)
+                    Icon(AppIcons.Close, contentDescription = stringResource(com.rheoson.app.R.string.dl_cancel_dl_cd), tint = MaterialTheme.colorScheme.error)
                 }
             }
 
@@ -251,7 +231,7 @@ internal fun DownloadedTrackCard(
                     name = track.title,
                     artist = track.artist,
                     embeddedUrl = track.artworkUrl,
-                    fallbackIcon = Icons.Rounded.MusicNote,
+                    fallbackIcon = AppIcons.MusicNote,
                     modifier = Modifier.fillMaxSize().clip(ArtworkShape),
                 )
                 if (isPlaying) {
@@ -359,7 +339,7 @@ internal fun DownloadedTrackCard(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        Icons.Rounded.PlayArrow,
+                        AppIcons.PlayArrow,
                         contentDescription = stringResource(com.rheoson.app.R.string.dl_play_offline_cd),
                         modifier = Modifier.size(20.dp),
                     )
@@ -375,7 +355,7 @@ internal fun DownloadedTrackCard(
                     modifier = Modifier.size(36.dp),
                 ) {
                     Icon(
-                        Icons.Rounded.MoreVert,
+                        AppIcons.MoreVert,
                         contentDescription = stringResource(com.rheoson.app.R.string.dl_song_options_cd),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
@@ -388,7 +368,7 @@ internal fun DownloadedTrackCard(
                 ) {
                     DropdownMenuItem(
                         text = { Text(stringResource(com.rheoson.app.R.string.dl_play_cd)) },
-                        leadingIcon = { Icon(Icons.Rounded.PlayArrow, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.PlayArrow, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onPlay()
@@ -396,7 +376,7 @@ internal fun DownloadedTrackCard(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(com.rheoson.app.R.string.dl_play_next)) },
-                        leadingIcon = { Icon(Icons.Rounded.PlaylistAdd, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.PlaylistAdd, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onPlayNext()
@@ -404,7 +384,7 @@ internal fun DownloadedTrackCard(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(com.rheoson.app.R.string.dl_add_queue)) },
-                        leadingIcon = { Icon(Icons.Rounded.QueueMusic, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.QueueMusic, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onAddToQueue()
@@ -412,7 +392,7 @@ internal fun DownloadedTrackCard(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(com.rheoson.app.R.string.dl_view_artist, track.artist)) },
-                        leadingIcon = { Icon(Icons.Rounded.Person, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.Person, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onSelectArtist()
@@ -421,7 +401,7 @@ internal fun DownloadedTrackCard(
                     if (track.album.isNotBlank()) {
                         DropdownMenuItem(
                             text = { Text(stringResource(com.rheoson.app.R.string.dl_view_album, track.album)) },
-                            leadingIcon = { Icon(Icons.Rounded.Album, contentDescription = null) },
+                            leadingIcon = { Icon(AppIcons.Album, contentDescription = null) },
                             onClick = {
                                 menuExpanded = false
                                 onSelectAlbum()
@@ -430,7 +410,7 @@ internal fun DownloadedTrackCard(
                     }
                     DropdownMenuItem(
                         text = { Text(stringResource(com.rheoson.app.R.string.common_delete), color = MaterialTheme.colorScheme.error) },
-                        leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                        leadingIcon = { Icon(AppIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                         onClick = {
                             menuExpanded = false
                             onDelete()
@@ -461,7 +441,7 @@ internal fun EmptyDownloadsState() {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        Icons.Rounded.Download,
+                        AppIcons.Download,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(44.dp),

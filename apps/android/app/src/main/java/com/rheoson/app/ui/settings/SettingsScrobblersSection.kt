@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.layout.Arrangement
@@ -10,9 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.Logout
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -86,7 +84,7 @@ internal fun ScrobblerIntegrationCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconBadge(
-                    icon = if (service == ExtraService.LISTENBRAINZ) SettingsServiceGlyphs.ListenBrainz else Icons.Rounded.Album,
+                    icon = if (service == ExtraService.LISTENBRAINZ) SettingsServiceGlyphs.ListenBrainz else AppIcons.Album,
                     container = MaterialTheme.colorScheme.primaryContainer,
                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                 )
@@ -112,7 +110,7 @@ internal fun ScrobblerIntegrationCard(
                 }
                 if (account.connected && !connection.busy) {
                     FilledTonalIconButton(onClick = { showDisconnectConfirm = true }) {
-                        Icon(Icons.Rounded.Logout, stringResource(R.string.common_disconnect))
+                        Icon(AppIcons.Logout, stringResource(R.string.common_disconnect))
                     }
                 }
             }

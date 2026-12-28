@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloatAsState
@@ -22,9 +23,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -211,7 +209,7 @@ fun DraggableSleepTimerOverlay(
                             modifier = Modifier.padding(horizontal = 2.dp),
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Timer,
+                                imageVector = AppIcons.Timer,
                                 contentDescription = "Sleep Timer",
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(if (hours > 0) 12.dp else 14.dp),
@@ -275,7 +273,7 @@ fun DraggableSleepTimerOverlay(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Close,
+                                imageVector = AppIcons.Close,
                                 contentDescription = "Cancel sleep timer",
                                 tint = if (hoveringClose) MaterialTheme.colorScheme.onErrorContainer
                                 else MaterialTheme.colorScheme.onSurfaceVariant,

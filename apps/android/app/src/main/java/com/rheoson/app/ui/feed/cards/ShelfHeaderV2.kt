@@ -4,6 +4,7 @@
  */
 package com.rheoson.app.ui.feed.cards
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.BorderStroke
@@ -17,10 +18,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -146,7 +143,7 @@ fun ShelfHeaderV2(
             ) {
                 Box(modifier = Modifier.padding(8.dp), contentAlignment = Alignment.Center) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                        AppIcons.ArrowForwardIos,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(14.dp),

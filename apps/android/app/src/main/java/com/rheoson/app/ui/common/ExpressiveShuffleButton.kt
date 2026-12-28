@@ -1,9 +1,7 @@
 package com.rheoson.app.ui.common
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
@@ -55,7 +53,7 @@ fun ExpressiveShuffleButton(
     contentDescription: String,
     modifier: Modifier = Modifier,
 ) = ExpressiveHeaderIconButton(
-    icon = Icons.Rounded.Shuffle,
+    icon = AppIcons.Shuffle,
     onClick = onClick,
     contentDescription = contentDescription,
     modifier = modifier,
@@ -67,7 +65,7 @@ fun ExpressiveAddToQueueButton(
     contentDescription: String,
     modifier: Modifier = Modifier,
 ) = ExpressiveHeaderIconButton(
-    icon = Icons.AutoMirrored.Rounded.QueueMusic,
+    icon = AppIcons.QueueMusic,
     onClick = onClick,
     contentDescription = contentDescription,
     modifier = modifier,

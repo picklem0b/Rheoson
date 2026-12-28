@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.annotation.SuppressLint
 import android.content.ClipboardManager
 import android.content.Context
@@ -32,13 +33,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.OpenInNew
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Logout
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -248,7 +242,7 @@ fun SpotifyLoginScreen(
                             ),
                         ) {
                             Icon(
-                                imageVector = Icons.Rounded.Logout,
+                                imageVector = AppIcons.Logout,
                                 contentDescription = "Log out of Spotify",
                                 tint = MaterialTheme.colorScheme.onErrorContainer,
                             )
@@ -262,7 +256,7 @@ fun SpotifyLoginScreen(
                         ),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Key,
+                            imageVector = AppIcons.Key,
                             contentDescription = "Manual sp_dc cookie entry",
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -489,14 +483,14 @@ fun SpotifyLoginScreen(
                                         webViewRef?.reload()
                                     },
                                 ) {
-                                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Icon(AppIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.size(6.dp))
                                     Text("Reload")
                                 }
                                 OutlinedButton(
                                     onClick = { showManualDialog = true },
                                 ) {
-                                    Icon(Icons.Rounded.Key, contentDescription = null, modifier = Modifier.size(18.dp))
+                                    Icon(AppIcons.Key, contentDescription = null, modifier = Modifier.size(18.dp))
                                     Spacer(Modifier.size(6.dp))
                                     Text("Enter Cookie")
                                 }
@@ -532,7 +526,7 @@ fun SpotifyLoginScreen(
                             }
                         },
                     ) {
-                        Icon(Icons.Rounded.Check, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Check, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.size(6.dp))
                         Text("Check Login")
                     }
@@ -549,7 +543,7 @@ fun SpotifyLoginScreen(
                             }
                         },
                     ) {
-                        Icon(Icons.Rounded.ContentPaste, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.ContentPaste, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.size(6.dp))
                         Text("Paste sp_dc")
                     }
@@ -562,7 +556,7 @@ fun SpotifyLoginScreen(
                             }
                         },
                     ) {
-                        Icon(Icons.AutoMirrored.Rounded.OpenInNew, contentDescription = "Open in Browser")
+                        Icon(AppIcons.OpenInNew, contentDescription = "Open in Browser")
                     }
                 }
             }

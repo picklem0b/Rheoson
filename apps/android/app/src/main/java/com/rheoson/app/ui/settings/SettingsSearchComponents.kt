@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.material3.HorizontalDivider
 
 import androidx.activity.compose.BackHandler
@@ -20,19 +21,12 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Vibration
 import com.rheoson.app.data.local.musicHapticsConfig
 import com.rheoson.app.playback.haptics.MusicHapticsConfig
 import com.rheoson.app.playback.haptics.MusicHapticsEngineMode
 import com.rheoson.app.playback.haptics.MusicHapticsIntensity
 import com.rheoson.app.playback.haptics.MusicHapticsMode
 import com.rheoson.app.ui.player.QualityGlyphs
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.FolderOpen
 import com.rheoson.app.ui.jam.RheosonJamSheet
 import com.rheoson.app.ui.jam.RheosonJamViewModel
 import androidx.compose.material3.IconButton
@@ -92,66 +86,11 @@ import androidx.compose.ui.graphics.Shape
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Check
 import com.rheoson.app.util.BatteryOptimizationHelper
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.Colorize
-import androidx.compose.material.icons.rounded.Contrast
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FilterTiltShift
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BubbleChart
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Waves
 import com.rheoson.app.data.local.LyricsProvider
 import com.rheoson.app.ui.player.LyricsOffsetDialog
 import com.rheoson.app.ui.player.LyricsSizeDialog
-import androidx.compose.material.icons.rounded.FormatSize
 import kotlin.math.roundToInt
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Logout
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Usb
-import androidx.compose.material.icons.rounded.SpeakerPhone
-import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.StopCircle
-import androidx.compose.material.icons.rounded.SwitchAccount
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FormatListBulleted
-import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -163,7 +102,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -256,9 +194,6 @@ import com.rheoson.app.ui.common.safeDrawingBottomPadding
 import com.rheoson.app.ui.common.safeHorizontalContentPadding
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.theme.ExpressivePillShape
-import androidx.compose.material.icons.rounded.BrightnessAuto
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
@@ -422,7 +357,7 @@ internal fun SettingsSearchBar(
         },
         leadingIcon = {
             Icon(
-                Icons.Rounded.Search,
+                AppIcons.Search,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
             )
@@ -431,7 +366,7 @@ internal fun SettingsSearchBar(
             if (query.isNotEmpty()) {
                 IconButton(onClick = onClear) {
                     Icon(
-                        Icons.Rounded.Close,
+                        AppIcons.Close,
                         contentDescription = stringResource(R.string.settings_search_clear),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -552,7 +487,7 @@ internal fun SearchResultCard(
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 IconBadge(
-                    result.entry.icon,
+                    result.entry.icon(),
                     result.entry.iconContainer(),
                     result.entry.iconTint(),
                 )
@@ -577,7 +512,7 @@ internal fun SearchResultCard(
                 }
                 Spacer(Modifier.width(8.dp))
                 Icon(
-                    Icons.Rounded.ChevronRight,
+                    AppIcons.ChevronRight,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
                     modifier = Modifier.size(20.dp),
@@ -606,7 +541,7 @@ internal fun SettingsSearchEmptyState(query: String) {
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        imageVector = Icons.Rounded.SearchOff,
+                        imageVector = AppIcons.SearchOff,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.outline,
                         modifier = Modifier.size(36.dp),

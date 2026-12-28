@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.home
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.border
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
@@ -36,20 +37,6 @@ import androidx.compose.ui.res.stringResource
 import com.rheoson.app.R
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DateRange
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Headset
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -84,13 +71,6 @@ import com.rheoson.app.ui.theme.StatPillShape
 import com.rheoson.app.ui.theme.TrackRowShape
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Scaffold
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.People
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.animation.AnimatedVisibility
@@ -191,7 +171,7 @@ fun HomeScreen(
             ExpressiveHeader(
                 title = stringResource(R.string.nav_stats),
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Search, "Search", onOpenSearch)
+                    HeaderActionIcon(AppIcons.Search, "Search", onOpenSearch)
                     IconButton(onClick = onOpenProfile) {
                         ProfileAvatar(avatarUrl = avatarUrl, modifier = Modifier.size(38.dp))
                     }

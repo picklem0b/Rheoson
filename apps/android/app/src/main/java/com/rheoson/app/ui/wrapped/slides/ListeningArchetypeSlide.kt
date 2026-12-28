@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.wrapped.slides
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.Text
@@ -11,9 +12,6 @@ import androidx.compose.ui.unit.sp
 import com.rheoson.app.ui.wrapped.components.*
 import com.rheoson.app.ui.wrapped.data.*
 import com.rheoson.app.ui.wrapped.theme.LocalWrappedPalette
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Bedtime
-import androidx.compose.material.icons.rounded.WbSunny
 import androidx.compose.material3.Icon
 
 @Composable
@@ -39,7 +37,7 @@ fun ListeningArchetypeSlide(
             shapeModifier = Modifier.spin(ambientElapsedMsProvider, ambientAnimated, periodMs = 22_000L),
         ) {
             Icon(
-                if (archetype == ArchetypeId.SUN_BRINGER) Icons.Rounded.WbSunny else Icons.Rounded.Bedtime,
+                if (archetype == ArchetypeId.SUN_BRINGER) AppIcons.WbSunny else AppIcons.Bedtime,
                 contentDescription = null,
                 tint = p.base,
                 modifier = Modifier.size(80.dp),

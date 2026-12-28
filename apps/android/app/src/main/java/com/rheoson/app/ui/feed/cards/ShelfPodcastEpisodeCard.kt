@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.feed.cards
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -14,9 +15,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -70,7 +68,7 @@ fun ShelfPodcastEpisodeCard(
                 title = title,
                 subtitle = infoLine,
                 artworkUrl = artworkUrl,
-                fallbackIcon = Icons.Rounded.Mic,
+                fallbackIcon = AppIcons.Mic,
                 modifier = Modifier.fillMaxSize(),
                 cornerRadius = CardTokens.coverCornerRadius,
             )
@@ -169,7 +167,7 @@ fun ShelfPodcastEpisodeCard(
                         .padding(start = 4.dp),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.MoreVert,
+                        imageVector = AppIcons.MoreVert,
                         contentDescription = "More options",
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.8f),
                         modifier = Modifier.size(20.dp),

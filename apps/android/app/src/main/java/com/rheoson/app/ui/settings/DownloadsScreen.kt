@@ -2,6 +2,7 @@
 
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.R
 import com.rheoson.app.ui.common.PredictiveBackScreen
 import androidx.compose.animation.AnimatedVisibility
@@ -38,27 +39,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.FormatQuote
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -314,7 +294,7 @@ fun DownloadsScreen(
                             contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
                             modifier = Modifier.height(34.dp),
                         ) {
-                            Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(16.dp))
+                            Icon(AppIcons.Close, contentDescription = null, modifier = Modifier.size(16.dp))
                             Spacer(Modifier.width(4.dp))
                             Text(stringResource(R.string.dl_cancel_all, activeDownloads.size), style = MaterialTheme.typography.labelSmall)
                         }
@@ -328,7 +308,7 @@ fun DownloadsScreen(
                             },
                             modifier = Modifier.size(40.dp),
                         ) {
-                            Icon(Icons.Rounded.MoreVert, contentDescription = stringResource(R.string.dl_options_cd))
+                            Icon(AppIcons.MoreVert, contentDescription = stringResource(R.string.dl_options_cd))
                         }
                         DropdownMenu(
                             expanded = showOptionsMenu,
@@ -337,7 +317,7 @@ fun DownloadsScreen(
                             if (activeDownloads.isNotEmpty()) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.dl_cancel_all_confirm, activeDownloads.size), color = MaterialTheme.colorScheme.error) },
-                                    leadingIcon = { Icon(Icons.Rounded.Close, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                                    leadingIcon = { Icon(AppIcons.Close, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                                     onClick = {
                                         showOptionsMenu = false
                                         viewModel.cancelAllDownloads()
@@ -358,12 +338,12 @@ fun DownloadsScreen(
                                         )
                                     }
                                 },
-                                leadingIcon = { Icon(Icons.Rounded.FormatQuote, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.FormatQuote, contentDescription = null) },
                                 onClick = { viewModel.setDownloadLyrics(!downloadLyrics) },
                             )
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.dl_open_manager)) },
-                                leadingIcon = { Icon(Icons.Rounded.FolderOpen, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.FolderOpen, contentDescription = null) },
                                 onClick = {
                                     showOptionsMenu = false
                                     viewModel.openInFileManager()
@@ -380,7 +360,7 @@ fun DownloadsScreen(
                                         )
                                     }
                                 },
-                                leadingIcon = { Icon(Icons.Rounded.FolderOpen, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.FolderOpen, contentDescription = null) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showFolderDialog = true
@@ -409,7 +389,7 @@ fun DownloadsScreen(
                                         )
                                     }
                                 },
-                                leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Folder, contentDescription = null) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showLocationDialog = true
@@ -437,7 +417,7 @@ fun DownloadsScreen(
                                         )
                                     }
                                 },
-                                leadingIcon = { Icon(Icons.Rounded.Folder, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Folder, contentDescription = null) },
                                 onClick = {
                                     showOptionsMenu = false
                                     showOrganizationDialog = true
@@ -446,7 +426,7 @@ fun DownloadsScreen(
                             if (tracks.isNotEmpty()) {
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.dl_clear_history_only)) },
-                                    leadingIcon = { Icon(Icons.Rounded.DeleteSweep, contentDescription = null) },
+                                    leadingIcon = { Icon(AppIcons.DeleteSweep, contentDescription = null) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showClearHistoryConfirm = true
@@ -454,7 +434,7 @@ fun DownloadsScreen(
                                 )
                                 DropdownMenuItem(
                                     text = { Text(stringResource(R.string.dl_delete_all_files), color = MaterialTheme.colorScheme.error) },
-                                    leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                                    leadingIcon = { Icon(AppIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                                     onClick = {
                                         showOptionsMenu = false
                                         showClearAllConfirm = true
@@ -481,7 +461,7 @@ fun DownloadsScreen(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.CloudOff,
+                            imageVector = AppIcons.CloudOff,
                             contentDescription = stringResource(R.string.dl_offline_cd),
                             tint = MaterialTheme.colorScheme.onSecondaryContainer,
                             modifier = Modifier.size(18.dp),

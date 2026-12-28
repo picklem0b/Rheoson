@@ -31,6 +31,7 @@ import com.rheoson.app.data.repository.ThemeUiState
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.staticCompositionLocalOf
 import com.rheoson.app.data.local.AppFont
+import com.rheoson.app.data.local.IconProviderRuntime
 import com.rheoson.app.data.local.ThemeMode
 
 /** Shared composition local indicating whether the active theme is dark mode. */
@@ -69,6 +70,9 @@ fun RheosonTheme(
     // scheme is a static local, so each animation frame recomposed the whole app
     // and froze the full player opening on a new song for ~0.5 s.
     val activeColorScheme = if (isDark) themeState.darkColorScheme else themeState.lightColorScheme
+    // Publishes the saved provider to the icon facade. Icon readers use snapshot
+    // state, so only the visible icons recompose when this changes.
+    SideEffect { IconProviderRuntime.set(themeState.iconProvider) }
 
     // A screen that paints its own surface (the full player) can state what its bar
     // icons need; this theme is still the one place that writes the window, so a

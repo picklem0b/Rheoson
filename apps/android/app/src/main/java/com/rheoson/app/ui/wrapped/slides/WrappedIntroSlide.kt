@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.wrapped.slides
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -18,8 +19,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -132,7 +131,7 @@ private fun IntroTitles(year: Int, animated: Boolean, clock: () -> Long, onStart
             ) {
                 Text("Start Wrapped", style = Xp.title)
                 Spacer(Modifier.width(12.dp))
-                Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
+                Icon(AppIcons.ArrowForward, contentDescription = null)
             }
         }
     }

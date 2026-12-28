@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.playlist
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,11 +15,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.PlayArrow
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -86,7 +82,7 @@ internal fun PlaylistImportSheet(
                     contentAlignment = Alignment.Center,
                 ) {
                     Icon(
-                        Icons.Rounded.FileDownload,
+                        AppIcons.FileDownload,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(20.dp),
@@ -108,7 +104,7 @@ internal fun PlaylistImportSheet(
             }
             Spacer(Modifier.height(2.dp))
             PlaylistImportOption(
-                icon = Icons.AutoMirrored.Rounded.QueueMusic,
+                icon = AppIcons.QueueMusic,
                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                 title = stringResource(R.string.set_import_spotify),
@@ -116,7 +112,7 @@ internal fun PlaylistImportSheet(
                 onClick = onOpenExternalImport,
             )
             PlaylistImportOption(
-                icon = Icons.Rounded.PlayArrow,
+                icon = AppIcons.PlayArrow,
                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                 title = stringResource(R.string.set_import_yt),
@@ -186,7 +182,7 @@ private fun PlaylistImportOption(
             }
             Spacer(Modifier.width(8.dp))
             Icon(
-                Icons.Rounded.ChevronRight,
+                AppIcons.ChevronRight,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
             )

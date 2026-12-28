@@ -2,8 +2,7 @@
 
 package com.rheoson.app.ui.player
 
-import androidx.compose.material.icons.rounded.AddCircleOutline
-import androidx.compose.material.icons.rounded.CheckCircle
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.data.playlist.isLikedIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -27,7 +26,6 @@ import com.rheoson.app.playback.haptics.MusicHapticsConfig
 import com.rheoson.app.playback.haptics.MusicHapticsEngineMode
 import com.rheoson.app.playback.haptics.MusicHapticsIntensity
 import com.rheoson.app.playback.haptics.MusicHapticsMode
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
@@ -128,46 +126,6 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.ClearAll
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.DragHandle
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
-import androidx.compose.material.icons.rounded.FormatQuote
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Repeat
-import androidx.compose.material.icons.rounded.RepeatOne
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.VolumeMute
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -285,8 +243,6 @@ import com.rheoson.app.playback.withoutProgress
 import com.rheoson.app.playback.isSpatialAudioCodec
 import com.rheoson.app.playback.qualityBadgeLabel
 import com.rheoson.app.playback.qualityTitle
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
 import com.rheoson.app.playback.SignalPathReport
 import com.rheoson.app.playback.PlaybackProgressState
 import androidx.hilt.navigation.compose.hiltViewModel
@@ -427,7 +383,7 @@ internal fun AppleMusicQualityBadge(
     val badgeIcon = when {
         isMixActive -> QualityGlyphs.AutoMix
         isFadeActive -> QualityGlyphs.Crossfade
-        switch != null -> if (switch.upgrade) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward
+        switch != null -> if (switch.upgrade) AppIcons.ArrowUpward else AppIcons.ArrowDownward
         isSpatial -> QualityGlyphs.Spatial
         isHiRes -> QualityGlyphs.HiResLossless
         state.isLossless -> QualityGlyphs.Lossless
@@ -551,7 +507,7 @@ internal fun AppleMusicQualityBadge(
             }
             Spacer(Modifier.width(3.dp))
             Icon(
-                imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                imageVector = AppIcons.ArrowForwardIos,
                 contentDescription = null,
                 tint = tintColor.copy(alpha = 0.6f),
                 modifier = Modifier.size(9.dp),

@@ -1,10 +1,9 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.os.SystemClock
 import androidx.compose.foundation.BorderStroke
 import android.view.TextureView
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.SmartDisplay
 import androidx.annotation.OptIn
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Row
@@ -14,7 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -208,7 +206,7 @@ fun SongVideoPillSwitcher(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Rounded.MusicNote,
+                        AppIcons.MusicNote,
                         contentDescription = null,
                         tint = if (!isVideoActive) Color.White else Color.White.copy(alpha = 0.65f),
                         modifier = Modifier.size(14.dp),
@@ -238,7 +236,7 @@ fun SongVideoPillSwitcher(
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Icon(
-                        Icons.Rounded.SmartDisplay,
+                        AppIcons.SmartDisplay,
                         contentDescription = null,
                         tint = if (isVideoActive) Color.White else Color.White.copy(alpha = 0.65f),
                         modifier = Modifier.size(14.dp),

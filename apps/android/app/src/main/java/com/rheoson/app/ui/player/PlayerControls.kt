@@ -2,9 +2,8 @@
 
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.R
-import androidx.compose.material.icons.rounded.AddCircleOutline
-import androidx.compose.material.icons.rounded.CheckCircle
 import com.rheoson.app.data.playlist.isLikedIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
@@ -27,7 +26,6 @@ import com.rheoson.app.playback.haptics.MusicHapticsConfig
 import com.rheoson.app.playback.haptics.MusicHapticsEngineMode
 import com.rheoson.app.playback.haptics.MusicHapticsIntensity
 import com.rheoson.app.playback.haptics.MusicHapticsMode
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.animateContentSize
@@ -123,47 +121,6 @@ import androidx.compose.ui.layout.ContentScale
 import coil.compose.AsyncImage
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Remove
-import androidx.compose.material.icons.rounded.ClearAll
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.DeleteOutline
-import androidx.compose.material.icons.rounded.DragHandle
-import androidx.compose.material.icons.rounded.ErrorOutline
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
-import androidx.compose.material.icons.rounded.FormatQuote
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Lock
-import androidx.compose.material.icons.rounded.LockOpen
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Repeat
-import androidx.compose.material.icons.rounded.RepeatOne
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.VolumeMute
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -423,7 +380,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
-                    Icons.Rounded.SkipPrevious,
+                    AppIcons.SkipPrevious,
                     textContext.getString(R.string.desc_previous),
                     Modifier.size(if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = prevNudge.value },
                 )
@@ -529,7 +486,7 @@ internal fun MainControls(state: MusicPlayerState, player: MusicPlayer, isTransl
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                 Icon(
-                    Icons.Rounded.SkipNext,
+                    AppIcons.SkipNext,
                     textContext.getString(R.string.desc_next),
                     Modifier.size(if (isTranslucent) 28.dp else 31.dp).graphicsLayer { translationX = nextNudge.value },
                 )
@@ -604,14 +561,14 @@ internal fun PlayerUtilityControls(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             PlayerUtilityIconButton(
-                icon = Icons.Rounded.Share,
+                icon = AppIcons.Share,
                 description = textContext.getString(R.string.common_share),
                 onClick = onShare,
                 tint = iconTint,
                 activeTint = activeTint,
             )
             PlayerUtilityIconButton(
-                icon = Icons.AutoMirrored.Rounded.QueueMusic,
+                icon = AppIcons.QueueMusic,
                 description = textContext.getString(R.string.player_playing_queue),
                 onClick = onOpenQueue,
                 tint = iconTint,
@@ -623,7 +580,7 @@ internal fun PlayerUtilityControls(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             PlayerUtilityIconButton(
-                icon = Icons.Rounded.Shuffle,
+                icon = AppIcons.Shuffle,
                 description = if (state.shuffleEnabled) textContext.getString(R.string.player_shuffle_on) else textContext.getString(R.string.player_shuffle_off),
                 onClick = player::toggleShuffle,
                 tint = iconTint,
@@ -632,7 +589,7 @@ internal fun PlayerUtilityControls(
                 haptic = if (state.shuffleEnabled) HapticFeedbackType.ToggleOff else HapticFeedbackType.ToggleOn,
             )
             PlayerUtilityIconButton(
-                icon = if (isCustomAudio) Icons.Rounded.Tune else Icons.Rounded.VolumeUp,
+                icon = if (isCustomAudio) AppIcons.Tune else AppIcons.VolumeUp,
                 description = audioDescription,
                 onClick = onOpenAudioControls,
                 tint = iconTint,
@@ -641,7 +598,7 @@ internal fun PlayerUtilityControls(
                 haptic = HapticFeedbackType.ContextClick,
             )
             PlayerUtilityIconButton(
-                icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) Icons.Rounded.RepeatOne else Icons.Rounded.Repeat,
+                icon = if (state.repeatMode == Player.REPEAT_MODE_ONE) AppIcons.RepeatOne else AppIcons.Repeat,
                 description = when (state.repeatMode) {
                     Player.REPEAT_MODE_ONE -> textContext.getString(R.string.player_repeat_one)
                     Player.REPEAT_MODE_ALL -> textContext.getString(R.string.player_repeat_all)
@@ -964,8 +921,8 @@ internal fun YouTubeLikeButton(liked: Boolean?, onClick: () -> Unit, size: andro
     ) {
         Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
             Icon(
-                if (liked) androidx.compose.material.icons.Icons.Rounded.CheckCircle
-                else androidx.compose.material.icons.Icons.Rounded.AddCircleOutline,
+                if (liked) androidx.compose.material.icons.AppIcons.CheckCircle
+                else androidx.compose.material.icons.AppIcons.AddCircleOutline,
                 contentDescription = if (liked) textContext.getString(R.string.player_remove_from_youtube_liked) else textContext.getString(R.string.player_add_to_youtube_liked),
                 modifier = Modifier.size(size * 0.5f),
             )

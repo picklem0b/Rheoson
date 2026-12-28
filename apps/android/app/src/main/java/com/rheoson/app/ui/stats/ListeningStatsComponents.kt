@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.stats
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.tween
@@ -22,15 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.TrendingUp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -218,7 +210,7 @@ fun RankedCategoryRow(
                     name = item.artworkName,
                     artist = item.artworkArtist,
                     embeddedUrl = item.artworkUrl,
-                    fallbackIcon = Icons.Rounded.MusicNote,
+                    fallbackIcon = AppIcons.MusicNote,
                     modifier = Modifier
                         .size(44.dp)
                         .clip(RoundedCornerShape(10.dp))
@@ -384,7 +376,7 @@ fun PersonalRecordsCard(records: PersonalRecordsData) {
                 color = MaterialTheme.colorScheme.onSurface,
             )
             PersonalRecordRow(
-                icon = Icons.Rounded.Star,
+                icon = AppIcons.Star,
                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                 title = stringResource(R.string.stats_best_day),
@@ -392,21 +384,21 @@ fun PersonalRecordsCard(records: PersonalRecordsData) {
                 subtitle = records.bestDayDate,
             )
             PersonalRecordRow(
-                icon = Icons.Rounded.AutoAwesome,
+                icon = AppIcons.AutoAwesome,
                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                 title = stringResource(R.string.stats_best_week),
                 value = if (records.bestWeekPlays > 0) "${records.bestWeekPlays} plays (${records.bestWeekDurationLabel})" else stringResource(R.string.details_zero_plays),
             )
             PersonalRecordRow(
-                icon = Icons.Rounded.CalendarMonth,
+                icon = AppIcons.CalendarMonth,
                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                 title = stringResource(R.string.stats_best_month),
                 value = if (records.bestMonthPlays > 0) "${records.bestMonthPlays} plays (${records.bestMonthDurationLabel})" else stringResource(R.string.details_zero_plays),
             )
             PersonalRecordRow(
-                icon = Icons.Rounded.Bolt,
+                icon = AppIcons.Bolt,
                 iconContainer = MaterialTheme.colorScheme.errorContainer,
                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
                 title = stringResource(R.string.stats_longest_streak),

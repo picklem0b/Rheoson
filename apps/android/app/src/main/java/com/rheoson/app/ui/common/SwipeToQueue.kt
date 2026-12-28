@@ -1,13 +1,12 @@
 package com.rheoson.app.ui.common
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.widget.Toast
 import androidx.compose.animation.core.animate
 import androidx.compose.foundation.gestures.awaitEachGesture
 import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.gestures.awaitHorizontalTouchSlopOrCancellation
 import androidx.compose.foundation.gestures.horizontalDrag
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
@@ -56,7 +55,7 @@ fun Modifier.swipeToQueue(track: (() -> PlayableTrack)?): Modifier {
     var offset by remember { mutableFloatStateOf(0f) }
     var settling by remember { mutableStateOf<Job?>(null) }
     val revealed by remember { derivedStateOf { offset > 0f } }
-    val icon = if (revealed) rememberVectorPainter(Icons.AutoMirrored.Rounded.QueueMusic) else null
+    val icon = if (revealed) rememberVectorPainter(AppIcons.QueueMusic) else null
     val colors = MaterialTheme.colorScheme
 
     return this

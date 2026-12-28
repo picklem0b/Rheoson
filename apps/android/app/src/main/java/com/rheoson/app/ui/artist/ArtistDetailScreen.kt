@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.artist
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -32,28 +33,10 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
 import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Image
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Radio
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.Verified
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.rheoson.app.data.canvas.CanvasSource
@@ -266,7 +249,7 @@ fun ArtistDetailScreen(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                Icons.Rounded.Person,
+                                AppIcons.Person,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(112.dp),
@@ -374,7 +357,7 @@ fun ArtistDetailScreen(
                                         )
                                         Spacer(Modifier.width(8.dp))
                                         Icon(
-                                            Icons.Rounded.Verified,
+                                            AppIcons.Verified,
                                             contentDescription = stringResource(R.string.art_verified_cd),
                                             tint = MaterialTheme.colorScheme.primary,
                                             modifier = Modifier.size(26.dp),
@@ -438,7 +421,7 @@ fun ArtistDetailScreen(
                                         modifier = Modifier.size(48.dp),
                                     ) {
                                         Icon(
-                                            Icons.Rounded.Shuffle,
+                                            AppIcons.Shuffle,
                                             contentDescription = stringResource(R.string.art_shuffle_cd),
                                             modifier = Modifier.size(22.dp),
                                             tint = MaterialTheme.colorScheme.primary,
@@ -457,7 +440,7 @@ fun ArtistDetailScreen(
                                         modifier = Modifier.size(48.dp),
                                     ) {
                                         Icon(
-                                            Icons.Rounded.Radio,
+                                            AppIcons.Radio,
                                             contentDescription = stringResource(R.string.art_radio_cd),
                                             modifier = Modifier.size(22.dp),
                                             tint = MaterialTheme.colorScheme.primary,
@@ -480,7 +463,7 @@ fun ArtistDetailScreen(
                                     modifier = Modifier.size(56.dp),
                                 ) {
                                     Icon(
-                                        if (isArtistPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                        if (isArtistPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                         contentDescription = stringResource(R.string.art_play_cd),
                                         modifier = Modifier.size(30.dp),
                                     )
@@ -608,7 +591,7 @@ fun ArtistDetailScreen(
                                             horizontalArrangement = Arrangement.spacedBy(6.dp),
                                         ) {
                                             Icon(
-                                                Icons.AutoMirrored.Rounded.Sort,
+                                                AppIcons.Sort,
                                                 contentDescription = "Sort songs",
                                                 modifier = Modifier.size(16.dp),
                                                 tint = MaterialTheme.colorScheme.primary,
@@ -624,7 +607,7 @@ fun ArtistDetailScreen(
                                                 color = MaterialTheme.colorScheme.onSurface,
                                             )
                                             Icon(
-                                                Icons.Rounded.ExpandMore,
+                                                AppIcons.ExpandMore,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(14.dp),
                                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -701,7 +684,7 @@ fun ArtistDetailScreen(
                                                     name = track.title,
                                                     artist = com.rheoson.app.util.ArtistHelper.primaryArtist(track.artist),
                                                     embeddedUrl = track.artworkUrl,
-                                                    fallbackIcon = Icons.Rounded.MusicNote,
+                                                    fallbackIcon = AppIcons.MusicNote,
                                                     modifier = Modifier.fillMaxSize(),
                                                 )
                                                 if (isPlayingThis) {
@@ -723,7 +706,7 @@ fun ArtistDetailScreen(
                                                 modifier = Modifier.size(36.dp),
                                             ) {
                                                 Icon(
-                                                    Icons.Rounded.MoreVert,
+                                                    AppIcons.MoreVert,
                                                     contentDescription = stringResource(R.string.dl_options_cd),
                                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                     modifier = Modifier.size(20.dp),
@@ -764,7 +747,7 @@ fun ArtistDetailScreen(
                                                 color = MaterialTheme.colorScheme.primary,
                                             )
                                             Icon(
-                                                imageVector = if (showAllSongs) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore,
+                                                imageVector = if (showAllSongs) AppIcons.ExpandLess else AppIcons.ExpandMore,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.primary,
                                                 modifier = Modifier.size(20.dp),
@@ -935,7 +918,7 @@ fun ArtistDetailScreen(
                         ),
                 ) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        AppIcons.ArrowBack,
                         contentDescription = stringResource(R.string.pd_back_cd),
                         tint = if (showScrolledHeader || uiState !is ArtistUiState.Success) MaterialTheme.colorScheme.onSurface else Color.White,
                         modifier = Modifier.size(22.dp),
@@ -967,7 +950,7 @@ fun ArtistDetailScreen(
                                         color = MaterialTheme.colorScheme.surfaceContainerHighest,
                                         modifier = Modifier.fillMaxSize(),
                                     ) {
-                                        Icon(Icons.Rounded.Person, contentDescription = null, modifier = Modifier.padding(4.dp))
+                                        Icon(AppIcons.Person, contentDescription = null, modifier = Modifier.padding(4.dp))
                                     }
                                 }
                             }
@@ -1003,7 +986,7 @@ fun ArtistDetailScreen(
                                         modifier = Modifier.size(42.dp),
                                     ) {
                                         Icon(
-                                            Icons.Rounded.Fullscreen,
+                                            AppIcons.Fullscreen,
                                             contentDescription = "Expand Fullscreen",
                                             tint = if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                                             modifier = Modifier.size(22.dp),
@@ -1018,7 +1001,7 @@ fun ArtistDetailScreen(
                                     modifier = Modifier.size(42.dp),
                                 ) {
                                     Icon(
-                                        imageVector = if (showHeaderVideo) Icons.Rounded.SmartDisplay else Icons.Rounded.Image,
+                                        imageVector = if (showHeaderVideo) AppIcons.SmartDisplay else AppIcons.Image,
                                         contentDescription = if (showHeaderVideo) "Show Photo" else "Show Motion Video",
                                         tint = if (showHeaderVideo) MaterialTheme.colorScheme.primary else if (showScrolledHeader) MaterialTheme.colorScheme.onSurface else Color.White,
                                         modifier = Modifier.size(20.dp),
@@ -1044,7 +1027,7 @@ fun ArtistDetailScreen(
                             ),
                             modifier = Modifier.size(38.dp),
                         ) {
-                            Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.dl_play_cd), modifier = Modifier.size(22.dp))
+                            Icon(AppIcons.PlayArrow, contentDescription = stringResource(R.string.dl_play_cd), modifier = Modifier.size(22.dp))
                         }
                     }
                 }
@@ -1105,7 +1088,7 @@ fun ArtistDetailScreen(
                         modifier = Modifier.size(44.dp),
                     ) {
                         Icon(
-                            Icons.AutoMirrored.Rounded.ArrowBack,
+                            AppIcons.ArrowBack,
                             contentDescription = "Back",
                             tint = Color.White,
                             modifier = Modifier.size(24.dp),
@@ -1164,7 +1147,7 @@ fun ArtistDetailScreen(
                                     )
                                     Spacer(Modifier.width(8.dp))
                                     Icon(
-                                        Icons.Rounded.Verified,
+                                        AppIcons.Verified,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(22.dp),
@@ -1199,7 +1182,7 @@ fun ArtistDetailScreen(
                                     modifier = Modifier.size(48.dp),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.Shuffle,
+                                        AppIcons.Shuffle,
                                         contentDescription = stringResource(R.string.art_shuffle_cd),
                                         tint = Color.White,
                                         modifier = Modifier.size(22.dp),
@@ -1220,7 +1203,7 @@ fun ArtistDetailScreen(
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
-                                            if (isCurrentlyPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                            if (isCurrentlyPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                             contentDescription = stringResource(R.string.art_play_cd),
                                             tint = MaterialTheme.colorScheme.onPrimary,
                                             modifier = Modifier.size(30.dp),

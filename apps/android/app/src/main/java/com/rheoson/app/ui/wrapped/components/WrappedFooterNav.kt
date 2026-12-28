@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.wrapped.components
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -15,10 +16,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilledTonalIconButton
@@ -69,7 +66,7 @@ fun WrappedFooterNav(
                 contentColor = palette.fg,
             ),
         ) {
-            Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = "Previous slide")
+            Icon(AppIcons.ArrowBack, contentDescription = "Previous slide")
         }
         Spacer(Modifier.weight(1f))
         Button(
@@ -81,7 +78,7 @@ fun WrappedFooterNav(
             Text(nextLabel, style = Xp.label.copy(fontSize = Xp.body.fontSize))
             Spacer(Modifier.width(8.dp))
             Icon(
-                if (nextIsReplay) Icons.Rounded.Refresh else Icons.AutoMirrored.Rounded.ArrowForward,
+                if (nextIsReplay) AppIcons.Refresh else AppIcons.ArrowForward,
                 contentDescription = null,
                 modifier = Modifier.size(20.dp),
             )

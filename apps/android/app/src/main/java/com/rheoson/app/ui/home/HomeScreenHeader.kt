@@ -1,7 +1,7 @@
 package com.rheoson.app.ui.home
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.border
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.background
@@ -37,21 +37,6 @@ import androidx.compose.ui.res.stringResource
 import com.rheoson.app.R
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DateRange
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Headset
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -86,13 +71,6 @@ import com.rheoson.app.ui.theme.StatPillShape
 import com.rheoson.app.ui.theme.TrackRowShape
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Scaffold
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.People
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.animation.AnimatedVisibility
@@ -194,7 +172,7 @@ internal fun LiveListenTimer(viewModel: HomeViewModel) {
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 6.dp),
         ) {
             Icon(
-                Icons.Rounded.Headset,
+                AppIcons.Headset,
                 contentDescription = stringResource(R.string.home_listen_time_cd),
                 modifier = Modifier.size(18.dp),
                 tint = if (isPlaying) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -259,7 +237,7 @@ fun ProfileAvatar(avatarUrl: String?, modifier: Modifier = Modifier) {
                     error = {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                             Icon(
-                                Icons.Rounded.Person,
+                                AppIcons.Person,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(20.dp),
@@ -269,7 +247,7 @@ fun ProfileAvatar(avatarUrl: String?, modifier: Modifier = Modifier) {
                     loading = {
                         Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                             Icon(
-                                Icons.Rounded.Person,
+                                AppIcons.Person,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(20.dp),
@@ -280,7 +258,7 @@ fun ProfileAvatar(avatarUrl: String?, modifier: Modifier = Modifier) {
             } else {
                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                     Icon(
-                        Icons.Rounded.Person,
+                        AppIcons.Person,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(20.dp),
@@ -363,7 +341,7 @@ internal fun MixHeader(sortMode: HomeSortMode, onSortModeChange: (HomeSortMode) 
                     )
                     Spacer(Modifier.width(4.dp))
                     Icon(
-                        Icons.Rounded.ExpandMore,
+                        AppIcons.ExpandMore,
                         contentDescription = null,
                         modifier = Modifier.size(15.dp).graphicsLayer { rotationZ = arrowRotation },
                     )
@@ -391,12 +369,12 @@ internal fun MixHeader(sortMode: HomeSortMode, onSortModeChange: (HomeSortMode) 
 }
 
 internal fun iconForSortMode(mode: HomeSortMode): androidx.compose.ui.graphics.vector.ImageVector = when (mode) {
-    HomeSortMode.RECENT -> Icons.Rounded.Schedule
-    HomeSortMode.MOST_PLAYED -> Icons.Rounded.BarChart
-    HomeSortMode.TOP_ALBUMS -> Icons.Rounded.Album
-    HomeSortMode.TOP_ARTISTS -> Icons.Rounded.People
-    HomeSortMode.LAST_7_DAYS -> Icons.Rounded.DateRange
-    HomeSortMode.LAST_30_DAYS -> Icons.Rounded.CalendarMonth
+    HomeSortMode.RECENT -> AppIcons.Schedule
+    HomeSortMode.MOST_PLAYED -> AppIcons.BarChart
+    HomeSortMode.TOP_ALBUMS -> AppIcons.Album
+    HomeSortMode.TOP_ARTISTS -> AppIcons.People
+    HomeSortMode.LAST_7_DAYS -> AppIcons.DateRange
+    HomeSortMode.LAST_30_DAYS -> AppIcons.CalendarMonth
 }
 
 internal fun sortModeLabel(mode: HomeSortMode) = when (mode) {
@@ -432,7 +410,7 @@ internal fun SortOption(
             )
         },
         trailingIcon = {
-            if (active) Icon(Icons.Rounded.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
+            if (active) Icon(AppIcons.Check, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer)
         },
         onClick = onClick,
         modifier = if (active) {

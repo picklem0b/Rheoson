@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.animation.fadeIn
@@ -19,9 +20,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.MoreVert
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.LocalTextStyle
@@ -400,9 +398,9 @@ internal fun PlayerLyricsActions(
         ui.shareRequestLineIndex = null
     }
     Row(verticalAlignment = Alignment.CenterVertically) {
-        LyricsGlassButton(Icons.Rounded.Fullscreen, "Fullscreen lyrics", onOpenFullLyrics)
+        LyricsGlassButton(AppIcons.Fullscreen, "Fullscreen lyrics", onOpenFullLyrics)
         Spacer(Modifier.width(10.dp))
-        LyricsGlassButton(Icons.Rounded.MoreVert, "Lyrics options") { showOptions = true }
+        LyricsGlassButton(AppIcons.MoreVert, "Lyrics options") { showOptions = true }
     }
     if (showOptions) {
         LyricsOptionsMenuDialog(

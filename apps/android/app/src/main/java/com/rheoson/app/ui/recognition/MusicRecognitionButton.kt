@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.recognition
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.Manifest
 import android.app.Activity
 import android.content.Context
@@ -35,12 +36,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.QueuePlayNext
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -149,7 +144,7 @@ fun MusicRecognitionButton(key: String) {
         if (granted) startCaptureFlow() else permissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
     }
 
-    HeaderActionIcon(Icons.Rounded.GraphicEq, stringResource(R.string.recognize_music), begin)
+    HeaderActionIcon(AppIcons.GraphicEq, stringResource(R.string.recognize_music), begin)
 
     if (state != RecognitionState.Idle) {
         RecognitionSheet(
@@ -239,18 +234,18 @@ private fun RecognitionSheet(
                         Text(stringResource(R.string.pd_loading), style = MaterialTheme.typography.bodyMedium)
                     } else {
                         Button(onClick = { onPlay(song) }, modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                            Icon(Icons.Rounded.PlayArrow, contentDescription = null)
+                            Icon(AppIcons.PlayArrow, contentDescription = null)
                             Text(stringResource(R.string.menu_quick_play), modifier = Modifier.padding(start = 8.dp))
                         }
                         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                             RecognitionActionTile(
-                                icon = Icons.Rounded.QueueMusic,
+                                icon = AppIcons.QueueMusic,
                                 label = stringResource(R.string.menu_add_queue),
                                 modifier = Modifier.weight(1f),
                                 onClick = { onAddToQueue(song) },
                             )
                             RecognitionActionTile(
-                                icon = Icons.Rounded.QueuePlayNext,
+                                icon = AppIcons.QueuePlayNext,
                                 label = stringResource(R.string.menu_quick_play_next),
                                 modifier = Modifier.weight(1f),
                                 onClick = { onPlayNext(song) },
@@ -328,7 +323,7 @@ private fun PulsingMic() {
             Modifier.size(72.dp).background(MaterialTheme.colorScheme.primaryContainer, CircleShape),
             contentAlignment = Alignment.Center,
         ) {
-            Icon(Icons.Rounded.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(40.dp))
+            Icon(AppIcons.Mic, contentDescription = null, tint = MaterialTheme.colorScheme.onPrimaryContainer, modifier = Modifier.size(40.dp))
         }
     }
 }

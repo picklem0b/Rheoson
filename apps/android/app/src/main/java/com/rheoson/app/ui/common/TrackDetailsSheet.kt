@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.common
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Intent
 import android.net.Uri
 import androidx.compose.animation.animateContentSize
@@ -21,18 +22,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -768,7 +757,7 @@ fun TrackDetailsSheet(
                         name = title,
                         artist = artist,
                         embeddedUrl = artworkUrl,
-                        fallbackIcon = Icons.Rounded.MusicNote,
+                        fallbackIcon = AppIcons.MusicNote,
                         modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(18.dp)),
                     )
                 }
@@ -833,7 +822,7 @@ fun TrackDetailsSheet(
                         ),
                         modifier = Modifier.weight(1f).height(46.dp),
                     ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                        Icon(AppIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.details_play_track), fontWeight = FontWeight.Bold)
                     }
@@ -856,7 +845,7 @@ fun TrackDetailsSheet(
                     modifier = Modifier.weight(1f).height(46.dp),
                 ) {
                     Icon(
-                        if (currentSpecs.downloadedEntity != null) Icons.Rounded.CheckCircle else Icons.Rounded.Download,
+                        if (currentSpecs.downloadedEntity != null) AppIcons.CheckCircle else AppIcons.Download,
                         contentDescription = null,
                         modifier = Modifier.size(18.dp),
                     )
@@ -931,7 +920,7 @@ fun TrackDetailsSheet(
                 ) {
                     Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.Info, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(20.dp))
+                            Icon(AppIcons.Info, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.details_track_info), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         }
@@ -1002,7 +991,7 @@ fun TrackDetailsSheet(
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         Row(verticalAlignment = Alignment.CenterVertically) {
-                            Icon(Icons.Rounded.Album, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(20.dp))
+                            Icon(AppIcons.Album, contentDescription = null, tint = MaterialTheme.colorScheme.tertiary, modifier = Modifier.size(20.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.details_about), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                         }
@@ -1034,7 +1023,7 @@ fun TrackDetailsSheet(
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.HighQuality, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
+                        Icon(AppIcons.HighQuality, contentDescription = null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.details_stream_specs), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }
@@ -1063,7 +1052,7 @@ fun TrackDetailsSheet(
             ) {
                 Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(20.dp))
+                        Icon(AppIcons.Folder, contentDescription = null, tint = MaterialTheme.colorScheme.secondary, modifier = Modifier.size(20.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(stringResource(R.string.details_offline_storage), style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold)
                     }

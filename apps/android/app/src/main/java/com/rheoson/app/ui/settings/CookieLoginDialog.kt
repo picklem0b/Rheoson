@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -9,9 +10,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Key
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -50,7 +48,7 @@ fun CookieLoginDialog(
         shape = RoundedCornerShape(28.dp),
         icon = {
             Icon(
-                Icons.Rounded.Key,
+                AppIcons.Key,
                 contentDescription = null,
                 tint = MaterialTheme.colorScheme.primary,
                 modifier = Modifier.size(28.dp),
@@ -106,7 +104,7 @@ fun CookieLoginDialog(
                         enabled = !isConnecting,
                     ) {
                         Icon(
-                            Icons.Rounded.ContentPaste,
+                            AppIcons.ContentPaste,
                             contentDescription = null,
                             modifier = Modifier.size(16.dp),
                         )

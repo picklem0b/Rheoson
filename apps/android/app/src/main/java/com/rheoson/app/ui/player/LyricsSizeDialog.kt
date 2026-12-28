@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -13,9 +14,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.FormatSize
-import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -57,7 +55,7 @@ fun LyricsSizeDialog(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    Icons.Rounded.FormatSize,
+                    AppIcons.FormatSize,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.primary,
                 )
@@ -200,7 +198,7 @@ fun LyricsSizeDialog(
                     },
                 ) {
                     Icon(
-                        Icons.Rounded.RestartAlt,
+                        AppIcons.RestartAlt,
                         contentDescription = null,
                         modifier = Modifier.size(16.dp),
                     )

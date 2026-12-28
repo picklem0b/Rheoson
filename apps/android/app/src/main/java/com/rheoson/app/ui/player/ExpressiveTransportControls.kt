@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.animateDpAsState
@@ -22,11 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -124,7 +120,7 @@ internal fun ExpressiveTransportControls(
             modifier = Modifier.size(52.dp).graphicsLayer { scaleX = previousScale; scaleY = previousScale },
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.SkipPrevious, "Previous", Modifier.size(28.dp).graphicsLayer { translationX = prevNudge.value })
+                Icon(AppIcons.SkipPrevious, "Previous", Modifier.size(28.dp).graphicsLayer { translationX = prevNudge.value })
             }
         }
         LiquidGlassSurface(
@@ -158,7 +154,7 @@ internal fun ExpressiveTransportControls(
                     label = "playPauseIcon",
                 ) { isPlaying ->
                     Icon(
-                        if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                        if (isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                         if (isPlaying) "Pause" else "Play",
                         Modifier.size(36.dp),
                     )
@@ -181,7 +177,7 @@ internal fun ExpressiveTransportControls(
             modifier = Modifier.size(52.dp).playerLikeNextTarget().graphicsLayer { scaleX = nextScale; scaleY = nextScale },
         ) {
             Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-                Icon(Icons.Rounded.SkipNext, "Next", Modifier.size(28.dp).graphicsLayer { translationX = nextNudge.value })
+                Icon(AppIcons.SkipNext, "Next", Modifier.size(28.dp).graphicsLayer { translationX = nextNudge.value })
             }
         }
     }

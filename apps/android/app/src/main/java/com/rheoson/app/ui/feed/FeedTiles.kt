@@ -1,8 +1,8 @@
 package com.rheoson.app.ui.feed
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
 import com.rheoson.app.playback.toPlayableTrack
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,37 +35,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.ThumbUp
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Mic
 import com.rheoson.app.data.music.toYouTubeMusicTrack
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.NewReleases
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.TrendingUp
-import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -343,7 +313,7 @@ internal fun InfiniteRadioHero(
                             horizontalArrangement = Arrangement.spacedBy(5.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.AutoAwesome,
+                                AppIcons.AutoAwesome,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(12.dp),
@@ -392,7 +362,7 @@ internal fun InfiniteRadioHero(
                         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 10.dp),
                         modifier = Modifier.height(44.dp),
                     ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.feed_play_cd), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                     }
@@ -449,7 +419,7 @@ internal fun TasteStrip(
                         )
                         if (isLoading) {
                             Icon(
-                                Icons.Rounded.Refresh,
+                                AppIcons.Refresh,
                                 contentDescription = stringResource(R.string.feed_start_radio_cd),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(14.dp),
@@ -663,42 +633,42 @@ internal fun QuickTileCard(
             ) {
                 if (isYtLikedTile) {
                     Icon(
-                        Icons.Rounded.ThumbUp,
+                        AppIcons.ThumbUp,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(36.dp),
                     )
                 } else if (isLocalLikedTile) {
                     Icon(
-                        Icons.Rounded.Favorite,
+                        AppIcons.Favorite,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(36.dp),
                     )
                 } else if (isMixTile) {
                     Icon(
-                        Icons.Rounded.AutoAwesome,
+                        AppIcons.AutoAwesome,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                         modifier = Modifier.size(36.dp),
                     )
                 } else if (isMyMixTile) {
                     Icon(
-                        Icons.Rounded.AllInclusive,
+                        AppIcons.AllInclusive,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(36.dp),
                     )
                 } else if (isDiscoverTile) {
                     Icon(
-                        Icons.Rounded.Explore,
+                        AppIcons.Explore,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onTertiaryContainer,
                         modifier = Modifier.size(36.dp),
                     )
                 } else if (isNewReleasesTile) {
                     Icon(
-                        Icons.Rounded.NewReleases,
+                        AppIcons.NewReleases,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onErrorContainer,
                         modifier = Modifier.size(36.dp),
@@ -708,7 +678,7 @@ internal fun QuickTileCard(
                         name = tile.title,
                         artist = tile.subtitle ?: "",
                         embeddedUrl = tile.artworkUrl,
-                        fallbackIcon = Icons.Rounded.Album,
+                        fallbackIcon = AppIcons.Album,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -807,7 +777,7 @@ internal fun QuickPicksRows(
                                     name = track.title,
                                     artist = ArtistHelper.primaryArtist(track.artist),
                                     embeddedUrl = track.artworkUrl,
-                                    fallbackIcon = Icons.Rounded.MusicNote,
+                                    fallbackIcon = AppIcons.MusicNote,
                                     modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(4.dp)),
                                 )
                                 if (isCurrent && isPlaying) {
@@ -845,7 +815,7 @@ internal fun QuickPicksRows(
                                 modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.MoreVert,
+                                    AppIcons.MoreVert,
                                     contentDescription = stringResource(R.string.feed_more_cd, track.title),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                                     modifier = Modifier.size(20.dp),

@@ -1,5 +1,6 @@
 package com.rheoson.app.tv
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
@@ -17,8 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -104,7 +103,7 @@ fun TvNowPlayingScreen(
                         Row(horizontalArrangement = Arrangement.spacedBy(24.dp)) {
                             ArtworkImage(
                                 name = track.title, artist = track.artist, embeddedUrl = track.artworkUrl,
-                                fallbackIcon = Icons.Rounded.MusicNote, decodeSizePx = 640,
+                                fallbackIcon = AppIcons.MusicNote, decodeSizePx = 640,
                                 modifier = Modifier.size(216.dp).clip(RoundedCornerShape(12.dp))
                                     .background(MaterialTheme.colorScheme.surfaceContainerHigh),
                             )

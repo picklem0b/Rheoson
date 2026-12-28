@@ -16,6 +16,7 @@ okhttp = "4.12.0"
 sentry = "8.67.0"
 sentry-gradle = "6.28.0"
 posthogAndroid = "4.7.0"
+lucideIcons = "1.96.0-1"
 kotlinxSerialization = "1.6.3"
 retrofitSerialization = "1.0.0"
 room = "2.8.5"
@@ -50,6 +51,7 @@ kyant-shapes = { module = "io.github.kyant0:shapes", version = "1.2.1" }
 fletchmckee-liquid = { module = "io.github.fletchmckee.liquid:liquid", version = "1.1.1" }
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
+lucide-icons-compose = { module = "io.github.crazy-unicooorn:lucide-icons-compose", version.ref = "lucideIcons" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 androidx-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
 androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }

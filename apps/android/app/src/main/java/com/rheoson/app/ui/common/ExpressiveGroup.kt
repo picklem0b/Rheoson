@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.common
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
@@ -19,10 +20,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -220,7 +217,7 @@ fun ExpressiveGroupRow(
                 trailing()
             } else {
                 Icon(
-                    Icons.Rounded.ChevronRight,
+                    AppIcons.ChevronRight,
                     contentDescription = null,
                     tint = if (danger) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -342,7 +339,7 @@ fun ExpressiveGroupToggleRow(
                 onCheckedChange = onCheckedChange,
                 thumbContent = {
                     Icon(
-                        imageVector = if (checked) Icons.Rounded.Check else Icons.Rounded.Close,
+                        imageVector = if (checked) AppIcons.Check else AppIcons.Close,
                         contentDescription = null,
                         modifier = Modifier.size(SwitchDefaults.IconSize),
                     )

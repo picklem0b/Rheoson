@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.playlist
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -42,33 +43,8 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Input
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -265,20 +241,20 @@ fun PlaylistScreen(
                             onClick = { showMultipleDeleteConfirm = true },
                             modifier = Modifier.size(40.dp),
                         ) {
-                            Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.pl_delete_selected_cd), tint = MaterialTheme.colorScheme.error)
+                            Icon(AppIcons.Delete, contentDescription = stringResource(R.string.pl_delete_selected_cd), tint = MaterialTheme.colorScheme.error)
                         }
                         IconButton(
                             onClick = { selectedPlaylists = setOf() },
                             modifier = Modifier.size(40.dp),
                         ) {
-                            Icon(Icons.Rounded.Close, contentDescription = stringResource(R.string.pl_clear_selection_cd))
+                            Icon(AppIcons.Close, contentDescription = stringResource(R.string.pl_clear_selection_cd))
                         }
                     } else {
                         IconButton(
                             onClick = viewModel::openCreateDialog,
                             modifier = Modifier.size(40.dp),
                         ) {
-                            Icon(Icons.Rounded.Add, contentDescription = stringResource(R.string.pl_create_cd))
+                            Icon(AppIcons.Add, contentDescription = stringResource(R.string.pl_create_cd))
                         }
                         Box {
                             IconButton(
@@ -286,7 +262,7 @@ fun PlaylistScreen(
                                 modifier = Modifier.size(40.dp),
                             ) {
                                 Icon(
-                                    Icons.AutoMirrored.Rounded.Sort,
+                                    AppIcons.Sort,
                                     contentDescription = stringResource(R.string.pl_sort_cd),
                                 )
                             }
@@ -318,7 +294,7 @@ fun PlaylistScreen(
                                         trailingIcon = if (selected) {
                                             {
                                                 Icon(
-                                                    imageVector = Icons.Rounded.Check,
+                                                    imageVector = AppIcons.Check,
                                                     contentDescription = null,
                                                     tint = MaterialTheme.colorScheme.primary,
                                                     modifier = Modifier.size(18.dp),
@@ -345,7 +321,7 @@ fun PlaylistScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    Icons.Rounded.Input,
+                                    AppIcons.Input,
                                     contentDescription = null,
                                     modifier = Modifier.size(15.dp),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -402,12 +378,12 @@ fun PlaylistScreen(
                         )
                     },
                     leadingIcon = {
-                        Icon(Icons.Rounded.Search, contentDescription = textContext.getString(R.string.wave_widget_search), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Icon(AppIcons.Search, contentDescription = textContext.getString(R.string.wave_widget_search), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                     },
                     trailingIcon = {
                         if (searchQuery.isNotEmpty()) {
                             IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(40.dp)) {
-                                Icon(Icons.Rounded.Clear, contentDescription = textContext.getString(R.string.search_clear_cd), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                                Icon(AppIcons.Clear, contentDescription = textContext.getString(R.string.search_clear_cd), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                         }
                     },

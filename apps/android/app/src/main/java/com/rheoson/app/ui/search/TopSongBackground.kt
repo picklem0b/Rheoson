@@ -1,12 +1,11 @@
 package com.rheoson.app.ui.search
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.graphics.drawable.BitmapDrawable
 import android.util.LruCache
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.tween
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -86,7 +85,7 @@ internal fun Modifier.topSongBackground(
             tint = extracted
         }
     }
-    val note = rememberVectorPainter(Icons.Rounded.MusicNote)
+    val note = rememberVectorPainter(AppIcons.MusicNote)
     val ink = MaterialTheme.colorScheme.onSurface
     val drift = rememberAmbientFloat(0f, (2 * PI).toFloat(),
         infiniteRepeatable(tween(8000, easing = LinearEasing)), "top song notes")

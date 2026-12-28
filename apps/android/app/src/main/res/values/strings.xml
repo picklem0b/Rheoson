@@ -115,6 +115,12 @@
     <string name="app_icon_white_sub">Pink logo on a white background</string>
     <string name="app_icon_black">Obsidian Black</string>
     <string name="app_icon_black_sub">Pink logo on a black background</string>
+    <string name="settings_icon_provider">Icon Swap</string>
+    <string name="settings_icon_provider_current">Provider: %1$s</string>
+    <string name="settings_icon_provider_hint">Swaps every icon the app uses. Only the provider changes; the icon list stays fixed.</string>
+    <string name="settings_icon_provider_used">Icons used in Rheoson (%1$d)</string>
+    <string name="settings_icon_provider_lucide">Lucide</string>
+    <string name="settings_icon_provider_material">Material Icons</string>
     <string name="settings_rheoson_theme">Rheoson Signature Theme</string>
     <string name="settings_rheoson_theme_sub">Bespoke logo palette • Rheoson Pink &amp; Obsidian</string>
     <string name="settings_amoled">AMOLED Mode</string>

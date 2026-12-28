@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player.lyricsshare
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.graphics.Bitmap
 import android.widget.Toast
 import androidx.compose.animation.AnimatedVisibility
@@ -31,12 +32,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Bookmark
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Share
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -255,7 +250,7 @@ fun SharePreviewScreen(
                         .clip(CircleShape),
                 ) {
                     Icon(
-                        imageVector = Icons.AutoMirrored.Rounded.ArrowBack,
+                        imageVector = AppIcons.ArrowBack,
                         contentDescription = stringResource(R.string.lyshare_back_cd),
                         tint = onScreen,
                     )
@@ -275,7 +270,7 @@ fun SharePreviewScreen(
                         .clip(CircleShape),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Close,
+                        imageVector = AppIcons.Close,
                         contentDescription = stringResource(R.string.lyshare_close_cd),
                         tint = onScreen,
                     )
@@ -429,7 +424,7 @@ fun SharePreviewScreen(
                         .background(onScreen.copy(alpha = 0.14f)),
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.Download,
+                        imageVector = AppIcons.Download,
                         contentDescription = stringResource(R.string.lyshare_action_save),
                         tint = onScreen,
                         modifier = Modifier.size(24.dp),
@@ -455,7 +450,7 @@ fun SharePreviewScreen(
                         ExpressiveInlineLoadingIndicator(size = 20.dp, color = offScreen)
                     } else {
                         Icon(
-                            imageVector = Icons.Rounded.Share,
+                            imageVector = AppIcons.Share,
                             contentDescription = null,
                             modifier = Modifier.size(20.dp),
                         )

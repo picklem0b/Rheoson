@@ -1,10 +1,8 @@
 package com.rheoson.app.ui.common
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.widget.Toast
 import androidx.compose.foundation.border
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.Cast
-import androidx.compose.material.icons.rounded.ContentCopy
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.mediarouter.app.MediaRouteButton
@@ -17,7 +15,6 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.IconButton
 import androidx.compose.ui.text.style.TextAlign
 
@@ -49,27 +46,6 @@ import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.QueuePlayNext
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Sell
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.ThumbDown
-import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.AlertDialog
 import com.rheoson.app.ui.common.ExpressiveModalSheet
 import com.rheoson.app.ui.common.ExpressiveSegmentedGroup
@@ -173,7 +149,7 @@ internal fun DownloadMenuAction(
         }
         if (position != null) {
             ClassicMenuActionRow(
-                Icons.Rounded.Download,
+                AppIcons.Download,
                 label ?: stringResource(R.string.details_download),
                 position = position,
                 enabled = enabled,
@@ -181,7 +157,7 @@ internal fun DownloadMenuAction(
             )
         } else {
             MenuActionRow(
-                Icons.Rounded.Download,
+                AppIcons.Download,
                 stringResource(R.string.details_download),
                 supportingText = downloadTier,
                 enabled = enabled,
@@ -415,7 +391,7 @@ fun TrackContextMenuSheet(
         val timerOptions = listOf(0, 15, 30, 60)
         ExpressiveModalSheet(
             title = stringResource(R.string.menu_sleep_timer),
-            icon = Icons.Rounded.Timer,
+            icon = AppIcons.Timer,
             onDismiss = { showTimerDialog = false },
             headerTrailing = {
                 IconButton(
@@ -425,7 +401,7 @@ fun TrackContextMenuSheet(
                         .background(MaterialTheme.colorScheme.secondaryContainer, CircleShape),
                 ) {
                     Icon(
-                        Icons.Rounded.Add,
+                        AppIcons.Add,
                         contentDescription = stringResource(R.string.menu_custom_timer),
                         tint = MaterialTheme.colorScheme.onSecondaryContainer,
                     )

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Context
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -35,20 +36,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.ContentPaste
-import androidx.compose.material.icons.rounded.Description
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.Link
-import androidx.compose.material.icons.rounded.LibraryMusic
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Visibility
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -207,10 +194,10 @@ fun YouTubePlaylistImportScreen(
                     visibleTabs.forEach { tab ->
                         val selected = state.selectedTab == tab
                         val icon = when (tab) {
-                            ImportTab.LIBRARY -> Icons.Rounded.LibraryMusic
-                            ImportTab.SEARCH -> Icons.Rounded.QueueMusic
-                            ImportTab.LINK -> Icons.Rounded.Link
-                            ImportTab.CSV -> Icons.Rounded.Description
+                            ImportTab.LIBRARY -> AppIcons.LibraryMusic
+                            ImportTab.SEARCH -> AppIcons.QueueMusic
+                            ImportTab.LINK -> AppIcons.Link
+                            ImportTab.CSV -> AppIcons.Description
                         }
                         Surface(
                             onClick = {
@@ -281,7 +268,7 @@ fun YouTubePlaylistImportScreen(
                                     verticalArrangement = Arrangement.spacedBy(10.dp),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.LibraryMusic,
+                                        AppIcons.LibraryMusic,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(36.dp),
@@ -347,13 +334,13 @@ fun YouTubePlaylistImportScreen(
                             onValueChange = viewModel::onQueryChange,
                             placeholder = { Text(stringResource(R.string.ytimp_search_hint)) },
                             leadingIcon = {
-                                Icon(Icons.Rounded.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                Icon(AppIcons.Search, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                             },
                             trailingIcon = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     if (state.query.isNotBlank()) {
                                         IconButton(onClick = { viewModel.onQueryChange("") }) {
-                                            Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.imp_clear_cd))
+                                            Icon(AppIcons.Clear, contentDescription = stringResource(R.string.imp_clear_cd))
                                         }
                                     } else {
                                         IconButton(onClick = {
@@ -363,7 +350,7 @@ fun YouTubePlaylistImportScreen(
                                                 viewModel.search(text)
                                             }
                                         }) {
-                                            Icon(Icons.Rounded.ContentPaste, contentDescription = stringResource(R.string.imp_paste_cd), tint = MaterialTheme.colorScheme.primary)
+                                            Icon(AppIcons.ContentPaste, contentDescription = stringResource(R.string.imp_paste_cd), tint = MaterialTheme.colorScheme.primary)
                                         }
                                     }
                                 }
@@ -484,12 +471,12 @@ fun YouTubePlaylistImportScreen(
                                     onValueChange = viewModel::onDirectLinkChange,
                                     placeholder = { Text("https://music.youtube.com/playlist?list=...") },
                                     leadingIcon = {
-                                        Icon(Icons.Rounded.Link, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
+                                        Icon(AppIcons.Link, contentDescription = null, tint = MaterialTheme.colorScheme.primary)
                                     },
                                     trailingIcon = {
                                         if (state.directLink.isNotBlank()) {
                                             IconButton(onClick = { viewModel.onDirectLinkChange("") }) {
-                                                Icon(Icons.Rounded.Clear, contentDescription = stringResource(R.string.imp_clear_cd))
+                                                Icon(AppIcons.Clear, contentDescription = stringResource(R.string.imp_clear_cd))
                                             }
                                         } else {
                                             IconButton(onClick = {
@@ -499,7 +486,7 @@ fun YouTubePlaylistImportScreen(
                                                     viewModel.resolveDirectLink(text)
                                                 }
                                             }) {
-                                                Icon(Icons.Rounded.ContentPaste, contentDescription = stringResource(R.string.imp_paste_cd), tint = MaterialTheme.colorScheme.primary)
+                                                Icon(AppIcons.ContentPaste, contentDescription = stringResource(R.string.imp_paste_cd), tint = MaterialTheme.colorScheme.primary)
                                             }
                                         }
                                     },
@@ -523,7 +510,7 @@ fun YouTubePlaylistImportScreen(
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.ytimp_resolving))
                                     } else {
-                                        Icon(Icons.Rounded.Search, contentDescription = null, modifier = Modifier.size(18.dp))
+                                        Icon(AppIcons.Search, contentDescription = null, modifier = Modifier.size(18.dp))
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.ytimp_preview_import), fontWeight = FontWeight.Bold)
                                     }
@@ -553,7 +540,7 @@ fun YouTubePlaylistImportScreen(
                                 ) {
                                     Box(contentAlignment = Alignment.Center) {
                                         Icon(
-                                            Icons.Rounded.Description,
+                                            AppIcons.Description,
                                             contentDescription = null,
                                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             modifier = Modifier.size(32.dp),
@@ -597,7 +584,7 @@ fun YouTubePlaylistImportScreen(
                                         Spacer(Modifier.width(8.dp))
                                         Text(state.importProgress ?: stringResource(R.string.ytimp_importing))
                                     } else {
-                                        Icon(Icons.Rounded.FileDownload, contentDescription = null, modifier = Modifier.size(20.dp))
+                                        Icon(AppIcons.FileDownload, contentDescription = null, modifier = Modifier.size(20.dp))
                                         Spacer(Modifier.width(8.dp))
                                         Text(stringResource(R.string.ytimp_select_file), fontWeight = FontWeight.Bold)
                                     }
@@ -670,7 +657,7 @@ fun YouTubePlaylistImportScreen(
                         fontWeight = FontWeight.Bold,
                     )
                 } else {
-                    Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(20.dp))
+                    Icon(AppIcons.Download, contentDescription = null, modifier = Modifier.size(20.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(
                         "Import ${state.selectedPlaylistIds.size} Selected Playlist(s)",
@@ -734,7 +721,7 @@ private fun YouTubePlaylistCard(
                 name = playlist.title,
                 artist = playlist.author.orEmpty(),
                 embeddedUrl = playlist.artworkUrl,
-                fallbackIcon = Icons.Rounded.MusicNote,
+                fallbackIcon = AppIcons.MusicNote,
                 modifier = Modifier.size(54.dp).clip(ArtworkShape),
             )
 
@@ -760,7 +747,7 @@ private fun YouTubePlaylistCard(
 
             IconButton(onClick = onPreview, modifier = Modifier.size(36.dp)) {
                 Icon(
-                    Icons.Rounded.Visibility,
+                    AppIcons.Visibility,
                     contentDescription = stringResource(R.string.ytimp_preview_cd),
                     tint = MaterialTheme.colorScheme.primary,
                     modifier = Modifier.size(20.dp),
@@ -803,7 +790,7 @@ private fun PlaylistPreviewModal(
                     name = preview.title,
                     artist = preview.author.orEmpty(),
                     embeddedUrl = preview.artworkUrl,
-                    fallbackIcon = Icons.Rounded.MusicNote,
+                    fallbackIcon = AppIcons.MusicNote,
                     modifier = Modifier.size(64.dp).clip(ArtworkShape),
                 )
                 Spacer(Modifier.width(14.dp))
@@ -843,7 +830,7 @@ private fun PlaylistPreviewModal(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            Icons.Rounded.MusicNote,
+                            AppIcons.MusicNote,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(18.dp),
@@ -877,7 +864,7 @@ private fun PlaylistPreviewModal(
                     .fillMaxWidth()
                     .height(48.dp),
             ) {
-                Icon(Icons.Rounded.Download, contentDescription = null, modifier = Modifier.size(18.dp))
+                Icon(AppIcons.Download, contentDescription = null, modifier = Modifier.size(18.dp))
                 Spacer(Modifier.width(8.dp))
                 Text(
                     if (isImporting) stringResource(R.string.ytimp_importing)

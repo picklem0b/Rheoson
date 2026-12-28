@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.ui.platform.LocalContext
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -18,13 +19,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -56,9 +50,6 @@ import com.rheoson.app.R
 import com.rheoson.app.data.plugin.InstalledProviderModule
 import com.rheoson.app.ui.player.MiniPlayerAwareSnackbarHost
 
-import androidx.compose.material.icons.rounded.Cloud
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.TextButton
@@ -163,7 +154,7 @@ fun ModulesScreen(
                 title = { Text(stringResource(R.string.settings_modules_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, contentDescription = null)
+                        Icon(AppIcons.ArrowBack, contentDescription = null)
                     }
                 },
             )
@@ -204,7 +195,7 @@ fun ModulesScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Icon(
-                                Icons.Rounded.Cloud,
+                                AppIcons.Cloud,
                                 contentDescription = null,
                                 tint = if (health is AddonHealth.Unreachable) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(28.dp),
@@ -259,10 +250,10 @@ fun ModulesScreen(
                                 // Order only matters when addons are asked one after another.
                                 if (!addonRace && httpAddons.size > 1) {
                                     IconButton(onClick = { viewModel.moveAddon(addon.id, -1) }, enabled = index > 0) {
-                                        Icon(Icons.Rounded.ArrowUpward, contentDescription = stringResource(R.string.mod_move_up_cd))
+                                        Icon(AppIcons.ArrowUpward, contentDescription = stringResource(R.string.mod_move_up_cd))
                                     }
                                     IconButton(onClick = { viewModel.moveAddon(addon.id, 1) }, enabled = index < httpAddons.lastIndex) {
-                                        Icon(Icons.Rounded.ArrowDownward, contentDescription = stringResource(R.string.mod_move_down_cd))
+                                        Icon(AppIcons.ArrowDownward, contentDescription = stringResource(R.string.mod_move_down_cd))
                                     }
                                 }
                                 TextButton(
@@ -278,12 +269,12 @@ fun ModulesScreen(
                                         showAddonDialog = true
                                     },
                                 ) {
-                                    Icon(Icons.Rounded.Edit, contentDescription = stringResource(R.string.mod_edit_cd))
+                                    Icon(AppIcons.Edit, contentDescription = stringResource(R.string.mod_edit_cd))
                                 }
                                 IconButton(
                                     onClick = { viewModel.removeAddon(addon.id) },
                                 ) {
-                                    Icon(Icons.Rounded.Delete, contentDescription = stringResource(R.string.mod_remove_cd))
+                                    Icon(AppIcons.Delete, contentDescription = stringResource(R.string.mod_remove_cd))
                                 }
                             }
                         }
@@ -305,7 +296,7 @@ fun ModulesScreen(
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
                         Icon(
-                            Icons.Rounded.MusicNote,
+                            AppIcons.MusicNote,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(28.dp),
@@ -374,7 +365,7 @@ fun ModulesScreen(
                         modifier = Modifier.padding(horizontal = 18.dp, vertical = 14.dp).fillMaxWidth(),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(if (httpAddons.isEmpty()) Icons.Rounded.Cloud else Icons.Rounded.Add, contentDescription = null)
+                        Icon(if (httpAddons.isEmpty()) AppIcons.Cloud else AppIcons.Add, contentDescription = null)
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
                             Text(
@@ -429,7 +420,7 @@ fun ModulesScreen(
                         if (busy) {
                             ExpressiveInlineLoadingIndicator(size = 22.dp)
                         } else {
-                            Icon(Icons.Rounded.Add, contentDescription = null)
+                            Icon(AppIcons.Add, contentDescription = null)
                         }
                         Spacer(Modifier.width(16.dp))
                         Column(Modifier.weight(1f)) {
@@ -486,7 +477,7 @@ private fun ModuleRow(
             modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp).fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Icon(Icons.Rounded.Extension, contentDescription = null)
+            Icon(AppIcons.Extension, contentDescription = null)
             Spacer(Modifier.width(12.dp))
             Column(Modifier.weight(1f)) {
                 Text(manifest.name.ifBlank { manifest.id }, fontWeight = FontWeight.Bold)
@@ -498,7 +489,7 @@ private fun ModuleRow(
             }
             Switch(checked = module.enabled, onCheckedChange = onToggle)
             IconButton(onClick = onRemove) {
-                Icon(Icons.Rounded.Delete, contentDescription = null)
+                Icon(AppIcons.Delete, contentDescription = null)
             }
         }
     }

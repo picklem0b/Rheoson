@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.playlist
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -40,37 +41,13 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Favorite
 import com.rheoson.app.ui.common.ExpressiveModalSheet
 import com.rheoson.app.ui.common.ExpressiveSegmentedGroup
 import com.rheoson.app.ui.common.ExpressiveSegmentedOptionRow
 import com.rheoson.app.ui.common.GroupPosition
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -145,7 +122,7 @@ internal fun ExportBottomSheet(
 
     ExpressiveModalSheet(
         title = stringResource(R.string.pl_export_title),
-        icon = Icons.Rounded.Share,
+        icon = AppIcons.Share,
         onDismiss = onDismiss,
         scrollable = true,
     ) {

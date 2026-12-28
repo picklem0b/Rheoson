@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.feed
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,15 +17,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.ArrowDownward
-import androidx.compose.material.icons.rounded.ArrowUpward
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Button
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -122,7 +114,7 @@ fun FeedPlaylistDetailScreen(
                     verticalArrangement = Arrangement.Center,
                 ) {
                     Icon(
-                        imageVector = Icons.Rounded.MusicNote,
+                        imageVector = AppIcons.MusicNote,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
                         modifier = Modifier.size(44.dp),
@@ -261,7 +253,7 @@ private fun PlaylistContent(
                     name = playlist.title,
                     artist = playlist.author.orEmpty(),
                     embeddedUrl = playlist.artworkUrl ?: playlist.tracks.firstOrNull()?.artworkUrl,
-                    fallbackIcon = if (playlist.id == "yt_liked") Icons.Rounded.Favorite else Icons.Rounded.MusicNote,
+                    fallbackIcon = if (playlist.id == "yt_liked") AppIcons.Favorite else AppIcons.MusicNote,
                     modifier = Modifier
                         .size(196.dp)
                         .clip(RoundedCornerShape(26.dp)),
@@ -293,7 +285,7 @@ private fun PlaylistContent(
                         onClick = { onPlay(displayedTracks, 0) },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = null)
+                        Icon(AppIcons.PlayArrow, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.home_play))
                     }
@@ -301,7 +293,7 @@ private fun PlaylistContent(
                         onClick = { onShuffle(displayedTracks) },
                         modifier = Modifier.weight(1f),
                     ) {
-                        Icon(Icons.Rounded.Shuffle, contentDescription = null)
+                        Icon(AppIcons.Shuffle, contentDescription = null)
                         Spacer(Modifier.width(6.dp))
                         Text(stringResource(R.string.feed_shuffle))
                     }
@@ -346,7 +338,7 @@ private fun PlaylistContent(
                                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.AutoMirrored.Rounded.Sort,
+                                    imageVector = AppIcons.Sort,
                                     contentDescription = null,
                                     modifier = Modifier.size(15.dp),
                                 )
@@ -356,7 +348,7 @@ private fun PlaylistContent(
                                     fontWeight = FontWeight.SemiBold,
                                 )
                                 Icon(
-                                    imageVector = if (sortAscending) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                                    imageVector = if (sortAscending) AppIcons.ArrowUpward else AppIcons.ArrowDownward,
                                     contentDescription = null,
                                     modifier = Modifier.size(14.dp),
                                 )
@@ -372,7 +364,7 @@ private fun PlaylistContent(
                                     leadingIcon = {
                                         if (sortMode == mode) {
                                             Icon(
-                                                imageVector = if (sortAscending) Icons.Rounded.ArrowUpward else Icons.Rounded.ArrowDownward,
+                                                imageVector = if (sortAscending) AppIcons.ArrowUpward else AppIcons.ArrowDownward,
                                                 contentDescription = null,
                                                 tint = MaterialTheme.colorScheme.primary,
                                             )
@@ -414,7 +406,7 @@ private fun PlaylistContent(
                         name = track.title,
                         artist = track.artist,
                         embeddedUrl = track.artworkUrl,
-                        fallbackIcon = Icons.Rounded.MusicNote,
+                        fallbackIcon = AppIcons.MusicNote,
                         modifier = Modifier
                             .size(52.dp)
                             .clip(RoundedCornerShape(12.dp)),
@@ -437,7 +429,7 @@ private fun PlaylistContent(
                             modifier = Modifier.size(36.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.MoreVert,
+                                AppIcons.MoreVert,
                                 contentDescription = stringResource(R.string.fpd_track_options_cd),
                                 tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 modifier = Modifier.size(18.dp),

@@ -2,6 +2,7 @@
 
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.ui.common.PredictiveBackScreen
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -37,27 +38,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.CloudOff
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.DeleteSweep
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.FormatQuote
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -262,7 +242,7 @@ internal fun FolderOrganizationDialog(
     ExpressiveModalSheet(
         title = stringResource(com.rheoson.app.R.string.dl_org),
         subtitle = stringResource(com.rheoson.app.R.string.dl_org_desc, downloadFolder),
-        icon = Icons.Rounded.FolderOpen,
+        icon = AppIcons.FolderOpen,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -274,7 +254,7 @@ internal fun FolderOrganizationDialog(
                         position = groupPositionFor(index, structures.size),
                         title = stringResource(structure.titleRes),
                         subtitle = structure.example.replace("<dir>", downloadFolder),
-                        icon = Icons.Rounded.Folder,
+                        icon = AppIcons.Folder,
                         onClick = { onStructureChange(structure) },
                     )
                 }

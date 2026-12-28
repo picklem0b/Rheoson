@@ -1,7 +1,7 @@
 package com.rheoson.app.ui.home
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.border
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
@@ -36,20 +36,6 @@ import com.rheoson.app.ui.common.swipeToQueue
 import com.rheoson.app.R
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.CalendarMonth
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.DateRange
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Headset
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Schedule
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.automirrored.rounded.Sort
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -84,13 +70,6 @@ import com.rheoson.app.ui.theme.StatPillShape
 import com.rheoson.app.ui.theme.TrackRowShape
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Scaffold
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.AccountCircle
-import androidx.compose.material.icons.rounded.People
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.AutoAwesome
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.animation.AnimatedVisibility
@@ -205,7 +184,7 @@ internal fun TrackRow(
                     name = track.name,
                     artist = displayArtist,
                     embeddedUrl = track.artworkUrl,
-                    fallbackIcon = if (isNowPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote,
+                    fallbackIcon = if (isNowPlaying) AppIcons.GraphicEq else AppIcons.MusicNote,
                     modifier = Modifier.fillMaxSize(),
                 )
                 if (isNowPlaying) {
@@ -339,7 +318,7 @@ internal fun HomeNowPlayingBanner(
                 }
                 IconButton(onClick = onMenuClick, modifier = Modifier.size(28.dp)) {
                     Icon(
-                        Icons.Rounded.MoreVert,
+                        AppIcons.MoreVert,
                         contentDescription = stringResource(R.string.home_menu_cd),
                         tint = MaterialTheme.colorScheme.onPrimaryContainer,
                         modifier = Modifier.size(18.dp),
@@ -363,7 +342,7 @@ internal fun HomeNowPlayingBanner(
                         name = track.name,
                         artist = track.artist,
                         embeddedUrl = track.artworkUrl,
-                        fallbackIcon = Icons.Rounded.GraphicEq,
+                        fallbackIcon = AppIcons.GraphicEq,
                         modifier = Modifier.fillMaxSize(),
                     )
                 }
@@ -400,7 +379,7 @@ internal fun HomeNowPlayingBanner(
                     shape = BadgePillShape,
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                 ) {
-                    Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
+                    Icon(AppIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(16.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.home_play), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 }
@@ -410,7 +389,7 @@ internal fun HomeNowPlayingBanner(
                     shape = BadgePillShape,
                     contentPadding = PaddingValues(horizontal = 12.dp, vertical = 0.dp),
                 ) {
-                    Icon(Icons.Rounded.AutoAwesome, contentDescription = null, modifier = Modifier.size(15.dp))
+                    Icon(AppIcons.AutoAwesome, contentDescription = null, modifier = Modifier.size(15.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.home_mix), style = MaterialTheme.typography.labelLarge, fontWeight = FontWeight.Bold)
                 }
@@ -442,7 +421,7 @@ internal fun AlbumRow(
                     name = album.name,
                     artist = album.artist,
                     embeddedUrl = album.artworkUrl,
-                    fallbackIcon = Icons.Rounded.Album,
+                    fallbackIcon = AppIcons.Album,
                     modifier = Modifier.fillMaxSize(),
                 )
             }
@@ -507,7 +486,7 @@ internal fun ArtistRow(
                     name = "artist:${artist.name}",
                     artist = artist.name,
                     embeddedUrl = artist.artworkUrl,
-                    fallbackIcon = Icons.Rounded.People,
+                    fallbackIcon = AppIcons.People,
                     modifier = Modifier.fillMaxSize(),
                 )
             }

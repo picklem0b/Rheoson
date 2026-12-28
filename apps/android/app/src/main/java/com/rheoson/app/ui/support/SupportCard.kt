@@ -2,6 +2,7 @@
 
 package com.rheoson.app.ui.support
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Intent
 import android.database.ContentObserver
 import android.net.Uri
@@ -49,17 +50,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Coffee
-import androidx.compose.material.icons.rounded.ContentCopy
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.FavoriteBorder
-import androidx.compose.material.icons.rounded.Payments
-import androidx.compose.material.icons.rounded.StarOutline
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
@@ -146,7 +136,7 @@ internal fun SupportCard(
                 Row(Modifier.fillMaxWidth().padding(start = 16.dp, end = 8.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                     if (donating) {
                         IconButton(onClick = { donating = false }, modifier = Modifier.size(48.dp)) {
-                            Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.support_back), modifier = Modifier.size(20.dp))
+                            Icon(AppIcons.ArrowBack, stringResource(R.string.support_back), modifier = Modifier.size(20.dp))
                         }
                     }
                     Text(stringResource(if (donating) R.string.support_title else R.string.support_eyebrow), Modifier.weight(1f), style = MaterialTheme.typography.labelLarge, color = scheme.onSurfaceVariant)
@@ -195,12 +185,12 @@ internal fun SupportCard(
                         val donateInteraction = remember { MutableInteractionSource() }
                         val starInteraction = remember { MutableInteractionSource() }
                         Button(onClick = { onAction(SupportPromptAction.DONATE); donating = true }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).expressivePressScale(donateInteraction), interactionSource = donateInteraction, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)) {
-                            Icon(Icons.Rounded.FavoriteBorder, null, Modifier.size(18.dp))
+                            Icon(AppIcons.FavoriteBorder, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.support_donate))
                         }
                         FilledTonalButton(onClick = { onAction(SupportPromptAction.STAR); openLink(SupportLinks.GITHUB_REPO_URL) }, modifier = Modifier.weight(1f).heightIn(min = 48.dp).expressivePressScale(starInteraction), interactionSource = starInteraction, contentPadding = PaddingValues(horizontal = 12.dp, vertical = 12.dp)) {
-                            Icon(Icons.Rounded.StarOutline, null, Modifier.size(18.dp))
+                            Icon(AppIcons.StarOutline, null, Modifier.size(18.dp))
                             Spacer(Modifier.width(8.dp))
                             Text(stringResource(R.string.support_star))
                         }
@@ -239,7 +229,7 @@ internal fun SupportCompactCard(
                 TextButton(onClick = onExpand, contentPadding = PaddingValues(horizontal = 0.dp)) {
                     Text(stringResource(R.string.support_expand_short), style = MaterialTheme.typography.labelLarge)
                     Spacer(Modifier.width(8.dp))
-                    Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(16.dp))
+                    Icon(AppIcons.ArrowForward, null, Modifier.size(16.dp))
                 }
                 TextButton(onClick = onOptOut, contentPadding = PaddingValues(horizontal = 8.dp)) {
                     Text(stringResource(R.string.support_opt_out), style = MaterialTheme.typography.labelSmall, color = scheme.onSurfaceVariant.copy(alpha = 0.7f))
@@ -333,11 +323,11 @@ private fun StaggeredSupportItem(index: Int, motion: Boolean, content: @Composab
 @Composable
 private fun DonationOptions(openLink: (String) -> Unit) {
     var cryptoExpanded by rememberSaveable { mutableStateOf(false) }
-    DonationRow(Icons.Rounded.Coffee, stringResource(R.string.support_coffee)) { openLink(SupportLinks.BUY_ME_A_COFFEE_URL) }
+    DonationRow(AppIcons.Coffee, stringResource(R.string.support_coffee)) { openLink(SupportLinks.BUY_ME_A_COFFEE_URL) }
     FilledTonalButton(onClick = { cryptoExpanded = !cryptoExpanded }, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
-        Icon(Icons.Rounded.Payments, null, Modifier.size(20.dp))
+        Icon(AppIcons.Payments, null, Modifier.size(20.dp))
         Text(stringResource(R.string.support_crypto), Modifier.weight(1f).padding(horizontal = 12.dp))
-        Icon(if (cryptoExpanded) Icons.Rounded.ExpandLess else Icons.Rounded.ExpandMore, null, Modifier.size(20.dp))
+        Icon(if (cryptoExpanded) AppIcons.ExpandLess else AppIcons.ExpandMore, null, Modifier.size(20.dp))
     }
     AnimatedVisibility(cryptoExpanded, enter = fadeIn(ExpressiveMotion.effectsDefault()) + slideInVertically(ExpressiveMotion.spatialDefault()) { -it / 8 }, exit = fadeOut(ExpressiveMotion.effectsDefault())) {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
@@ -352,7 +342,7 @@ private fun DonationRow(icon: androidx.compose.ui.graphics.vector.ImageVector, t
     FilledTonalButton(onClick = onClick, modifier = Modifier.fillMaxWidth(), contentPadding = PaddingValues(16.dp)) {
         Icon(icon, null, Modifier.size(20.dp))
         Text(title, Modifier.weight(1f).padding(horizontal = 12.dp))
-        Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(20.dp))
+        Icon(AppIcons.ArrowForward, null, Modifier.size(20.dp))
     }
 }
 
@@ -372,7 +362,7 @@ private fun CryptoAddress(network: SupportLinks.CryptoNetwork) {
             clipboard.setText(AnnotatedString(network.address))
             Toast.makeText(context, R.string.support_copied, Toast.LENGTH_SHORT).show()
         }, modifier = Modifier.size(48.dp)) {
-            Icon(Icons.Rounded.ContentCopy, stringResource(R.string.support_copy_address, name), Modifier.size(20.dp))
+            Icon(AppIcons.ContentCopy, stringResource(R.string.support_copy_address, name), Modifier.size(20.dp))
         }
     }
 }
@@ -396,7 +386,7 @@ private fun SupportCloseButton(shownAtElapsedMs: Long, onDismiss: () -> Unit) {
             drawArc(scheme.primary, -90f, progress * 360f, useCenter = false, style = androidx.compose.ui.graphics.drawscope.Stroke(stroke, cap = StrokeCap.Round))
         }
         IconButton(onClick = onDismiss, enabled = progress >= 1f, modifier = Modifier.size(48.dp).semantics { if (remaining > 0) stateDescription = countdown }) {
-            Icon(Icons.Rounded.Close, stringResource(R.string.support_close), Modifier.size(16.dp))
+            Icon(AppIcons.Close, stringResource(R.string.support_close), Modifier.size(16.dp))
         }
     }
 }

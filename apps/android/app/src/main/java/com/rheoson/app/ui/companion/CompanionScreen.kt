@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.companion
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -14,12 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -116,7 +111,7 @@ internal fun CompanionScreen(
                 title = { Text(stringResource(R.string.companion_title)) },
                 navigationIcon = {
                     IconButton(onClick = onBack) {
-                        Icon(Icons.AutoMirrored.Rounded.ArrowBack, stringResource(R.string.companion_back))
+                        Icon(AppIcons.ArrowBack, stringResource(R.string.companion_back))
                     }
                 },
             )
@@ -332,16 +327,16 @@ private fun NowPlaying(
 
         Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.Center) {
             IconButton(enabled = enabled && current != null, onClick = onPrevious) {
-                Icon(Icons.Rounded.SkipPrevious, stringResource(R.string.companion_previous))
+                Icon(AppIcons.SkipPrevious, stringResource(R.string.companion_previous))
             }
             IconButton(enabled = enabled && (current != null || hasQueue), onClick = onPlayPause) {
                 Icon(
-                    if (snapshot.isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                    if (snapshot.isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                     stringResource(if (snapshot.isPlaying) R.string.companion_pause else R.string.companion_play),
                 )
             }
             IconButton(enabled = enabled && current != null, onClick = onNext) {
-                Icon(Icons.Rounded.SkipNext, stringResource(R.string.companion_next))
+                Icon(AppIcons.SkipNext, stringResource(R.string.companion_next))
             }
         }
         Text(volumeLabel, style = MaterialTheme.typography.labelLarge)

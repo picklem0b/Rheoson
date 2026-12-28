@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.AnimatedContentTransitionScope
@@ -34,8 +35,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -494,7 +493,7 @@ private fun SignatureNotFound(trackKey: String, foreground: Color, onRetry: () -
             onClick = onRetry,
             colors = ButtonDefaults.textButtonColors(contentColor = foreground.copy(alpha = 0.9f)),
         ) {
-            Icon(Icons.Rounded.Refresh, contentDescription = null, Modifier.size(18.dp))
+            Icon(AppIcons.Refresh, contentDescription = null, Modifier.size(18.dp))
             Spacer(Modifier.width(8.dp))
             Text(stringResource(R.string.ly_retry))
         }

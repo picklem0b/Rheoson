@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.R
 import androidx.compose.ui.platform.LocalContext
 import com.rheoson.app.data.local.SeekbarStyle
@@ -34,12 +35,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.SkipNext
-import androidx.compose.material.icons.rounded.SkipPrevious
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -249,7 +244,7 @@ internal fun ModernLyricsControls(
                         ),
                 ) {
                     Icon(
-                        if (isFullscreen) Icons.Rounded.FullscreenExit else Icons.Rounded.Fullscreen,
+                        if (isFullscreen) AppIcons.FullscreenExit else AppIcons.Fullscreen,
                         contentDescription = if (isFullscreen) textContext.getString(R.string.player_exit_fullscreen_lyrics) else textContext.getString(R.string.player_fullscreen_lyrics),
                         modifier = Modifier.size(24.dp),
                         tint = playerForeground.copy(alpha = 0.90f),
@@ -284,7 +279,7 @@ internal fun ModernLyricsControls(
                     ),
             ) {
                 Icon(
-                    Icons.Rounded.MoreVert,
+                    AppIcons.MoreVert,
                     contentDescription = textContext.getString(R.string.player_lyrics_options),
                     modifier = Modifier.size(24.dp),
                     tint = playerForeground.copy(alpha = 0.90f),
@@ -444,7 +439,7 @@ internal fun ModernLyricsControls(
                         .background(liquidGlassContainerColor(playerForeground.copy(alpha = 0.14f))),
                 ) {
                     Icon(
-                        Icons.Rounded.SkipPrevious,
+                        AppIcons.SkipPrevious,
                         textContext.getString(R.string.desc_previous),
                         Modifier.size(24.dp).graphicsLayer { translationX = prevNudge.value },
                         tint = playerForeground.copy(alpha = 0.94f),
@@ -517,7 +512,7 @@ internal fun ModernLyricsControls(
                         .background(liquidGlassContainerColor(playerForeground.copy(alpha = 0.14f))),
                 ) {
                     Icon(
-                        Icons.Rounded.SkipNext,
+                        AppIcons.SkipNext,
                         textContext.getString(R.string.desc_next),
                         Modifier.size(24.dp).graphicsLayer { translationX = nextNudge.value },
                         tint = playerForeground.copy(alpha = 0.94f),

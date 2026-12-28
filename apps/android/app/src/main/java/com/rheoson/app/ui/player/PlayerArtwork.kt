@@ -2,12 +2,11 @@
 
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -44,7 +43,7 @@ internal fun PlayerArtwork(
             name = track.title,
             artist = track.artist,
             embeddedUrl = track.artworkUrl,
-            fallbackIcon = Icons.Rounded.MusicNote,
+            fallbackIcon = AppIcons.MusicNote,
             modifier = Modifier
                 .fillMaxSize()
                 .graphicsLayer {

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.material3.BasicAlertDialog
@@ -33,19 +34,12 @@ import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Vibration
 import com.rheoson.app.data.local.musicHapticsConfig
 import com.rheoson.app.playback.haptics.MusicHapticsConfig
 import com.rheoson.app.playback.haptics.MusicHapticsEngineMode
 import com.rheoson.app.playback.haptics.MusicHapticsIntensity
 import com.rheoson.app.playback.haptics.MusicHapticsMode
 import com.rheoson.app.ui.player.QualityGlyphs
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.FolderOpen
 import com.rheoson.app.ui.jam.RheosonJamSheet
 import com.rheoson.app.ui.jam.RheosonJamViewModel
 import androidx.compose.material3.IconButton
@@ -105,67 +99,12 @@ import androidx.compose.ui.graphics.Shape
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Check
 import com.rheoson.app.util.BatteryOptimizationHelper
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.Colorize
-import androidx.compose.material.icons.rounded.Contrast
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FilterTiltShift
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BubbleChart
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Waves
 import com.rheoson.app.data.local.LyricsProvider
 import com.rheoson.app.data.local.RecommendationSource
 import com.rheoson.app.ui.player.LyricsOffsetDialog
 import com.rheoson.app.ui.player.LyricsSizeDialog
-import androidx.compose.material.icons.rounded.FormatSize
 import kotlin.math.roundToInt
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Logout
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Usb
-import androidx.compose.material.icons.rounded.SpeakerPhone
-import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.StopCircle
-import androidx.compose.material.icons.rounded.SwitchAccount
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FormatListBulleted
-import androidx.compose.material.icons.rounded.Extension
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -177,7 +116,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -274,10 +212,6 @@ import com.rheoson.app.ui.common.safeDrawingBottomPadding
 import com.rheoson.app.ui.common.safeHorizontalContentPadding
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.theme.ExpressivePillShape
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.BrightnessAuto
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
@@ -296,7 +230,7 @@ internal fun LyricsProviderDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.settings_lyrics_provider),
         subtitle = stringResource(R.string.settings_lyrics_provider_desc),
-        icon = Icons.Rounded.Lyrics,
+        icon = AppIcons.Lyrics,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -325,7 +259,7 @@ internal fun LyricsAutoHideDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.set_lyrics_autohide_title),
         subtitle = stringResource(R.string.set_lyrics_autohide_desc),
-        icon = Icons.Rounded.Timer,
+        icon = AppIcons.Timer,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -358,7 +292,7 @@ internal fun RecommendationSourceDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.settings_recommendations_title),
         subtitle = stringResource(R.string.settings_recommendations_dialog_desc),
-        icon = Icons.Rounded.AutoAwesome,
+        icon = AppIcons.AutoAwesome,
         onDismiss = onDismiss,
     ) {
         ExpressiveSegmentedGroup {
@@ -373,7 +307,7 @@ internal fun RecommendationSourceDialog(
                     } else {
                         stringResource(source.subtitleRes)
                     },
-                    icon = if (source == RecommendationSource.SPOTIFY) Icons.Rounded.GraphicEq else Icons.Rounded.PlayCircle,
+                    icon = if (source == RecommendationSource.SPOTIFY) AppIcons.GraphicEq else AppIcons.PlayCircle,
                     enabled = !needsSpotify,
                     onClick = { if (!needsSpotify) onSelect(source) },
                 )
@@ -421,7 +355,7 @@ internal fun StatsProviderDialog(
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_stats_provider),
         subtitle = textContext.getString(R.string.set_stats_source_sub),
-        icon = Icons.Rounded.BarChart,
+        icon = AppIcons.BarChart,
         onDismiss = onDismiss,
     ) {
         ExpressiveSegmentedGroup {
@@ -452,7 +386,7 @@ internal fun TranslationLanguageDialog(
     ExpressiveModalSheet(
         title = stringResource(R.string.set_translation_language_title),
         subtitle = stringResource(R.string.set_translation_language_desc),
-        icon = Icons.Rounded.Translate,
+        icon = AppIcons.Translate,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -497,7 +431,7 @@ internal fun SeekbarStyleDialog(
 
     ExpressiveModalSheet(
         title = stringResource(R.string.settings_seekbar_style),
-        icon = Icons.Rounded.Waves,
+        icon = AppIcons.Waves,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -849,18 +783,18 @@ internal fun NowPlayingBackgroundDialog(
 
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_bg_style),
-        icon = Icons.Rounded.Palette,
+        icon = AppIcons.Palette,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
         ExpressiveSegmentedGroup {
             styles.forEachIndexed { index, style ->
                 val styleIcon = when (style) {
-                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.FLUID -> Icons.Rounded.Waves
-                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.STATIC_BLUR -> Icons.Rounded.FilterTiltShift
-                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.MONET_DYNAMIC -> Icons.Rounded.AutoAwesome
-                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.SOLID -> Icons.Rounded.Contrast
-                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.MONET_COLORS -> Icons.Rounded.Palette
+                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.FLUID -> AppIcons.Waves
+                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.STATIC_BLUR -> AppIcons.FilterTiltShift
+                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.MONET_DYNAMIC -> AppIcons.AutoAwesome
+                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.SOLID -> AppIcons.Contrast
+                    com.rheoson.app.data.local.NowPlayingBackgroundStyle.MONET_COLORS -> AppIcons.Palette
                 }
                 ExpressiveSegmentedOptionRow(
                     selected = current == style,
@@ -889,7 +823,7 @@ internal fun NowPlayingMonetDialog(
 
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_monet_color),
-        icon = Icons.Rounded.Colorize,
+        icon = AppIcons.Colorize,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
@@ -897,9 +831,9 @@ internal fun NowPlayingMonetDialog(
             ExpressiveSegmentedGroup {
                 modes.forEachIndexed { index, mode ->
                     val modeIcon = when (mode) {
-                        com.rheoson.app.data.local.NowPlayingMonetMode.ARTWORK -> Icons.Rounded.Album
-                        com.rheoson.app.data.local.NowPlayingMonetMode.WALLPAPER -> Icons.Rounded.Android
-                        com.rheoson.app.data.local.NowPlayingMonetMode.CUSTOM -> Icons.Rounded.Palette
+                        com.rheoson.app.data.local.NowPlayingMonetMode.ARTWORK -> AppIcons.Album
+                        com.rheoson.app.data.local.NowPlayingMonetMode.WALLPAPER -> AppIcons.Android
+                        com.rheoson.app.data.local.NowPlayingMonetMode.CUSTOM -> AppIcons.Palette
                     }
                     ExpressiveSegmentedOptionRow(
                         selected = currentMode == mode,
@@ -986,18 +920,18 @@ internal fun NowPlayingDesignDialog(
 
     ExpressiveModalSheet(
         title = textContext.getString(R.string.set_player_design),
-        icon = Icons.Rounded.Dashboard,
+        icon = AppIcons.Dashboard,
         onDismiss = onDismiss,
         scrollable = true,
     ) {
         ExpressiveSegmentedGroup {
             designs.forEachIndexed { index, design ->
                 val designIcon = when (design) {
-                    com.rheoson.app.data.local.NowPlayingDesign.CLASSIC -> Icons.Rounded.PlayCircle
-                    com.rheoson.app.data.local.NowPlayingDesign.ORBIT -> Icons.Rounded.FilterTiltShift
-                    com.rheoson.app.data.local.NowPlayingDesign.MOSAIC -> Icons.Rounded.Dashboard
-                    com.rheoson.app.data.local.NowPlayingDesign.FOCUS -> Icons.Rounded.GraphicEq
-                    com.rheoson.app.data.local.NowPlayingDesign.GALLERY -> Icons.Rounded.Apps
+                    com.rheoson.app.data.local.NowPlayingDesign.CLASSIC -> AppIcons.PlayCircle
+                    com.rheoson.app.data.local.NowPlayingDesign.ORBIT -> AppIcons.FilterTiltShift
+                    com.rheoson.app.data.local.NowPlayingDesign.MOSAIC -> AppIcons.Dashboard
+                    com.rheoson.app.data.local.NowPlayingDesign.FOCUS -> AppIcons.GraphicEq
+                    com.rheoson.app.data.local.NowPlayingDesign.GALLERY -> AppIcons.Apps
                 }
                 ExpressiveSegmentedOptionRow(
                     selected = current == design,

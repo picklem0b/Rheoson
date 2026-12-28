@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.download
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.fadeIn
@@ -18,8 +19,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -172,7 +171,7 @@ fun DraggableDownloadOverlay(
                         }
 
                         Icon(
-                            imageVector = Icons.Rounded.Download,
+                            imageVector = AppIcons.Download,
                             contentDescription = "Downloads in progress",
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier

@@ -1,8 +1,8 @@
 package com.rheoson.app.ui.feed
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.activity.compose.BackHandler
 import com.rheoson.app.playback.toPlayableTrack
-import androidx.compose.material.icons.rounded.Download
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -35,37 +35,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.AllInclusive
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.WbSunny
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.ThumbUp
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Mic
 import com.rheoson.app.data.music.toYouTubeMusicTrack
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.NewReleases
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Settings
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.TrendingUp
-import androidx.compose.material.icons.rounded.Whatshot
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -193,7 +163,7 @@ internal fun SquareItemCard(
                 title = track.title,
                 infoLine = ArtistHelper.primaryArtist(track.artist),
                 artworkUrl = track.artworkUrl,
-                fallbackIcon = Icons.Rounded.MusicNote,
+                fallbackIcon = AppIcons.MusicNote,
                 onClick = { onPlayTrack(track, shelfTitle) },
                 onLongClick = { onTrackLongClick(trackTray(track, shelfTitle, onPlayTrack)) },
                 onPlayClick = { onPlayTrack(track, shelfTitle) },
@@ -206,7 +176,7 @@ internal fun SquareItemCard(
                 title = p.title,
                 infoLine = playlistInfoLine(p),
                 artworkUrl = p.artworkUrl,
-                fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+                fallbackIcon = AppIcons.QueueMusic,
                 onClick = { openPlaylistOrAlbum(p, onOpenFeedPlaylist, onOpenAlbum) },
                 cardWidth = com.rheoson.app.ui.feed.cards.rememberSquareCardWidth(),
             )
@@ -217,7 +187,7 @@ internal fun SquareItemCard(
                 title = show.title,
                 infoLine = show.author.orEmpty(),
                 artworkUrl = show.artworkUrl,
-                fallbackIcon = Icons.Rounded.Mic,
+                fallbackIcon = AppIcons.Mic,
                 onClick = { onOpenPodcastShow(show.browseId) },
                 cardWidth = com.rheoson.app.ui.feed.cards.rememberSquareCardWidth(),
             )
@@ -228,7 +198,7 @@ internal fun SquareItemCard(
                 title = ep.title,
                 infoLine = listOfNotNull(ep.subtitle, ep.showName).joinToString(" \u2022 "),
                 artworkUrl = ep.artworkUrl,
-                fallbackIcon = Icons.Rounded.Mic,
+                fallbackIcon = AppIcons.Mic,
                 onClick = { onPlayTrack(ep.toYouTubeMusicTrack(), shelfTitle) },
                 cardWidth = com.rheoson.app.ui.feed.cards.rememberSquareCardWidth(),
             )
@@ -265,7 +235,7 @@ internal fun WideItemCard(
                 title = p.title,
                 infoLine = playlistInfoLine(p),
                 artworkUrl = shelfItem.cardData?.largeArtworkUrl ?: p.artworkUrl,
-                fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+                fallbackIcon = AppIcons.QueueMusic,
                 onClick = { openPlaylistOrAlbum(p, onOpenFeedPlaylist, onOpenAlbum) },
                 cardWidth = com.rheoson.app.ui.feed.cards.rememberWideCardWidth(),
             )
@@ -323,7 +293,7 @@ internal fun FeaturedItemCard(
                 artist = playlistInfoLine(p),
                 artworkUrl = p.artworkUrl,
                 caption = shelfItem.caption,
-                fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+                fallbackIcon = AppIcons.QueueMusic,
                 onClick = { openPlaylistOrAlbum(p, onOpenFeedPlaylist, onOpenAlbum) },
                 cardWidth = com.rheoson.app.ui.feed.cards.rememberFeaturedCardWidth(),
             )
@@ -479,7 +449,7 @@ internal fun FeedPlaylistCard(
         title = title,
         subtitle = subtitle,
         artworkUrl = artworkUrl,
-        fallbackIcon = Icons.Rounded.Album,
+        fallbackIcon = AppIcons.Album,
         onClick = onClick,
         onPlayClick = onPlayClick,
         cardWidth = rememberSquareCardWidth(),
@@ -529,7 +499,7 @@ internal fun RecentTrackCard(
                     name = track.name,
                     artist = primaryArtistName,
                     embeddedUrl = track.artworkUrl,
-                    fallbackIcon = Icons.Rounded.MusicNote,
+                    fallbackIcon = AppIcons.MusicNote,
                     modifier = Modifier.fillMaxSize(),
                 )
                 if (ago != null) {
@@ -611,7 +581,7 @@ internal fun ChartTrackCard(
                         name = track.title,
                         artist = ArtistHelper.primaryArtist(track.artist),
                         embeddedUrl = track.artworkUrl,
-                        fallbackIcon = Icons.Rounded.TrendingUp,
+                        fallbackIcon = AppIcons.TrendingUp,
                         modifier = Modifier.fillMaxSize(),
                     )
                     Box(
@@ -624,7 +594,7 @@ internal fun ChartTrackCard(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            Icons.Rounded.PlayArrow,
+                            AppIcons.PlayArrow,
                             contentDescription = null,
                             tint = Color.White,
                             modifier = Modifier.size(14.dp),

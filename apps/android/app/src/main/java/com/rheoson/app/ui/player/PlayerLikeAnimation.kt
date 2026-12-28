@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Context
 import android.graphics.Matrix
 import android.graphics.Paint
@@ -20,8 +21,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
@@ -343,7 +342,7 @@ internal fun PlayerLikeAnimation(
                 }
             }
             Icon(
-                imageVector = Icons.Rounded.Favorite,
+                imageVector = AppIcons.Favorite,
                 contentDescription = null,
                 tint = accent,
                 modifier = Modifier.size(88.dp).graphicsLayer {
@@ -802,7 +801,7 @@ private fun buildHeartHalves(
             }
         }
     }
-    collect(Icons.Rounded.Favorite.root)
+    collect(AppIcons.Favorite.root)
     parser.toPath(heartPath)
     val scale = iconSizePx / 24f
     val matrix = Matrix().apply {

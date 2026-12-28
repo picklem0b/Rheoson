@@ -57,6 +57,7 @@ data class ThemePrefs(
     val rheosonTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
+    val iconProvider: IconProvider = IconProvider.LUCIDE,
     val savedAccentPresets: List<SavedAccentPreset> = emptyList(),
 )
 
@@ -77,6 +78,7 @@ class ThemePreferences @Inject constructor(
         val RHEOSON_THEME = booleanPreferencesKey("lw_rheoson_theme")
         val USE_LEGACY_COLORS = booleanPreferencesKey("lw_useLegacyColors")
         val APP_ICON = stringPreferencesKey("lw_app_icon")
+        val ICON_PROVIDER = stringPreferencesKey("lw_icon_provider")
         val SAVED_ACCENT_PRESETS = stringPreferencesKey("lw_saved_accent_presets")
     }
 
@@ -96,6 +98,7 @@ class ThemePreferences @Inject constructor(
                 rheosonTheme = p.readSafely(Keys.RHEOSON_THEME) ?: false,
                 useLegacyColors = true,
                 appIcon = AppIcon.fromId(p.readSafely(Keys.APP_ICON)),
+                iconProvider = IconProvider.fromStorage(p.readSafely(Keys.ICON_PROVIDER)),
                 savedAccentPresets = runCatching {
                     Json.decodeFromString<List<SavedAccentPreset>>(
                         p.readSafely(Keys.SAVED_ACCENT_PRESETS).orEmpty(),
@@ -189,5 +192,9 @@ class ThemePreferences @Inject constructor(
 
     suspend fun setAppIcon(icon: AppIcon) {
         dataStore.edit { it[Keys.APP_ICON] = icon.id }
+    }
+
+    suspend fun setIconProvider(provider: IconProvider) {
+        dataStore.edit { it[Keys.ICON_PROVIDER] = provider.storageValue }
     }
 }

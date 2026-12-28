@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.playlist
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.content.Intent
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -41,34 +42,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.Sort
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.CloudSync
 import androidx.compose.foundation.clickable
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.FolderOpen
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.OutlinedTextFieldDefaults
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Edit
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.ExpandLess
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.PhotoLibrary
-import androidx.compose.material.icons.rounded.PushPin
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -236,7 +212,7 @@ internal fun PlaylistCard(
                     if (playlist.isPinned) {
                         Spacer(Modifier.width(6.dp))
                         Icon(
-                            Icons.Rounded.PushPin,
+                            AppIcons.PushPin,
                             contentDescription = stringResource(R.string.pl_pinned_cd),
                             tint = MaterialTheme.colorScheme.primary,
                             modifier = Modifier.size(16.dp),
@@ -275,7 +251,7 @@ internal fun PlaylistCard(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Rounded.PlayArrow,
+                            AppIcons.PlayArrow,
                             contentDescription = stringResource(R.string.pl_play_cd),
                             modifier = Modifier.size(20.dp),
                         )
@@ -288,7 +264,7 @@ internal fun PlaylistCard(
             Box {
                 IconButton(onClick = { menuExpanded = true }, modifier = Modifier.size(36.dp)) {
                     Icon(
-                        Icons.Rounded.MoreVert,
+                        AppIcons.MoreVert,
                         contentDescription = stringResource(R.string.pl_options_cd),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         modifier = Modifier.size(18.dp),
@@ -304,31 +280,31 @@ internal fun PlaylistCard(
                 ) {
                     DropdownMenuItem(
                         text = { Text(if (playlist.isPinned) stringResource(R.string.pl_unpin) else stringResource(R.string.pl_pin)) },
-                        leadingIcon = { Icon(Icons.Rounded.PushPin, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.PushPin, contentDescription = null) },
                         onClick = { onTogglePin(); menuExpanded = false },
                     )
                     val isLocalSongs = playlist.mode == com.rheoson.app.data.playlist.LOCAL_SONGS_MODE
                     if (!isLocalSongs) DropdownMenuItem(
                         text = { Text(stringResource(R.string.pl_download_all)) },
-                        leadingIcon = { Icon(Icons.Rounded.Download, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.Download, contentDescription = null) },
                         onClick = { onDownload(); menuExpanded = false },
                     )
                     if (playlist.isYouTubeOnly) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.pl_make_local)) },
-                            leadingIcon = { Icon(Icons.Rounded.BookmarkAdd, contentDescription = null) },
+                            leadingIcon = { Icon(AppIcons.BookmarkAdd, contentDescription = null) },
                             onClick = { onMakeLocal(); menuExpanded = false },
                         )
                     } else {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.pl_change_cover)) },
-                            leadingIcon = { Icon(Icons.Rounded.PhotoLibrary, contentDescription = null) },
+                            leadingIcon = { Icon(AppIcons.PhotoLibrary, contentDescription = null) },
                             onClick = { onEditCover(); menuExpanded = false },
                         )
                         if (playlist.mode != LIKED_SONGS_MODE) {
                             DropdownMenuItem(
                                 text = { Text(stringResource(R.string.common_rename)) },
-                                leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.Edit, contentDescription = null) },
                                 onClick = { onRename(); menuExpanded = false },
                             )
                         }
@@ -336,13 +312,13 @@ internal fun PlaylistCard(
                     if (!playlist.isYouTubeOnly) {
                         DropdownMenuItem(
                             text = { Text(stringResource(R.string.common_export)) },
-                            leadingIcon = { Icon(Icons.Rounded.Share, contentDescription = null) },
+                            leadingIcon = { Icon(AppIcons.Share, contentDescription = null) },
                             onClick = { onExport(); menuExpanded = false },
                         )
                     }
                     if (!isLocalSongs) DropdownMenuItem(
                         text = { Text(stringResource(R.string.common_delete), color = MaterialTheme.colorScheme.error) },
-                        leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                        leadingIcon = { Icon(AppIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                         onClick = { onDelete(); menuExpanded = false },
                     )
                 }
@@ -447,7 +423,7 @@ internal fun DownloadsHeroCard(
     LibraryHeroCard(
         title = "Downloads",
         subtitle = if (downloadedCount > 0) stringResource(R.string.pd_track_count, downloadedCount) else "0 tracks",
-        icon = Icons.Rounded.Download,
+        icon = AppIcons.Download,
         shape = shape,
         onClick = onClick,
         modifier = modifier,
@@ -472,7 +448,7 @@ internal fun LocalSongsHeroCard(
         } else {
             stringResource(R.string.local_choose_folder)
         },
-        icon = Icons.Rounded.FolderOpen,
+        icon = AppIcons.FolderOpen,
         shape = shape,
         onClick = onClick,
         modifier = modifier,
@@ -549,7 +525,7 @@ internal fun SpotifyPlaylistCard(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.Rounded.Favorite,
+                            imageVector = AppIcons.Favorite,
                             contentDescription = null,
                             modifier = Modifier.size(26.dp),
                             tint = androidx.compose.ui.graphics.Color.White,
@@ -570,7 +546,7 @@ internal fun SpotifyPlaylistCard(
                         contentAlignment = Alignment.Center,
                     ) {
                         Icon(
-                            imageVector = Icons.AutoMirrored.Rounded.QueueMusic,
+                            imageVector = AppIcons.QueueMusic,
                             contentDescription = null,
                             modifier = Modifier.size(26.dp),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -656,7 +632,7 @@ internal fun OfflinePlaylistCard(
                 name = firstTrack?.name ?: playlist.name,
                 artist = firstTrack?.artist ?: "",
                 embeddedUrl = firstTrack?.artworkUrl,
-                fallbackIcon = Icons.AutoMirrored.Rounded.QueueMusic,
+                fallbackIcon = AppIcons.QueueMusic,
                 modifier = Modifier
                     .size(60.dp)
                     .clip(RoundedCornerShape(14.dp)),
@@ -685,7 +661,7 @@ internal fun OfflinePlaylistCard(
             Box {
                 IconButton(onClick = { menuExpanded = true }) {
                     Icon(
-                        imageVector = Icons.Rounded.MoreVert,
+                        imageVector = AppIcons.MoreVert,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -696,7 +672,7 @@ internal fun OfflinePlaylistCard(
                 ) {
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.local_rename_playlist)) },
-                        leadingIcon = { Icon(Icons.Rounded.Edit, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.Edit, contentDescription = null) },
                         onClick = {
                             menuExpanded = false
                             onRename()
@@ -704,7 +680,7 @@ internal fun OfflinePlaylistCard(
                     )
                     DropdownMenuItem(
                         text = { Text(stringResource(R.string.local_delete_playlist), color = MaterialTheme.colorScheme.error) },
-                        leadingIcon = { Icon(Icons.Rounded.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
+                        leadingIcon = { Icon(AppIcons.Delete, contentDescription = null, tint = MaterialTheme.colorScheme.error) },
                         onClick = {
                             menuExpanded = false
                             onDelete()

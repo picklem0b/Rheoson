@@ -3,14 +3,13 @@
  */
 package com.rheoson.app.ui.feed.cards
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -29,7 +28,7 @@ fun ShelfSquareCard(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     onPlayClick: (() -> Unit)? = null,
-    fallbackIcon: ImageVector = Icons.Rounded.MusicNote,
+    fallbackIcon: ImageVector = AppIcons.MusicNote,
     cardWidth: Dp = rememberSquareCardWidth(),
 ) {
     val coverHeight = cardWidth

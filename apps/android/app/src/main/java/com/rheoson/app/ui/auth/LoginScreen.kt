@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.auth
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -15,12 +16,6 @@ import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.PersonOutline
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
@@ -118,7 +113,7 @@ fun LoginScreen(
                 Box(Modifier.padding(bottom = 12.dp), contentAlignment = Alignment.Center) {
                     Surface(shape = RoundedCornerShape(24.dp), color = MaterialTheme.colorScheme.primaryContainer) {
                         Icon(
-                            imageVector = Icons.Rounded.MusicNote,
+                            imageVector = AppIcons.MusicNote,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
                             modifier = Modifier.padding(16.dp).size(32.dp),
@@ -142,7 +137,7 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxWidth().height(52.dp),
                 ) {
                     Icon(
-                        Icons.Rounded.PlayCircle,
+                        AppIcons.PlayCircle,
                         contentDescription = null,
                         modifier = Modifier.padding(end = 8.dp),
                     )
@@ -158,7 +153,7 @@ fun LoginScreen(
                     modifier = Modifier.fillMaxWidth().height(52.dp),
                 ) {
                     Icon(
-                        Icons.Rounded.PersonOutline,
+                        AppIcons.PersonOutline,
                         contentDescription = null,
                         modifier = Modifier.padding(end = 8.dp),
                     )
@@ -181,7 +176,7 @@ fun LoginScreen(
                         modifier = Modifier.fillMaxWidth().height(48.dp),
                     ) {
                         Icon(
-                            Icons.Rounded.CloudDownload,
+                            AppIcons.CloudDownload,
                             contentDescription = null,
                             modifier = Modifier.padding(end = 8.dp),
                         )
@@ -193,7 +188,7 @@ fun LoginScreen(
                     Spacer(Modifier.height(8.dp))
                     TextButton(onClick = onOpenDownloads) {
                         Icon(
-                            imageVector = Icons.Rounded.Download,
+                            imageVector = AppIcons.Download,
                             contentDescription = null,
                             modifier = Modifier.padding(end = 6.dp),
                         )

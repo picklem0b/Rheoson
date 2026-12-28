@@ -9,6 +9,7 @@ import com.rheoson.app.data.generate.GenerateRepository
 import com.rheoson.app.data.local.AccentMode
 import com.rheoson.app.data.local.ThemeMode
 import com.rheoson.app.data.local.AppIcon
+import com.rheoson.app.data.local.IconProvider
 import com.rheoson.app.data.local.SavedAccentPreset
 import com.rheoson.app.data.local.AppLanguage
 import com.rheoson.app.data.local.EqualizerSettings
@@ -688,6 +689,7 @@ class SettingsViewModel @Inject constructor(
     fun setThemeMode(mode: ThemeMode) = launchSettingsAction("update theme mode") { themeRepository.setThemeMode(mode) }
     fun setRheosonTheme(enabled: Boolean) = launchSettingsAction("update Rheoson signature theme") { themeRepository.setRheosonTheme(enabled) }
     fun setAppIcon(icon: AppIcon) = launchSettingsAction("update app icon") { themeRepository.setAppIcon(icon) }
+    fun setIconProvider(provider: IconProvider) = launchSettingsAction("update icon provider") { themeRepository.setIconProvider(provider) }
     fun setAmoled(enabled: Boolean) = launchSettingsAction("update AMOLED mode") { themeRepository.setAmoled(enabled) }
     fun setLegacyColors(enabled: Boolean) = launchSettingsAction("update legacy colors") { themeRepository.setLegacyColors(enabled) }
     fun setLiquidGlass(enabled: Boolean) = launchSettingsAction("update Liquid Glass") { themeRepository.setLiquidGlass(enabled) }

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.wrapped.components
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
@@ -22,11 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.union
 import androidx.compose.foundation.layout.windowInsetsPadding
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.automirrored.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.IosShare
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButtonDefaults
@@ -144,12 +140,12 @@ fun WrappedHeader(
                 Spacer(Modifier.weight(1f))
             }
             if (onToggleMute != null) HeaderButton(
-                if (muted) Icons.AutoMirrored.Rounded.VolumeOff else Icons.AutoMirrored.Rounded.VolumeUp,
+                if (muted) AppIcons.VolumeOff else AppIcons.VolumeUp,
                 if (muted) "Unmute Wrapped music" else "Mute Wrapped music",
                 onToggleMute,
             )
-            if (showChapter) HeaderButton(Icons.Rounded.IosShare, "Share slide", onShare)
-            HeaderButton(Icons.Rounded.Close, "Close recap", onClose)
+            if (showChapter) HeaderButton(AppIcons.IosShare, "Share slide", onShare)
+            HeaderButton(AppIcons.Close, "Close recap", onClose)
         }
     }
 }

@@ -1,14 +1,13 @@
 package com.rheoson.app.ui.common
 
-import androidx.compose.material.icons.rounded.ContentCopy
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.ui.text.style.TextAlign
 
 import androidx.compose.animation.core.animateDpAsState
@@ -29,26 +28,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.CheckCircle
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Info
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PlaylistAdd
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.QueuePlayNext
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Sell
-import androidx.compose.material.icons.rounded.Shuffle
-import androidx.compose.material.icons.rounded.Share
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.ThumbDown
-import androidx.compose.material.icons.rounded.Timer
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -131,7 +110,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                             name = t.name,
                             artist = t.artist,
                             embeddedUrl = playable.artworkUrl,
-                            fallbackIcon = Icons.Rounded.MusicNote,
+                            fallbackIcon = AppIcons.MusicNote,
                             modifier = Modifier.size(56.dp).clip(MaterialTheme.shapes.medium),
                         )
                         Spacer(Modifier.width(16.dp))
@@ -156,14 +135,14 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             if (isSong && albumText != null) {
-                                MenuMetadataAction(Icons.Rounded.Album, albumText, menuEnabled = !dismissing) {
+                                MenuMetadataAction(AppIcons.Album, albumText, menuEnabled = !dismissing) {
                                     artistAlbumViewModel.openAlbum(albumText, playable.artist.ifBlank { t.artist })
                                     dismissMenu()
                                 }
                             }
                             if (resolvingGenre || hasGenre) {
                                 MenuMetadataAction(
-                                    icon = Icons.Rounded.Sell,
+                                    icon = AppIcons.Sell,
                                     label = if (resolvingGenre) stringResource(R.string.menu_resolving_genre) else genre!!,
                                     loading = resolvingGenre,
                                     enabled = !resolvingGenre && hasGenre,
@@ -190,12 +169,12 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                 val actions = buildList<@Composable () -> Unit> {
                     // Row 1: Sleep timer | Add to queue
                     add {
-                        MenuActionRow(Icons.Rounded.Timer, stringResource(R.string.menu_sleep_timer), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Timer, stringResource(R.string.menu_sleep_timer), enabled = !dismissing) {
                             openTimer()
                         }
                     }
                     add {
-                        MenuActionRow(Icons.AutoMirrored.Rounded.QueueMusic, stringResource(R.string.menu_add_queue), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.QueueMusic, stringResource(R.string.menu_add_queue), enabled = !dismissing) {
                             musicPlayer.addToQueue(playable)
                             dismissMenu()
                         }
@@ -208,7 +187,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                         add {
                             when {
                                 isDownloaded -> MenuActionRow(
-                                    Icons.Rounded.CheckCircle, stringResource(R.string.menu_downloaded),
+                                    AppIcons.CheckCircle, stringResource(R.string.menu_downloaded),
                                     enabled = !dismissing,
                                 ) {
                                     android.widget.Toast.makeText(context, context.getString(R.string.menu_already_downloaded),
@@ -216,7 +195,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                                     dismissMenu()
                                 }
                                 isDownloading -> MenuActionRow(
-                                    Icons.Rounded.Download, stringResource(R.string.menu_downloading),
+                                    AppIcons.Download, stringResource(R.string.menu_downloading),
                                     enabled = !dismissing,
                                 ) {
                                     android.widget.Toast.makeText(context, context.getString(R.string.menu_download_progress),
@@ -240,14 +219,14 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                         }
                     } else {
                         add {
-                            MenuActionRow(Icons.Rounded.PlaylistAdd, stringResource(R.string.local_add_to_playlist), enabled = !dismissing) {
+                            MenuActionRow(AppIcons.PlaylistAdd, stringResource(R.string.local_add_to_playlist), enabled = !dismissing) {
                                 addToPlaylist(playable)
                                 dismissMenu()
                             }
                         }
                     }
                     add {
-                        MenuActionRow(Icons.Rounded.ContentCopy, stringResource(R.string.menu_copy_song), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.ContentCopy, stringResource(R.string.menu_copy_song), enabled = !dismissing) {
                             clipboard.setText(AnnotatedString(t.name + " \u2014 " + t.artist))
                             android.widget.Toast.makeText(context, context.getString(R.string.song_copied), android.widget.Toast.LENGTH_SHORT).show()
                             dismissMenu()
@@ -256,14 +235,14 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
 
                     // Go to Artist | Go to Album
                     add {
-                        MenuActionRow(Icons.Rounded.Person, stringResource(R.string.menu_go_to_artist), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Person, stringResource(R.string.menu_go_to_artist), enabled = !dismissing) {
                             val artist = t.artist.ifBlank { playable.artist }
                             if (artist.isNotBlank()) artistAlbumViewModel.openArtist(artist)
                             dismissMenu()
                         }
                     }
                     add {
-                        MenuActionRow(Icons.Rounded.Album, stringResource(R.string.menu_go_to_album), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Album, stringResource(R.string.menu_go_to_album), enabled = !dismissing) {
                             val album = playable.album?.takeIf { it.isNotBlank() } ?: t.name
                             val artist = t.artist.ifBlank { playable.artist }
                             artistAlbumViewModel.openAlbum(album, artist)
@@ -274,7 +253,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                     if (isSong && canWatchVideo) {
                         add {
                             MenuActionRow(
-                                icon = Icons.Rounded.SmartDisplay,
+                                icon = AppIcons.SmartDisplay,
                                 label = stringResource(R.string.menu_watch_video),
                                 enabled = !dismissing,
                             ) {
@@ -284,7 +263,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                     }
                     add {
                         MenuActionRow(
-                            icon = Icons.Rounded.Share,
+                            icon = AppIcons.Share,
                             label = stringResource(R.string.common_share),
                             enabled = !dismissing,
                         ) {
@@ -301,30 +280,30 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                 MenuActionGrid(actions)
                 MenuActionGrid(maxColumns = 1, actions = buildList<@Composable () -> Unit> {
                     if (onRefreshArtwork != null) add {
-                        MenuActionRow(Icons.Rounded.Refresh, stringResource(R.string.menu_refresh_artwork), quiet = true, enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Refresh, stringResource(R.string.menu_refresh_artwork), quiet = true, enabled = !dismissing) {
                             onRefreshArtwork()
                             dismissMenu()
                         }
                     }
                     add {
-                        MenuActionRow(Icons.Rounded.Info, stringResource(R.string.menu_audio_details), quiet = true, enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Info, stringResource(R.string.menu_audio_details), quiet = true, enabled = !dismissing) {
                             openDetails()
                         }
                     }
                     if (capabilities.showRecommendationExclusion && !isLocalFile && isSong) add {
-                        MenuActionRow(Icons.Rounded.ThumbDown, stringResource(R.string.menu_dont_recommend), quiet = true, enabled = !dismissing) {
+                        MenuActionRow(AppIcons.ThumbDown, stringResource(R.string.menu_dont_recommend), quiet = true, enabled = !dismissing) {
                             exclusionViewModel.exclude(playable)
                             dismissMenu()
                         }
                     }
                     if (onRemoveFromPlaylist != null) add {
-                        MenuActionRow(Icons.Rounded.Delete, stringResource(R.string.menu_remove_from_playlist), danger = true, enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Delete, stringResource(R.string.menu_remove_from_playlist), danger = true, enabled = !dismissing) {
                             onRemoveFromPlaylist()
                             dismissMenu()
                         }
                     }
                     if (onRemoveFromQueue != null) add {
-                        MenuActionRow(Icons.Rounded.Delete, stringResource(R.string.menu_remove_from_queue), danger = true, enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Delete, stringResource(R.string.menu_remove_from_queue), danger = true, enabled = !dismissing) {
                             onRemoveFromQueue()
                             dismissMenu()
                         }
@@ -333,13 +312,13 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
             } else if (target is TrackMenuTarget.Artist) {
                 MenuActionGrid(maxColumns = 1, actions = listOf<@Composable () -> Unit>(
                     {
-                        MenuActionRow(Icons.Rounded.Person, stringResource(R.string.menu_view_artist), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Person, stringResource(R.string.menu_view_artist), enabled = !dismissing) {
                             artistAlbumViewModel.openArtist(target.name)
                             dismissMenu()
                         }
                     },
                     {
-                        MenuActionRow(Icons.Rounded.Language, stringResource(R.string.menu_open_lastfm), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Language, stringResource(R.string.menu_open_lastfm), enabled = !dismissing) {
                             openUrl(context, buildLastFmUrl(target))
                             dismissMenu()
                         }
@@ -348,19 +327,19 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
             } else if (target is TrackMenuTarget.Album) {
                 MenuActionGrid(maxColumns = 1, actions = buildList<@Composable () -> Unit> {
                     add {
-                        MenuActionRow(Icons.Rounded.Album, stringResource(R.string.menu_view_album), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Album, stringResource(R.string.menu_view_album), enabled = !dismissing) {
                             artistAlbumViewModel.openAlbum(target.name, target.artist)
                             dismissMenu()
                         }
                     }
                     if (target.artist.isNotBlank()) add {
-                        MenuActionRow(Icons.Rounded.Person, stringResource(R.string.menu_view_artist_name, target.artist), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Person, stringResource(R.string.menu_view_artist_name, target.artist), enabled = !dismissing) {
                             artistAlbumViewModel.openArtist(target.artist)
                             dismissMenu()
                         }
                     }
                     add {
-                        MenuActionRow(Icons.Rounded.Language, stringResource(R.string.menu_open_lastfm), enabled = !dismissing) {
+                        MenuActionRow(AppIcons.Language, stringResource(R.string.menu_open_lastfm), enabled = !dismissing) {
                             openUrl(context, buildLastFmUrl(target))
                             dismissMenu()
                         }
@@ -387,10 +366,10 @@ private fun StartMixCard(enabled: Boolean, onClick: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            Icon(Icons.Rounded.Shuffle, null, Modifier.size(24.dp))
+            Icon(AppIcons.Shuffle, null, Modifier.size(24.dp))
             Text(stringResource(R.string.menu_start_mix_short), style = MaterialTheme.typography.titleSmall,
                 modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-            Icon(Icons.AutoMirrored.Rounded.ArrowForward, null, Modifier.size(16.dp))
+            Icon(AppIcons.ArrowForward, null, Modifier.size(16.dp))
         }
     }
 }
@@ -403,9 +382,9 @@ private fun QuickActionsRow(
     onAddToPlaylist: () -> Unit,
 ) {
     Row(Modifier.fillMaxWidth().height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        QuickActionCard(Icons.Rounded.Group, stringResource(R.string.menu_quick_jam), Modifier.weight(1f), enabled, onJam)
-        QuickActionCard(Icons.Rounded.QueuePlayNext, stringResource(R.string.menu_quick_play_next), Modifier.weight(1f), enabled, onPlayNext)
-        QuickActionCard(Icons.Rounded.PlaylistAdd, stringResource(R.string.menu_quick_add_playlist), Modifier.weight(1f), enabled, onAddToPlaylist)
+        QuickActionCard(AppIcons.Group, stringResource(R.string.menu_quick_jam), Modifier.weight(1f), enabled, onJam)
+        QuickActionCard(AppIcons.QueuePlayNext, stringResource(R.string.menu_quick_play_next), Modifier.weight(1f), enabled, onPlayNext)
+        QuickActionCard(AppIcons.PlaylistAdd, stringResource(R.string.menu_quick_add_playlist), Modifier.weight(1f), enabled, onAddToPlaylist)
     }
 }
 

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.FastOutSlowInEasing
@@ -13,9 +14,6 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FavoriteBorder
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -136,7 +134,7 @@ internal fun PlayerLikeButton(
             val outlineVisible = if (overlayHandlesUnlike && !liked) true else fillProgress < 1f
             if (outlineVisible) {
                 Icon(
-                    imageVector = Icons.Rounded.FavoriteBorder,
+                    imageVector = AppIcons.FavoriteBorder,
                     contentDescription = null,
                     tint = foreground,
                     modifier = Modifier
@@ -159,7 +157,7 @@ internal fun PlayerLikeButton(
             val filledVisible = if (overlayHandlesUnlike) liked else fillProgress > 0f
             if (filledVisible) {
                 Icon(
-                    imageVector = Icons.Rounded.Favorite,
+                    imageVector = AppIcons.Favorite,
                     contentDescription = null,
                     tint = PlayerLikedColor,
                     modifier = Modifier

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player.oldlyrics
 
+import com.rheoson.app.ui.icons.AppIcons
 import com.rheoson.app.ui.player.LocalLyricsAlignment
 
 import androidx.compose.foundation.combinedClickable
@@ -17,11 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.MusicOff
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.SyncDisabled
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -81,7 +77,7 @@ internal fun OldPlainLyricsView(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 Icon(
-                    Icons.Rounded.SyncDisabled,
+                    AppIcons.SyncDisabled,
                     contentDescription = null,
                     modifier = Modifier.size(16.dp),
                     tint = Color.White.copy(alpha = 0.90f),
@@ -130,7 +126,7 @@ internal fun OldEmptyLyricsView(
             modifier = Modifier.padding(horizontal = 32.dp),
         ) {
             Icon(
-                imageVector = if (isInstrumental) Icons.Rounded.MusicOff else Icons.Rounded.Lyrics,
+                imageVector = if (isInstrumental) AppIcons.MusicOff else AppIcons.Lyrics,
                 contentDescription = null,
                 modifier = Modifier.size(42.dp),
                 tint = Color.White.copy(alpha = 0.90f),
@@ -157,7 +153,7 @@ internal fun OldEmptyLyricsView(
             if (!isInstrumental) {
                 Spacer(Modifier.height(6.dp))
                 TextButton(onClick = onRetry) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, Modifier.size(18.dp))
+                    Icon(AppIcons.Refresh, contentDescription = null, Modifier.size(18.dp))
                     Spacer(Modifier.width(8.dp))
                     Text(stringResource(R.string.ly_retry))
                 }

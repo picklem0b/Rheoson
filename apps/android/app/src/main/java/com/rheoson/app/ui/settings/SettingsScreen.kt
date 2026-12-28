@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.material3.HorizontalDivider
 import com.rheoson.app.data.scrobbler.ExtraService
 import com.rheoson.app.data.local.SeekbarStyle
@@ -16,9 +17,6 @@ import androidx.compose.animation.expandVertically
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.SwapHoriz
-import androidx.compose.material.icons.rounded.Vibration
 import com.rheoson.app.data.local.CELLULAR_QUALITY_AUTO
 import com.rheoson.app.data.local.DOWNLOAD_QUALITY_MATCH_PLAYING
 import com.rheoson.app.data.local.DOWNLOAD_QUALITY_SELECT_AT_DOWNLOAD_TIME
@@ -28,13 +26,6 @@ import com.rheoson.app.playback.haptics.MusicHapticsEngineMode
 import com.rheoson.app.playback.haptics.MusicHapticsIntensity
 import com.rheoson.app.playback.haptics.MusicHapticsMode
 import com.rheoson.app.ui.player.QualityGlyphs
-import androidx.compose.material.icons.rounded.Android
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Computer
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.SearchOff
-import androidx.compose.material.icons.rounded.FolderOpen
 import com.rheoson.app.ui.jam.RheosonJamSheet
 import com.rheoson.app.ui.jam.RheosonJamViewModel
 import androidx.compose.material3.IconButton
@@ -96,131 +87,12 @@ import androidx.compose.ui.graphics.Shape
 import kotlinx.coroutines.delay
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.automirrored.rounded.Send
-import androidx.compose.material.icons.automirrored.rounded.VolumeOff
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Backup
-import androidx.compose.material.icons.rounded.Bolt
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Wifi
-import androidx.compose.material.icons.rounded.SignalCellularAlt
 import com.rheoson.app.util.BatteryOptimizationHelper
-import androidx.compose.material.icons.rounded.Code
-import androidx.compose.material.icons.rounded.BugReport
-import androidx.compose.material.icons.rounded.ChevronRight
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.CloudSync
-import androidx.compose.material.icons.rounded.Colorize
-import androidx.compose.material.icons.rounded.Contrast
-import androidx.compose.material.icons.rounded.Delete
-import androidx.compose.material.icons.rounded.Devices
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.Favorite
-import androidx.compose.material.icons.rounded.FilterTiltShift
-import androidx.compose.material.icons.rounded.KeyboardArrowDown
-import androidx.compose.material.icons.rounded.Key
-import androidx.compose.material.icons.rounded.Public
-import androidx.compose.material.icons.rounded.Apps
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.BubbleChart
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Dashboard
-import androidx.compose.material.icons.rounded.Lyrics
-import androidx.compose.material.icons.rounded.CloudUpload
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.NotificationsActive
-import androidx.compose.material.icons.rounded.Waves
 import com.rheoson.app.data.local.LyricsProvider
 import com.rheoson.app.data.local.RecommendationSource
 import com.rheoson.app.ui.player.LyricsOffsetDialog
 import com.rheoson.app.ui.player.LyricsSizeDialog
-import androidx.compose.material.icons.rounded.FormatSize
 import kotlin.math.roundToInt
-import androidx.compose.material.icons.filled.Timer
-import androidx.compose.material.icons.filled.Translate
-import androidx.compose.material.icons.filled.Logout
-import androidx.compose.material.icons.filled.MoreVert
-import androidx.compose.material.icons.filled.BlurOn
-import androidx.compose.material.icons.filled.Palette
-import androidx.compose.material.icons.filled.RestartAlt
-import androidx.compose.material.icons.filled.HighQuality
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Usb
-import androidx.compose.material.icons.filled.SpeakerPhone
-import androidx.compose.material.icons.filled.FormatBold
-import androidx.compose.material.icons.filled.TextFields
-import androidx.compose.material.icons.filled.VolumeUp
-import androidx.compose.material.icons.filled.Language
-import androidx.compose.material.icons.filled.QueuePlayNext
-import androidx.compose.material.icons.filled.StayCurrentPortrait
-import androidx.compose.material.icons.filled.Downloading
-import androidx.compose.material.icons.filled.VolumeDown
-import androidx.compose.material.icons.filled.SurroundSound
-import androidx.compose.material.icons.filled.LinearScale
-import androidx.compose.material.icons.filled.ColorLens
-import androidx.compose.material.icons.filled.VerticalAlignBottom
-import androidx.compose.material.icons.filled.Subtitles
-import androidx.compose.material.icons.filled.RotateRight
-import androidx.compose.material.icons.filled.Animation
-import androidx.compose.material.icons.filled.VideoLibrary
-import androidx.compose.material.icons.filled.Star
-import androidx.compose.material.icons.filled.Block
-import androidx.compose.material.icons.filled.Visibility
-import androidx.compose.material.icons.filled.VisibilityOff
-import androidx.compose.material.icons.filled.PlayCircle
-import androidx.compose.material.icons.filled.SmartDisplay
-import androidx.compose.material.icons.filled.Shuffle
-import androidx.compose.material.icons.filled.StopCircle
-import androidx.compose.material.icons.filled.SwitchAccount
-import androidx.compose.material.icons.filled.History
-import androidx.compose.material.icons.filled.QueueMusic
-import androidx.compose.material.icons.filled.FileDownload
-import androidx.compose.material.icons.filled.FormatListBulleted
-import androidx.compose.material.icons.filled.Extension
-import androidx.compose.material.icons.rounded.Timer
-import androidx.compose.material.icons.rounded.Translate
-import androidx.compose.material.icons.rounded.Logout
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.BlurOn
-import androidx.compose.material.icons.rounded.Palette
-import androidx.compose.material.icons.rounded.RestartAlt
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Tune
-import androidx.compose.material.icons.rounded.Usb
-import androidx.compose.material.icons.rounded.SpeakerPhone
-import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.material.icons.rounded.VolumeUp
-import androidx.compose.material.icons.rounded.Language
-import androidx.compose.material.icons.rounded.QueuePlayNext
-import androidx.compose.material.icons.rounded.StayCurrentPortrait
-import androidx.compose.material.icons.rounded.Downloading
-import androidx.compose.material.icons.rounded.VolumeDown
-import androidx.compose.material.icons.rounded.SurroundSound
-import androidx.compose.material.icons.rounded.LinearScale
-import androidx.compose.material.icons.rounded.ColorLens
-import androidx.compose.material.icons.rounded.VerticalAlignBottom
-import androidx.compose.material.icons.rounded.Subtitles
-import androidx.compose.material.icons.rounded.RotateRight
-import androidx.compose.material.icons.rounded.Animation
-import androidx.compose.material.icons.rounded.VideoLibrary
-import androidx.compose.material.icons.rounded.Star
-import androidx.compose.material.icons.rounded.Block
-import androidx.compose.material.icons.rounded.Visibility
-import androidx.compose.material.icons.rounded.VisibilityOff
-import androidx.compose.material.icons.rounded.PlayCircle
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.StopCircle
-import androidx.compose.material.icons.rounded.SwitchAccount
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.FileDownload
-import androidx.compose.material.icons.rounded.FormatListBulleted
-import androidx.compose.material.icons.rounded.Extension
-import androidx.compose.material.icons.rounded.Hub
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -234,7 +106,6 @@ import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.FilterChip
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.widthIn
-import androidx.compose.material.icons.rounded.Info
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -317,6 +188,7 @@ import com.rheoson.app.R
 import com.rheoson.app.data.local.AccentMode
 import com.rheoson.app.data.local.ThemeMode
 import com.rheoson.app.data.local.AppIcon
+import com.rheoson.app.data.local.IconProvider
 import com.rheoson.app.data.local.EQ_BAND_FREQS_HZ
 import com.rheoson.app.data.local.EQ_MAX_GAIN_DB
 import com.rheoson.app.playback.ClarityPresets
@@ -329,9 +201,6 @@ import com.rheoson.app.ui.common.safeDrawingBottomPadding
 import com.rheoson.app.ui.common.safeHorizontalContentPadding
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.theme.ExpressivePillShape
-import androidx.compose.material.icons.rounded.BrightnessAuto
-import androidx.compose.material.icons.rounded.LightMode
-import androidx.compose.material.icons.rounded.DarkMode
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
@@ -354,105 +223,105 @@ enum class SettingsTab(
     @androidx.annotation.StringRes val subtitleRes: Int,
     val title: String,
     val subtitle: String,
-    val icon: androidx.compose.ui.graphics.vector.ImageVector,
+    val icon: @Composable () -> androidx.compose.ui.graphics.vector.ImageVector,
 ) {
     ROOT(
         titleRes = R.string.settings,
         subtitleRes = R.string.settings,
         title = "Settings",
         subtitle = "",
-        icon = Icons.Rounded.Tune,
+        icon = { AppIcons.Tune },
     ),
     AUDIO(
         titleRes = R.string.set_cat_audio,
         subtitleRes = R.string.set_cat_audio_sub,
         title = "Audio",
         subtitle = "Streaming quality, Audio engine, Output & Loudness",
-        icon = Icons.Rounded.GraphicEq,
+        icon = { AppIcons.GraphicEq },
     ),
     APPEARANCE(
         titleRes = R.string.set_cat_appear,
         subtitleRes = R.string.set_cat_appear_sub,
         title = "Appearance",
         subtitle = "Themes, Colors, Artwork, Lyrics",
-        icon = Icons.Rounded.Palette,
+        icon = { AppIcons.Palette },
     ),
     ACCENT(
         titleRes = R.string.settings_section_accent,
         subtitleRes = R.string.settings_section_accent,
         title = "Accent color",
         subtitle = "Presets and custom color controls",
-        icon = Icons.Rounded.ColorLens,
+        icon = { AppIcons.ColorLens },
     ),
     CONNECTORS(
         titleRes = R.string.settings_connectors,
         subtitleRes = R.string.settings_connectors_sub,
         title = "Connectors",
         subtitle = "YouTube Music, Spotify & Scrobblers",
-        icon = Icons.Rounded.Hub,
+        icon = { AppIcons.Hub },
     ),
     YOUTUBE(
         titleRes = R.string.set_cat_yt,
         subtitleRes = R.string.set_cat_yt_sub,
         title = "YouTube",
         subtitle = "Account connection, 24/7 Library sync, Channels, History",
-        icon = Icons.Rounded.CloudSync,
+        icon = { AppIcons.CloudSync },
     ),
     SPOTIFY(
         titleRes = R.string.set_cat_spotify,
         subtitleRes = R.string.set_cat_spotify_sub,
         title = "Spotify",
         subtitle = "Account connection, Canvas, Playlist imports & Liked Songs sync",
-        icon = QualityGlyphs.Spotify,
+        icon = { QualityGlyphs.Spotify },
     ),
     SCROBBLERS(
         titleRes = R.string.set_cat_scrobblers,
         subtitleRes = R.string.set_cat_scrobblers_sub,
         title = "Scrobblers",
         subtitle = "ListenBrainz, Libre.fm & Last.fm",
-        icon = SettingsServiceGlyphs.Scrobblers,
+        icon = { SettingsServiceGlyphs.Scrobblers },
     ),
     INTEGRATIONS(
         titleRes = R.string.settings_integrations,
         subtitleRes = R.string.settings_integrations_sub,
         title = "Integrations",
         subtitle = "Discord Rich Presence & Wear OS",
-        icon = Icons.Rounded.Devices,
+        icon = { AppIcons.Devices },
     ),
     LIBRARY(
         titleRes = R.string.set_cat_lib,
         subtitleRes = R.string.set_cat_lib_sub,
         title = "Library",
         subtitle = "Home layout, Playlist imports, Downloads, Exclusions",
-        icon = Icons.Rounded.QueueMusic,
+        icon = { AppIcons.QueueMusic },
     ),
     DATA_BACKUP(
         titleRes = R.string.set_cat_data,
         subtitleRes = R.string.set_cat_data_sub,
         title = "Data",
         subtitle = "Cache cleanup, Export & Import settings, Database tools",
-        icon = Icons.Rounded.Backup,
+        icon = { AppIcons.Backup },
     ),
     ABOUT(
         titleRes = R.string.set_cat_about,
         subtitleRes = R.string.set_cat_about_sub,
         title = "About",
         subtitle = "Version info and GitHub repository",
-        icon = Icons.Rounded.Info,
+        icon = { AppIcons.Info },
     ),
     LYRICS(
         titleRes = R.string.settings_lyrics_settings,
         subtitleRes = R.string.settings_lyrics_settings_sub,
         title = "Lyrics",
         subtitle = "Provider, style, sync offset, text size and display",
-        icon = Icons.Rounded.Lyrics,
+        icon = { AppIcons.Lyrics },
     ),
     NOW_PLAYING(
         titleRes = R.string.settings_now_playing_title,
         subtitleRes = R.string.settings_now_playing_player_sub,
         title = "Now Playing",
         subtitle = "Background, Monet colors, seekbar and canvas",
-        icon = Icons.Rounded.PlayCircle,
+        icon = { AppIcons.PlayCircle },
     ),
 }
 
@@ -684,7 +553,7 @@ fun SettingsScreen(
             onBack = handleBack,
             actions = {
                 HeaderActionIcon(
-                    icon = if (isSearchBarVisible || searchQuery.isNotBlank()) Icons.Rounded.Close else Icons.Rounded.Search,
+                    icon = if (isSearchBarVisible || searchQuery.isNotBlank()) AppIcons.Close else AppIcons.Search,
                     contentDescription = if (isSearchBarVisible || searchQuery.isNotBlank()) stringResource(R.string.settings_search_clear) else stringResource(R.string.settings_search_title),
                     onClick = {
                         if (isSearchBarVisible || searchQuery.isNotBlank()) {
@@ -812,7 +681,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     if (index == 1) {
                                         SettingsActionCard(
-                                            icon = Icons.Rounded.Computer,
+                                            icon = AppIcons.Computer,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.companion_title),
@@ -821,7 +690,7 @@ fun SettingsScreen(
                                             position = position,
                                         )
                                     } else SettingsActionCard(
-                                        icon = Icons.Rounded.Group,
+                                        icon = AppIcons.Group,
                                         iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                         title = stringResource(R.string.settings_jam_title),
@@ -843,7 +712,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 3) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
-                                            icon = Icons.Rounded.Extension,
+                                            icon = AppIcons.Extension,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                             title = stringResource(R.string.settings_modules_title),
@@ -853,7 +722,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "services.modules" || highlightedSettingId == "library.modules"),
                                         )
                                         1 -> SettingsActionCard(
-                                            icon = SettingsTab.CONNECTORS.icon,
+                                            icon = SettingsTab.CONNECTORS.icon(),
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.settings_connectors),
@@ -862,7 +731,7 @@ fun SettingsScreen(
                                             position = position,
                                         )
                                         2 -> SettingsActionCard(
-                                            icon = SettingsTab.INTEGRATIONS.icon,
+                                            icon = SettingsTab.INTEGRATIONS.icon(),
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = stringResource(R.string.settings_integrations),
@@ -881,7 +750,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 3) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
-                                            icon = Icons.Rounded.Palette,
+                                            icon = AppIcons.Palette,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                             title = stringResource(R.string.set_cat_appear),
@@ -890,7 +759,7 @@ fun SettingsScreen(
                                             position = position,
                                         )
                                         1 -> SettingsActionCard(
-                                            icon = Icons.Rounded.GraphicEq,
+                                            icon = AppIcons.GraphicEq,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.set_cat_audio),
@@ -899,7 +768,7 @@ fun SettingsScreen(
                                             position = position,
                                         )
                                         else -> SettingsActionCard(
-                                            icon = Icons.Rounded.QueueMusic,
+                                            icon = AppIcons.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = stringResource(R.string.set_cat_lib),
@@ -921,7 +790,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
-                                            icon = Icons.Rounded.Backup,
+                                            icon = AppIcons.Backup,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                             title = stringResource(R.string.set_cat_data),
@@ -930,7 +799,7 @@ fun SettingsScreen(
                                             position = position,
                                         )
                                         else -> SettingsActionCard(
-                                            icon = Icons.Rounded.Info,
+                                            icon = AppIcons.Info,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.set_cat_about),
@@ -951,7 +820,7 @@ fun SettingsScreen(
                                     stringResource(R.string.settings_section_youtube)
                                 } else stringResource(connector.titleRes),
                                 subtitle = stringResource(connector.subtitleRes),
-                                icon = connector.icon,
+                                icon = connector.icon(),
                                 containerColor = when (connector) {
                                     SettingsTab.YOUTUBE -> MaterialTheme.colorScheme.secondaryContainer
                                     SettingsTab.SPOTIFY -> MaterialTheme.colorScheme.primaryContainer
@@ -988,7 +857,7 @@ fun SettingsScreen(
                                             isHighlighted = highlightedSettingId == "discord.presence",
                                         )
                                         else -> SettingsToggleCard(
-                                            icon = Icons.Rounded.Pause,
+                                            icon = AppIcons.Pause,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = stringResource(R.string.set_discord_paused_title),
@@ -1034,7 +903,7 @@ fun SettingsScreen(
                     val audioRows = buildList<@Composable (GroupPosition) -> Unit> {
                         add { position ->
                             SettingsActionCard(
-                                icon = Icons.Rounded.Wifi,
+                                icon = AppIcons.Wifi,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = textContext.getString(R.string.set_wifi_streaming_quality_label),
@@ -1049,7 +918,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsActionCard(
-                                icon = Icons.Rounded.SignalCellularAlt,
+                                icon = AppIcons.SignalCellularAlt,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_mobile_quality),
@@ -1064,7 +933,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsActionCard(
-                                icon = Icons.Rounded.CloudDownload,
+                                icon = AppIcons.CloudDownload,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_download_quality),
@@ -1076,7 +945,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsActionCard(
-                                icon = Icons.Rounded.HighQuality,
+                                icon = AppIcons.HighQuality,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_auto_upgrade_hi_res),
@@ -1118,7 +987,7 @@ fun SettingsScreen(
                             }
                             add { position ->
                                 SettingsToggleCard(
-                                    icon = Icons.Rounded.FilterTiltShift,
+                                    icon = AppIcons.FilterTiltShift,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = "Bass swap",
@@ -1148,7 +1017,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsToggleCard(
-                                icon = Icons.Rounded.QueuePlayNext,
+                                icon = AppIcons.QueuePlayNext,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_autoplay_similar_songs),
@@ -1193,7 +1062,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsToggleCard(
-                                icon = Icons.Rounded.StopCircle,
+                                icon = AppIcons.StopCircle,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_stop_on_recents),
@@ -1210,7 +1079,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsToggleCard(
-                                icon = Icons.AutoMirrored.Rounded.VolumeOff,
+                                icon = AppIcons.VolumeOff,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_pause_on_zero_volume),
@@ -1223,7 +1092,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsToggleCard(
-                                icon = Icons.Filled.Shuffle,
+                                icon = AppIcons.Shuffle,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_persistent_shuffle),
@@ -1239,7 +1108,7 @@ fun SettingsScreen(
                                 mutableStateOf(com.rheoson.app.data.newreleases.NewReleaseNotifications.isUserEnabled(textContext))
                             }
                             SettingsToggleCard(
-                                icon = Icons.Rounded.NotificationsActive,
+                                icon = AppIcons.NotificationsActive,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.release_notifications_channel),
@@ -1255,7 +1124,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsToggleCard(
-                                icon = Icons.Filled.Downloading,
+                                icon = AppIcons.Downloading,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_download_lyrics),
@@ -1272,7 +1141,7 @@ fun SettingsScreen(
                         }
                         add { position ->
                             SettingsToggleCard(
-                                icon = Icons.Rounded.Favorite,
+                                icon = AppIcons.Favorite,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_auto_save_liked),
@@ -1301,7 +1170,7 @@ fun SettingsScreen(
                                     else -> stringResource(R.string.settings_auto_save_liked_quality_match)
                                 }
                                 SettingsActionCard(
-                                    icon = Icons.Rounded.CloudDownload,
+                                    icon = AppIcons.CloudDownload,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = stringResource(R.string.settings_auto_save_liked_quality),
@@ -1315,7 +1184,7 @@ fun SettingsScreen(
                         if (!isIgnored) {
                             add { position ->
                                 SettingsActionCard(
-                                    icon = Icons.Rounded.Bolt,
+                                    icon = AppIcons.Bolt,
                                     iconContainer = MaterialTheme.colorScheme.errorContainer,
                                     iconTint = MaterialTheme.colorScheme.onErrorContainer,
                                     title = stringResource(R.string.settings_battery_title),
@@ -1351,7 +1220,7 @@ fun SettingsScreen(
                         val row = if (!showUsbBuffer && index > 1) index + 1 else index
                         when (row) {
                             0 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Tune,
+                                icon = AppIcons.Tune,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_bit_perfect),
@@ -1376,7 +1245,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.bit_perfect"),
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.Usb,
+                                icon = AppIcons.Usb,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.set_usb_driver_title),
@@ -1397,7 +1266,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.usb_exclusive"),
                             )
                             2 -> SettingsActionCard(
-                                icon = Icons.Rounded.Tune,
+                                icon = AppIcons.Tune,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.set_usb_buffer_title),
@@ -1413,7 +1282,7 @@ fun SettingsScreen(
                                 // Probe what this output accepts only once the row is on screen.
                                 LaunchedEffect(Unit) { viewModel.refreshInternalDirectAvailability() }
                                 SettingsToggleCard(
-                                icon = Icons.Rounded.SpeakerPhone,
+                                icon = AppIcons.SpeakerPhone,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_internal_direct),
@@ -1437,7 +1306,7 @@ fun SettingsScreen(
                             )
                             }
                             4 -> SettingsToggleCard(
-                                icon = Icons.Rounded.SpeakerPhone,
+                                icon = AppIcons.SpeakerPhone,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_qualcomm_direct),
@@ -1458,7 +1327,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.qualcomm_direct"),
                             )
                             5 -> SettingsActionCard(
-                                icon = Icons.Rounded.VolumeDown,
+                                icon = AppIcons.VolumeDown,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_usb_dac_volume_mode),
@@ -1468,7 +1337,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.force_software_volume"),
                             )
                             6 -> SettingsActionCard(
-                                icon = Icons.Rounded.VolumeUp,
+                                icon = AppIcons.VolumeUp,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.set_loud_title),
@@ -1478,7 +1347,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.loudness_normalization"),
                             )
                             7 -> SettingsToggleCard(
-                                icon = Icons.Rounded.SurroundSound,
+                                icon = AppIcons.SurroundSound,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.set_sys_fx_title),
@@ -1508,7 +1377,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.studio_clarity"),
                             )
                             9 -> SettingsActionCard(
-                                icon = Icons.Rounded.Tune,
+                                icon = AppIcons.Tune,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_dsd_output_mode),
@@ -1527,7 +1396,7 @@ fun SettingsScreen(
                         item {
                 Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                     SectionLabel(stringResource(R.string.settings_section_appearance))
-                    SettingsGroup(rowCount = 10) { index, position ->
+                    SettingsGroup(rowCount = 11) { index, position ->
                         when (index) {
                             0 -> ThemeModeSelectorCard(
                                 currentThemeMode = theme?.themeMode ?: ThemeMode.SYSTEM,
@@ -1542,7 +1411,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.app_icon"),
                             )
                             2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.AutoAwesome,
+                                icon = AppIcons.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_rheoson_theme),
@@ -1553,7 +1422,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.rheoson_theme"),
                             )
                             3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Contrast,
+                                icon = AppIcons.Contrast,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_amoled),
@@ -1565,7 +1434,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.amoled"),
                             )
                             4 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Palette,
+                                icon = AppIcons.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_dynamic_color),
@@ -1581,7 +1450,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.dynamic_color"),
                             )
                             5 -> SettingsToggleCard(
-                                icon = Icons.Rounded.BubbleChart,
+                                icon = AppIcons.BubbleChart,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_liquid_glass),
@@ -1592,7 +1461,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.liquid_glass"),
                             )
                             6 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Apps,
+                                icon = AppIcons.Apps,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_md3_nav_bar),
@@ -1603,7 +1472,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.md3_nav_bar"),
                             )
                             7 -> SettingsToggleCard(
-                                icon = Icons.Rounded.VisibilityOff,
+                                icon = AppIcons.VisibilityOff,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_hide_nav_tabs),
@@ -1619,8 +1488,14 @@ fun SettingsScreen(
                                 position = position,
                                 isHighlighted = (highlightedSettingId == "appearance.app_font"),
                             )
-                            9 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Vibration,
+                            9 -> IconProviderSelectorCard(
+                                currentProvider = theme?.iconProvider ?: IconProvider.LUCIDE,
+                                onSelectProvider = viewModel::setIconProvider,
+                                position = position,
+                                isHighlighted = (highlightedSettingId == "appearance.icon_provider"),
+                            )
+                            10 -> SettingsToggleCard(
+                                icon = AppIcons.Vibration,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_ui_haptics),
@@ -1640,7 +1515,7 @@ fun SettingsScreen(
                                 SectionLabel(stringResource(R.string.settings_section_accent))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
-                                        icon = Icons.Rounded.ColorLens,
+                                        icon = AppIcons.ColorLens,
                                         iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                         title = textContext.getString(R.string.set_accent_color_label),
@@ -1659,7 +1534,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 2) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.Lyrics,
+                                icon = AppIcons.Lyrics,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_lyrics_settings),
@@ -1668,7 +1543,7 @@ fun SettingsScreen(
                                 position = position,
                             )
                             else -> SettingsActionCard(
-                                icon = Icons.Rounded.PlayCircle,
+                                icon = AppIcons.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_now_playing_title),
@@ -1687,7 +1562,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 2) { index, position ->
                         when (index) {
                             0 -> SettingsToggleCard(
-                                icon = Icons.Rounded.VerticalAlignBottom,
+                                icon = AppIcons.VerticalAlignBottom,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_collapsing_nav_bar),
@@ -1698,7 +1573,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.collapsing_nav_bar"),
                             )
                             1 -> SettingsToggleCard(
-                                icon = Icons.Rounded.MoreVert,
+                                icon = AppIcons.MoreVert,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_legacy_track_menu),
@@ -1736,7 +1611,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 8) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.Lyrics,
+                                icon = AppIcons.Lyrics,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_lyrics_provider),
@@ -1746,7 +1621,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_provider"),
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.AutoAwesome,
+                                icon = AppIcons.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = textContext.getString(R.string.common_lyrics_style),
@@ -1756,7 +1631,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_animation"),
                             )
                             2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Subtitles,
+                                icon = AppIcons.Subtitles,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = textContext.getString(R.string.set_lyrics_wbw),
@@ -1771,7 +1646,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.word_by_word_lyrics"),
                             )
                             3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.FormatListBulleted,
+                                icon = AppIcons.FormatListBulleted,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_lyrics_center_alignment_label),
@@ -1781,7 +1656,7 @@ fun SettingsScreen(
                                 position = position,
                             )
                             4 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Lyrics,
+                                icon = AppIcons.Lyrics,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_now_playing_mini_lyrics),
@@ -1792,7 +1667,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.now_playing_mini_lyrics"),
                             )
                             5 -> SettingsActionCard(
-                                icon = Icons.Rounded.Timer,
+                                icon = AppIcons.Timer,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.set_lyrics_offset_title),
@@ -1810,7 +1685,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_offset"),
                             )
                             6 -> SettingsActionCard(
-                                icon = Icons.Rounded.Translate,
+                                icon = AppIcons.Translate,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.set_translation_language_title),
@@ -1824,7 +1699,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.translation_language"),
                             )
                             else -> SettingsToggleCard(
-                                icon = Icons.Rounded.CloudUpload,
+                                icon = AppIcons.CloudUpload,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.lyrics_contribute),
@@ -1848,7 +1723,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 5) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.FormatSize,
+                                icon = AppIcons.FormatSize,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.set_lyrics_size_title),
@@ -1867,7 +1742,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_size"),
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.VisibilityOff,
+                                icon = AppIcons.VisibilityOff,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.set_lyrics_autohide_title),
@@ -1884,7 +1759,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_autohide"),
                             )
                             2 -> SettingsActionCard(
-                                icon = Icons.Rounded.Palette,
+                                icon = AppIcons.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = textContext.getString(R.string.set_lyrics_rotating_bg),
@@ -1894,7 +1769,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.lyrics_rotating_background"),
                             )
                             3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.StayCurrentPortrait,
+                                icon = AppIcons.StayCurrentPortrait,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_keep_lyrics_screen_awake),
@@ -1905,7 +1780,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "audio.keep_lyrics_screen_awake"),
                             )
                             else -> SettingsToggleCard(
-                                icon = Icons.Rounded.Downloading,
+                                icon = AppIcons.Downloading,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_download_lyrics),
@@ -1932,7 +1807,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 5) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.Palette,
+                                icon = AppIcons.Palette,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = textContext.getString(R.string.set_bg_style),
@@ -1942,7 +1817,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.rotating_background"),
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.ColorLens,
+                                icon = AppIcons.ColorLens,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = textContext.getString(R.string.set_monet_color),
@@ -1955,7 +1830,7 @@ fun SettingsScreen(
                                 position = position,
                             )
                             2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.ColorLens,
+                                icon = AppIcons.ColorLens,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_dynamic_now_playing),
@@ -1966,7 +1841,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.dynamic_now_playing"),
                             )
                             3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Waves,
+                                icon = AppIcons.Waves,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_fluid_beat_sync),
@@ -1982,7 +1857,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.fluid_beat_sync"),
                             )
                             else -> SettingsToggleCard(
-                                icon = Icons.Rounded.BubbleChart,
+                                icon = AppIcons.BubbleChart,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_now_playing_media_glass),
@@ -2002,7 +1877,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 5) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.AutoAwesome,
+                                icon = AppIcons.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = textContext.getString(R.string.set_player_design),
@@ -2011,7 +1886,7 @@ fun SettingsScreen(
                                 position = position,
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.Waves,
+                                icon = AppIcons.Waves,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_seekbar_style),
@@ -2025,7 +1900,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.wavy_seekbar"),
                             )
                             2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.PlayCircle,
+                                icon = AppIcons.PlayCircle,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = textContext.getString(R.string.set_button_player),
@@ -2040,7 +1915,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.button_now_playing"),
                             )
                             3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.SmartDisplay,
+                                icon = AppIcons.SmartDisplay,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = textContext.getString(R.string.set_music_video_full_bleed),
@@ -2050,7 +1925,7 @@ fun SettingsScreen(
                                 position = position,
                             )
                             4 -> SettingsToggleCard(
-                                icon = Icons.Rounded.LinearScale,
+                                icon = AppIcons.LinearScale,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_mini_player_timeline),
@@ -2075,7 +1950,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = canvasRowCount) { index, position ->
                         when (index) {
                             0 -> SettingsToggleCard(
-                                icon = Icons.Rounded.SmartDisplay,
+                                icon = AppIcons.SmartDisplay,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_canvas_enabled),
@@ -2086,7 +1961,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.canvas_enabled"),
                             )
                             1 -> SettingsToggleCard(
-                                icon = Icons.Rounded.Visibility,
+                                icon = AppIcons.Visibility,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_canvas_full_bleed),
@@ -2097,7 +1972,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.canvas_full_bleed"),
                             )
                             2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.AutoAwesome,
+                                icon = AppIcons.AutoAwesome,
                                 iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 title = stringResource(R.string.settings_canvas_gradient_blur),
@@ -2108,7 +1983,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "appearance.canvas_gradient_blur"),
                             )
                             3 -> SettingsToggleCard(
-                                icon = Icons.Rounded.CloudDownload,
+                                icon = AppIcons.CloudDownload,
                                 iconContainer = MaterialTheme.colorScheme.surfaceVariant,
                                 iconTint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 title = stringResource(R.string.settings_canvas_cellular),
@@ -2163,7 +2038,7 @@ fun SettingsScreen(
                                     isHighlighted = (highlightedSettingId == "youtube.account"),
                                 )
                                 1 -> SettingsActionCard(
-                                    icon = Icons.Rounded.Key,
+                                    icon = AppIcons.Key,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = stringResource(R.string.settings_cookie_login),
@@ -2173,7 +2048,7 @@ fun SettingsScreen(
                                     isHighlighted = (highlightedSettingId == "youtube.cookie_login"),
                                 )
                                 2 -> SettingsToggleCard(
-                                    icon = Icons.Rounded.CloudSync,
+                                    icon = AppIcons.CloudSync,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = stringResource(R.string.settings_yt_sync),
@@ -2194,7 +2069,7 @@ fun SettingsScreen(
                                     isHighlighted = (highlightedSettingId == "youtube.account"),
                                 )
                                 1 -> SettingsToggleCard(
-                                    icon = Icons.Rounded.CloudSync,
+                                    icon = AppIcons.CloudSync,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = stringResource(R.string.settings_yt_sync),
@@ -2205,7 +2080,7 @@ fun SettingsScreen(
                                     isHighlighted = (highlightedSettingId == "youtube.sync"),
                                 )
                                 2 -> SettingsActionCard(
-                                    icon = Icons.Rounded.SwitchAccount,
+                                    icon = AppIcons.SwitchAccount,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = stringResource(R.string.set_yt_channel_row),
@@ -2225,7 +2100,7 @@ fun SettingsScreen(
                                     stringResource(R.string.set_sync_partial, selectedCount, allPlaylists.size)
                                 }
                                 SettingsActionCard(
-                                    icon = Icons.Rounded.FormatListBulleted,
+                                    icon = AppIcons.FormatListBulleted,
                                     iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                     title = stringResource(R.string.settings_select_playlists),
@@ -2236,7 +2111,7 @@ fun SettingsScreen(
                                 )
                             } else {
                                 SettingsActionCard(
-                                    icon = Icons.Rounded.QueueMusic,
+                                    icon = AppIcons.QueueMusic,
                                     iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                     title = stringResource(R.string.set_import_yt),
@@ -2254,7 +2129,7 @@ fun SettingsScreen(
                                     stringResource(R.string.set_yt_shown_partial, shownCount, ytAccountPlaylists.size)
                                 }
                                 SettingsActionCard(
-                                    icon = Icons.Rounded.Visibility,
+                                    icon = AppIcons.Visibility,
                                     iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     title = stringResource(R.string.settings_yt_shown),
@@ -2265,7 +2140,7 @@ fun SettingsScreen(
                                 )
                             }
                             5 -> SettingsActionCard(
-                                icon = Icons.Rounded.QueueMusic,
+                                icon = AppIcons.QueueMusic,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_make_local),
@@ -2276,7 +2151,7 @@ fun SettingsScreen(
                             )
                             6 -> if (ytConnected) {
                                 SettingsToggleCard(
-                                    icon = Icons.Rounded.History,
+                                    icon = AppIcons.History,
                                     iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                     iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                     title = stringResource(R.string.settings_yt_history),
@@ -2327,7 +2202,7 @@ fun SettingsScreen(
                                             )
                                         }
                                         1 -> SettingsActionCard(
-                                            icon = Icons.Rounded.QueueMusic,
+                                            icon = AppIcons.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = textContext.getString(R.string.set_import),
@@ -2337,7 +2212,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "spotify.import"),
                                         )
                                         2 -> SettingsToggleCard(
-                                            icon = Icons.Rounded.VideoLibrary,
+                                            icon = AppIcons.VideoLibrary,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = textContext.getString(R.string.set_canvas),
@@ -2348,7 +2223,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "spotify.canvas"),
                                         )
                                         3 -> SettingsToggleCard(
-                                            icon = Icons.Rounded.Star,
+                                            icon = AppIcons.Star,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = textContext.getString(R.string.set_prefer_canvas),
@@ -2359,7 +2234,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "spotify.prefer_canvas"),
                                         )
                                         4 -> SettingsToggleCard(
-                                            icon = Icons.Rounded.CloudSync,
+                                            icon = AppIcons.CloudSync,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                             title = stringResource(R.string.settings_spotify_live_playlists_title),
@@ -2379,7 +2254,7 @@ fun SettingsScreen(
                                 SectionLabel(stringResource(R.string.settings_section_recommendations))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
-                                        icon = Icons.Rounded.AutoAwesome,
+                                        icon = AppIcons.AutoAwesome,
                                         iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                         title = stringResource(R.string.settings_recommendations_title),
@@ -2401,7 +2276,7 @@ fun SettingsScreen(
                                 SectionLabel(textContext.getString(R.string.set_session_token))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
-                                        icon = Icons.Rounded.Key,
+                                        icon = AppIcons.Key,
                                         iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                         title = textContext.getString(R.string.set_token),
@@ -2434,7 +2309,7 @@ fun SettingsScreen(
                                                 else activeStatsProvider.label
                                         }
                                         SettingsActionCard(
-                                            icon = Icons.Rounded.BarChart,
+                                            icon = AppIcons.BarChart,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = textContext.getString(R.string.set_stats_provider),
@@ -2463,8 +2338,8 @@ fun SettingsScreen(
                                             icon = when (page) {
                                                 ScrobblerSettingsPage.LASTFM -> QualityGlyphs.LastFm
                                                 ScrobblerSettingsPage.LISTENBRAINZ -> SettingsServiceGlyphs.ListenBrainz
-                                                ScrobblerSettingsPage.LIBREFM -> Icons.Rounded.Album
-                                                ScrobblerSettingsPage.TRANSFER -> Icons.Rounded.SwapHoriz
+                                                ScrobblerSettingsPage.LIBREFM -> AppIcons.Album
+                                                ScrobblerSettingsPage.TRANSFER -> AppIcons.SwapHoriz
                                             },
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
@@ -2556,7 +2431,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 2) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
-                                            icon = Icons.Rounded.Dashboard,
+                                            icon = AppIcons.Dashboard,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.settings_home_sections),
@@ -2571,7 +2446,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "library.home_sections"),
                                         )
                                         else -> SettingsActionCard(
-                                            icon = Icons.Rounded.Block,
+                                            icon = AppIcons.Block,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = stringResource(R.string.settings_excluded_songs),
@@ -2590,7 +2465,7 @@ fun SettingsScreen(
                                 SectionLabel(stringResource(R.string.settings_section_content))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsToggleCard(
-                                        icon = Icons.Rounded.Mic,
+                                        icon = AppIcons.Mic,
                                         iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                         title = stringResource(R.string.settings_podcasts),
@@ -2614,7 +2489,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 3) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
-                                            icon = Icons.Rounded.QueueMusic,
+                                            icon = AppIcons.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                             title = stringResource(R.string.set_import_yt),
@@ -2624,7 +2499,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "library.import_yt"),
                                         )
                                         1 -> SettingsActionCard(
-                                            icon = Icons.Rounded.QueueMusic,
+                                            icon = AppIcons.QueueMusic,
                                             iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                             title = stringResource(R.string.set_import_spotify),
@@ -2634,7 +2509,7 @@ fun SettingsScreen(
                                             isHighlighted = (highlightedSettingId == "library.import_external"),
                                         )
                                         else -> SettingsActionCard(
-                                            icon = Icons.Rounded.FileDownload,
+                                            icon = AppIcons.FileDownload,
                                             iconContainer = MaterialTheme.colorScheme.tertiaryContainer,
                                             iconTint = MaterialTheme.colorScheme.onTertiaryContainer,
                                             title = stringResource(R.string.settings_import_file),
@@ -2663,7 +2538,7 @@ fun SettingsScreen(
                                 SectionLabel(stringResource(R.string.settings_section_storage))
                                 SettingsGroup(rowCount = 1) { _, position ->
                                     SettingsActionCard(
-                                        icon = Icons.Rounded.FolderOpen,
+                                        icon = AppIcons.FolderOpen,
                                         iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                         iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                         title = stringResource(R.string.settings_storage_title),
@@ -2681,7 +2556,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 2) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.Backup,
+                                icon = AppIcons.Backup,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_backup),
@@ -2694,7 +2569,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "backup.create"),
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.CloudDownload,
+                                icon = AppIcons.CloudDownload,
                                 iconContainer = MaterialTheme.colorScheme.primaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 title = stringResource(R.string.settings_restore),
@@ -2717,7 +2592,7 @@ fun SettingsScreen(
                                 SettingsGroup(rowCount = 1) { index, position ->
                                     when (index) {
                                         0 -> SettingsActionCard(
-                                            icon = Icons.Rounded.Delete,
+                                            icon = AppIcons.Delete,
                                             iconContainer = MaterialTheme.colorScheme.errorContainer,
                                             iconTint = MaterialTheme.colorScheme.onErrorContainer,
                                             title = stringResource(R.string.settings_clear_all),
@@ -2739,7 +2614,7 @@ fun SettingsScreen(
                     SectionLabel(stringResource(R.string.settings_section_language))
                     SettingsGroup(rowCount = 1) { _, position ->
                         SettingsActionCard(
-                            icon = Icons.Rounded.Language,
+                            icon = AppIcons.Language,
                             iconContainer = MaterialTheme.colorScheme.primaryContainer,
                             iconTint = MaterialTheme.colorScheme.onPrimaryContainer,
                             title = stringResource(R.string.settings_language_title),
@@ -2760,7 +2635,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 3) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.Code,
+                                icon = AppIcons.Code,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_diagnostics),
@@ -2770,7 +2645,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "about.diagnostics"),
                             )
                             1 -> SettingsToggleCard(
-                                icon = Icons.Rounded.BugReport,
+                                icon = AppIcons.BugReport,
                                 iconContainer = MaterialTheme.colorScheme.errorContainer,
                                 iconTint = MaterialTheme.colorScheme.onErrorContainer,
                                 title = stringResource(R.string.settings_crash_reporting),
@@ -2784,7 +2659,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "about.crash_reporting"),
                             )
                             2 -> SettingsToggleCard(
-                                icon = Icons.Rounded.BarChart,
+                                icon = AppIcons.BarChart,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_usage_analytics),
@@ -2826,7 +2701,7 @@ fun SettingsScreen(
                                     contentAlignment = Alignment.Center,
                                 ) {
                                     Icon(
-                                        imageVector = Icons.Rounded.CloudDownload,
+                                        imageVector = AppIcons.CloudDownload,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onPrimary,
                                         modifier = Modifier.size(24.dp),
@@ -2872,7 +2747,7 @@ fun SettingsScreen(
                     SettingsGroup(rowCount = 2) { index, position ->
                         when (index) {
                             0 -> SettingsActionCard(
-                                icon = Icons.Rounded.CloudDownload,
+                                icon = AppIcons.CloudDownload,
                                 iconContainer = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = if (updateInfo.isUpdateAvailable) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = if (updateInfo.isUpdateAvailable) textContext.getString(R.string.set_update_ready_value, (updateInfo.latestVersion).toString()) else textContext.getString(R.string.settings_check_updates),
@@ -2896,7 +2771,7 @@ fun SettingsScreen(
                                 isHighlighted = (highlightedSettingId == "about.check_updates"),
                             )
                             1 -> SettingsActionCard(
-                                icon = Icons.Rounded.Code,
+                                icon = AppIcons.Code,
                                 iconContainer = MaterialTheme.colorScheme.secondaryContainer,
                                 iconTint = MaterialTheme.colorScheme.onSecondaryContainer,
                                 title = stringResource(R.string.settings_source_code),
@@ -3050,7 +2925,7 @@ fun SettingsScreen(
         val languages = AppLanguage.SELECTABLE
         ExpressiveModalSheet(
             title = stringResource(R.string.settings_language_dialog_title),
-            icon = Icons.Rounded.Language,
+            icon = AppIcons.Language,
             onDismiss = { showLanguageDialog = false },
             scrollable = true,
         ) {
@@ -3093,7 +2968,7 @@ fun SettingsScreen(
                                         contentAlignment = Alignment.Center,
                                     ) {
                                         Icon(
-                                            Icons.Rounded.Android,
+                                            AppIcons.Android,
                                             contentDescription = null,
                                             tint = if (isSelected) MaterialTheme.colorScheme.primary
                                             else MaterialTheme.colorScheme.onSurfaceVariant,
@@ -3437,7 +3312,7 @@ fun SettingsScreen(
             title = if (editingCellularQuality) textContext.getString(R.string.set_mobile_quality) else textContext.getString(R.string.set_wifi_streaming_quality_label),
             subtitle = textContext.getString(R.string.set_quality_hint),
             note = textContext.getString(R.string.set_streaming_quality_fallback_sub),
-            icon = Icons.Rounded.HighQuality,
+            icon = AppIcons.HighQuality,
             tiers = tiers,
             selectedId = selectedQuality,
             onSelect = { qualityId ->
@@ -3456,7 +3331,7 @@ fun SettingsScreen(
         val modes = com.rheoson.app.data.local.HiResStart.entries
         ExpressiveModalSheet(
             title = textContext.getString(R.string.set_auto_upgrade_hi_res),
-            icon = Icons.Rounded.HighQuality,
+            icon = AppIcons.HighQuality,
             onDismiss = { showHiResStartDialog = false },
         ) {
             ExpressiveSegmentedGroup {
@@ -3513,7 +3388,7 @@ fun SettingsScreen(
                 textContext.getString(R.string.set_download_format_sub)
             },
             note = textContext.getString(R.string.set_download_quality_fallback_sub),
-            icon = Icons.Rounded.CloudDownload,
+            icon = AppIcons.CloudDownload,
             tiers = pickerTiers,
             selectedId = activeSelectedQuality,
             onSelect = { qualityId ->
@@ -3618,7 +3493,7 @@ fun SettingsScreen(
                             ) {
                                 Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
                                     Icon(
-                                        imageVector = if (detail.checked == true) Icons.Rounded.Check else Icons.Rounded.Info,
+                                        imageVector = if (detail.checked == true) AppIcons.Check else AppIcons.Info,
                                         contentDescription = null,
                                         tint = if (emphasized) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(24.dp),

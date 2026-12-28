@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player.automix
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.os.SystemClock
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.updateTransition
@@ -22,8 +23,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -301,7 +300,7 @@ internal fun AutoMixPopupHost(
                                 Spacer(Modifier.weight(1f))
                                 IconButton(onClick = ui::dismiss) {
                                     Icon(
-                                        Icons.Rounded.Close,
+                                        AppIcons.Close,
                                         contentDescription = "Close AutoMix",
                                         tint = StudioContent.copy(alpha = 0.7f),
                                         modifier = Modifier.size(20.dp),

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.wrapped.slides
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -16,8 +17,6 @@ import androidx.compose.ui.unit.sp
 import com.rheoson.app.ui.wrapped.components.*
 import com.rheoson.app.ui.wrapped.data.*
 import com.rheoson.app.ui.wrapped.theme.LocalWrappedPalette
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -89,7 +88,7 @@ fun OpeningSlide(
         ) {
             Text("Let\u2019s go", style = Xp.title)
             Spacer(Modifier.width(10.dp))
-            Icon(Icons.AutoMirrored.Rounded.ArrowForward, contentDescription = null)
+            Icon(AppIcons.ArrowForward, contentDescription = null)
         }
         Spacer(Modifier.height(12.dp))
     }

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.discover
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -26,13 +27,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -159,8 +153,8 @@ fun DiscoverScreen(onBack: () -> Unit = {}, viewModel: DiscoverViewModel = hiltV
             subtitle = "Discover fresh tracks",
             onBack = onBack,
             actions = {
-                HeaderActionIcon(Icons.Rounded.BookmarkAdd, "Save as playlist", viewModel::saveAsPlaylist)
-                HeaderActionIcon(Icons.Rounded.Shuffle, "Shuffle Recommendations", viewModel::surpriseMe)
+                HeaderActionIcon(AppIcons.BookmarkAdd, "Save as playlist", viewModel::saveAsPlaylist)
+                HeaderActionIcon(AppIcons.Shuffle, "Shuffle Recommendations", viewModel::surpriseMe)
             },
         )
             },
@@ -319,7 +313,7 @@ private fun DiscoverCard(
                     name = track.name,
                     artist = track.artist,
                     embeddedUrl = track.artworkUrl,
-                    fallbackIcon = if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote,
+                    fallbackIcon = if (isPlaying) AppIcons.GraphicEq else AppIcons.MusicNote,
                     modifier = Modifier.fillMaxSize().clip(RoundedCornerShape(12.dp)),
                 )
                 if (isPlaying) {

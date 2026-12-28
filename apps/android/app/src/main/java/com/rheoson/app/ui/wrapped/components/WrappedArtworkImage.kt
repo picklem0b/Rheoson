@@ -1,10 +1,8 @@
 package com.rheoson.app.ui.wrapped.components
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -40,7 +38,7 @@ fun WrappedTrackArtwork(
         name = track?.title.orEmpty(),
         artist = track?.artist.orEmpty(),
         embeddedUrl = track?.coverUrl,
-        fallbackIcon = Icons.Rounded.MusicNote,
+        fallbackIcon = AppIcons.MusicNote,
         decodeSizePx = decodeSizePx,
         modifier = modifier.background(LocalWrappedPalette.current.accent.copy(alpha = 0.28f)),
     )
@@ -70,7 +68,7 @@ fun WrappedArtistPortrait(
         name = "artist:$name",
         artist = name,
         embeddedUrl = artist?.portraitUrl,
-        fallbackIcon = Icons.Rounded.Person,
+        fallbackIcon = AppIcons.Person,
         alignment = align,
         decodeSizePx = decodeSizePx,
         modifier = modifier.background(accentColor.copy(alpha = 0.32f)),

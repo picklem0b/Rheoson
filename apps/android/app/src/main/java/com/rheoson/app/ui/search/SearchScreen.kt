@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.search
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
@@ -45,23 +46,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.automirrored.rounded.ArrowForward
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.Clear
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Explore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.History
-import androidx.compose.material.icons.rounded.Mic
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Person
-import androidx.compose.material.icons.rounded.PersonAdd
-import androidx.compose.material.icons.rounded.PersonRemove
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Search
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.AssistChipDefaults
 import androidx.compose.material3.ButtonGroupDefaults
@@ -234,7 +218,7 @@ fun SearchScreen(
                     modifier = Modifier.fillMaxWidth(),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    HeaderActionIcon(Icons.AutoMirrored.Rounded.ArrowBack, textContext.getString(R.string.storage_back), onBack)
+                    HeaderActionIcon(AppIcons.ArrowBack, textContext.getString(R.string.storage_back), onBack)
                     Spacer(Modifier.width(10.dp))
 
                     val pillBg = MaterialTheme.colorScheme.surfaceContainerHighest
@@ -278,7 +262,7 @@ fun SearchScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Search,
+                                    imageVector = AppIcons.Search,
                                     contentDescription = stringResource(R.string.search_cd),
                                     tint = if (state.query.isNotEmpty()) {
                                         MaterialTheme.colorScheme.primary
@@ -317,7 +301,7 @@ fun SearchScreen(
                                         modifier = Modifier.size(28.dp),
                                     ) {
                                         Icon(
-                                            Icons.Rounded.Clear,
+                                            AppIcons.Clear,
                                             contentDescription = stringResource(R.string.search_clear_cd),
                                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                             modifier = Modifier.size(18.dp),
@@ -366,7 +350,7 @@ fun SearchScreen(
                                 modifier = Modifier.size(48.dp),
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Mic,
+                                    imageVector = AppIcons.Mic,
                                     contentDescription = stringResource(R.string.search_voice_cd),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -431,7 +415,7 @@ fun SearchScreen(
                                 verticalAlignment = Alignment.CenterVertically,
                             ) {
                                 Icon(
-                                    imageVector = Icons.Rounded.Search,
+                                    imageVector = AppIcons.Search,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.primary,
                                     modifier = Modifier.size(20.dp),
@@ -533,7 +517,7 @@ fun SearchScreen(
                                     modifier = Modifier.padding(bottom = 12.dp),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.Explore,
+                                        AppIcons.Explore,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(18.dp),
@@ -587,7 +571,7 @@ fun SearchScreen(
                             SearchStatus.EMPTY -> Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Icon(
-                                        Icons.Rounded.Search,
+                                        AppIcons.Search,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(44.dp),
@@ -775,16 +759,16 @@ private fun TopResultCard(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             val fallback = when (tab) {
-                SearchTab.TRACKS -> if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote
+                SearchTab.TRACKS -> if (isPlaying) AppIcons.GraphicEq else AppIcons.MusicNote
                 SearchTab.LOCAL -> when {
-                    isPlaying -> Icons.Rounded.GraphicEq
-                    item.entityId?.startsWith("offline_playlist:") == true -> Icons.AutoMirrored.Rounded.QueueMusic
-                    else -> Icons.Rounded.MusicNote
+                    isPlaying -> AppIcons.GraphicEq
+                    item.entityId?.startsWith("offline_playlist:") == true -> AppIcons.QueueMusic
+                    else -> AppIcons.MusicNote
                 }
-                SearchTab.PODCASTS -> if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.Mic
-                SearchTab.ARTISTS -> Icons.Rounded.Person
-                SearchTab.ALBUMS -> Icons.Rounded.Album
-                SearchTab.PLAYLISTS -> Icons.AutoMirrored.Rounded.QueueMusic
+                SearchTab.PODCASTS -> if (isPlaying) AppIcons.GraphicEq else AppIcons.Mic
+                SearchTab.ARTISTS -> AppIcons.Person
+                SearchTab.ALBUMS -> AppIcons.Album
+                SearchTab.PLAYLISTS -> AppIcons.QueueMusic
             }
             Box(
                 modifier = Modifier
@@ -862,7 +846,7 @@ private fun TopResultCard(
                 modifier = Modifier.size(46.dp),
             ) {
                 Icon(
-                    if (tab == SearchTab.PLAYLISTS) Icons.AutoMirrored.Rounded.ArrowForward else Icons.Rounded.PlayArrow,
+                    if (tab == SearchTab.PLAYLISTS) AppIcons.ArrowForward else AppIcons.PlayArrow,
                     contentDescription = if (tab == SearchTab.PLAYLISTS) textContext.getString(R.string.search_open_playlist_cd) else textContext.getString(R.string.search_play_top_cd),
                     tint = MaterialTheme.colorScheme.onPrimary,
                     modifier = Modifier.size(26.dp),
@@ -904,7 +888,7 @@ private fun SuggestionRow(
                 contentAlignment = Alignment.Center,
             ) {
                 Icon(
-                    Icons.Rounded.MusicNote,
+                    AppIcons.MusicNote,
                     contentDescription = null,
                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.size(18.dp),
@@ -918,7 +902,7 @@ private fun SuggestionRow(
             }
         } else {
             Icon(
-                if (isHistory) Icons.Rounded.History else Icons.Rounded.Search,
+                if (isHistory) AppIcons.History else AppIcons.Search,
                 contentDescription = null,
                 tint = if (isHistory) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.size(22.dp),
@@ -938,7 +922,7 @@ private fun SuggestionRow(
             modifier = Modifier.size(32.dp),
         ) {
             Icon(
-                Icons.AutoMirrored.Rounded.ArrowBack,
+                AppIcons.ArrowBack,
                 contentDescription = stringResource(R.string.search_insert_cd),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 modifier = Modifier
@@ -1004,7 +988,7 @@ private fun RecentSearchRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Icon(
-            Icons.Rounded.History,
+            AppIcons.History,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(22.dp),
@@ -1024,7 +1008,7 @@ private fun RecentSearchRow(
             modifier = Modifier.size(32.dp),
         ) {
             Icon(
-                Icons.Rounded.Close,
+                AppIcons.Close,
                 contentDescription = stringResource(R.string.search_remove_cd),
                 tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                 modifier = Modifier.size(18.dp),
@@ -1070,16 +1054,16 @@ private fun SearchResultRow(
         verticalAlignment = Alignment.CenterVertically,
     ) {
         val fallback = when (tab) {
-            SearchTab.TRACKS -> if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.MusicNote
+            SearchTab.TRACKS -> if (isPlaying) AppIcons.GraphicEq else AppIcons.MusicNote
             SearchTab.LOCAL -> when {
-                isPlaying -> Icons.Rounded.GraphicEq
-                item.entityId?.startsWith("offline_playlist:") == true -> Icons.AutoMirrored.Rounded.QueueMusic
-                else -> Icons.Rounded.MusicNote
+                isPlaying -> AppIcons.GraphicEq
+                item.entityId?.startsWith("offline_playlist:") == true -> AppIcons.QueueMusic
+                else -> AppIcons.MusicNote
             }
-            SearchTab.PODCASTS -> if (isPlaying) Icons.Rounded.GraphicEq else Icons.Rounded.Mic
-            SearchTab.ARTISTS -> Icons.Rounded.Person
-            SearchTab.ALBUMS -> Icons.Rounded.Album
-            SearchTab.PLAYLISTS -> Icons.AutoMirrored.Rounded.QueueMusic
+            SearchTab.PODCASTS -> if (isPlaying) AppIcons.GraphicEq else AppIcons.Mic
+            SearchTab.ARTISTS -> AppIcons.Person
+            SearchTab.ALBUMS -> AppIcons.Album
+            SearchTab.PLAYLISTS -> AppIcons.QueueMusic
         }
         Box(modifier = Modifier.size(48.dp)) {
             ArtworkImage(

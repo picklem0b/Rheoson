@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.feed.cards
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.animation.ValueAnimator
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearOutSlowInEasing
@@ -7,9 +8,6 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -48,7 +46,7 @@ fun ShelfFeaturedCard(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     onMenuClick: (() -> Unit)? = null,
-    fallbackIcon: ImageVector = Icons.Rounded.MusicNote,
+    fallbackIcon: ImageVector = AppIcons.MusicNote,
     cardWidth: Dp = 330.dp,
     isVisible: Boolean = true,
 ) {
@@ -99,7 +97,7 @@ fun ShelfFeaturedCard(
                     maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             if (onMenuClick != null) IconButton(onClick = onMenuClick, modifier = Modifier.size(48.dp)) {
-                Icon(Icons.Rounded.MoreVert, "More options for $title", Modifier.size(23.dp), tint = Color.White)
+                Icon(AppIcons.MoreVert, "More options for $title", Modifier.size(23.dp), tint = Color.White)
             }
         }
         if (!caption.isNullOrBlank()) Text(

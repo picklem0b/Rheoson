@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.playlist
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -12,11 +13,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.CreateNewFolder
-import androidx.compose.material.icons.rounded.Folder
-import androidx.compose.material.icons.rounded.Refresh
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
@@ -132,7 +128,7 @@ fun LocalSongsPanel(
             } else {
                 folders.forEach { folder ->
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Icons.Rounded.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Folder, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(8.dp))
                         Text(
                             viewModel.label(folder),
@@ -143,7 +139,7 @@ fun LocalSongsPanel(
                         )
                         IconButton(onClick = { viewModel.forget(folder) }, enabled = !running) {
                             Icon(
-                                Icons.Rounded.Close,
+                                AppIcons.Close,
                                 contentDescription = stringResource(R.string.local_forget_folder),
                                 modifier = Modifier.size(18.dp),
                             )
@@ -154,7 +150,7 @@ fun LocalSongsPanel(
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 Button(onClick = { com.rheoson.app.ui.common.launchSafely(picker, null, context) }, enabled = !running, shapes = ButtonDefaults.shapes(), modifier = Modifier.weight(1f)) {
-                    Icon(Icons.Rounded.CreateNewFolder, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(AppIcons.CreateNewFolder, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.local_choose_folder), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
@@ -164,7 +160,7 @@ fun LocalSongsPanel(
                     shapes = ButtonDefaults.shapes(),
                     modifier = Modifier.weight(1f),
                 ) {
-                    Icon(Icons.Rounded.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(AppIcons.Refresh, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.local_rescan), maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
@@ -232,7 +228,7 @@ fun LocalSongsPanel(
                             }
                         }
                         IconButton(onClick = viewModel::acknowledge) {
-                            Icon(Icons.Rounded.Close, contentDescription = null, modifier = Modifier.size(18.dp))
+                            Icon(AppIcons.Close, contentDescription = null, modifier = Modifier.size(18.dp))
                         }
                     }
                 }

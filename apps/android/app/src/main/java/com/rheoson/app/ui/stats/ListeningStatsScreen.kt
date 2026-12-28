@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.stats
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,12 +21,6 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.BarChart
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.Sync
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonGroupDefaults
 import androidx.compose.material3.DropdownMenu
@@ -327,7 +322,7 @@ private fun SourcePill(
         Surface(onClick = { expanded = true }, shape = CircleShape, color = onColor.copy(alpha = 0.1f), contentColor = onColor) {
             Row(Modifier.padding(start = 14.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text(selected.label.substringBefore(" ("), style = MaterialTheme.typography.labelLarge, maxLines = 1, softWrap = true)
-                Icon(Icons.Rounded.ExpandMore, stringResource(R.string.stats_provider), Modifier.size(20.dp))
+                Icon(AppIcons.ExpandMore, stringResource(R.string.stats_provider), Modifier.size(20.dp))
             }
         }
         DropdownMenu(expanded, onDismissRequest = { expanded = false }) {
@@ -339,7 +334,7 @@ private fun SourcePill(
                             if (option.username.isNotBlank()) Text(option.username, style = MaterialTheme.typography.bodySmall)
                         }
                     },
-                    trailingIcon = { if (option.source == selected) Icon(Icons.Rounded.Check, null) },
+                    trailingIcon = { if (option.source == selected) Icon(AppIcons.Check, null) },
                     onClick = { expanded = false; onSelect(option.source) },
                 )
             }
@@ -490,7 +485,7 @@ private fun TopRow(item: RankedCategoryItem, first: Boolean, last: Boolean) {
                 name = item.artworkName,
                 artist = item.artworkArtist,
                 embeddedUrl = item.artworkUrl?.takeIf { isMusicServiceCover(it) },
-                fallbackIcon = Icons.Rounded.MusicNote,
+                fallbackIcon = AppIcons.MusicNote,
                 modifier = Modifier.size(52.dp).clip(RoundedCornerShape(14.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant),
             )
@@ -521,7 +516,7 @@ private fun ImportCard(state: ListeningStatsUiState, onSync: () -> Unit) {
                 Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.secondaryContainer),
                 contentAlignment = Alignment.Center,
             ) {
-                Icon(Icons.Rounded.Sync, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
+                Icon(AppIcons.Sync, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSecondaryContainer)
             }
             Column(Modifier.weight(1f)) {
                 Text(
@@ -549,7 +544,7 @@ private fun EmptyCard(source: HomeStatsSource) {
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(10.dp),
         ) {
-            Icon(Icons.Rounded.BarChart, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(44.dp))
+            Icon(AppIcons.BarChart, null, tint = MaterialTheme.colorScheme.primary, modifier = Modifier.size(44.dp))
             Text(stringResource(R.string.stats_empty), style = Xp.title, textAlign = TextAlign.Center)
             Text(
                 stringResource(if (source == HomeStatsSource.LOCAL) R.string.stats_empty_local else R.string.stats_empty_remote),

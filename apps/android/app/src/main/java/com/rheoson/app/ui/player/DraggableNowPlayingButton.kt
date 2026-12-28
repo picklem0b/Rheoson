@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.RepeatMode
@@ -23,8 +24,6 @@ import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MusicNote
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -233,7 +232,7 @@ fun DraggableNowPlayingButton(
                                 name = track.title,
                                 artist = track.artist,
                                 embeddedUrl = track.artworkUrl,
-                                fallbackIcon = Icons.Rounded.MusicNote,
+                                fallbackIcon = AppIcons.MusicNote,
                                 modifier = Modifier.fillMaxSize(),
                             )
                         }

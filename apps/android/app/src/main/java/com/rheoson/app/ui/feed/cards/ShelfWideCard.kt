@@ -3,6 +3,7 @@
  */
 package com.rheoson.app.ui.feed.cards
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
@@ -10,8 +11,6 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.PlayCircle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -40,7 +39,7 @@ fun ShelfWideCard(
     modifier: Modifier = Modifier,
     onLongClick: (() -> Unit)? = null,
     onPlayClick: (() -> Unit)? = null,
-    fallbackIcon: ImageVector = Icons.Rounded.PlayCircle,
+    fallbackIcon: ImageVector = AppIcons.PlayCircle,
     cardWidth: Dp = rememberWideCardWidth(),
 ) {
     val context = LocalContext.current

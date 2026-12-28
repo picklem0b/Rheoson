@@ -1,13 +1,12 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.os.SystemClock
 import androidx.compose.animation.scaleIn
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.fillMaxHeight
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.unit.sp
@@ -27,9 +26,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.layout.requiredSize
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.runtime.mutableDoubleStateOf
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -71,17 +67,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
@@ -554,7 +539,7 @@ fun SyncedCoverVideoPlayer(
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Rounded.FastRewind, null, tint = Color.White, modifier = Modifier.size(26.dp))
+                    Icon(AppIcons.FastRewind, null, tint = Color.White, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(4.dp))
                     Text("-10s", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -578,7 +563,7 @@ fun SyncedCoverVideoPlayer(
                 contentAlignment = Alignment.Center,
             ) {
                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                    Icon(Icons.Rounded.FastForward, null, tint = Color.White, modifier = Modifier.size(26.dp))
+                    Icon(AppIcons.FastForward, null, tint = Color.White, modifier = Modifier.size(26.dp))
                     Spacer(Modifier.height(4.dp))
                     Text("+10s", style = MaterialTheme.typography.labelMedium, fontWeight = FontWeight.Bold, color = Color.White)
                 }
@@ -646,7 +631,7 @@ fun SyncedCoverVideoPlayer(
                         verticalAlignment = Alignment.CenterVertically,
                         modifier = Modifier.padding(horizontal = 9.dp),
                     ) {
-                        Icon(Icons.Rounded.Search, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
+                        Icon(AppIcons.Search, contentDescription = null, tint = Color.White, modifier = Modifier.size(15.dp))
                         Spacer(Modifier.width(5.dp))
                         Text(textContext.getString(R.string.player_choose_video), color = Color.White, style = MaterialTheme.typography.labelSmall, fontWeight = FontWeight.Bold)
                     }
@@ -667,7 +652,7 @@ fun SyncedCoverVideoPlayer(
                             modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
                         ) {
                             Icon(
-                                Icons.Rounded.HighQuality,
+                                AppIcons.HighQuality,
                                 contentDescription = stringResource(R.string.video_quality),
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(15.dp),
@@ -695,7 +680,7 @@ fun SyncedCoverVideoPlayer(
                     ) {
                         Box(contentAlignment = Alignment.Center) {
                             Icon(
-                                Icons.Rounded.Fullscreen,
+                                AppIcons.Fullscreen,
                                 contentDescription = stringResource(R.string.video_enter_fullscreen),
                                 tint = Color.White,
                                 modifier = Modifier.size(17.dp),
@@ -715,7 +700,7 @@ fun SyncedCoverVideoPlayer(
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
-                            Icons.Rounded.Close,
+                            AppIcons.Close,
                             contentDescription = textContext.getString(R.string.player_close_video_show_album_art),
                             tint = Color.White,
                             modifier = Modifier.size(18.dp),
@@ -747,7 +732,7 @@ fun SyncedCoverVideoPlayer(
                         modifier = Modifier.padding(horizontal = 10.dp),
                     ) {
                         Icon(
-                            Icons.Rounded.Fullscreen,
+                            AppIcons.Fullscreen,
                             contentDescription = stringResource(R.string.video_enter_fullscreen),
                             tint = Color.White,
                             modifier = Modifier.size(16.dp),
@@ -777,7 +762,7 @@ fun SyncedCoverVideoPlayer(
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
-                        Icons.Rounded.PlayArrow,
+                        AppIcons.PlayArrow,
                         contentDescription = textContext.getString(R.string.player_play_music),
                         tint = Color.White,
                         modifier = Modifier.size(30.dp),

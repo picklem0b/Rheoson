@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.shell
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.animateColorAsState
@@ -34,11 +35,6 @@ import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Leaderboard
-import androidx.compose.material.icons.rounded.Settings
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
@@ -464,8 +460,8 @@ private fun FloatingNavItem(
 }
 
 internal fun MainTab.icon(selected: Boolean = true): ImageVector = when (this) {
-    MainTab.FEED -> if (selected) Icons.Rounded.Home else Icons.Rounded.Home
-    MainTab.STATS -> if (selected) Icons.Rounded.Leaderboard else Icons.Rounded.Leaderboard
-    MainTab.PLAYLISTS -> if (selected) Icons.AutoMirrored.Rounded.QueueMusic else Icons.AutoMirrored.Rounded.QueueMusic
-    MainTab.SETTINGS -> Icons.Rounded.Settings
+    MainTab.FEED -> if (selected) AppIcons.Home else AppIcons.Home
+    MainTab.STATS -> if (selected) AppIcons.Leaderboard else AppIcons.Leaderboard
+    MainTab.PLAYLISTS -> if (selected) AppIcons.QueueMusic else AppIcons.QueueMusic
+    MainTab.SETTINGS -> AppIcons.Settings
 }

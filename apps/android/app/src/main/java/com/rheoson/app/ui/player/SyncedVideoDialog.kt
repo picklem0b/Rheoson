@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.player
 
+import com.rheoson.app.ui.icons.AppIcons
 import android.app.Activity
 import android.content.pm.ActivityInfo
 import android.os.SystemClock
@@ -14,8 +15,6 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.requiredSize
-import androidx.compose.material.icons.rounded.FastForward
-import androidx.compose.material.icons.rounded.FastRewind
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.draw.clipToBounds
@@ -28,9 +27,6 @@ import android.content.ContextWrapper
 import android.util.Log
 import android.view.SurfaceView
 import android.view.TextureView
-import androidx.compose.material.icons.rounded.MusicNote
-import androidx.compose.material.icons.rounded.SmartDisplay
-import androidx.compose.material.icons.rounded.ExpandMore
 import androidx.compose.runtime.mutableDoubleStateOf
 import android.view.ViewGroup
 import android.widget.FrameLayout
@@ -65,17 +61,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.Forward10
-import androidx.compose.material.icons.rounded.Fullscreen
-import androidx.compose.material.icons.rounded.FullscreenExit
-import androidx.compose.material.icons.rounded.HighQuality
-import androidx.compose.material.icons.rounded.Search
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Replay10
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilledTonalButton
@@ -462,7 +447,7 @@ fun SyncedVideoPlayerDialog(
                                 contentAlignment = Alignment.Center,
                             ) {
                                 Icon(
-                                    Icons.Rounded.SmartDisplay,
+                                    AppIcons.SmartDisplay,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                     modifier = Modifier.size(20.dp),
@@ -514,7 +499,7 @@ fun SyncedVideoPlayerDialog(
                                 modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.Search,
+                                    AppIcons.Search,
                                     contentDescription = textContext.getString(R.string.player_choose_a_different_video),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -524,7 +509,7 @@ fun SyncedVideoPlayerDialog(
                                 modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.HighQuality,
+                                    AppIcons.HighQuality,
                                     contentDescription = stringResource(R.string.video_quality),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -534,7 +519,7 @@ fun SyncedVideoPlayerDialog(
                                 modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.Fullscreen,
+                                    AppIcons.Fullscreen,
                                     contentDescription = stringResource(R.string.video_enter_fullscreen),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -544,7 +529,7 @@ fun SyncedVideoPlayerDialog(
                                 modifier = Modifier.size(36.dp),
                             ) {
                                 Icon(
-                                    Icons.Rounded.Close,
+                                    AppIcons.Close,
                                     contentDescription = stringResource(R.string.common_cancel),
                                     tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                 )
@@ -736,7 +721,7 @@ fun SyncedVideoPlayerDialog(
                                 ) {
                                     IconButton(onClick = { fullscreenMode = DialogFullscreenMode.NONE }) {
                                         Icon(
-                                            Icons.Rounded.FullscreenExit,
+                                            AppIcons.FullscreenExit,
                                             contentDescription = stringResource(R.string.video_exit_fullscreen),
                                             tint = Color.White,
                                         )
@@ -784,7 +769,7 @@ fun SyncedVideoPlayerDialog(
                                     IconButton(
                                         onClick = { viewModel.openVideoPicker(track.title, track.artist, track.videoId, track.durationMs) },
                                     ) {
-                                        Icon(Icons.Rounded.Search, contentDescription = textContext.getString(R.string.player_choose_a_different_video), tint = Color.White)
+                                        Icon(AppIcons.Search, contentDescription = textContext.getString(R.string.player_choose_a_different_video), tint = Color.White)
                                     }
                                     Spacer(Modifier.width(4.dp))
                                     // Fullscreen Quality Pill
@@ -797,7 +782,7 @@ fun SyncedVideoPlayerDialog(
                                             .padding(horizontal = 9.dp, vertical = 4.dp),
                                     ) {
                                         Icon(
-                                            Icons.Rounded.HighQuality,
+                                            AppIcons.HighQuality,
                                             contentDescription = stringResource(R.string.video_quality),
                                             tint = Color.White,
                                             modifier = Modifier.size(14.dp),
@@ -817,7 +802,7 @@ fun SyncedVideoPlayerDialog(
                                     Spacer(Modifier.width(8.dp))
                                     IconButton(onClick = onDismiss) {
                                         Icon(
-                                            Icons.Rounded.Close,
+                                            AppIcons.Close,
                                             contentDescription = stringResource(R.string.common_cancel),
                                             tint = Color.White,
                                         )
@@ -872,7 +857,7 @@ fun SyncedVideoPlayerDialog(
                                         .background(Color.Black.copy(alpha = 0.5f)),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.Replay10,
+                                        AppIcons.Replay10,
                                         contentDescription = "-10s",
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp).graphicsLayer { translationX = rewindNudge.value },
@@ -905,7 +890,7 @@ fun SyncedVideoPlayerDialog(
                                         label = "videoDialogPlayPause",
                                     ) { isPlaying ->
                                         Icon(
-                                            imageVector = if (isPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                            imageVector = if (isPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                             contentDescription = if (isPlaying) textContext.getString(R.string.wave_widget_pause) else textContext.getString(R.string.wave_widget_play),
                                             tint = MaterialTheme.colorScheme.onPrimary,
                                             modifier = Modifier.size(36.dp),
@@ -933,7 +918,7 @@ fun SyncedVideoPlayerDialog(
                                         .background(Color.Black.copy(alpha = 0.5f)),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.Forward10,
+                                        AppIcons.Forward10,
                                         contentDescription = "+10s",
                                         tint = Color.White,
                                         modifier = Modifier.size(26.dp).graphicsLayer { translationX = forwardNudge.value },

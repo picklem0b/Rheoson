@@ -1,5 +1,7 @@
 package com.rheoson.app.ui.shell
 
+import com.rheoson.app.data.local.IconProviderRuntime
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.ui.res.stringResource
 import android.os.Build
 import android.content.Intent
@@ -53,21 +55,9 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowForwardIos
-import androidx.compose.material.icons.automirrored.rounded.QueueMusic
-import androidx.compose.material.icons.automirrored.rounded.Send
 import com.rheoson.app.R
-import androidx.compose.material.icons.rounded.Cast
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material.icons.rounded.AutoAwesome
-import androidx.compose.material.icons.rounded.Close
-import androidx.compose.material.icons.rounded.CloudDownload
-import androidx.compose.material.icons.rounded.Group
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.Home
-import androidx.compose.material.icons.rounded.Leaderboard
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
@@ -546,7 +536,8 @@ fun MainShell(
         }
 
         val tabLabels = tabs.map { stringResource(it.labelRes) }
-        val liquidItems = remember(tabs, tabLabels) {
+        val iconProvider = IconProviderRuntime.current.value
+        val liquidItems = remember(tabs, tabLabels, iconProvider) {
             tabs.mapIndexed { idx, tab ->
                 LiquidNavigationItem(
                     label = tabLabels[idx],
@@ -634,7 +625,7 @@ fun MainShell(
                         fontWeight = FontWeight.Bold,
                     )
                     IconButton(onClick = { showAccountMenu = false }) {
-                        Icon(Icons.Rounded.Close, contentDescription = textContext.getString(R.string.common_close))
+                        Icon(AppIcons.Close, contentDescription = textContext.getString(R.string.common_close))
                     }
                 }
 
@@ -754,7 +745,7 @@ fun MainShell(
                                 )
                             }
                             Icon(
-                                imageVector = Icons.AutoMirrored.Rounded.ArrowForwardIos,
+                                imageVector = AppIcons.ArrowForwardIos,
                                 contentDescription = null,
                                 tint = Color(0xFF67E8F9),
                                 modifier = Modifier.size(16.dp),
@@ -785,7 +776,7 @@ fun MainShell(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                Icons.Rounded.Group,
+                                AppIcons.Group,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onPrimaryContainer,
                                 modifier = Modifier.size(20.dp),
@@ -821,7 +812,7 @@ fun MainShell(
                             contentAlignment = Alignment.Center,
                         ) {
                             Icon(
-                                Icons.Rounded.Leaderboard,
+                                AppIcons.Leaderboard,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.onTertiaryContainer,
                                 modifier = Modifier.size(20.dp),
@@ -875,7 +866,7 @@ fun MainShell(
                                 )
                             } else {
                                 Icon(
-                                    Icons.Rounded.Cast,
+                                    AppIcons.Cast,
                                     contentDescription = null,
                                     tint = MaterialTheme.colorScheme.onSecondaryContainer,
                                     modifier = Modifier.size(20.dp),

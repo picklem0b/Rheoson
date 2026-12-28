@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.album
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -33,17 +34,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.rounded.ArrowBack
-import androidx.compose.material.icons.rounded.Album
-import androidx.compose.material.icons.rounded.BookmarkAdd
-import androidx.compose.material.icons.rounded.Check
-import androidx.compose.material.icons.rounded.Download
-import androidx.compose.material.icons.rounded.DownloadDone
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.Pause
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -179,7 +169,7 @@ fun AlbumDetailScreen(
                     name = albumData.title,
                     artist = albumData.artist,
                     embeddedUrl = albumData.artworkUrl ?: albumData.tracks.firstNotNullOfOrNull { it.artworkUrl?.takeIf(String::isNotBlank) },
-                    fallbackIcon = Icons.Rounded.Album,
+                    fallbackIcon = AppIcons.Album,
                     alignment = Alignment.TopCenter,
                     modifier = Modifier.fillMaxSize(),
                 )
@@ -355,7 +345,7 @@ fun AlbumDetailScreen(
                                         modifier = Modifier.size(50.dp),
                                     ) {
                                         Icon(
-                                            Icons.Rounded.Shuffle,
+                                            AppIcons.Shuffle,
                                             contentDescription = stringResource(R.string.alb_shuffle_cd),
                                             modifier = Modifier.size(22.dp),
                                             tint = MaterialTheme.colorScheme.primary,
@@ -375,7 +365,7 @@ fun AlbumDetailScreen(
                                         modifier = Modifier.size(50.dp),
                                     ) {
                                         Icon(
-                                            if (saveState.savedToLibrary) Icons.Rounded.Check else Icons.Rounded.BookmarkAdd,
+                                            if (saveState.savedToLibrary) AppIcons.Check else AppIcons.BookmarkAdd,
                                             contentDescription = if (saveState.savedToLibrary) "Saved to library" else "Save album to library",
                                             modifier = Modifier.size(22.dp),
                                             tint = if (saveState.savedToLibrary) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
@@ -416,7 +406,7 @@ fun AlbumDetailScreen(
                                             )
                                         } else {
                                             Icon(
-                                                if (downloadDone) Icons.Rounded.DownloadDone else Icons.Rounded.Download,
+                                                if (downloadDone) AppIcons.DownloadDone else AppIcons.Download,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(22.dp),
                                                 tint = if (downloadDone) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSecondaryContainer,
@@ -440,7 +430,7 @@ fun AlbumDetailScreen(
                                     modifier = Modifier.size(56.dp),
                                 ) {
                                     Icon(
-                                        if (isAlbumPlaying) Icons.Rounded.Pause else Icons.Rounded.PlayArrow,
+                                        if (isAlbumPlaying) AppIcons.Pause else AppIcons.PlayArrow,
                                         contentDescription = stringResource(R.string.alb_play_cd),
                                         modifier = Modifier.size(30.dp),
                                     )
@@ -581,7 +571,7 @@ fun AlbumDetailScreen(
                                         name = track.title,
                                         artist = track.artist.takeIf { !com.rheoson.app.util.ArtistHelper.isPlayCountOrStat(it) && it.isNotBlank() } ?: data.artist,
                                         embeddedUrl = track.artworkUrl ?: data.artworkUrl,
-                                        fallbackIcon = Icons.Rounded.Album,
+                                        fallbackIcon = AppIcons.Album,
                                         modifier = Modifier.fillMaxSize(),
                                     )
                                     if (isPlayingThis) {
@@ -603,7 +593,7 @@ fun AlbumDetailScreen(
                                     modifier = Modifier.size(36.dp),
                                 ) {
                                     Icon(
-                                        Icons.Rounded.MoreVert,
+                                        AppIcons.MoreVert,
                                         contentDescription = stringResource(R.string.dl_options_cd),
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(20.dp),
@@ -709,7 +699,7 @@ fun AlbumDetailScreen(
                         ),
                 ) {
                     Icon(
-                        Icons.AutoMirrored.Rounded.ArrowBack,
+                        AppIcons.ArrowBack,
                         contentDescription = stringResource(R.string.pd_back_cd),
                         tint = if (showScrolledHeader || uiState !is AlbumUiState.Success) MaterialTheme.colorScheme.onSurface else Color.White,
                         modifier = Modifier.size(22.dp),
@@ -733,7 +723,7 @@ fun AlbumDetailScreen(
                                     name = albumData?.title ?: albumTitle,
                                     artist = albumData?.artist ?: artistName,
                                     embeddedUrl = albumData?.artworkUrl,
-                                    fallbackIcon = Icons.Rounded.Album,
+                                    fallbackIcon = AppIcons.Album,
                                     modifier = Modifier.fillMaxSize(),
                                 )
                             }
@@ -765,7 +755,7 @@ fun AlbumDetailScreen(
                         ),
                         modifier = Modifier.size(38.dp),
                     ) {
-                        Icon(Icons.Rounded.PlayArrow, contentDescription = stringResource(R.string.dl_play_cd), modifier = Modifier.size(22.dp))
+                        Icon(AppIcons.PlayArrow, contentDescription = stringResource(R.string.dl_play_cd), modifier = Modifier.size(22.dp))
                     }
                 }
             }
@@ -809,7 +799,7 @@ private fun AlbumCard(
                     name = item.title,
                     artist = com.rheoson.app.util.ArtistHelper.primaryArtist(artist),
                     embeddedUrl = item.artworkUrl,
-                    fallbackIcon = Icons.Rounded.Album,
+                    fallbackIcon = AppIcons.Album,
                     modifier = Modifier.fillMaxSize(),
                 )
                 if (!item.year.isNullOrBlank()) {

@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectVerticalDragGestures
@@ -20,12 +21,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.Add
-import androidx.compose.material.icons.rounded.ExpandMore
-import androidx.compose.material.icons.rounded.GraphicEq
-import androidx.compose.material.icons.rounded.Headphones
-import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -317,8 +312,8 @@ internal fun EqualizerSheet(
                 )
             }
             ConnectedButtonGroup(
-                items = listOf(ConnectedButtonItem("Equalizer", Icons.Rounded.GraphicEq),
-                    ConnectedButtonItem("Auto EQ", Icons.Rounded.Headphones)),
+                items = listOf(ConnectedButtonItem("Equalizer", AppIcons.GraphicEq),
+                    ConnectedButtonItem("Auto EQ", AppIcons.Headphones)),
                 selectedIndex = 0,
                 onSelect = { if (it == 1) onOpenAutoEq() },
             )
@@ -336,7 +331,7 @@ internal fun EqualizerSheet(
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
                         Text(eq.presetName, modifier = Modifier.weight(1f), maxLines = 2, overflow = TextOverflow.Ellipsis)
-                        Icon(Icons.Rounded.ExpandMore, contentDescription = "Choose a preset")
+                        Icon(AppIcons.ExpandMore, contentDescription = "Choose a preset")
                     }
                     DropdownMenu(expanded = presetMenuOpen, onDismissRequest = { presetMenuOpen = false }) {
                         (EqualizerPresets.ALL + eq.userPresets).forEach { preset ->
@@ -376,13 +371,13 @@ internal fun EqualizerSheet(
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
                 TextButton(onClick = { onPickPreset(EqualizerPresets.FLAT.name) }) {
-                    Icon(Icons.Rounded.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Icon(AppIcons.RestartAlt, contentDescription = null, modifier = Modifier.size(18.dp))
                     Spacer(Modifier.width(6.dp))
                     Text(stringResource(R.string.set_eq_reset))
                 }
                 if (eq.userPresets.size < com.rheoson.app.data.local.MAX_USER_EQ_PRESETS) {
                     TextButton(onClick = { nameDialogFor = "" }) {
-                        Icon(Icons.Rounded.Add, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Icon(AppIcons.Add, contentDescription = null, modifier = Modifier.size(18.dp))
                         Spacer(Modifier.width(6.dp))
                         Text("Save preset")
                     }

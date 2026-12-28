@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.5.43` / code `67`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.5.44` / code `68`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -25,7 +25,12 @@ Automix transitions, lossless addons, and Bit-Perfect USB DAC output).
 
 - **UI:** Jetpack Compose + Material 3, Liquid Glass (`kyant-backdrop`,
   `kyant-shapes`, `fletchmckee-liquid`), Navigation Compose, Coil Compose,
-  Glance (`glance-appwidget` / `glance-material3`).
+  Glance (`glance-appwidget` / `glance-material3`). Compose icons come from
+  `ui/icons/RheosonIcons.kt` (`AppIcons`): a fixed registry of the icons the app
+  uses, backed by Material Icons and Lucide (`io.github.crazy-unicooorn:lucide-icons-compose`).
+  Settings > Appearance > Icon Swap changes the provider for every icon; it does
+  not change the registry or single icons. Add new icons to both mappings in
+  `RheosonIcons.kt` so they work with either provider.
 - **DI, async & storage:** Hilt + KSP, Kotlin Coroutines,
   `kotlinx.serialization` (JSON & Protobuf), Retrofit + OkHttp, Jsoup, Room
   (`AppDatabase` v15), DataStore Preferences.
@@ -161,7 +166,7 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
 
 ## 5. Diagnostics
 
-Product analytics uses PostHog (`com.posthog:posthog-android`). The build reads `POSTHOG_PROJECT_TOKEN` (or `POSTHOG_API_KEY`) and optional `POSTHOG_HOST` (default `https://us.i.posthog.com`) from the environment, Gradle properties, `local.properties`, `apps/android/.env` or `apps/android/app/.env`. Without a token, debug builds send nothing; release builds fall back to the public project token so they still report. Account identity follows the persisted Last.fm session through a hashed distinct id. Session replay (text inputs masked, network bodies/headers off), element/rage/dead-click autocapture, screen views, deep links, lifecycle events, surveys, feature flags, exception autocapture, native crashes and low-memory kills are on. Structured events cover auth, onboarding, search, playback, likes, playlists, downloads, imports, settings and backups. The GitHub Android workflow passes `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST` and `SENTRY_DSN` from repository secrets/vars when present. Crash reporting uses `SENTRY_DSN`. Both switches live in Settings > About and default to on.
+Product analytics uses PostHog (`com.posthog:posthog-android`). The build reads `POSTHOG_PROJECT_TOKEN` (or `POSTHOG_API_KEY`) and optional `POSTHOG_HOST` (default `https://us.i.posthog.com`) from the environment, Gradle properties, `local.properties`, `apps/android/.env` or `apps/android/app/.env`. Without a token, debug builds send nothing; release builds fall back to the public project token so they still report. Account identity follows the persisted Last.fm session through a hashed distinct id. Session replay (text unmasked, Logcat and push-open capture on, network bodies/headers off), element/rage/dead-click autocapture, screen views, deep links, lifecycle events, surveys, feature flags, exception autocapture, native crashes and low-memory kills are on. Structured events cover auth, onboarding, search, playback, likes, playlists, downloads, imports, settings and backups. The GitHub Android workflow passes `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST` and `SENTRY_DSN` from repository secrets/vars when present. Crash reporting uses `SENTRY_DSN`. Both switches live in Settings > About and default to on.
 
 User reports come as `rheoson-diagnostics-*.txt`. Extract with `strings`.
 Native-crash tombstones are decoded by `diagnostics/TombstoneSummary.kt`;

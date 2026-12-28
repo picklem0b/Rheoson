@@ -12,6 +12,8 @@ import com.rheoson.app.data.local.AccentMode
 import com.rheoson.app.data.local.AppFont
 import com.rheoson.app.data.local.AppIcon
 import com.rheoson.app.data.local.AppIconManager
+import com.rheoson.app.data.local.IconProvider
+import com.rheoson.app.data.local.IconProviderRuntime
 import com.rheoson.app.data.local.MiscSettings
 import com.rheoson.app.data.local.SettingsPreferences
 import com.rheoson.app.data.local.ThemePreferences
@@ -71,6 +73,7 @@ data class ThemeUiState(
     val isRheosonTheme: Boolean = false,
     val useLegacyColors: Boolean = true,
     val appIcon: AppIcon = AppIcon.DEFAULT,
+    val iconProvider: IconProvider = IconProvider.LUCIDE,
 )
 
 @Singleton
@@ -314,6 +317,7 @@ class ThemeRepository @Inject constructor(
             isRheosonTheme = isRheoson,
             useLegacyColors = useLegacy,
             appIcon = prefs.appIcon,
+            iconProvider = prefs.iconProvider,
         )
     }.stateIn(
         applicationScope,
@@ -334,6 +338,7 @@ class ThemeRepository @Inject constructor(
             isRheosonTheme = false,
             useLegacyColors = true,
             appIcon = AppIcon.DEFAULT,
+            iconProvider = IconProvider.LUCIDE,
         ),
     )
 
@@ -353,6 +358,11 @@ class ThemeRepository @Inject constructor(
     suspend fun setAppIcon(icon: AppIcon) {
         themePreferences.setAppIcon(icon)
         AppIconManager.applyIcon(context, icon)
+    }
+
+    suspend fun setIconProvider(provider: IconProvider) {
+        IconProviderRuntime.set(provider)
+        themePreferences.setIconProvider(provider)
     }
 
     /** Startup heal: leaves exactly the saved icon's launcher alias enabled. */

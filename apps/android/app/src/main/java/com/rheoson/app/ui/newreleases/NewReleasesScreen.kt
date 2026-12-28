@@ -1,5 +1,6 @@
 package com.rheoson.app.ui.newreleases
 
+import com.rheoson.app.ui.icons.AppIcons
 import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
@@ -24,12 +25,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.rounded.MoreVert
-import androidx.compose.material.icons.rounded.NewReleases
-import androidx.compose.material.icons.rounded.PlayArrow
-import androidx.compose.material.icons.rounded.Refresh
-import androidx.compose.material.icons.rounded.Shuffle
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -129,8 +124,8 @@ fun NewReleasesScreen(
                 subtitle = stringResource(R.string.nr_sub),
                 onBack = onBack,
                 actions = {
-                    HeaderActionIcon(Icons.Rounded.Refresh, "Refresh", viewModel::refresh)
-                    HeaderActionIcon(Icons.Rounded.Shuffle, "Shuffle all", viewModel::shuffle)
+                    HeaderActionIcon(AppIcons.Refresh, "Refresh", viewModel::refresh)
+                    HeaderActionIcon(AppIcons.Shuffle, "Shuffle all", viewModel::shuffle)
                 },
             )
             },
@@ -170,7 +165,7 @@ fun NewReleasesScreen(
                             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Icon(
-                                        Icons.Rounded.NewReleases,
+                                        AppIcons.NewReleases,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.primary,
                                         modifier = Modifier.size(48.dp),
@@ -196,7 +191,7 @@ fun NewReleasesScreen(
                             Box(Modifier.fillMaxSize().padding(32.dp), contentAlignment = Alignment.Center) {
                                 Column(horizontalAlignment = Alignment.CenterHorizontally) {
                                     Icon(
-                                        Icons.Rounded.NewReleases,
+                                        AppIcons.NewReleases,
                                         contentDescription = null,
                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                         modifier = Modifier.size(44.dp),
@@ -236,7 +231,7 @@ fun NewReleasesScreen(
                                             modifier = Modifier.weight(1f),
                                             shape = CircleShape,
                                         ) {
-                                            Icon(Icons.Rounded.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
+                                            Icon(AppIcons.PlayArrow, contentDescription = null, modifier = Modifier.size(20.dp))
                                             Spacer(Modifier.width(6.dp))
                                             Text(stringResource(R.string.feed_play_all), fontWeight = FontWeight.Bold)
                                         }
@@ -245,7 +240,7 @@ fun NewReleasesScreen(
                                             modifier = Modifier.weight(1f),
                                             shape = CircleShape,
                                         ) {
-                                            Icon(Icons.Rounded.Shuffle, contentDescription = null, modifier = Modifier.size(18.dp))
+                                            Icon(AppIcons.Shuffle, contentDescription = null, modifier = Modifier.size(18.dp))
                                             Spacer(Modifier.width(6.dp))
                                             Text(stringResource(R.string.feed_shuffle), fontWeight = FontWeight.SemiBold)
                                         }
@@ -286,7 +281,7 @@ fun NewReleasesScreen(
                                                     name = track.title,
                                                     artist = track.artist,
                                                     embeddedUrl = track.artworkUrl,
-                                                    fallbackIcon = Icons.Rounded.NewReleases,
+                                                    fallbackIcon = AppIcons.NewReleases,
                                                     modifier = Modifier.fillMaxSize(),
                                                 )
                                                 if (isPlayingThis) {
@@ -316,7 +311,7 @@ fun NewReleasesScreen(
                                                     modifier = Modifier.size(36.dp),
                                                 ) {
                                                     Icon(
-                                                        Icons.Rounded.MoreVert,
+                                                        AppIcons.MoreVert,
                                                         contentDescription = stringResource(R.string.fpd_track_options_cd),
                                                         tint = MaterialTheme.colorScheme.onSurfaceVariant,
                                                         modifier = Modifier.size(18.dp),
