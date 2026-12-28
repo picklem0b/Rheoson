@@ -131,6 +131,16 @@ class SearchViewModel @Inject constructor(
         executeSearch(q)
     }
 
+    /** Explore chips always open genre songs, even from another search tab. */
+    fun searchGenre(genre: String) {
+        if (_uiState.value.tab != SearchTab.TRACKS) {
+            _uiState.update {
+                it.copy(tab = SearchTab.TRACKS, results = emptyList(), songSuggestions = emptyList())
+            }
+        }
+        executeSearch(genre)
+    }
+
     fun executeSearch(query: String) {
         val trimmed = query.trim()
         if (trimmed.isBlank()) return
@@ -250,7 +260,12 @@ class SearchViewModel @Inject constructor(
             historyRepository.add(query)
         }
         try {
-            val results = repository.search(tab, query)
+            val genre = if (tab == SearchTab.TRACKS) genreSuggestionForQuery(query) else null
+            val results = if (genre != null) {
+                repository.searchGenre(genre)
+            } else {
+                repository.search(tab, query)
+            }
             // Stale-response guard: discard if the user has typed something
             // new since this call was issued.
             if (lastIssuedQuery != query || _uiState.value.query.trim() != query.trim() || _uiState.value.tab != tab) return

@@ -24,6 +24,16 @@ class MoodsRepository @Inject constructor(
         parseMoodCategory(browse(browseId, params), api)
     }
 
+    /** Top songs for a genre tile, ordered from most to least popular. */
+    suspend fun fetchGenreSongs(genre: String): List<YouTubeMusicTrack> = withContext(Dispatchers.IO) {
+        val tileLabel = genreCategoryLabel(genre) ?: return@withContext emptyList()
+        val tile = fetchGroups().asSequence()
+            .flatMap { it.tiles.asSequence() }
+            .firstOrNull { it.label.equals(tileLabel, ignoreCase = true) }
+            ?: return@withContext emptyList()
+        parseMoodGenreSongs(browse(tile.browseId, tile.params), api)
+    }
+
     private suspend fun browse(browseId: String, params: String? = null): JsonObject {
         val authenticated = ytAuth.awaitLoadedConnection().isConnected
         val root = try {

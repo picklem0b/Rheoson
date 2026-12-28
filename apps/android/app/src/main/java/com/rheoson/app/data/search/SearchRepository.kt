@@ -9,6 +9,7 @@ import com.rheoson.app.data.localmusic.LocalOfflineRepository
 import com.rheoson.app.data.playlist.PlaylistRepository
 import com.rheoson.app.data.local.awaitLoadedSession
 import com.rheoson.app.data.music.InnerTubeMusicApi
+import com.rheoson.app.data.music.MoodsRepository
 import com.rheoson.app.data.music.YouTubeMusicTrack
 import com.rheoson.app.data.repository.RelatedGraphRepository
 import kotlinx.coroutines.CancellationException
@@ -49,6 +50,7 @@ data class SearchResultItem(
 @Singleton
 class SearchRepository @Inject constructor(
     private val innerTube: InnerTubeMusicApi,
+    private val moodsRepository: MoodsRepository,
     private val relatedGraph: RelatedGraphRepository,
     private val http: OkHttpClient,
     private val playlistRepository: PlaylistRepository,
@@ -97,17 +99,7 @@ class SearchRepository @Inject constructor(
         }
 
         val results = when (tab) {
-            SearchTab.TRACKS -> innerTube.searchSongs(trimmed).map { track ->
-                SearchResultItem(
-                    name = track.title,
-                    artist = track.artist,
-                    artworkUrl = track.artworkUrl,
-                    subtitle = track.album,
-                    videoId = track.videoId,
-                    entityId = track.videoId,
-                    durationMs = track.durationSeconds?.takeIf { it > 0 }?.times(1_000L),
-                )
-            }
+            SearchTab.TRACKS -> innerTube.searchSongs(trimmed).map { it.toSearchResultItem() }
             SearchTab.LOCAL -> searchLocal(trimmed)
             SearchTab.ARTISTS -> innerTube.searchArtists(trimmed).map { artist ->
                 SearchResultItem(
@@ -165,6 +157,45 @@ class SearchRepository @Inject constructor(
         }
         return results
     }
+
+    /** Top songs for an explore genre, ordered by popularity when YouTube Music provides counts. */
+    suspend fun searchGenre(genre: String): List<SearchResultItem> {
+        val trimmed = genre.trim()
+        if (trimmed.isBlank()) return emptyList()
+        val cacheKey = "GENRE:${trimmed.lowercase()}"
+        synchronized(cacheLock) {
+            searchCache[cacheKey]?.let { return it }
+        }
+        val categorySongs = try {
+            moodsRepository.fetchGenreSongs(trimmed)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (_: Exception) {
+            emptyList()
+        }
+        val tracks = if (categorySongs.isNotEmpty()) {
+            categorySongs
+        } else {
+            innerTube.searchSongs("$trimmed songs", limit = 30)
+        }
+        val results = tracks.map { it.toSearchResultItem() }.filter { it.name.isNotBlank() }
+        if (results.isNotEmpty()) {
+            synchronized(cacheLock) {
+                searchCache[cacheKey] = results
+            }
+        }
+        return results
+    }
+
+    private fun YouTubeMusicTrack.toSearchResultItem(): SearchResultItem = SearchResultItem(
+        name = title,
+        artist = artist,
+        artworkUrl = artworkUrl,
+        subtitle = album,
+        videoId = videoId,
+        entityId = videoId,
+        durationMs = durationSeconds?.takeIf { it > 0 }?.times(1_000L),
+    )
 
     private suspend fun searchLocal(query: String): List<SearchResultItem> {
         val localTracks = playlistRepository.getLocalSongs()?.tracks.orEmpty()

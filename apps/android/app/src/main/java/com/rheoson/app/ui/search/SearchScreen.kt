@@ -144,12 +144,6 @@ import androidx.compose.ui.graphics.SolidColor
 
 private val SearchHeaderShape = RoundedCornerShape(bottomStart = 24.dp, bottomEnd = 24.dp)
 
-private val EXPLORE_GENRES = listOf(
-    "Pop", "Rock", "Hip-Hop", "Lo-Fi", "Electronic", "Indie",
-    "R&B", "Bollywood", "Jazz", "Metal", "Acoustic", "Chill",
-    "Anime", "Classical", "Synthwave",
-)
-
 /**
  * YouTube Music styled search experience with live auto-complete suggestions,
  * persistent search history, top result card, explore tags, and 4 tabs.
@@ -561,7 +555,7 @@ fun SearchScreen(
                                         AssistChip(
                                             onClick = {
                                                 focusManager.clearFocus()
-                                                viewModel.executeSearch(genre)
+                                                viewModel.searchGenre(genre)
                                             },
                                             label = { Text(genre, style = MaterialTheme.typography.labelLarge) },
                                             colors = AssistChipDefaults.assistChipColors(
