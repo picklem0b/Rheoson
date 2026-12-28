@@ -786,6 +786,7 @@
     <string name="pl_create_cd">Create custom playlist</string>
     <string name="pl_sort_cd">Sort playlists</string>
     <string name="pl_sort_label">Sort</string>
+    <string name="pl_import_label">Import</string>
     <string name="pl_import_title">Import playlists</string>
     <string name="pl_import_sub">Bring playlists from Spotify or YouTube Music into Rheoson</string>
     <string name="pl_pinned_cd">Pinned</string>

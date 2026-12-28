@@ -76,6 +76,25 @@ jobs:
             -Dkotlin.daemon.jvmargs="-Xmx3g -XX:+UseParallelGC" \
             --parallel --build-cache --max-workers=4 --stacktrace
 
+      - name: Verify APK uses the stable signing keystore
+        if: env.DEBUG_KEYSTORE_BASE64 != ''
+        working-directory: apps/android
+        run: |
+          printf '%s' "$DEBUG_KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/debug.keystore"
+          EXPECTED=$({ keytool -list -v -keystore "$RUNNER_TEMP/debug.keystore" -alias "$DEBUG_KEY_ALIAS" -storepass "$DEBUG_KEYSTORE_PASSWORD" 2>&1 || true; } | sed -n 's/.*SHA256: *//p' | head -n1 | tr -d ':' | tr 'A-F' 'a-f')
+          if [ -z "$EXPECTED" ]; then
+            echo "::error::Could not read the stable keystore SHA-256 (check alias and password secrets)."
+            exit 1
+          fi
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -name apksigner -type f | sort -V | tail -n1)
+          ACTUAL=$("$APKSIGNER" verify --print-certs app/build/outputs/apk/debug/app-debug.apk | sed -n 's/.*SHA-256 digest: *//p' | head -n1 | tr -d ':' | tr 'A-F' 'a-f')
+          echo "Keystore SHA-256: $EXPECTED"
+          echo "APK signer SHA-256: $ACTUAL"
+          if [ "$EXPECTED" != "$ACTUAL" ]; then
+            echo "::error::APK is not signed with the stable keystore; updates would fail."
+            exit 1
+          fi
+
       - name: Run UI verification tests
         working-directory: apps/android
         run: |

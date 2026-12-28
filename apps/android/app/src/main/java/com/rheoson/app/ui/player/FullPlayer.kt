@@ -328,6 +328,7 @@ import com.rheoson.app.ui.support.LocalSupportPrompt
 import com.rheoson.app.ui.support.SupportPromptArtwork
 import com.rheoson.app.ui.common.PlaylistCover
 import com.rheoson.app.ui.common.TrackContextMenuSheet
+import com.rheoson.app.ui.common.TrackLinkViewModel
 import com.rheoson.app.ui.common.TrackMenuCapabilities
 import com.rheoson.app.ui.common.TrackMenuTarget
 import com.rheoson.app.ui.common.GroupGap
@@ -674,12 +675,21 @@ internal fun FullPlayer(
     // with Palette; any failure leaves the standard surface gradient.
     val context = LocalContext.current
     val artworkViewModel: ArtworkViewModel = hiltViewModel()
+    val trackLinkViewModel: TrackLinkViewModel = hiltViewModel()
     val artworkKey = remember(track.title, track.artist) { ArtworkNormalizer.cacheKey(track.title, track.artist) }
     val onlineAmbientUrl by remember(artworkKey) {
         artworkViewModel.resolved.map { it[artworkKey] }.distinctUntilChanged()
     }.collectAsStateWithLifecycle(initialValue = artworkViewModel.resolved.value[artworkKey])
     // Local songs: the cover embedded in the user's file wins over online art.
     val resolvedAmbientUrl = if (track.artworkUrl?.startsWith("file://") == true) null else onlineAmbientUrl
+    val onShareTrack: () -> Unit = {
+        trackLinkViewModel.shareYouTubeLink(
+            title = track.title,
+            artist = track.artist,
+            existingVideoId = track.videoId,
+            url = track.playbackUrl,
+        )
+    }
 
     var ambientPrimary by remember(track.videoId, track.artworkUrl, track.title, track.artist) { mutableStateOf<Color?>(null) }
     LaunchedEffect(track.videoId, track.artworkUrl, track.title, track.artist, resolvedAmbientUrl) {
@@ -1851,6 +1861,7 @@ internal fun FullPlayer(
                                     onOpenSignalPath = openBadge,
                                     autoMixUi = autoMixUi,
                                     onOpenAudioControls = { showAudioControls = true },
+                                    onShare = onShareTrack,
                                     isVideoActive = isVideoActive,
                                     onCloseVideo = {
                                         videoFullBleedOverride = null
@@ -2449,6 +2460,8 @@ internal fun FullPlayer(
                                         player = player,
                                         isTranslucent = isControlsTranslucent,
                                         onOpenAudioControls = { showAudioControls = true },
+                                        onShare = onShareTrack,
+                                        onOpenQueue = { onTabChange(FullPlayerTab.QUEUE) },
                                         modifier = Modifier.padding(top = 4.dp),
                                     )
                                 }

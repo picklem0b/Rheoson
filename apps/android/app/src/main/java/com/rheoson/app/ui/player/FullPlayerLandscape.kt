@@ -369,6 +369,7 @@ internal fun FullPlayerLandscape(
     onOpenSignalPath: () -> Unit = {},
     autoMixUi: AutoMixPopupState,
     onOpenAudioControls: () -> Unit = {},
+    onShare: () -> Unit = {},
     isVideoActive: Boolean = false,
     onCloseVideo: () -> Unit = {},
     onEnterFullscreen: () -> Unit = {},
@@ -585,6 +586,8 @@ internal fun FullPlayerLandscape(
                 player = player,
                 isTranslucent = overlayControls,
                 onOpenAudioControls = onOpenAudioControls,
+                onShare = onShare,
+                onOpenQueue = { onTabChange(FullPlayerTab.QUEUE) },
                 modifier = Modifier.padding(top = 4.dp),
             )
         }

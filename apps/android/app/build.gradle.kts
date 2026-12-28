@@ -263,8 +263,8 @@ android {
         buildConfigField("String", "POSTHOG_HOST", "\"$posthogHost\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 66
-        versionName = "3.5.42"
+        versionCode = 67
+        versionName = "3.5.43"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
