@@ -6,6 +6,7 @@ import com.rheoson.app.data.generate.youtubeVideoIdOrNull
 import com.rheoson.app.data.local.db.DownloadedTrackDao
 import com.rheoson.app.data.localmusic.LocalOfflineRepository
 import com.rheoson.app.data.ytmusic.YtMusicAuthManager
+import com.rheoson.app.diagnostics.AnalyticsReporting
 import com.rheoson.app.playback.PlayableTrack
 import com.rheoson.app.playback.isLocalTrack
 import com.rheoson.app.playback.toGeneratedTrack
@@ -62,35 +63,60 @@ class TrackLikeController @Inject constructor(
     /** Flips the local heart. Returns the new state; throws when storage could not be updated. */
     suspend fun toggle(track: PlayableTrack): Boolean {
         val localUrl = deviceLocalUrl(track)
-        if (localUrl != null) {
+        val liked = if (localUrl != null) {
             // A downloaded copy stays tied to its Liked Songs entry in both directions.
-            if (isInLikedSongs(track) || isDownloadedCopy(track)) return setLiked(track, !isLiked(track))
-            return localOfflineRepository.toggleLike(localUrl)
+            if (isInLikedSongs(track) || isDownloadedCopy(track)) {
+                val desired = !isLiked(track)
+                applyLocalLike(track, localUrl, desired)
+                desired
+            } else {
+                localOfflineRepository.toggleLike(localUrl)
+            }
+        } else {
+            likedSongsManager.toggle(track.onlineSong())
         }
-        return likedSongsManager.toggle(track.onlineSong())
+        reportLike(liked, track, "toggle")
+        return liked
     }
 
     /** Idempotent local like for artwork double-tap: it never unlikes. */
     suspend fun like(track: PlayableTrack): Boolean {
         val localUrl = deviceLocalUrl(track)
-        if (localUrl != null) {
+        val liked = if (localUrl != null) {
             localOfflineRepository.setLiked(localUrl, true)
             if (isDownloadedCopy(track)) likedSongsManager.like(track.onlineSong())
-            return true
+            true
+        } else {
+            likedSongsManager.like(track.onlineSong())
         }
-        return likedSongsManager.like(track.onlineSong())
+        reportLike(liked, track, "double_tap")
+        return liked
     }
 
     /** Idempotent media rating / explicit like command. */
     suspend fun setLiked(track: PlayableTrack, liked: Boolean): Boolean {
         val localUrl = deviceLocalUrl(track)
-        if (localUrl != null) {
-            localOfflineRepository.setLiked(localUrl, liked)
-            if (!liked && isInLikedSongs(track)) likedSongsManager.setLiked(track.onlineSong(), false)
-            else if (liked && isDownloadedCopy(track)) likedSongsManager.setLiked(track.onlineSong(), true)
-            return liked
+        val result = if (localUrl != null) {
+            applyLocalLike(track, localUrl, liked)
+            liked
+        } else {
+            likedSongsManager.setLiked(track.onlineSong(), liked)
         }
-        return likedSongsManager.setLiked(track.onlineSong(), liked)
+        reportLike(result, track, "set")
+        return result
+    }
+
+    private suspend fun applyLocalLike(track: PlayableTrack, localUrl: String, liked: Boolean) {
+        localOfflineRepository.setLiked(localUrl, liked)
+        if (!liked && isInLikedSongs(track)) likedSongsManager.setLiked(track.onlineSong(), false)
+        else if (liked && isDownloadedCopy(track)) likedSongsManager.setLiked(track.onlineSong(), true)
+    }
+
+    private fun reportLike(liked: Boolean, track: PlayableTrack, action: String) {
+        AnalyticsReporting.capture(
+            if (liked) "track_liked" else "track_unliked",
+            mapOf("action" to action, "is_local" to isDeviceLocalTrack(track)),
+        )
     }
 
     /** A local file that matches a download is the downloaded copy of an online song, not a user's own file. */

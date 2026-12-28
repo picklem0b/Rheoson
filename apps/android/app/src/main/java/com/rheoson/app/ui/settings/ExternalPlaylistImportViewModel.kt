@@ -1,5 +1,7 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.diagnostics.AnalyticsReporting
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rheoson.app.data.playlist.AppleMusicPlaylistImporter
@@ -270,6 +272,7 @@ class ExternalPlaylistImportViewModel @Inject constructor(
             return
         }
 
+        AnalyticsReporting.capture("playlist_import_started", mapOf("source" to "external"))
         viewModelScope.launch {
             _uiState.update {
                 it.copy(isImporting = true, progress = "Importing playlist...", errorMessage = null)
@@ -282,6 +285,15 @@ class ExternalPlaylistImportViewModel @Inject constructor(
                     importManager.importExternalPlaylist(raw.trim())
                 }
                 val skipped = (result.totalRows - result.matchedCount).coerceAtLeast(0)
+                AnalyticsReporting.capture(
+                    "playlist_import_succeeded",
+                    mapOf(
+                        "source" to if (isLiked) "spotify_liked" else "external",
+                        "matched_count" to result.matchedCount,
+                        "skipped_count" to skipped,
+                        "total_count" to result.totalRows,
+                    ),
+                )
                 _uiState.update {
                     it.copy(
                         isImporting = false,
@@ -294,6 +306,7 @@ class ExternalPlaylistImportViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                AnalyticsReporting.captureError("playlist_import_failed", e, mapOf("source" to "external"))
                 _uiState.update {
                     it.copy(
                         isImporting = false,

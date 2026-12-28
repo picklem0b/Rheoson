@@ -208,6 +208,7 @@ class MusicPlayer @Inject constructor(
     private var localListenedMs = 0L
     private var localListenPositionMs = 0L
     private var localListenTickMs = 0L
+    @Volatile private var analyticsWasPlaying = false
 
     private class VpnYoutubeLoginRequiredException(message: String) : java.io.IOException(message)
 
@@ -1171,6 +1172,18 @@ class MusicPlayer @Inject constructor(
         } else 1.0
         val completedNaturally = reason == Player.MEDIA_ITEM_TRANSITION_REASON_AUTO || playedRatio >= 0.85
         val wasSkip = !completedNaturally
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "track_listened",
+            mapOf(
+                "completed" to completedNaturally,
+                "skipped" to wasSkip,
+                "played_ratio" to playedRatio,
+                "media_type" to previousTrack.mediaType.name.lowercase(),
+                "source" to _state.value.sourceLabel,
+                "title" to previousTrack.title.take(100),
+                "artist" to previousTrack.artist.take(100),
+            ),
+        )
         applicationScope.launch(Dispatchers.IO) {
             val repo = songPlayStatsRepository.get()
             repo.recordListenedMs(
@@ -1308,6 +1321,19 @@ class MusicPlayer @Inject constructor(
             }
         }
         override fun onIsPlayingChanged(isPlaying: Boolean) {
+            if (isPlaying != analyticsWasPlaying) {
+                val snapshot = _state.value
+                com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                    if (isPlaying) "playback_started" else "playback_paused",
+                    mapOf(
+                        "source" to snapshot.sourceLabel,
+                        "is_local" to (snapshot.current?.isLocalTrack() == true),
+                        "position_ms" to snapshot.positionMs,
+                        "track_title" to snapshot.current?.title?.take(100).orEmpty(),
+                    ),
+                )
+                analyticsWasPlaying = isPlaying
+            }
             musicHapticsController.onIsPlayingChanged(isPlaying)
             outgoingPlayer?.playWhenReady = isPlaying
             if (isPlaying) {
@@ -1403,6 +1429,10 @@ class MusicPlayer @Inject constructor(
                         "source" to _state.value.sourceLabel,
                         "media_type" to currentTrack.mediaType.name.lowercase(),
                         "offline" to (currentTrack.isLocalTrack() || mediaItem.mediaId.startsWith("local:")),
+                        "lossless" to _state.value.isLossless,
+                        "title" to currentTrack.title.take(100),
+                        "artist" to currentTrack.artist.take(100),
+                        "album" to currentTrack.album?.take(100).orEmpty(),
                     ),
                 )
             }
@@ -1501,6 +1531,17 @@ class MusicPlayer @Inject constructor(
             val currentPos = player.currentPosition.coerceAtLeast(0)
             android.util.Log.e("MusicPlayer", "Playback ERROR on track '${currentTrack?.title}': code=${error.errorCodeName} (${error.errorCode}), msg=${error.message}, pos=${currentPos}ms", error)
             PlaybackDiagnostics.event("Player", "error '${currentTrack?.title?.take(48)}' at ${currentPos}ms: ${error.errorCodeName} ${error.cause?.javaClass?.simpleName.orEmpty()}")
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                "playback_error",
+                mapOf(
+                    "error_code" to error.errorCodeName,
+                    "http_status" to (error.httpStatusCodeOrNull() ?: 0),
+                    "is_local" to (currentTrack?.isLocalTrack() == true),
+                    "position_ms" to currentPos,
+                    "media_type" to currentTrack?.mediaType?.name?.lowercase().orEmpty(),
+                    "source" to _state.value.sourceLabel,
+                ),
+            )
             // A track that demonstrably played must never be auto-skipped as
             // "unavailable": mid-stream failures (throttled/rotated URLs,
             // network blips) are transient, while genuinely dead tracks fail
@@ -4047,6 +4088,14 @@ class MusicPlayer @Inject constructor(
         preloadJob?.cancel()
         preloadJob = null
         val target = positionMs.coerceAtLeast(0)
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "playback_seeked",
+            mapOf(
+                "target_ms" to target,
+                "from_ms" to _state.value.positionMs,
+                "duration_ms" to _state.value.durationMs,
+            ),
+        )
         val now = SystemClock.elapsedRealtime()
         lastSeekTargetMs = target
         lastSeekAtElapsedMs = now
@@ -4491,6 +4540,7 @@ class MusicPlayer @Inject constructor(
 
     fun setShuffleEnabled(enabled: Boolean) = onMain {
         if (isShuffleActive() == enabled && _state.value.shuffleEnabled == enabled) return@onMain
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture("shuffle_changed", mapOf("enabled" to enabled))
         cancelCrossfade()
         logicalShuffleEnabled = enabled
         if (isCasting) {
@@ -4610,6 +4660,16 @@ class MusicPlayer @Inject constructor(
             Player.REPEAT_MODE_ONE, Player.REPEAT_MODE_ALL -> mode
             else -> Player.REPEAT_MODE_OFF
         }
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "repeat_mode_changed",
+            mapOf(
+                "mode" to when (supportedMode) {
+                    Player.REPEAT_MODE_ONE -> "one"
+                    Player.REPEAT_MODE_ALL -> "all"
+                    else -> "off"
+                },
+            ),
+        )
         if (isCasting) {
             _state.update { it.copy(repeatMode = supportedMode) }
             persistPlaybackSession()
@@ -4663,6 +4723,7 @@ class MusicPlayer @Inject constructor(
 
     fun setSpeed(speed: Float) = onMain {
         val currentPitch = runCatching { player.playbackParameters.pitch }.getOrDefault(_state.value.pitch)
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture("playback_speed_changed", mapOf("speed" to speed))
         setPlaybackParameters(speed, currentPitch)
     }
 
@@ -4680,6 +4741,7 @@ class MusicPlayer @Inject constructor(
 
     fun setSleepTimerMinutes(minutes: Int) = onMain {
         if (minutes < 0) return@onMain
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture("sleep_timer_set", mapOf("minutes" to minutes))
         sleepTimerStep = SLEEP_TIMER_MINUTES.indexOf(minutes).coerceAtLeast(0)
         sleepTimerDeadlineMs = minutes.takeIf { it > 0 }
             ?.let { SystemClock.elapsedRealtime() + it * 60_000L }

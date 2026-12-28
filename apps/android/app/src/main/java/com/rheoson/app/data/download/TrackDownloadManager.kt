@@ -501,6 +501,9 @@ class TrackDownloadManager internal constructor(
         reconnectGenerations.remove(key)?.incrementAndGet()
         val job = activeJobs.remove(key)
         job?.cancel()
+        if (job != null) {
+            AnalyticsReporting.capture("download_cancelled", mapOf("source" to "user"))
+        }
 
         // Clean up partial media entry/file
         activeUris.remove(key)?.let { uri ->
@@ -1788,6 +1791,7 @@ class TrackDownloadManager internal constructor(
                 // to escape as an uncaught Error and kill the whole process.
                 // Fail just this download instead so the app survives.
                 android.util.Log.e("TrackDownloadManager", "Out of memory downloading $title", oom)
+                AnalyticsReporting.capture("download_failed", mapOf("error" to "OutOfMemoryError"))
                 destinationUri?.let { runCatching { context.contentResolver.delete(it, null, null) } }
                 destinationFile?.let { runCatching { if (it.exists()) it.delete() } }
                 updateProgress(

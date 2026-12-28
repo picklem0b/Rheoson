@@ -123,11 +123,15 @@ class PlaylistViewModel @Inject constructor(
     }
 
     fun renameOfflinePlaylist(playlistId: String, newName: String) {
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture("playlist_renamed", mapOf("playlist_kind" to "offline"))
         viewModelScope.launch { localOfflineRepository.renamePlaylist(playlistId, newName) }
     }
 
     fun deleteOfflinePlaylist(playlistId: String) {
-        viewModelScope.launch { localOfflineRepository.deletePlaylist(playlistId) }
+        viewModelScope.launch {
+            localOfflineRepository.deletePlaylist(playlistId)
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture("playlist_deleted", mapOf("playlist_kind" to "offline"))
+        }
     }
 
     fun openDownloads() {
@@ -464,6 +468,7 @@ class PlaylistViewModel @Inject constructor(
         if (title.isBlank()) return
         viewModelScope.launch {
             val playlist = playlistRepository.createCustom(title)
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture("playlist_created", mapOf("playlist_kind" to "custom"))
             _uiState.update {
                 it.copy(
                     createDialogVisible = false,
@@ -483,6 +488,7 @@ class PlaylistViewModel @Inject constructor(
         if (title.isBlank()) return
         viewModelScope.launch {
             playlistRepository.rename(id, title)
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture("playlist_renamed", mapOf("playlist_kind" to "local"))
             _uiState.update { it.copy(renamePlaylistId = null, toastMessage = "Playlist renamed") }
             load()
         }
@@ -700,6 +706,10 @@ class PlaylistViewModel @Inject constructor(
             if (id >= 0L) localMusicLibrary.cleanupOrphansAsync()
 
             if (deleted) {
+                com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                    "playlist_deleted",
+                    mapOf("playlist_kind" to if (id < 0L) "youtube" else "local"),
+                )
                 _uiState.update { state ->
                     state.copy(
                         deleteConfirmForPlaylistId = null,
@@ -742,6 +752,12 @@ class PlaylistViewModel @Inject constructor(
         viewModelScope.launch {
             val deletedIds = withContext(NonCancellable) { ids.filterTo(mutableSetOf()) { deletePlaylist(it) } }
             val failed = ids.size - deletedIds.size
+            if (deletedIds.isNotEmpty()) {
+                com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                    "playlist_deleted",
+                    mapOf("playlist_kind" to "bulk", "deleted_count" to deletedIds.size, "failed_count" to failed),
+                )
+            }
             localMusicLibrary.cleanupOrphansAsync()
             _uiState.update { state ->
                 state.copy(
@@ -769,6 +785,14 @@ class PlaylistViewModel @Inject constructor(
         val filename = exportFilename(playlist, format)
         val content = exportContent(playlist, format)
         fileExportHelper.saveToDocuments(filename, content)
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "playlist_exported",
+            mapOf(
+                "format" to format.name.lowercase(),
+                "action" to "save",
+                "track_count" to playlist.tracks.size,
+            ),
+        )
         _uiState.update { it.copy(exportSheetForPlaylistId = null, toastMessage = "Saved $filename") }
     }
 
@@ -830,10 +854,23 @@ class PlaylistViewModel @Inject constructor(
             val export = PlaylistExportFormat.toM3u8(playlist.title, playlist.tracks)
             try {
                 fileExportHelper.writeTextToUri(uri, export.content)
+                com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                    "playlist_exported",
+                    mapOf(
+                        "format" to "m3u8",
+                        "action" to "save",
+                        "track_count" to export.exportedCount,
+                    ),
+                )
                 _uiState.update { it.copy(toastMessage = m3u8SavedMessage(pending.suggestedFilename, export)) }
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (e: Exception) {
+                com.rheoson.app.diagnostics.AnalyticsReporting.captureError(
+                    "playlist_export_failed",
+                    e,
+                    mapOf("format" to "m3u8", "action" to "save"),
+                )
                 _uiState.update { it.copy(toastMessage = "Couldn't save ${pending.suggestedFilename}. Try again.") }
             }
         }
@@ -892,6 +929,14 @@ class PlaylistViewModel @Inject constructor(
                 return
             }
             fileExportHelper.shareFile(exportFilename(playlist, ExportFormat.M3U8), export.content, "audio/x-mpegurl")
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                "playlist_exported",
+                mapOf(
+                    "format" to "m3u8",
+                    "action" to "share",
+                    "track_count" to export.exportedCount,
+                ),
+            )
             _uiState.update {
                 it.copy(
                     exportSheetForPlaylistId = null,
@@ -906,6 +951,14 @@ class PlaylistViewModel @Inject constructor(
         val content = exportContent(playlist, format)
         val mime = if (format == ExportFormat.CSV) "text/csv" else "audio/x-mpegurl"
         fileExportHelper.shareFile(filename, content, mime)
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "playlist_exported",
+            mapOf(
+                "format" to format.name.lowercase(),
+                "action" to "share",
+                "track_count" to playlist.tracks.size,
+            ),
+        )
         _uiState.update { it.copy(exportSheetForPlaylistId = null) }
     }
 
@@ -1006,6 +1059,10 @@ class PlaylistViewModel @Inject constructor(
                     },
                 )
             }
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                "playlist_download_started",
+                mapOf("queued_count" to queued, "skipped_count" to skipped),
+            )
             if (queued > 0) {
                 routeNavigator.navigateTo(com.rheoson.app.ui.navigation.Screen.Downloads.route)
             }
@@ -1025,6 +1082,10 @@ class PlaylistViewModel @Inject constructor(
                     cancelled++
                 }
             }
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                "playlist_download_cancelled",
+                mapOf("cancelled_count" to cancelled),
+            )
             _uiState.update {
                 it.copy(
                     toastMessage = if (cancelled > 0) "Cancelled $cancelled downloads" else "No active downloads in playlist",

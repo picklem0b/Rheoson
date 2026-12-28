@@ -1,5 +1,7 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.diagnostics.AnalyticsReporting
+
 import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
@@ -51,9 +53,11 @@ class SpotifyLoginViewModel @Inject constructor(
      * be used says so instead of leaving every later lookup to fail quietly.
      */
     fun saveSpdc(value: String, onDone: (Outcome) -> Unit) {
+        AnalyticsReporting.capture("spotify_connect_attempted", mapOf("method" to "cookie"))
         viewModelScope.launch {
             val saved = runCatching { spotifyPreferences.saveSpdc(value) }.isSuccess
             if (!saved) {
+                AnalyticsReporting.capture("spotify_connect_failed", mapOf("reason" to "store_failed"))
                 onDone(Outcome.FAILED)
                 return@launch
             }
@@ -62,10 +66,12 @@ class SpotifyLoginViewModel @Inject constructor(
                 ?.isNotBlank() == true
             if (!usable) {
                 Log.w(TAG, "The session cookie was stored but Spotify would not turn it into a token")
+                AnalyticsReporting.capture("spotify_connect_failed", mapOf("reason" to "session_refused"))
                 spotifyPreferences.clearConnection()
                 onDone(Outcome.SESSION_REFUSED)
                 return@launch
             }
+            AnalyticsReporting.capture("spotify_connect_succeeded")
             onDone(Outcome.CONNECTED)
         }
     }
@@ -73,6 +79,7 @@ class SpotifyLoginViewModel @Inject constructor(
     fun clearConnection() {
         viewModelScope.launch {
             spotifyPreferences.clearConnection()
+            AnalyticsReporting.capture("spotify_disconnected")
         }
     }
 

@@ -36,6 +36,7 @@ import com.rheoson.app.data.scrobbler.ListenBrainzClient
 import com.rheoson.app.data.scrobbler.ScrobblerAccount
 import com.rheoson.app.playback.MusicPlayer
 import com.rheoson.app.data.repository.ThemeUiState
+import com.rheoson.app.diagnostics.AnalyticsReporting
 import com.rheoson.app.playback.NativeAudioEngine
 import com.rheoson.app.util.FileExportHelper
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -400,6 +401,7 @@ class SettingsViewModel @Inject constructor(
         viewModelScope.launch(if (durable) kotlinx.coroutines.NonCancellable else kotlin.coroutines.EmptyCoroutineContext) {
             try {
                 block()
+                AnalyticsReporting.capture("setting_changed", mapOf("action" to action))
             } catch (cancellation: CancellationException) {
                 throw cancellation
             } catch (error: Exception) {
@@ -1202,6 +1204,7 @@ class SettingsViewModel @Inject constructor(
             // Session last: clearing it navigates to login and can cancel this
             // scope, which used to interrupt the reset halfway through.
             sessionPreferences.clearAll()
+            AnalyticsReporting.capture("data_cleared")
             _uiState.update { it.copy(showClearAllConfirm = false) }
             onComplete()
         }
@@ -1219,8 +1222,10 @@ class SettingsViewModel @Inject constructor(
                 }
                 val bytesWritten = fileExportHelper.writeTextToUri(uri, json)
                 runCatching { playlistRepository.exportPublicMirror() }
+                AnalyticsReporting.capture("backup_exported", mapOf("size_kb" to (bytesWritten / 1024)))
                 _uiState.update { it.copy(toastMessage = appContext.getString(com.rheoson.app.R.string.toast_backup_ok, bytesWritten / 1024)) }
             } catch (e: Exception) {
+                AnalyticsReporting.captureError("backup_export_failed", e)
                 _uiState.update { it.copy(toastMessage = appContext.getString(com.rheoson.app.R.string.toast_backup_fail, e.localizedMessage ?: e.message)) }
             }
         }

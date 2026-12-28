@@ -1,5 +1,7 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.diagnostics.AnalyticsReporting
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rheoson.app.data.music.InnerTubeMusicApi
@@ -296,6 +298,10 @@ class YouTubePlaylistImportViewModel @Inject constructor(
         onSuccess: (List<SavedPlaylist>) -> Unit,
     ) {
         if (selectedIds.isEmpty() || _uiState.value.isImporting) return
+        AnalyticsReporting.capture(
+            "playlist_import_started",
+            mapOf("source" to "youtube", "playlist_count" to selectedIds.size, "has_preview" to (preview != null)),
+        )
         _uiState.update { it.copy(isImporting = true, importProgress = "Starting import...") }
 
         viewModelScope.launch {
@@ -339,6 +345,14 @@ class YouTubePlaylistImportViewModel @Inject constructor(
                     }
                 }
 
+                AnalyticsReporting.capture(
+                    "playlist_import_succeeded",
+                    mapOf(
+                        "source" to "youtube",
+                        "playlist_count" to savedList.size,
+                        "requested_count" to selectedIds.size,
+                    ),
+                )
                 _uiState.update {
                     it.copy(
                         isImporting = false,
@@ -350,6 +364,7 @@ class YouTubePlaylistImportViewModel @Inject constructor(
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
+                AnalyticsReporting.captureError("playlist_import_failed", e, mapOf("source" to "youtube"))
                 _uiState.update {
                     it.copy(
                         isImporting = false,

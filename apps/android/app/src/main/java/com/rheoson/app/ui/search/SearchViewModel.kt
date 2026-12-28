@@ -107,7 +107,16 @@ class SearchViewModel @Inject constructor(
     }
 
     fun setTab(tab: SearchTab) {
-        if (_uiState.value.tab == tab) return
+        val from = _uiState.value.tab
+        if (from == tab) return
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "search_tab_changed",
+            mapOf(
+                "from" to from.name.lowercase(),
+                "to" to tab.name.lowercase(),
+                "has_query" to _uiState.value.query.isNotBlank(),
+            ),
+        )
         _uiState.update {
             it.copy(
                 tab = tab,
@@ -133,6 +142,10 @@ class SearchViewModel @Inject constructor(
 
     /** Explore chips always open genre songs, even from another search tab. */
     fun searchGenre(genre: String) {
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "search_genre_selected",
+            mapOf("genre" to genre),
+        )
         if (_uiState.value.tab != SearchTab.TRACKS) {
             _uiState.update {
                 it.copy(tab = SearchTab.TRACKS, results = emptyList(), songSuggestions = emptyList())
@@ -148,7 +161,9 @@ class SearchViewModel @Inject constructor(
             "search",
             mapOf(
                 "tab" to _uiState.value.tab.name.lowercase(),
+                "query" to trimmed.take(80),
                 "query_length" to trimmed.length,
+                "genre_search" to (genreSuggestionForQuery(trimmed) != null),
             ),
         )
         debounceJob?.cancel()
@@ -185,6 +200,14 @@ class SearchViewModel @Inject constructor(
     fun playResult(item: SearchResultItem) {
         searchQueueJob?.cancel()
         val tab = _uiState.value.tab
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+            "search_result_opened",
+            mapOf(
+                "tab" to tab.name.lowercase(),
+                "offline_playlist" to (item.entityId?.startsWith("offline_playlist:") == true),
+                "has_artist" to !item.artist.isNullOrBlank(),
+            ),
+        )
         when (tab) {
             SearchTab.TRACKS -> {
                 val selected = item.toPlayableTrack()
@@ -276,12 +299,27 @@ class SearchViewModel @Inject constructor(
                     songSuggestions = if (tab == SearchTab.TRACKS) results.take(5) else emptyList(),
                 )
             }
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture(
+                "search_results",
+                mapOf(
+                    "tab" to tab.name.lowercase(),
+                    "query_length" to query.length,
+                    "genre_search" to (genre != null),
+                    "result_count" to results.size,
+                    "has_results" to results.isNotEmpty(),
+                ),
+            )
             if (tab == SearchTab.TRACKS) {
                 musicPlayer.warmLikelyPlays(results.map { it.toPlayableTrack() })
             }
         } catch (e: Exception) {
             if (e is CancellationException) throw e
             if (lastIssuedQuery != query || _uiState.value.query.trim() != query.trim() || _uiState.value.tab != tab) return
+            com.rheoson.app.diagnostics.AnalyticsReporting.captureError(
+                "search_failed",
+                e,
+                mapOf("tab" to tab.name.lowercase(), "genre_search" to (tab == SearchTab.TRACKS && genreSuggestionForQuery(query) != null)),
+            )
             _uiState.update { it.copy(status = SearchStatus.EMPTY, results = emptyList()) }
         }
     }

@@ -121,8 +121,12 @@ class YtMusicAuthManager @Inject constructor(
      *  wipes the WebView's own cookie jar so a later sign-in can never
      *  auto-capture the previous account's stale session. */
     suspend fun signOut() {
+        val wasConnected = _connection.value.isConnected
         _connection.value = YtConnection.DISCONNECTED
         preferences.clearConnection()
+        if (wasConnected) {
+            com.rheoson.app.diagnostics.AnalyticsReporting.capture("youtube_disconnected")
+        }
         runCatching {
             withContext(Dispatchers.Main) {
                 val cm = CookieManager.getInstance()

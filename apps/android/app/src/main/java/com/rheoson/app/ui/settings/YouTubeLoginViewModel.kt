@@ -1,5 +1,7 @@
 package com.rheoson.app.ui.settings
 
+import com.rheoson.app.diagnostics.AnalyticsReporting
+
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.rheoson.app.data.ytmusic.YtMusicAuthManager
@@ -59,12 +61,14 @@ class YouTubeLoginViewModel @Inject constructor(
      */
     fun attemptConnect(rawCookieHeader: String?) {
         if (_uiState.value.verifying) return
+        AnalyticsReporting.capture("youtube_connect_attempted", mapOf("method" to "cookies"))
         val raw = rawCookieHeader.orEmpty()
         val cookies = runCatching {
             com.rheoson.app.data.ytmusic.CookieNormalizer.normalize(raw)
         }.getOrDefault(raw)
         val hasSapisid = listOf("__Secure-3PAPISID=", "SAPISID=", "APISID=").any { it in cookies }
         if (!hasSapisid) {
+            AnalyticsReporting.capture("youtube_connect_failed", mapOf("reason" to "invalid_cookies"))
             _uiState.update {
                 it.copy(errorMessage = "Sign-in incomplete — finish signing in, then tap \"I'm signed in\".")
             }
@@ -109,6 +113,10 @@ class YouTubeLoginViewModel @Inject constructor(
                 if (info != null) {
                     ytAuthManager.updateAccountIdentity(info.accountName, info.channelHandle, info.photoUrl)
                 }
+                AnalyticsReporting.capture(
+                    "youtube_connect_succeeded",
+                    mapOf("account_name" to displayName.take(80), "had_account_info" to (info != null)),
+                )
                 _uiState.update { it.copy(verifying = false, connectedName = displayName) }
                 viewModelScope.launch {
                     runCatching { syncManager.syncNow("connected") }
@@ -131,6 +139,7 @@ class YouTubeLoginViewModel @Inject constructor(
                         ytAuthManager.signOut()
                     }
                 }
+                AnalyticsReporting.captureError("youtube_connect_failed", e, mapOf("reason" to "exception"))
                 _uiState.update {
                     it.copy(
                         verifying = false,
@@ -138,6 +147,7 @@ class YouTubeLoginViewModel @Inject constructor(
                     )
                 }
             } catch (error: LinkageError) {
+                AnalyticsReporting.capture("youtube_connect_failed", mapOf("reason" to "unsupported_rom"))
                 _uiState.update {
                     it.copy(
                         verifying = false,

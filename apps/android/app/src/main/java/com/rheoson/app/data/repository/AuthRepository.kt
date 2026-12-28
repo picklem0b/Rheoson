@@ -228,6 +228,7 @@ class AuthRepository @Inject constructor(
     suspend fun signOut() {
         transientState.value = null
         sessionPreferences.signOut()
+        com.rheoson.app.diagnostics.AnalyticsReporting.capture("signed_out", mapOf("service" to "lastfm"))
     }
 
     sealed interface SessionKeyResult {

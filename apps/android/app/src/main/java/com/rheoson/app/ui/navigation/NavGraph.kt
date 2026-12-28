@@ -153,7 +153,7 @@ fun RheosonNavHost(
     val currentRoute = currentBackStackEntry?.destination?.route
     LaunchedEffect(currentRoute) {
         val route = currentRoute ?: return@LaunchedEffect
-        if (route == Screen.Splash.route || route == Screen.Login.route) return@LaunchedEffect
+        if (route == Screen.Splash.route) return@LaunchedEffect
         val screenName = route.substringBefore('/').substringBefore('?')
         if (screenName != Screen.MainShell.route) {
             com.rheoson.app.diagnostics.AnalyticsReporting.screen(screenName)

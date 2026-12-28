@@ -8,6 +8,7 @@ import com.rheoson.app.data.backup.RestoreResult
 import com.rheoson.app.data.model.AuthState
 import com.rheoson.app.data.repository.LastFmAuthCallbackCoordinator
 import com.rheoson.app.data.repository.AuthRepository
+import com.rheoson.app.diagnostics.AnalyticsReporting
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
@@ -59,8 +60,13 @@ class AuthViewModel @Inject constructor(
     /** Opens Last.fm's callback-based web authorization flow. */
     fun beginSignIn() {
         pendingRestoreContent = null
+        AnalyticsReporting.capture("sign_in_started", mapOf("service" to "lastfm", "method" to "web"))
         val url = authRepository.authUrl()
         if (url == null) {
+            AnalyticsReporting.capture(
+                "sign_in_failed",
+                mapOf("service" to "lastfm", "method" to "web", "reason" to "missing_api_key"),
+            )
             _webAuthState.value = WebAuthState.Error("Add your Last.fm API key in Settings → Integrations first")
             return
         }
@@ -69,22 +75,37 @@ class AuthViewModel @Inject constructor(
 
     fun signInDirect(username: String) {
         if (username.isBlank()) return
+        AnalyticsReporting.capture("sign_in_attempted", mapOf("service" to "lastfm", "method" to "direct"))
         _webAuthState.value = WebAuthState.CompletingSignIn
         viewModelScope.launch {
             val res = authRepository.signInDirect(username)
             if (res.isSuccess) {
+                AnalyticsReporting.capture("sign_in_succeeded", mapOf("service" to "lastfm", "method" to "direct"))
                 _webAuthState.value = WebAuthState.Idle
             } else {
+                AnalyticsReporting.capture(
+                    "sign_in_failed",
+                    mapOf(
+                        "service" to "lastfm",
+                        "method" to "direct",
+                        "reason" to (res.exceptionOrNull()?.let { it::class.java.simpleName } ?: "unknown"),
+                    ),
+                )
                 _webAuthState.value = WebAuthState.Error(res.exceptionOrNull()?.message ?: "Sign in failed")
             }
         }
     }
 
     fun beginRestoreAndSignIn(content: String) {
+        AnalyticsReporting.capture("backup_restore_started", mapOf("source" to "lastfm_sign_in"))
         when (backupRepository.checkBackup(content)) {
             is BackupCheck.Valid -> {
                 val url = authRepository.authUrl()
                 if (url == null) {
+                    AnalyticsReporting.capture(
+                        "sign_in_failed",
+                        mapOf("service" to "lastfm", "method" to "web", "reason" to "missing_api_key"),
+                    )
                     _webAuthState.value = WebAuthState.Error("Add your Last.fm API key in Settings → Integrations first")
                     return
                 }
@@ -92,9 +113,17 @@ class AuthViewModel @Inject constructor(
                 _webAuthState.value = WebAuthState.AwaitingApproval(url)
             }
             BackupCheck.UnsupportedSchema -> {
+                AnalyticsReporting.capture(
+                    "backup_restore_failed",
+                    mapOf("source" to "lastfm_sign_in", "reason" to "unsupported_schema"),
+                )
                 _webAuthState.value = WebAuthState.Error("This backup was created by a newer Rheoson version")
             }
             BackupCheck.Invalid -> {
+                AnalyticsReporting.capture(
+                    "backup_restore_failed",
+                    mapOf("source" to "lastfm_sign_in", "reason" to "invalid_file"),
+                )
                 _webAuthState.value = WebAuthState.Error("That file is not a valid Rheoson backup")
             }
         }
@@ -107,12 +136,21 @@ class AuthViewModel @Inject constructor(
      * (YouTube cookies, Last.fm session, or guest flag).
      */
     fun restoreBackupOnly(content: String) {
+        AnalyticsReporting.capture("backup_restore_started", mapOf("source" to "onboarding"))
         when (backupRepository.checkBackup(content)) {
             BackupCheck.UnsupportedSchema -> {
+                AnalyticsReporting.capture(
+                    "backup_restore_failed",
+                    mapOf("source" to "onboarding", "reason" to "unsupported_schema"),
+                )
                 _webAuthState.value = WebAuthState.Error("This backup was created by a newer Rheoson version")
                 return
             }
             BackupCheck.Invalid -> {
+                AnalyticsReporting.capture(
+                    "backup_restore_failed",
+                    mapOf("source" to "onboarding", "reason" to "invalid_file"),
+                )
                 _webAuthState.value = WebAuthState.Error("That file is not a valid Rheoson backup")
                 return
             }
@@ -120,20 +158,36 @@ class AuthViewModel @Inject constructor(
         }
         _webAuthState.value = WebAuthState.RestoringBackup
         viewModelScope.launch {
-            _webAuthState.value = when (
-                val restoreResult = backupRepository.restore(
-                    content = content,
-                    preserveSignedInSession = false,
-                )
-            ) {
-                is RestoreResult.Success -> WebAuthState.Idle
-                RestoreResult.UnsupportedSchema -> WebAuthState.Error(
-                    "This backup was created by a newer Rheoson version",
-                )
-                RestoreResult.InvalidFile -> WebAuthState.Error(
-                    "That file is not a valid Rheoson backup",
-                )
-                is RestoreResult.Failed -> WebAuthState.Error(restoreResult.message)
+            val restoreResult = backupRepository.restore(
+                content = content,
+                preserveSignedInSession = false,
+            )
+            _webAuthState.value = when (restoreResult) {
+                is RestoreResult.Success -> {
+                    AnalyticsReporting.capture("backup_restore_succeeded", mapOf("source" to "onboarding"))
+                    WebAuthState.Idle
+                }
+                RestoreResult.UnsupportedSchema -> {
+                    AnalyticsReporting.capture(
+                        "backup_restore_failed",
+                        mapOf("source" to "onboarding", "reason" to "unsupported_schema"),
+                    )
+                    WebAuthState.Error("This backup was created by a newer Rheoson version")
+                }
+                RestoreResult.InvalidFile -> {
+                    AnalyticsReporting.capture(
+                        "backup_restore_failed",
+                        mapOf("source" to "onboarding", "reason" to "invalid_file"),
+                    )
+                    WebAuthState.Error("That file is not a valid Rheoson backup")
+                }
+                is RestoreResult.Failed -> {
+                    AnalyticsReporting.capture(
+                        "backup_restore_failed",
+                        mapOf("source" to "onboarding", "reason" to restoreResult.message.take(120)),
+                    )
+                    WebAuthState.Error(restoreResult.message)
+                }
             }
         }
     }
@@ -153,29 +207,54 @@ class AuthViewModel @Inject constructor(
         viewModelScope.launch {
             val signInResult = authRepository.completeWebAuth(token)
             if (signInResult.isSuccess) {
+                AnalyticsReporting.capture("sign_in_succeeded", mapOf("service" to "lastfm", "method" to "web"))
                 val backup = pendingRestoreContent
                 if (backup == null) {
                     _webAuthState.value = WebAuthState.Idle
                 } else {
                     _webAuthState.value = WebAuthState.RestoringBackup
-                    _webAuthState.value = when (
-                        val restoreResult = backupRepository.restore(
-                            content = backup,
-                            preserveSignedInSession = true,
-                        )
-                    ) {
-                        is RestoreResult.Success -> WebAuthState.Idle
-                        RestoreResult.UnsupportedSchema -> WebAuthState.Error(
-                            "This backup was created by a newer Rheoson version",
-                        )
-                        RestoreResult.InvalidFile -> WebAuthState.Error(
-                            "That file is not a valid Rheoson backup",
-                        )
-                        is RestoreResult.Failed -> WebAuthState.Error(restoreResult.message)
+                    val restoreResult = backupRepository.restore(
+                        content = backup,
+                        preserveSignedInSession = true,
+                    )
+                    _webAuthState.value = when (restoreResult) {
+                        is RestoreResult.Success -> {
+                            AnalyticsReporting.capture("backup_restore_succeeded", mapOf("source" to "lastfm_sign_in"))
+                            WebAuthState.Idle
+                        }
+                        RestoreResult.UnsupportedSchema -> {
+                            AnalyticsReporting.capture(
+                                "backup_restore_failed",
+                                mapOf("source" to "lastfm_sign_in", "reason" to "unsupported_schema"),
+                            )
+                            WebAuthState.Error("This backup was created by a newer Rheoson version")
+                        }
+                        RestoreResult.InvalidFile -> {
+                            AnalyticsReporting.capture(
+                                "backup_restore_failed",
+                                mapOf("source" to "lastfm_sign_in", "reason" to "invalid_file"),
+                            )
+                            WebAuthState.Error("That file is not a valid Rheoson backup")
+                        }
+                        is RestoreResult.Failed -> {
+                            AnalyticsReporting.capture(
+                                "backup_restore_failed",
+                                mapOf("source" to "lastfm_sign_in", "reason" to restoreResult.message.take(120)),
+                            )
+                            WebAuthState.Error(restoreResult.message)
+                        }
                     }
                     pendingRestoreContent = null
                 }
             } else {
+                AnalyticsReporting.capture(
+                    "sign_in_failed",
+                    mapOf(
+                        "service" to "lastfm",
+                        "method" to "web",
+                        "reason" to (signInResult.exceptionOrNull()?.let { it::class.java.simpleName } ?: "unknown"),
+                    ),
+                )
                 _webAuthState.value = WebAuthState.Error(
                     signInResult.exceptionOrNull()?.message ?: "Could not complete Last.fm sign-in",
                 )
@@ -185,6 +264,7 @@ class AuthViewModel @Inject constructor(
     }
 
     fun cancelSignIn() {
+        AnalyticsReporting.capture("sign_in_cancelled", mapOf("service" to "lastfm"))
         pendingRestoreContent = null
         _webAuthState.value = WebAuthState.Idle
     }
@@ -200,14 +280,23 @@ class AuthViewModel @Inject constructor(
      * YouTubeLoginViewModel).
      */
     fun continueAsGuest() {
+        AnalyticsReporting.capture("onboarding_guest_selected", mapOf("method" to "guest"))
         viewModelScope.launch {
             runCatching { sessionPreferences.enterGuestMode() }
+                .onSuccess {
+                    AnalyticsReporting.capture("onboarding_completed", mapOf("method" to "guest"))
+                }
+                .onFailure {
+                    AnalyticsReporting.captureError("onboarding_failed", it, mapOf("method" to "guest"))
+                }
         }
     }
 
     fun exitGuestMode() {
         viewModelScope.launch {
             runCatching { sessionPreferences.exitGuestMode() }
+                .onSuccess { AnalyticsReporting.capture("guest_mode_exited") }
+                .onFailure { AnalyticsReporting.captureError("guest_mode_exit_failed", it) }
         }
     }
 

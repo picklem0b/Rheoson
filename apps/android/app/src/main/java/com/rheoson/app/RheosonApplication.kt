@@ -14,6 +14,7 @@ import coil.request.ErrorResult
 import coil.request.ImageRequest
 import coil.request.SuccessResult
 import com.rheoson.app.data.local.CacheStoragePolicy
+import com.rheoson.app.data.local.SessionPreferences
 import com.rheoson.app.data.local.SettingsPreferences
 import com.rheoson.app.data.repository.ThemeRepository
 import com.rheoson.app.widget.WidgetUpdater
@@ -23,6 +24,7 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.filter
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import java.util.concurrent.atomic.AtomicLong
@@ -45,6 +47,7 @@ class RheosonApplication : Application(), ImageLoaderFactory {
     @Inject lateinit var ytMusicAuthManager: dagger.Lazy<com.rheoson.app.data.ytmusic.YtMusicAuthManager>
     @Inject lateinit var authRepository: dagger.Lazy<com.rheoson.app.data.repository.AuthRepository>
     @Inject lateinit var settingsPreferences: SettingsPreferences
+    @Inject lateinit var sessionPreferences: dagger.Lazy<SessionPreferences>
 
     @Volatile private var cacheTrackingImageLoader: ImageLoader? = null
     private val artworkCacheRefreshAt = AtomicLong(0L)
@@ -74,13 +77,33 @@ class RheosonApplication : Application(), ImageLoaderFactory {
         runCatching { com.rheoson.app.diagnostics.SentryReporting.start(this) }
         runCatching { com.rheoson.app.diagnostics.AnalyticsReporting.start(this) }
         applicationScope.launch(Dispatchers.IO) {
+            try {
+                sessionPreferences.get().session
+                    .filter { it.isLoaded }
+                    .map { it.username }
+                    .distinctUntilChanged()
+                    .collect { username ->
+                        com.rheoson.app.diagnostics.AnalyticsReporting.setAccount(username)
+                    }
+            } catch (cancellation: CancellationException) {
+                throw cancellation
+            } catch (error: Throwable) {
+                com.rheoson.app.diagnostics.AppLog.e("Analytics", "Account identity sync disabled", error)
+            }
+        }
+        applicationScope.launch(Dispatchers.IO) {
             runCatching {
                 kotlinx.coroutines.flow.combine(
                     ytMusicAuthManager.get().connection,
                     authRepository.get().authState,
-                ) { yt, auth ->
+                    sessionPreferences.get().guestMode,
+                    settingsPreferences.settings,
+                ) { yt, auth, guestMode, misc ->
                     buildMap<String, Any> {
                         put("app_version", BuildConfig.VERSION_NAME)
+                        put("app_build", BuildConfig.VERSION_CODE)
+                        put("android_sdk", android.os.Build.VERSION.SDK_INT)
+                        put("locale", java.util.Locale.getDefault().toLanguageTag())
                         put("device_model", "${android.os.Build.MANUFACTURER} ${android.os.Build.MODEL}".trim())
                         put("android_version", android.os.Build.VERSION.RELEASE.orEmpty())
                         put("youtube_connected", yt.isConnected)
@@ -91,6 +114,28 @@ class RheosonApplication : Application(), ImageLoaderFactory {
                         val lastFmUser = (auth as? com.rheoson.app.data.model.AuthState.SignedIn)?.username
                         put("lastfm_connected", !lastFmUser.isNullOrBlank())
                         if (!lastFmUser.isNullOrBlank()) put("lastfm_username", lastFmUser)
+                        put("guest_mode", guestMode)
+                        put(
+                            "account_type",
+                            when {
+                                yt.isConnected -> "youtube"
+                                !lastFmUser.isNullOrBlank() -> "lastfm"
+                                guestMode -> "guest"
+                                else -> "none"
+                            },
+                        )
+                        put("wifi_streaming_quality", misc.wifiStreamingQuality)
+                        put("cellular_streaming_quality", misc.cellularStreamingQuality)
+                        put("download_quality", misc.downloadQuality)
+                        put("lossless_streaming", misc.preferLosslessStreaming)
+                        put("bit_perfect", misc.isBitPerfectEnabled)
+                        put("lyrics_provider", misc.lyricsProvider.id)
+                        put("recommendation_source", misc.recommendationSource.id)
+                        put("podcasts_enabled", misc.podcastsEnabled)
+                        put("canvas_enabled", misc.canvasEnabled)
+                        put("autoplay_similar", misc.autoplaySimilarEnabled)
+                        put("crossfade_enabled", misc.crossfadeEnabled)
+                        put("download_structure", misc.downloadStructure.id)
                     }
                 }.distinctUntilChanged().collect { properties ->
                     com.rheoson.app.diagnostics.AnalyticsReporting.updatePerson(properties)

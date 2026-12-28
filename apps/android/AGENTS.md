@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.5.40` / code `64`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.5.41` / code `65`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -156,7 +156,7 @@ If the user says "don't build", do not run Gradle. Verify by reading the code.
 
 ## 5. Diagnostics
 
-Product analytics uses PostHog (`com.posthog:posthog-android`). Supply `POSTHOG_PROJECT_TOKEN` (and optional `POSTHOG_HOST`, default `https://us.i.posthog.com`) at build time to enable it. Crash reporting uses `SENTRY_DSN`. Both switches live in Settings > About and default to on. The GitHub Android workflow passes `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST` and `SENTRY_DSN` from repository secrets/vars when present.
+Product analytics uses PostHog (`com.posthog:posthog-android`). The build reads `POSTHOG_PROJECT_TOKEN` (or `POSTHOG_API_KEY`) and optional `POSTHOG_HOST` (default `https://us.i.posthog.com`) from the environment, Gradle properties, `local.properties`, `apps/android/.env` or `apps/android/app/.env`. Without a token, debug builds send nothing; release builds fall back to the public project token so they still report. Account identity follows the persisted Last.fm session through a hashed distinct id. Session replay (text inputs masked, network bodies/headers off), element/rage/dead-click autocapture, screen views, deep links, lifecycle events, surveys, feature flags, exception autocapture, native crashes and low-memory kills are on. Structured events cover auth, onboarding, search, playback, likes, playlists, downloads, imports, settings and backups. The GitHub Android workflow passes `POSTHOG_PROJECT_TOKEN`, `POSTHOG_HOST` and `SENTRY_DSN` from repository secrets/vars when present. Crash reporting uses `SENTRY_DSN`. Both switches live in Settings > About and default to on.
 
 User reports come as `rheoson-diagnostics-*.txt`. Extract with `strings`.
 Native-crash tombstones are decoded by `diagnostics/TombstoneSummary.kt`;
