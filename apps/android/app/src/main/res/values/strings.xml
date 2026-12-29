@@ -121,6 +121,7 @@
     <string name="settings_icon_provider_used">Icons used in Rheoson (%1$d)</string>
     <string name="settings_icon_provider_lucide">Lucide</string>
     <string name="settings_icon_provider_material">Material Icons</string>
+    <string name="settings_icon_provider_phosphor">Phosphor</string>
     <string name="settings_rheoson_theme">Rheoson Signature Theme</string>
     <string name="settings_rheoson_theme_sub">Bespoke logo palette • Rheoson Pink &amp; Obsidian</string>
     <string name="settings_amoled">AMOLED Mode</string>

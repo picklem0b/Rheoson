@@ -6,7 +6,7 @@ For any UI or visual work, also read [DESIGN.md](DESIGN.md).
 ## 0. App overview
 
 Rheoson is a native Android YouTube Music client written in Kotlin and Jetpack
-Compose (`com.rheoson.app`, version `3.5.44` / code `68`). Alongside YouTube
+Compose (`com.rheoson.app`, version `3.5.45` / code `69`). Alongside YouTube
 Music browsing and streaming, it includes offline downloads, local device audio,
 Spotify imports/Canvas, Last.fm scrobbling and stats, podcasts, Listen Together
 (`jam`), Discord Rich Presence, Google Cast, Android Auto, Glance home-screen
@@ -27,10 +27,11 @@ Automix transitions, lossless addons, and Bit-Perfect USB DAC output).
   `kyant-shapes`, `fletchmckee-liquid`), Navigation Compose, Coil Compose,
   Glance (`glance-appwidget` / `glance-material3`). Compose icons come from
   `ui/icons/RheosonIcons.kt` (`AppIcons`): a fixed registry of the icons the app
-  uses, backed by Material Icons and Lucide (`io.github.crazy-unicooorn:lucide-icons-compose`).
-  Settings > Appearance > Icon Swap changes the provider for every icon; it does
-  not change the registry or single icons. Add new icons to both mappings in
-  `RheosonIcons.kt` so they work with either provider.
+  uses, backed by Material Icons, Lucide (`io.github.crazy-unicooorn:lucide-icons-compose`)
+  and Phosphor (`com.adamglin:phosphor-icon`, Regular weight). Settings >
+  Appearance > Icon Swap changes the provider for every icon; it does not
+  change the registry or single icons. Add new icons to all three mappings in
+  `RheosonIcons.kt` so they work with every provider.
 - **DI, async & storage:** Hilt + KSP, Kotlin Coroutines,
   `kotlinx.serialization` (JSON & Protobuf), Retrofit + OkHttp, Jsoup, Room
   (`AppDatabase` v15), DataStore Preferences.

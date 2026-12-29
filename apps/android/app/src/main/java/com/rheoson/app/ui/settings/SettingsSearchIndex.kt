@@ -514,10 +514,10 @@ object SettingsSearchIndex {
                 SettingsEntry(
                     id = "appearance.icon_provider",
                     title = "Icon Swap",
-                    subtitle = "Swap every app icon between Lucide and Material Icons",
+                    subtitle = "Swap every app icon between Lucide, Phosphor and Material Icons",
                     keywords = listOf(
                         "icon", "icons", "icon swap", "icon provider", "icon library", "icon style",
-                        "lucide", "material icons", "appearance", "swap"
+                        "lucide", "phosphor", "material icons", "appearance", "swap"
                     ),
                     icon = { AppIcons.Apps },
                     iconContainer = { MaterialTheme.colorScheme.secondaryContainer },

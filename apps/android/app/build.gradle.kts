@@ -263,8 +263,8 @@ android {
         buildConfigField("String", "POSTHOG_HOST", "\"$posthogHost\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 68
-        versionName = "3.5.44"
+        versionCode = 69
+        versionName = "3.5.45"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -549,6 +549,7 @@ dependencies {
     implementation(libs.androidx.material3)
     implementation(libs.androidx.material.icons.extended)
     implementation(libs.lucide.icons.compose)
+    implementation(libs.phosphor.icons.compose)
     implementation(libs.androidx.navigation.compose)
     if (!shrinkDebug) {
         debugImplementation(libs.androidx.ui.tooling)

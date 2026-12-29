@@ -70,13 +70,14 @@ private fun iconProviderLabel(provider: IconProvider): String = stringResource(
     when (provider) {
         IconProvider.LUCIDE -> R.string.settings_icon_provider_lucide
         IconProvider.MATERIAL -> R.string.settings_icon_provider_material
+        IconProvider.PHOSPHOR -> R.string.settings_icon_provider_phosphor
     },
 )
 
 /**
  * Appearance > Icon Swap. Only the provider can change. The preview is a
  * lazy grid over the fixed list of icons the app actually uses, so opening
- * the card does not build or draw the whole Lucide set.
+ * the card does not build or draw whole icon sets.
  */
 @Composable
 internal fun IconProviderSelectorCard(
@@ -167,9 +168,9 @@ internal fun IconProviderSelectorCard(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
-                    Row(
+                    Column(
                         modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         IconProvider.entries.forEach { provider ->
                             val selected = provider == currentProvider
@@ -196,10 +197,10 @@ internal fun IconProviderSelectorCard(
                                 } else {
                                     null
                                 },
-                                modifier = Modifier.weight(1f),
+                                modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Row(
-                                    modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                                    modifier = Modifier.padding(horizontal = 14.dp, vertical = 11.dp),
                                     verticalAlignment = Alignment.CenterVertically,
                                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                                 ) {

@@ -6,6 +6,9 @@ import androidx.compose.material.icons.rounded.*
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.unit.dp
+import com.adamglin.PhosphorIcons
+import com.adamglin.phosphoricons.Regular
+import com.adamglin.phosphoricons.regular.*
 import com.rheoson.app.data.local.IconProvider
 import com.rheoson.app.data.local.IconProviderRuntime
 import io.github.crazyunicooorn.lucide.LucideIconDefinition
@@ -13,26 +16,29 @@ import io.github.crazyunicooorn.lucide.LucideIcons
 import io.github.crazyunicooorn.lucide.all.*
 
 /**
- * One icon used by the app. Both providers are built lazily, so a screen only
+ * One icon used by the app. Each provider is built lazily, so a screen only
  * pays for the icons it actually draws. Reading [vector] reads the provider
  * snapshot state, so Compose scopes that draw icons update when the provider
- * changes. The Lucide vector is built directly from its definition here so
- * call sites can use it outside composition as well as inside it.
+ * changes. Each provider vector is built here so call sites can use it
+ * outside composition as well as inside it.
  */
 internal class IconSlot(
     val name: String,
     material: () -> ImageVector,
     lucide: () -> LucideIconDefinition,
+    phosphor: () -> ImageVector,
 ) {
     private val materialVector: ImageVector by lazy(LazyThreadSafetyMode.NONE) { material() }
     private val lucideVector: ImageVector by lazy(LazyThreadSafetyMode.NONE) {
         buildLucideVector(lucide())
     }
+    private val phosphorVector: ImageVector by lazy(LazyThreadSafetyMode.NONE) { phosphor() }
 
     val vector: ImageVector
         get() = when (IconProviderRuntime.current.value) {
             IconProvider.LUCIDE -> lucideVector
             IconProvider.MATERIAL -> materialVector
+            IconProvider.PHOSPHOR -> phosphorVector
         }
 }
 
@@ -58,6 +64,7 @@ object AppIcons {
             name = "AccountCircle",
             material = { Icons.Rounded.AccountCircle },
             lucide = { LucideIcons.All.CircleUserRoundDefinition },
+            phosphor = { PhosphorIcons.Regular.UserCircle },
         )
     }
     val AccountCircle: ImageVector get() = accountCircleSlot.value.vector
@@ -67,6 +74,7 @@ object AppIcons {
             name = "Add",
             material = { Icons.Rounded.Add },
             lucide = { LucideIcons.All.PlusDefinition },
+            phosphor = { PhosphorIcons.Regular.Plus },
         )
     }
     val Add: ImageVector get() = addSlot.value.vector
@@ -76,6 +84,7 @@ object AppIcons {
             name = "AddCircleOutline",
             material = { Icons.Rounded.AddCircleOutline },
             lucide = { LucideIcons.All.CirclePlusDefinition },
+            phosphor = { PhosphorIcons.Regular.PlusCircle },
         )
     }
     val AddCircleOutline: ImageVector get() = addCircleOutlineSlot.value.vector
@@ -85,6 +94,7 @@ object AppIcons {
             name = "Album",
             material = { Icons.Rounded.Album },
             lucide = { LucideIcons.All.Disc3Definition },
+            phosphor = { PhosphorIcons.Regular.VinylRecord },
         )
     }
     val Album: ImageVector get() = albumSlot.value.vector
@@ -94,6 +104,7 @@ object AppIcons {
             name = "AllInclusive",
             material = { Icons.Rounded.AllInclusive },
             lucide = { LucideIcons.All.InfinityDefinition },
+            phosphor = { PhosphorIcons.Regular.Infinity },
         )
     }
     val AllInclusive: ImageVector get() = allInclusiveSlot.value.vector
@@ -103,6 +114,7 @@ object AppIcons {
             name = "Android",
             material = { Icons.Rounded.Android },
             lucide = { LucideIcons.All.BotDefinition },
+            phosphor = { PhosphorIcons.Regular.AndroidLogo },
         )
     }
     val Android: ImageVector get() = androidSlot.value.vector
@@ -112,6 +124,7 @@ object AppIcons {
             name = "Apps",
             material = { Icons.Rounded.Apps },
             lucide = { LucideIcons.All.LayoutGridDefinition },
+            phosphor = { PhosphorIcons.Regular.DotsNine },
         )
     }
     val Apps: ImageVector get() = appsSlot.value.vector
@@ -121,6 +134,7 @@ object AppIcons {
             name = "ArrowBack",
             material = { Icons.AutoMirrored.Rounded.ArrowBack },
             lucide = { LucideIcons.All.ArrowLeftDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowLeft },
         )
     }
     val ArrowBack: ImageVector get() = arrowBackSlot.value.vector
@@ -130,6 +144,7 @@ object AppIcons {
             name = "ArrowDownward",
             material = { Icons.Rounded.ArrowDownward },
             lucide = { LucideIcons.All.ArrowDownDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowDown },
         )
     }
     val ArrowDownward: ImageVector get() = arrowDownwardSlot.value.vector
@@ -139,6 +154,7 @@ object AppIcons {
             name = "ArrowForward",
             material = { Icons.AutoMirrored.Rounded.ArrowForward },
             lucide = { LucideIcons.All.ArrowRightDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowRight },
         )
     }
     val ArrowForward: ImageVector get() = arrowForwardSlot.value.vector
@@ -148,6 +164,7 @@ object AppIcons {
             name = "ArrowForwardIos",
             material = { Icons.AutoMirrored.Rounded.ArrowForwardIos },
             lucide = { LucideIcons.All.ChevronRightDefinition },
+            phosphor = { PhosphorIcons.Regular.CaretRight },
         )
     }
     val ArrowForwardIos: ImageVector get() = arrowForwardIosSlot.value.vector
@@ -157,6 +174,7 @@ object AppIcons {
             name = "ArrowUpward",
             material = { Icons.Rounded.ArrowUpward },
             lucide = { LucideIcons.All.ArrowUpDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowUp },
         )
     }
     val ArrowUpward: ImageVector get() = arrowUpwardSlot.value.vector
@@ -166,6 +184,7 @@ object AppIcons {
             name = "Audiotrack",
             material = { Icons.Rounded.Audiotrack },
             lucide = { LucideIcons.All.Music2Definition },
+            phosphor = { PhosphorIcons.Regular.MusicNote },
         )
     }
     val Audiotrack: ImageVector get() = audiotrackSlot.value.vector
@@ -175,6 +194,7 @@ object AppIcons {
             name = "AutoAwesome",
             material = { Icons.Rounded.AutoAwesome },
             lucide = { LucideIcons.All.SparklesDefinition },
+            phosphor = { PhosphorIcons.Regular.Sparkle },
         )
     }
     val AutoAwesome: ImageVector get() = autoAwesomeSlot.value.vector
@@ -184,6 +204,7 @@ object AppIcons {
             name = "Backup",
             material = { Icons.Rounded.Backup },
             lucide = { LucideIcons.All.CloudUploadDefinition },
+            phosphor = { PhosphorIcons.Regular.CloudArrowUp },
         )
     }
     val Backup: ImageVector get() = backupSlot.value.vector
@@ -193,6 +214,7 @@ object AppIcons {
             name = "BarChart",
             material = { Icons.Rounded.BarChart },
             lucide = { LucideIcons.All.ChartColumnDefinition },
+            phosphor = { PhosphorIcons.Regular.ChartBar },
         )
     }
     val BarChart: ImageVector get() = barChartSlot.value.vector
@@ -202,6 +224,7 @@ object AppIcons {
             name = "BatterySaver",
             material = { Icons.Rounded.BatterySaver },
             lucide = { LucideIcons.All.BatteryChargingDefinition },
+            phosphor = { PhosphorIcons.Regular.BatteryCharging },
         )
     }
     val BatterySaver: ImageVector get() = batterySaverSlot.value.vector
@@ -211,6 +234,7 @@ object AppIcons {
             name = "Bedtime",
             material = { Icons.Rounded.Bedtime },
             lucide = { LucideIcons.All.MoonDefinition },
+            phosphor = { PhosphorIcons.Regular.Moon },
         )
     }
     val Bedtime: ImageVector get() = bedtimeSlot.value.vector
@@ -220,6 +244,7 @@ object AppIcons {
             name = "Block",
             material = { Icons.Rounded.Block },
             lucide = { LucideIcons.All.BanDefinition },
+            phosphor = { PhosphorIcons.Regular.Prohibit },
         )
     }
     val Block: ImageVector get() = blockSlot.value.vector
@@ -229,6 +254,7 @@ object AppIcons {
             name = "Bolt",
             material = { Icons.Rounded.Bolt },
             lucide = { LucideIcons.All.ZapDefinition },
+            phosphor = { PhosphorIcons.Regular.Lightning },
         )
     }
     val Bolt: ImageVector get() = boltSlot.value.vector
@@ -238,6 +264,7 @@ object AppIcons {
             name = "BookmarkAdd",
             material = { Icons.Rounded.BookmarkAdd },
             lucide = { LucideIcons.All.BookmarkPlusDefinition },
+            phosphor = { PhosphorIcons.Regular.BookmarkSimple },
         )
     }
     val BookmarkAdd: ImageVector get() = bookmarkAddSlot.value.vector
@@ -247,6 +274,7 @@ object AppIcons {
             name = "BrightnessAuto",
             material = { Icons.Rounded.BrightnessAuto },
             lucide = { LucideIcons.All.SunMoonDefinition },
+            phosphor = { PhosphorIcons.Regular.CircleHalf },
         )
     }
     val BrightnessAuto: ImageVector get() = brightnessAutoSlot.value.vector
@@ -256,6 +284,7 @@ object AppIcons {
             name = "BubbleChart",
             material = { Icons.Rounded.BubbleChart },
             lucide = { LucideIcons.All.ChartScatterDefinition },
+            phosphor = { PhosphorIcons.Regular.ChartScatter },
         )
     }
     val BubbleChart: ImageVector get() = bubbleChartSlot.value.vector
@@ -265,6 +294,7 @@ object AppIcons {
             name = "BugReport",
             material = { Icons.Rounded.BugReport },
             lucide = { LucideIcons.All.BugDefinition },
+            phosphor = { PhosphorIcons.Regular.Bug },
         )
     }
     val BugReport: ImageVector get() = bugReportSlot.value.vector
@@ -274,6 +304,7 @@ object AppIcons {
             name = "CalendarMonth",
             material = { Icons.Rounded.CalendarMonth },
             lucide = { LucideIcons.All.CalendarDaysDefinition },
+            phosphor = { PhosphorIcons.Regular.CalendarDots },
         )
     }
     val CalendarMonth: ImageVector get() = calendarMonthSlot.value.vector
@@ -283,6 +314,7 @@ object AppIcons {
             name = "Casino",
             material = { Icons.Rounded.Casino },
             lucide = { LucideIcons.All.DicesDefinition },
+            phosphor = { PhosphorIcons.Regular.DiceFive },
         )
     }
     val Casino: ImageVector get() = casinoSlot.value.vector
@@ -292,6 +324,7 @@ object AppIcons {
             name = "Cast",
             material = { Icons.Rounded.Cast },
             lucide = { LucideIcons.All.CastDefinition },
+            phosphor = { PhosphorIcons.Regular.Broadcast },
         )
     }
     val Cast: ImageVector get() = castSlot.value.vector
@@ -301,6 +334,7 @@ object AppIcons {
             name = "Category",
             material = { Icons.Rounded.Category },
             lucide = { LucideIcons.All.ShapesDefinition },
+            phosphor = { PhosphorIcons.Regular.Shapes },
         )
     }
     val Category: ImageVector get() = categorySlot.value.vector
@@ -310,6 +344,7 @@ object AppIcons {
             name = "Check",
             material = { Icons.Rounded.Check },
             lucide = { LucideIcons.All.CheckDefinition },
+            phosphor = { PhosphorIcons.Regular.Check },
         )
     }
     val Check: ImageVector get() = checkSlot.value.vector
@@ -319,6 +354,7 @@ object AppIcons {
             name = "CheckCircle",
             material = { Icons.Rounded.CheckCircle },
             lucide = { LucideIcons.All.CircleCheckDefinition },
+            phosphor = { PhosphorIcons.Regular.CheckCircle },
         )
     }
     val CheckCircle: ImageVector get() = checkCircleSlot.value.vector
@@ -328,6 +364,7 @@ object AppIcons {
             name = "Checklist",
             material = { Icons.Rounded.Checklist },
             lucide = { LucideIcons.All.ListChecksDefinition },
+            phosphor = { PhosphorIcons.Regular.ListChecks },
         )
     }
     val Checklist: ImageVector get() = checklistSlot.value.vector
@@ -337,6 +374,7 @@ object AppIcons {
             name = "ChevronRight",
             material = { Icons.Rounded.ChevronRight },
             lucide = { LucideIcons.All.ChevronRightDefinition },
+            phosphor = { PhosphorIcons.Regular.CaretRight },
         )
     }
     val ChevronRight: ImageVector get() = chevronRightSlot.value.vector
@@ -346,6 +384,7 @@ object AppIcons {
             name = "Clear",
             material = { Icons.Rounded.Clear },
             lucide = { LucideIcons.All.XDefinition },
+            phosphor = { PhosphorIcons.Regular.X },
         )
     }
     val Clear: ImageVector get() = clearSlot.value.vector
@@ -355,6 +394,7 @@ object AppIcons {
             name = "Close",
             material = { Icons.Rounded.Close },
             lucide = { LucideIcons.All.XDefinition },
+            phosphor = { PhosphorIcons.Regular.X },
         )
     }
     val Close: ImageVector get() = closeSlot.value.vector
@@ -364,6 +404,7 @@ object AppIcons {
             name = "Cloud",
             material = { Icons.Rounded.Cloud },
             lucide = { LucideIcons.All.CloudDefinition },
+            phosphor = { PhosphorIcons.Regular.Cloud },
         )
     }
     val Cloud: ImageVector get() = cloudSlot.value.vector
@@ -373,6 +414,7 @@ object AppIcons {
             name = "CloudDownload",
             material = { Icons.Rounded.CloudDownload },
             lucide = { LucideIcons.All.CloudDownloadDefinition },
+            phosphor = { PhosphorIcons.Regular.CloudArrowDown },
         )
     }
     val CloudDownload: ImageVector get() = cloudDownloadSlot.value.vector
@@ -382,6 +424,7 @@ object AppIcons {
             name = "CloudOff",
             material = { Icons.Rounded.CloudOff },
             lucide = { LucideIcons.All.CloudOffDefinition },
+            phosphor = { PhosphorIcons.Regular.CloudSlash },
         )
     }
     val CloudOff: ImageVector get() = cloudOffSlot.value.vector
@@ -391,6 +434,7 @@ object AppIcons {
             name = "CloudSync",
             material = { Icons.Rounded.CloudSync },
             lucide = { LucideIcons.All.RefreshCwDefinition },
+            phosphor = { PhosphorIcons.Regular.CloudCheck },
         )
     }
     val CloudSync: ImageVector get() = cloudSyncSlot.value.vector
@@ -400,6 +444,7 @@ object AppIcons {
             name = "CloudUpload",
             material = { Icons.Rounded.CloudUpload },
             lucide = { LucideIcons.All.CloudUploadDefinition },
+            phosphor = { PhosphorIcons.Regular.CloudArrowUp },
         )
     }
     val CloudUpload: ImageVector get() = cloudUploadSlot.value.vector
@@ -409,6 +454,7 @@ object AppIcons {
             name = "Code",
             material = { Icons.Rounded.Code },
             lucide = { LucideIcons.All.CodeDefinition },
+            phosphor = { PhosphorIcons.Regular.Code },
         )
     }
     val Code: ImageVector get() = codeSlot.value.vector
@@ -418,6 +464,7 @@ object AppIcons {
             name = "Coffee",
             material = { Icons.Rounded.Coffee },
             lucide = { LucideIcons.All.CoffeeDefinition },
+            phosphor = { PhosphorIcons.Regular.Coffee },
         )
     }
     val Coffee: ImageVector get() = coffeeSlot.value.vector
@@ -427,6 +474,7 @@ object AppIcons {
             name = "ColorLens",
             material = { Icons.Rounded.ColorLens },
             lucide = { LucideIcons.All.PaintbrushDefinition },
+            phosphor = { PhosphorIcons.Regular.Palette },
         )
     }
     val ColorLens: ImageVector get() = colorLensSlot.value.vector
@@ -436,6 +484,7 @@ object AppIcons {
             name = "Colorize",
             material = { Icons.Rounded.Colorize },
             lucide = { LucideIcons.All.PipetteDefinition },
+            phosphor = { PhosphorIcons.Regular.Eyedropper },
         )
     }
     val Colorize: ImageVector get() = colorizeSlot.value.vector
@@ -445,6 +494,7 @@ object AppIcons {
             name = "Computer",
             material = { Icons.Rounded.Computer },
             lucide = { LucideIcons.All.MonitorDefinition },
+            phosphor = { PhosphorIcons.Regular.Desktop },
         )
     }
     val Computer: ImageVector get() = computerSlot.value.vector
@@ -454,6 +504,7 @@ object AppIcons {
             name = "ContentCopy",
             material = { Icons.Rounded.ContentCopy },
             lucide = { LucideIcons.All.CopyDefinition },
+            phosphor = { PhosphorIcons.Regular.Copy },
         )
     }
     val ContentCopy: ImageVector get() = contentCopySlot.value.vector
@@ -463,6 +514,7 @@ object AppIcons {
             name = "ContentPaste",
             material = { Icons.Rounded.ContentPaste },
             lucide = { LucideIcons.All.ClipboardPasteDefinition },
+            phosphor = { PhosphorIcons.Regular.Clipboard },
         )
     }
     val ContentPaste: ImageVector get() = contentPasteSlot.value.vector
@@ -472,6 +524,7 @@ object AppIcons {
             name = "Contrast",
             material = { Icons.Rounded.Contrast },
             lucide = { LucideIcons.All.ContrastDefinition },
+            phosphor = { PhosphorIcons.Regular.CircleHalf },
         )
     }
     val Contrast: ImageVector get() = contrastSlot.value.vector
@@ -481,6 +534,7 @@ object AppIcons {
             name = "CreateNewFolder",
             material = { Icons.Rounded.CreateNewFolder },
             lucide = { LucideIcons.All.FolderPlusDefinition },
+            phosphor = { PhosphorIcons.Regular.FolderPlus },
         )
     }
     val CreateNewFolder: ImageVector get() = createNewFolderSlot.value.vector
@@ -490,6 +544,7 @@ object AppIcons {
             name = "DarkMode",
             material = { Icons.Rounded.DarkMode },
             lucide = { LucideIcons.All.MoonDefinition },
+            phosphor = { PhosphorIcons.Regular.Moon },
         )
     }
     val DarkMode: ImageVector get() = darkModeSlot.value.vector
@@ -499,6 +554,7 @@ object AppIcons {
             name = "Dashboard",
             material = { Icons.Rounded.Dashboard },
             lucide = { LucideIcons.All.LayoutDashboardDefinition },
+            phosphor = { PhosphorIcons.Regular.SquaresFour },
         )
     }
     val Dashboard: ImageVector get() = dashboardSlot.value.vector
@@ -508,6 +564,7 @@ object AppIcons {
             name = "DateRange",
             material = { Icons.Rounded.DateRange },
             lucide = { LucideIcons.All.CalendarDefinition },
+            phosphor = { PhosphorIcons.Regular.Calendar },
         )
     }
     val DateRange: ImageVector get() = dateRangeSlot.value.vector
@@ -517,6 +574,7 @@ object AppIcons {
             name = "Delete",
             material = { Icons.Rounded.Delete },
             lucide = { LucideIcons.All.TrashDefinition },
+            phosphor = { PhosphorIcons.Regular.Trash },
         )
     }
     val Delete: ImageVector get() = deleteSlot.value.vector
@@ -526,6 +584,7 @@ object AppIcons {
             name = "DeleteOutline",
             material = { Icons.Rounded.DeleteOutline },
             lucide = { LucideIcons.All.TrashDefinition },
+            phosphor = { PhosphorIcons.Regular.TrashSimple },
         )
     }
     val DeleteOutline: ImageVector get() = deleteOutlineSlot.value.vector
@@ -535,6 +594,7 @@ object AppIcons {
             name = "DeleteSweep",
             material = { Icons.Rounded.DeleteSweep },
             lucide = { LucideIcons.All.EraserDefinition },
+            phosphor = { PhosphorIcons.Regular.Broom },
         )
     }
     val DeleteSweep: ImageVector get() = deleteSweepSlot.value.vector
@@ -544,6 +604,7 @@ object AppIcons {
             name = "Description",
             material = { Icons.Rounded.Description },
             lucide = { LucideIcons.All.FileTextDefinition },
+            phosphor = { PhosphorIcons.Regular.FileText },
         )
     }
     val Description: ImageVector get() = descriptionSlot.value.vector
@@ -553,6 +614,7 @@ object AppIcons {
             name = "Devices",
             material = { Icons.Rounded.Devices },
             lucide = { LucideIcons.All.MonitorSmartphoneDefinition },
+            phosphor = { PhosphorIcons.Regular.Devices },
         )
     }
     val Devices: ImageVector get() = devicesSlot.value.vector
@@ -562,6 +624,7 @@ object AppIcons {
             name = "Dns",
             material = { Icons.Rounded.Dns },
             lucide = { LucideIcons.All.ServerDefinition },
+            phosphor = { PhosphorIcons.Regular.HardDrives },
         )
     }
     val Dns: ImageVector get() = dnsSlot.value.vector
@@ -571,6 +634,7 @@ object AppIcons {
             name = "Download",
             material = { Icons.Rounded.Download },
             lucide = { LucideIcons.All.DownloadDefinition },
+            phosphor = { PhosphorIcons.Regular.Download },
         )
     }
     val Download: ImageVector get() = downloadSlot.value.vector
@@ -580,6 +644,7 @@ object AppIcons {
             name = "DownloadDone",
             material = { Icons.Rounded.DownloadDone },
             lucide = { LucideIcons.All.DownloadDefinition },
+            phosphor = { PhosphorIcons.Regular.CheckCircle },
         )
     }
     val DownloadDone: ImageVector get() = downloadDoneSlot.value.vector
@@ -589,6 +654,7 @@ object AppIcons {
             name = "Downloading",
             material = { Icons.Rounded.Downloading },
             lucide = { LucideIcons.All.LoaderCircleDefinition },
+            phosphor = { PhosphorIcons.Regular.CircleNotch },
         )
     }
     val Downloading: ImageVector get() = downloadingSlot.value.vector
@@ -598,6 +664,7 @@ object AppIcons {
             name = "DragHandle",
             material = { Icons.Rounded.DragHandle },
             lucide = { LucideIcons.All.GripHorizontalDefinition },
+            phosphor = { PhosphorIcons.Regular.DotsSixVertical },
         )
     }
     val DragHandle: ImageVector get() = dragHandleSlot.value.vector
@@ -607,6 +674,7 @@ object AppIcons {
             name = "Edit",
             material = { Icons.Rounded.Edit },
             lucide = { LucideIcons.All.PencilDefinition },
+            phosphor = { PhosphorIcons.Regular.PencilSimple },
         )
     }
     val Edit: ImageVector get() = editSlot.value.vector
@@ -616,6 +684,7 @@ object AppIcons {
             name = "ErrorOutline",
             material = { Icons.Rounded.ErrorOutline },
             lucide = { LucideIcons.All.CircleAlertDefinition },
+            phosphor = { PhosphorIcons.Regular.WarningCircle },
         )
     }
     val ErrorOutline: ImageVector get() = errorOutlineSlot.value.vector
@@ -625,6 +694,7 @@ object AppIcons {
             name = "ExpandLess",
             material = { Icons.Rounded.ExpandLess },
             lucide = { LucideIcons.All.ChevronUpDefinition },
+            phosphor = { PhosphorIcons.Regular.CaretUp },
         )
     }
     val ExpandLess: ImageVector get() = expandLessSlot.value.vector
@@ -634,6 +704,7 @@ object AppIcons {
             name = "ExpandMore",
             material = { Icons.Rounded.ExpandMore },
             lucide = { LucideIcons.All.ChevronDownDefinition },
+            phosphor = { PhosphorIcons.Regular.CaretDown },
         )
     }
     val ExpandMore: ImageVector get() = expandMoreSlot.value.vector
@@ -643,6 +714,7 @@ object AppIcons {
             name = "Explore",
             material = { Icons.Rounded.Explore },
             lucide = { LucideIcons.All.CompassDefinition },
+            phosphor = { PhosphorIcons.Regular.Compass },
         )
     }
     val Explore: ImageVector get() = exploreSlot.value.vector
@@ -652,6 +724,7 @@ object AppIcons {
             name = "Extension",
             material = { Icons.Rounded.Extension },
             lucide = { LucideIcons.All.PuzzleDefinition },
+            phosphor = { PhosphorIcons.Regular.PuzzlePiece },
         )
     }
     val Extension: ImageVector get() = extensionSlot.value.vector
@@ -661,6 +734,7 @@ object AppIcons {
             name = "FastForward",
             material = { Icons.Rounded.FastForward },
             lucide = { LucideIcons.All.FastForwardDefinition },
+            phosphor = { PhosphorIcons.Regular.FastForward },
         )
     }
     val FastForward: ImageVector get() = fastForwardSlot.value.vector
@@ -670,6 +744,7 @@ object AppIcons {
             name = "FastRewind",
             material = { Icons.Rounded.FastRewind },
             lucide = { LucideIcons.All.RewindDefinition },
+            phosphor = { PhosphorIcons.Regular.Rewind },
         )
     }
     val FastRewind: ImageVector get() = fastRewindSlot.value.vector
@@ -679,6 +754,7 @@ object AppIcons {
             name = "Favorite",
             material = { Icons.Rounded.Favorite },
             lucide = { LucideIcons.All.HeartDefinition },
+            phosphor = { PhosphorIcons.Regular.Heart },
         )
     }
     val Favorite: ImageVector get() = favoriteSlot.value.vector
@@ -688,6 +764,7 @@ object AppIcons {
             name = "FavoriteBorder",
             material = { Icons.Rounded.FavoriteBorder },
             lucide = { LucideIcons.All.HeartDefinition },
+            phosphor = { PhosphorIcons.Regular.Heart },
         )
     }
     val FavoriteBorder: ImageVector get() = favoriteBorderSlot.value.vector
@@ -697,6 +774,7 @@ object AppIcons {
             name = "FileDownload",
             material = { Icons.Rounded.FileDownload },
             lucide = { LucideIcons.All.FileDownDefinition },
+            phosphor = { PhosphorIcons.Regular.FileArrowDown },
         )
     }
     val FileDownload: ImageVector get() = fileDownloadSlot.value.vector
@@ -706,6 +784,7 @@ object AppIcons {
             name = "FilterTiltShift",
             material = { Icons.Rounded.FilterTiltShift },
             lucide = { LucideIcons.All.SlidersHorizontalDefinition },
+            phosphor = { PhosphorIcons.Regular.Aperture },
         )
     }
     val FilterTiltShift: ImageVector get() = filterTiltShiftSlot.value.vector
@@ -715,6 +794,7 @@ object AppIcons {
             name = "Folder",
             material = { Icons.Rounded.Folder },
             lucide = { LucideIcons.All.FolderDefinition },
+            phosphor = { PhosphorIcons.Regular.Folder },
         )
     }
     val Folder: ImageVector get() = folderSlot.value.vector
@@ -724,6 +804,7 @@ object AppIcons {
             name = "FolderOpen",
             material = { Icons.Rounded.FolderOpen },
             lucide = { LucideIcons.All.FolderOpenDefinition },
+            phosphor = { PhosphorIcons.Regular.FolderOpen },
         )
     }
     val FolderOpen: ImageVector get() = folderOpenSlot.value.vector
@@ -733,6 +814,7 @@ object AppIcons {
             name = "FormatListBulleted",
             material = { Icons.Rounded.FormatListBulleted },
             lucide = { LucideIcons.All.ListDefinition },
+            phosphor = { PhosphorIcons.Regular.ListBullets },
         )
     }
     val FormatListBulleted: ImageVector get() = formatListBulletedSlot.value.vector
@@ -742,6 +824,7 @@ object AppIcons {
             name = "FormatQuote",
             material = { Icons.Rounded.FormatQuote },
             lucide = { LucideIcons.All.QuoteDefinition },
+            phosphor = { PhosphorIcons.Regular.Quotes },
         )
     }
     val FormatQuote: ImageVector get() = formatQuoteSlot.value.vector
@@ -751,6 +834,7 @@ object AppIcons {
             name = "FormatSize",
             material = { Icons.Rounded.FormatSize },
             lucide = { LucideIcons.All.CaseSensitiveDefinition },
+            phosphor = { PhosphorIcons.Regular.TextAa },
         )
     }
     val FormatSize: ImageVector get() = formatSizeSlot.value.vector
@@ -760,6 +844,7 @@ object AppIcons {
             name = "Forward10",
             material = { Icons.Rounded.Forward10 },
             lucide = { LucideIcons.All.RotateCwDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowClockwise },
         )
     }
     val Forward10: ImageVector get() = forward10Slot.value.vector
@@ -769,6 +854,7 @@ object AppIcons {
             name = "Fullscreen",
             material = { Icons.Rounded.Fullscreen },
             lucide = { LucideIcons.All.MaximizeDefinition },
+            phosphor = { PhosphorIcons.Regular.CornersOut },
         )
     }
     val Fullscreen: ImageVector get() = fullscreenSlot.value.vector
@@ -778,6 +864,7 @@ object AppIcons {
             name = "FullscreenExit",
             material = { Icons.Rounded.FullscreenExit },
             lucide = { LucideIcons.All.MinimizeDefinition },
+            phosphor = { PhosphorIcons.Regular.CornersIn },
         )
     }
     val FullscreenExit: ImageVector get() = fullscreenExitSlot.value.vector
@@ -787,6 +874,7 @@ object AppIcons {
             name = "GraphicEq",
             material = { Icons.Rounded.GraphicEq },
             lucide = { LucideIcons.All.AudioLinesDefinition },
+            phosphor = { PhosphorIcons.Regular.Waveform },
         )
     }
     val GraphicEq: ImageVector get() = graphicEqSlot.value.vector
@@ -796,6 +884,7 @@ object AppIcons {
             name = "Group",
             material = { Icons.Rounded.Group },
             lucide = { LucideIcons.All.UsersDefinition },
+            phosphor = { PhosphorIcons.Regular.Users },
         )
     }
     val Group: ImageVector get() = groupSlot.value.vector
@@ -805,6 +894,7 @@ object AppIcons {
             name = "Headphones",
             material = { Icons.Rounded.Headphones },
             lucide = { LucideIcons.All.HeadphonesDefinition },
+            phosphor = { PhosphorIcons.Regular.Headphones },
         )
     }
     val Headphones: ImageVector get() = headphonesSlot.value.vector
@@ -814,6 +904,7 @@ object AppIcons {
             name = "Headset",
             material = { Icons.Rounded.Headset },
             lucide = { LucideIcons.All.HeadsetDefinition },
+            phosphor = { PhosphorIcons.Regular.Headset },
         )
     }
     val Headset: ImageVector get() = headsetSlot.value.vector
@@ -823,6 +914,7 @@ object AppIcons {
             name = "HighQuality",
             material = { Icons.Rounded.HighQuality },
             lucide = { LucideIcons.All.ShieldCheckDefinition },
+            phosphor = { PhosphorIcons.Regular.HighDefinition },
         )
     }
     val HighQuality: ImageVector get() = highQualitySlot.value.vector
@@ -832,6 +924,7 @@ object AppIcons {
             name = "History",
             material = { Icons.Rounded.History },
             lucide = { LucideIcons.All.RotateCcwClockDefinition },
+            phosphor = { PhosphorIcons.Regular.ClockCounterClockwise },
         )
     }
     val History: ImageVector get() = historySlot.value.vector
@@ -841,6 +934,7 @@ object AppIcons {
             name = "Home",
             material = { Icons.Rounded.Home },
             lucide = { LucideIcons.All.HouseDefinition },
+            phosphor = { PhosphorIcons.Regular.House },
         )
     }
     val Home: ImageVector get() = homeSlot.value.vector
@@ -850,6 +944,7 @@ object AppIcons {
             name = "Hub",
             material = { Icons.Rounded.Hub },
             lucide = { LucideIcons.All.NetworkDefinition },
+            phosphor = { PhosphorIcons.Regular.PlugsConnected },
         )
     }
     val Hub: ImageVector get() = hubSlot.value.vector
@@ -859,6 +954,7 @@ object AppIcons {
             name = "Image",
             material = { Icons.Rounded.Image },
             lucide = { LucideIcons.All.ImageDefinition },
+            phosphor = { PhosphorIcons.Regular.Image },
         )
     }
     val Image: ImageVector get() = imageSlot.value.vector
@@ -868,6 +964,7 @@ object AppIcons {
             name = "Info",
             material = { Icons.Rounded.Info },
             lucide = { LucideIcons.All.InfoDefinition },
+            phosphor = { PhosphorIcons.Regular.Info },
         )
     }
     val Info: ImageVector get() = infoSlot.value.vector
@@ -877,6 +974,7 @@ object AppIcons {
             name = "Input",
             material = { Icons.Rounded.Input },
             lucide = { LucideIcons.All.ImportDefinition },
+            phosphor = { PhosphorIcons.Regular.SignIn },
         )
     }
     val Input: ImageVector get() = inputSlot.value.vector
@@ -886,6 +984,7 @@ object AppIcons {
             name = "IosShare",
             material = { Icons.Rounded.IosShare },
             lucide = { LucideIcons.All.ShareDefinition },
+            phosphor = { PhosphorIcons.Regular.Export },
         )
     }
     val IosShare: ImageVector get() = iosShareSlot.value.vector
@@ -895,6 +994,7 @@ object AppIcons {
             name = "Key",
             material = { Icons.Rounded.Key },
             lucide = { LucideIcons.All.KeyRoundDefinition },
+            phosphor = { PhosphorIcons.Regular.Key },
         )
     }
     val Key: ImageVector get() = keySlot.value.vector
@@ -904,6 +1004,7 @@ object AppIcons {
             name = "KeyboardArrowDown",
             material = { Icons.Rounded.KeyboardArrowDown },
             lucide = { LucideIcons.All.ChevronDownDefinition },
+            phosphor = { PhosphorIcons.Regular.CaretDown },
         )
     }
     val KeyboardArrowDown: ImageVector get() = keyboardArrowDownSlot.value.vector
@@ -913,6 +1014,7 @@ object AppIcons {
             name = "KeyboardArrowUp",
             material = { Icons.Rounded.KeyboardArrowUp },
             lucide = { LucideIcons.All.ChevronUpDefinition },
+            phosphor = { PhosphorIcons.Regular.CaretUp },
         )
     }
     val KeyboardArrowUp: ImageVector get() = keyboardArrowUpSlot.value.vector
@@ -922,6 +1024,7 @@ object AppIcons {
             name = "Language",
             material = { Icons.Rounded.Language },
             lucide = { LucideIcons.All.LanguagesDefinition },
+            phosphor = { PhosphorIcons.Regular.Globe },
         )
     }
     val Language: ImageVector get() = languageSlot.value.vector
@@ -931,6 +1034,7 @@ object AppIcons {
             name = "Leaderboard",
             material = { Icons.Rounded.Leaderboard },
             lucide = { LucideIcons.All.TrophyDefinition },
+            phosphor = { PhosphorIcons.Regular.Trophy },
         )
     }
     val Leaderboard: ImageVector get() = leaderboardSlot.value.vector
@@ -940,6 +1044,7 @@ object AppIcons {
             name = "LibraryMusic",
             material = { Icons.Rounded.LibraryMusic },
             lucide = { LucideIcons.All.LibraryBigDefinition },
+            phosphor = { PhosphorIcons.Regular.MusicNotes },
         )
     }
     val LibraryMusic: ImageVector get() = libraryMusicSlot.value.vector
@@ -949,6 +1054,7 @@ object AppIcons {
             name = "LightMode",
             material = { Icons.Rounded.LightMode },
             lucide = { LucideIcons.All.SunDefinition },
+            phosphor = { PhosphorIcons.Regular.Sun },
         )
     }
     val LightMode: ImageVector get() = lightModeSlot.value.vector
@@ -958,6 +1064,7 @@ object AppIcons {
             name = "LinearScale",
             material = { Icons.Rounded.LinearScale },
             lucide = { LucideIcons.All.RulerDefinition },
+            phosphor = { PhosphorIcons.Regular.Ruler },
         )
     }
     val LinearScale: ImageVector get() = linearScaleSlot.value.vector
@@ -967,6 +1074,7 @@ object AppIcons {
             name = "Link",
             material = { Icons.Rounded.Link },
             lucide = { LucideIcons.All.LinkDefinition },
+            phosphor = { PhosphorIcons.Regular.Link },
         )
     }
     val Link: ImageVector get() = linkSlot.value.vector
@@ -976,6 +1084,7 @@ object AppIcons {
             name = "Lock",
             material = { Icons.Rounded.Lock },
             lucide = { LucideIcons.All.LockDefinition },
+            phosphor = { PhosphorIcons.Regular.Lock },
         )
     }
     val Lock: ImageVector get() = lockSlot.value.vector
@@ -985,6 +1094,7 @@ object AppIcons {
             name = "LockOpen",
             material = { Icons.Rounded.LockOpen },
             lucide = { LucideIcons.All.LockOpenDefinition },
+            phosphor = { PhosphorIcons.Regular.LockOpen },
         )
     }
     val LockOpen: ImageVector get() = lockOpenSlot.value.vector
@@ -994,6 +1104,7 @@ object AppIcons {
             name = "Logout",
             material = { Icons.Rounded.Logout },
             lucide = { LucideIcons.All.LogOutDefinition },
+            phosphor = { PhosphorIcons.Regular.SignOut },
         )
     }
     val Logout: ImageVector get() = logoutSlot.value.vector
@@ -1003,6 +1114,7 @@ object AppIcons {
             name = "Lyrics",
             material = { Icons.Rounded.Lyrics },
             lucide = { LucideIcons.All.MicVocalDefinition },
+            phosphor = { PhosphorIcons.Regular.MicrophoneStage },
         )
     }
     val Lyrics: ImageVector get() = lyricsSlot.value.vector
@@ -1012,6 +1124,7 @@ object AppIcons {
             name = "Mic",
             material = { Icons.Rounded.Mic },
             lucide = { LucideIcons.All.MicDefinition },
+            phosphor = { PhosphorIcons.Regular.Microphone },
         )
     }
     val Mic: ImageVector get() = micSlot.value.vector
@@ -1021,6 +1134,7 @@ object AppIcons {
             name = "MoreVert",
             material = { Icons.Rounded.MoreVert },
             lucide = { LucideIcons.All.EllipsisVerticalDefinition },
+            phosphor = { PhosphorIcons.Regular.DotsThreeVertical },
         )
     }
     val MoreVert: ImageVector get() = moreVertSlot.value.vector
@@ -1030,6 +1144,7 @@ object AppIcons {
             name = "MusicNote",
             material = { Icons.Rounded.MusicNote },
             lucide = { LucideIcons.All.MusicDefinition },
+            phosphor = { PhosphorIcons.Regular.MusicNote },
         )
     }
     val MusicNote: ImageVector get() = musicNoteSlot.value.vector
@@ -1039,6 +1154,7 @@ object AppIcons {
             name = "MusicOff",
             material = { Icons.Rounded.MusicOff },
             lucide = { LucideIcons.All.Music2Definition },
+            phosphor = { PhosphorIcons.Regular.MicrophoneSlash },
         )
     }
     val MusicOff: ImageVector get() = musicOffSlot.value.vector
@@ -1048,6 +1164,7 @@ object AppIcons {
             name = "MyLocation",
             material = { Icons.Rounded.MyLocation },
             lucide = { LucideIcons.All.LocateFixedDefinition },
+            phosphor = { PhosphorIcons.Regular.Crosshair },
         )
     }
     val MyLocation: ImageVector get() = myLocationSlot.value.vector
@@ -1057,6 +1174,7 @@ object AppIcons {
             name = "NewReleases",
             material = { Icons.Rounded.NewReleases },
             lucide = { LucideIcons.All.BadgePlusDefinition },
+            phosphor = { PhosphorIcons.Regular.StarFour },
         )
     }
     val NewReleases: ImageVector get() = newReleasesSlot.value.vector
@@ -1066,6 +1184,7 @@ object AppIcons {
             name = "NotificationsActive",
             material = { Icons.Rounded.NotificationsActive },
             lucide = { LucideIcons.All.BellRingDefinition },
+            phosphor = { PhosphorIcons.Regular.BellRinging },
         )
     }
     val NotificationsActive: ImageVector get() = notificationsActiveSlot.value.vector
@@ -1075,6 +1194,7 @@ object AppIcons {
             name = "OpenInNew",
             material = { Icons.AutoMirrored.Rounded.OpenInNew },
             lucide = { LucideIcons.All.ExternalLinkDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowSquareOut },
         )
     }
     val OpenInNew: ImageVector get() = openInNewSlot.value.vector
@@ -1084,6 +1204,7 @@ object AppIcons {
             name = "Palette",
             material = { Icons.Rounded.Palette },
             lucide = { LucideIcons.All.PaletteDefinition },
+            phosphor = { PhosphorIcons.Regular.Palette },
         )
     }
     val Palette: ImageVector get() = paletteSlot.value.vector
@@ -1093,6 +1214,7 @@ object AppIcons {
             name = "Pause",
             material = { Icons.Rounded.Pause },
             lucide = { LucideIcons.All.PauseDefinition },
+            phosphor = { PhosphorIcons.Regular.Pause },
         )
     }
     val Pause: ImageVector get() = pauseSlot.value.vector
@@ -1102,6 +1224,7 @@ object AppIcons {
             name = "Payments",
             material = { Icons.Rounded.Payments },
             lucide = { LucideIcons.All.CreditCardDefinition },
+            phosphor = { PhosphorIcons.Regular.CreditCard },
         )
     }
     val Payments: ImageVector get() = paymentsSlot.value.vector
@@ -1111,6 +1234,7 @@ object AppIcons {
             name = "People",
             material = { Icons.Rounded.People },
             lucide = { LucideIcons.All.UsersRoundDefinition },
+            phosphor = { PhosphorIcons.Regular.UsersThree },
         )
     }
     val People: ImageVector get() = peopleSlot.value.vector
@@ -1120,6 +1244,7 @@ object AppIcons {
             name = "Person",
             material = { Icons.Rounded.Person },
             lucide = { LucideIcons.All.UserDefinition },
+            phosphor = { PhosphorIcons.Regular.User },
         )
     }
     val Person: ImageVector get() = personSlot.value.vector
@@ -1129,6 +1254,7 @@ object AppIcons {
             name = "PersonOutline",
             material = { Icons.Rounded.PersonOutline },
             lucide = { LucideIcons.All.UserRoundDefinition },
+            phosphor = { PhosphorIcons.Regular.User },
         )
     }
     val PersonOutline: ImageVector get() = personOutlineSlot.value.vector
@@ -1138,6 +1264,7 @@ object AppIcons {
             name = "PhotoLibrary",
             material = { Icons.Rounded.PhotoLibrary },
             lucide = { LucideIcons.All.ImagesDefinition },
+            phosphor = { PhosphorIcons.Regular.Images },
         )
     }
     val PhotoLibrary: ImageVector get() = photoLibrarySlot.value.vector
@@ -1147,6 +1274,7 @@ object AppIcons {
             name = "PlayArrow",
             material = { Icons.Rounded.PlayArrow },
             lucide = { LucideIcons.All.PlayDefinition },
+            phosphor = { PhosphorIcons.Regular.Play },
         )
     }
     val PlayArrow: ImageVector get() = playArrowSlot.value.vector
@@ -1156,6 +1284,7 @@ object AppIcons {
             name = "PlayCircle",
             material = { Icons.Rounded.PlayCircle },
             lucide = { LucideIcons.All.CirclePlayDefinition },
+            phosphor = { PhosphorIcons.Regular.PlayCircle },
         )
     }
     val PlayCircle: ImageVector get() = playCircleSlot.value.vector
@@ -1165,6 +1294,7 @@ object AppIcons {
             name = "PlaylistAdd",
             material = { Icons.Rounded.PlaylistAdd },
             lucide = { LucideIcons.All.ListPlusDefinition },
+            phosphor = { PhosphorIcons.Regular.ListPlus },
         )
     }
     val PlaylistAdd: ImageVector get() = playlistAddSlot.value.vector
@@ -1174,6 +1304,7 @@ object AppIcons {
             name = "PushPin",
             material = { Icons.Rounded.PushPin },
             lucide = { LucideIcons.All.PinDefinition },
+            phosphor = { PhosphorIcons.Regular.PushPin },
         )
     }
     val PushPin: ImageVector get() = pushPinSlot.value.vector
@@ -1183,6 +1314,7 @@ object AppIcons {
             name = "QueueMusic",
             material = { Icons.AutoMirrored.Rounded.QueueMusic },
             lucide = { LucideIcons.All.ListMusicDefinition },
+            phosphor = { PhosphorIcons.Regular.Queue },
         )
     }
     val QueueMusic: ImageVector get() = queueMusicSlot.value.vector
@@ -1192,6 +1324,7 @@ object AppIcons {
             name = "QueuePlayNext",
             material = { Icons.Rounded.QueuePlayNext },
             lucide = { LucideIcons.All.ListVideoDefinition },
+            phosphor = { PhosphorIcons.Regular.Queue },
         )
     }
     val QueuePlayNext: ImageVector get() = queuePlayNextSlot.value.vector
@@ -1201,6 +1334,7 @@ object AppIcons {
             name = "Radio",
             material = { Icons.Rounded.Radio },
             lucide = { LucideIcons.All.RadioDefinition },
+            phosphor = { PhosphorIcons.Regular.Radio },
         )
     }
     val Radio: ImageVector get() = radioSlot.value.vector
@@ -1210,6 +1344,7 @@ object AppIcons {
             name = "Refresh",
             material = { Icons.Rounded.Refresh },
             lucide = { LucideIcons.All.RefreshCwDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowsClockwise },
         )
     }
     val Refresh: ImageVector get() = refreshSlot.value.vector
@@ -1219,6 +1354,7 @@ object AppIcons {
             name = "Repeat",
             material = { Icons.Rounded.Repeat },
             lucide = { LucideIcons.All.RepeatDefinition },
+            phosphor = { PhosphorIcons.Regular.Repeat },
         )
     }
     val Repeat: ImageVector get() = repeatSlot.value.vector
@@ -1228,6 +1364,7 @@ object AppIcons {
             name = "RepeatOne",
             material = { Icons.Rounded.RepeatOne },
             lucide = { LucideIcons.All.Repeat1Definition },
+            phosphor = { PhosphorIcons.Regular.RepeatOnce },
         )
     }
     val RepeatOne: ImageVector get() = repeatOneSlot.value.vector
@@ -1237,6 +1374,7 @@ object AppIcons {
             name = "Replay",
             material = { Icons.Rounded.Replay },
             lucide = { LucideIcons.All.RotateCcwDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowCounterClockwise },
         )
     }
     val Replay: ImageVector get() = replaySlot.value.vector
@@ -1246,6 +1384,7 @@ object AppIcons {
             name = "Replay10",
             material = { Icons.Rounded.Replay10 },
             lucide = { LucideIcons.All.RotateCcwDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowCounterClockwise },
         )
     }
     val Replay10: ImageVector get() = replay10Slot.value.vector
@@ -1255,6 +1394,7 @@ object AppIcons {
             name = "Reply",
             material = { Icons.AutoMirrored.Rounded.Reply },
             lucide = { LucideIcons.All.ReplyDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowBendUpLeft },
         )
     }
     val Reply: ImageVector get() = replySlot.value.vector
@@ -1264,6 +1404,7 @@ object AppIcons {
             name = "RestartAlt",
             material = { Icons.Rounded.RestartAlt },
             lucide = { LucideIcons.All.RotateCcwDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowCounterClockwise },
         )
     }
     val RestartAlt: ImageVector get() = restartAltSlot.value.vector
@@ -1273,6 +1414,7 @@ object AppIcons {
             name = "Save",
             material = { Icons.Rounded.Save },
             lucide = { LucideIcons.All.SaveDefinition },
+            phosphor = { PhosphorIcons.Regular.FloppyDisk },
         )
     }
     val Save: ImageVector get() = saveSlot.value.vector
@@ -1282,6 +1424,7 @@ object AppIcons {
             name = "Schedule",
             material = { Icons.Rounded.Schedule },
             lucide = { LucideIcons.All.ClockDefinition },
+            phosphor = { PhosphorIcons.Regular.Clock },
         )
     }
     val Schedule: ImageVector get() = scheduleSlot.value.vector
@@ -1291,6 +1434,7 @@ object AppIcons {
             name = "Search",
             material = { Icons.Rounded.Search },
             lucide = { LucideIcons.All.SearchDefinition },
+            phosphor = { PhosphorIcons.Regular.MagnifyingGlass },
         )
     }
     val Search: ImageVector get() = searchSlot.value.vector
@@ -1300,6 +1444,7 @@ object AppIcons {
             name = "SearchOff",
             material = { Icons.Rounded.SearchOff },
             lucide = { LucideIcons.All.SearchXDefinition },
+            phosphor = { PhosphorIcons.Regular.MagnifyingGlassMinus },
         )
     }
     val SearchOff: ImageVector get() = searchOffSlot.value.vector
@@ -1309,6 +1454,7 @@ object AppIcons {
             name = "Sell",
             material = { Icons.Rounded.Sell },
             lucide = { LucideIcons.All.TagDefinition },
+            phosphor = { PhosphorIcons.Regular.Tag },
         )
     }
     val Sell: ImageVector get() = sellSlot.value.vector
@@ -1318,6 +1464,7 @@ object AppIcons {
             name = "Send",
             material = { Icons.Rounded.Send },
             lucide = { LucideIcons.All.SendDefinition },
+            phosphor = { PhosphorIcons.Regular.PaperPlaneTilt },
         )
     }
     val Send: ImageVector get() = sendSlot.value.vector
@@ -1327,6 +1474,7 @@ object AppIcons {
             name = "Settings",
             material = { Icons.Rounded.Settings },
             lucide = { LucideIcons.All.SettingsDefinition },
+            phosphor = { PhosphorIcons.Regular.GearSix },
         )
     }
     val Settings: ImageVector get() = settingsSlot.value.vector
@@ -1336,6 +1484,7 @@ object AppIcons {
             name = "Share",
             material = { Icons.Rounded.Share },
             lucide = { LucideIcons.All.Share2Definition },
+            phosphor = { PhosphorIcons.Regular.ShareNetwork },
         )
     }
     val Share: ImageVector get() = shareSlot.value.vector
@@ -1345,6 +1494,7 @@ object AppIcons {
             name = "Shuffle",
             material = { Icons.Rounded.Shuffle },
             lucide = { LucideIcons.All.ShuffleDefinition },
+            phosphor = { PhosphorIcons.Regular.Shuffle },
         )
     }
     val Shuffle: ImageVector get() = shuffleSlot.value.vector
@@ -1354,6 +1504,7 @@ object AppIcons {
             name = "SignalCellularAlt",
             material = { Icons.Rounded.SignalCellularAlt },
             lucide = { LucideIcons.All.SignalDefinition },
+            phosphor = { PhosphorIcons.Regular.CellSignalHigh },
         )
     }
     val SignalCellularAlt: ImageVector get() = signalCellularAltSlot.value.vector
@@ -1363,6 +1514,7 @@ object AppIcons {
             name = "SkipNext",
             material = { Icons.Rounded.SkipNext },
             lucide = { LucideIcons.All.SkipForwardDefinition },
+            phosphor = { PhosphorIcons.Regular.SkipForward },
         )
     }
     val SkipNext: ImageVector get() = skipNextSlot.value.vector
@@ -1372,6 +1524,7 @@ object AppIcons {
             name = "SkipPrevious",
             material = { Icons.Rounded.SkipPrevious },
             lucide = { LucideIcons.All.SkipBackDefinition },
+            phosphor = { PhosphorIcons.Regular.SkipBack },
         )
     }
     val SkipPrevious: ImageVector get() = skipPreviousSlot.value.vector
@@ -1381,6 +1534,7 @@ object AppIcons {
             name = "SmartDisplay",
             material = { Icons.Rounded.SmartDisplay },
             lucide = { LucideIcons.All.MonitorPlayDefinition },
+            phosphor = { PhosphorIcons.Regular.MonitorPlay },
         )
     }
     val SmartDisplay: ImageVector get() = smartDisplaySlot.value.vector
@@ -1390,6 +1544,7 @@ object AppIcons {
             name = "Sort",
             material = { Icons.AutoMirrored.Rounded.Sort },
             lucide = { LucideIcons.All.ArrowUpDownDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowsDownUp },
         )
     }
     val Sort: ImageVector get() = sortSlot.value.vector
@@ -1399,6 +1554,7 @@ object AppIcons {
             name = "SpeakerPhone",
             material = { Icons.Rounded.SpeakerPhone },
             lucide = { LucideIcons.All.Volume2Definition },
+            phosphor = { PhosphorIcons.Regular.SpeakerHigh },
         )
     }
     val SpeakerPhone: ImageVector get() = speakerPhoneSlot.value.vector
@@ -1408,6 +1564,7 @@ object AppIcons {
             name = "Star",
             material = { Icons.Rounded.Star },
             lucide = { LucideIcons.All.StarDefinition },
+            phosphor = { PhosphorIcons.Regular.Star },
         )
     }
     val Star: ImageVector get() = starSlot.value.vector
@@ -1417,6 +1574,7 @@ object AppIcons {
             name = "StarOutline",
             material = { Icons.Rounded.StarOutline },
             lucide = { LucideIcons.All.StarDefinition },
+            phosphor = { PhosphorIcons.Regular.Star },
         )
     }
     val StarOutline: ImageVector get() = starOutlineSlot.value.vector
@@ -1426,6 +1584,7 @@ object AppIcons {
             name = "StayCurrentPortrait",
             material = { Icons.Rounded.StayCurrentPortrait },
             lucide = { LucideIcons.All.SmartphoneDefinition },
+            phosphor = { PhosphorIcons.Regular.DeviceMobile },
         )
     }
     val StayCurrentPortrait: ImageVector get() = stayCurrentPortraitSlot.value.vector
@@ -1435,6 +1594,7 @@ object AppIcons {
             name = "StopCircle",
             material = { Icons.Rounded.StopCircle },
             lucide = { LucideIcons.All.CircleStopDefinition },
+            phosphor = { PhosphorIcons.Regular.StopCircle },
         )
     }
     val StopCircle: ImageVector get() = stopCircleSlot.value.vector
@@ -1444,6 +1604,7 @@ object AppIcons {
             name = "Subscriptions",
             material = { Icons.Rounded.Subscriptions },
             lucide = { LucideIcons.All.ClapperboardDefinition },
+            phosphor = { PhosphorIcons.Regular.FilmSlate },
         )
     }
     val Subscriptions: ImageVector get() = subscriptionsSlot.value.vector
@@ -1453,6 +1614,7 @@ object AppIcons {
             name = "Subtitles",
             material = { Icons.Rounded.Subtitles },
             lucide = { LucideIcons.All.CaptionsDefinition },
+            phosphor = { PhosphorIcons.Regular.ClosedCaptioning },
         )
     }
     val Subtitles: ImageVector get() = subtitlesSlot.value.vector
@@ -1462,6 +1624,7 @@ object AppIcons {
             name = "SurroundSound",
             material = { Icons.Rounded.SurroundSound },
             lucide = { LucideIcons.All.SpeakerDefinition },
+            phosphor = { PhosphorIcons.Regular.SpeakerHigh },
         )
     }
     val SurroundSound: ImageVector get() = surroundSoundSlot.value.vector
@@ -1471,6 +1634,7 @@ object AppIcons {
             name = "SwapHoriz",
             material = { Icons.Rounded.SwapHoriz },
             lucide = { LucideIcons.All.ArrowLeftRightDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowsLeftRight },
         )
     }
     val SwapHoriz: ImageVector get() = swapHorizSlot.value.vector
@@ -1480,6 +1644,7 @@ object AppIcons {
             name = "SwapVert",
             material = { Icons.Rounded.SwapVert },
             lucide = { LucideIcons.All.ArrowUpDownDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowsDownUp },
         )
     }
     val SwapVert: ImageVector get() = swapVertSlot.value.vector
@@ -1489,6 +1654,7 @@ object AppIcons {
             name = "SwitchAccount",
             material = { Icons.Rounded.SwitchAccount },
             lucide = { LucideIcons.All.UsersRoundDefinition },
+            phosphor = { PhosphorIcons.Regular.UserSwitch },
         )
     }
     val SwitchAccount: ImageVector get() = switchAccountSlot.value.vector
@@ -1498,6 +1664,7 @@ object AppIcons {
             name = "Sync",
             material = { Icons.Rounded.Sync },
             lucide = { LucideIcons.All.RefreshCwDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowsClockwise },
         )
     }
     val Sync: ImageVector get() = syncSlot.value.vector
@@ -1507,6 +1674,7 @@ object AppIcons {
             name = "SyncDisabled",
             material = { Icons.Rounded.SyncDisabled },
             lucide = { LucideIcons.All.RefreshCwOffDefinition },
+            phosphor = { PhosphorIcons.Regular.Prohibit },
         )
     }
     val SyncDisabled: ImageVector get() = syncDisabledSlot.value.vector
@@ -1516,6 +1684,7 @@ object AppIcons {
             name = "SystemUpdate",
             material = { Icons.Rounded.SystemUpdate },
             lucide = { LucideIcons.All.CircleArrowUpDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowCircleUp },
         )
     }
     val SystemUpdate: ImageVector get() = systemUpdateSlot.value.vector
@@ -1525,6 +1694,7 @@ object AppIcons {
             name = "TextFields",
             material = { Icons.Rounded.TextFields },
             lucide = { LucideIcons.All.TypeDefinition },
+            phosphor = { PhosphorIcons.Regular.TextT },
         )
     }
     val TextFields: ImageVector get() = textFieldsSlot.value.vector
@@ -1534,6 +1704,7 @@ object AppIcons {
             name = "ThumbDown",
             material = { Icons.Rounded.ThumbDown },
             lucide = { LucideIcons.All.ThumbsDownDefinition },
+            phosphor = { PhosphorIcons.Regular.ThumbsDown },
         )
     }
     val ThumbDown: ImageVector get() = thumbDownSlot.value.vector
@@ -1543,6 +1714,7 @@ object AppIcons {
             name = "ThumbUp",
             material = { Icons.Rounded.ThumbUp },
             lucide = { LucideIcons.All.ThumbsUpDefinition },
+            phosphor = { PhosphorIcons.Regular.ThumbsUp },
         )
     }
     val ThumbUp: ImageVector get() = thumbUpSlot.value.vector
@@ -1552,6 +1724,7 @@ object AppIcons {
             name = "Timer",
             material = { Icons.Rounded.Timer },
             lucide = { LucideIcons.All.TimerDefinition },
+            phosphor = { PhosphorIcons.Regular.Timer },
         )
     }
     val Timer: ImageVector get() = timerSlot.value.vector
@@ -1561,6 +1734,7 @@ object AppIcons {
             name = "Translate",
             material = { Icons.Rounded.Translate },
             lucide = { LucideIcons.All.LanguagesDefinition },
+            phosphor = { PhosphorIcons.Regular.Translate },
         )
     }
     val Translate: ImageVector get() = translateSlot.value.vector
@@ -1570,6 +1744,7 @@ object AppIcons {
             name = "TrendingUp",
             material = { Icons.Rounded.TrendingUp },
             lucide = { LucideIcons.All.TrendingUpDefinition },
+            phosphor = { PhosphorIcons.Regular.TrendUp },
         )
     }
     val TrendingUp: ImageVector get() = trendingUpSlot.value.vector
@@ -1579,6 +1754,7 @@ object AppIcons {
             name = "Tune",
             material = { Icons.Rounded.Tune },
             lucide = { LucideIcons.All.SlidersHorizontalDefinition },
+            phosphor = { PhosphorIcons.Regular.SlidersHorizontal },
         )
     }
     val Tune: ImageVector get() = tuneSlot.value.vector
@@ -1588,6 +1764,7 @@ object AppIcons {
             name = "Usb",
             material = { Icons.Rounded.Usb },
             lucide = { LucideIcons.All.UsbDefinition },
+            phosphor = { PhosphorIcons.Regular.Usb },
         )
     }
     val Usb: ImageVector get() = usbSlot.value.vector
@@ -1597,6 +1774,7 @@ object AppIcons {
             name = "Verified",
             material = { Icons.Rounded.Verified },
             lucide = { LucideIcons.All.BadgeCheckDefinition },
+            phosphor = { PhosphorIcons.Regular.SealCheck },
         )
     }
     val Verified: ImageVector get() = verifiedSlot.value.vector
@@ -1606,6 +1784,7 @@ object AppIcons {
             name = "VerticalAlignBottom",
             material = { Icons.Rounded.VerticalAlignBottom },
             lucide = { LucideIcons.All.ArrowDownToLineDefinition },
+            phosphor = { PhosphorIcons.Regular.ArrowLineDown },
         )
     }
     val VerticalAlignBottom: ImageVector get() = verticalAlignBottomSlot.value.vector
@@ -1615,6 +1794,7 @@ object AppIcons {
             name = "Vibration",
             material = { Icons.Rounded.Vibration },
             lucide = { LucideIcons.All.VibrateDefinition },
+            phosphor = { PhosphorIcons.Regular.Vibrate },
         )
     }
     val Vibration: ImageVector get() = vibrationSlot.value.vector
@@ -1624,6 +1804,7 @@ object AppIcons {
             name = "VideoLibrary",
             material = { Icons.Rounded.VideoLibrary },
             lucide = { LucideIcons.All.VideoDefinition },
+            phosphor = { PhosphorIcons.Regular.FilmStrip },
         )
     }
     val VideoLibrary: ImageVector get() = videoLibrarySlot.value.vector
@@ -1633,6 +1814,7 @@ object AppIcons {
             name = "Visibility",
             material = { Icons.Rounded.Visibility },
             lucide = { LucideIcons.All.EyeDefinition },
+            phosphor = { PhosphorIcons.Regular.Eye },
         )
     }
     val Visibility: ImageVector get() = visibilitySlot.value.vector
@@ -1642,6 +1824,7 @@ object AppIcons {
             name = "VisibilityOff",
             material = { Icons.Rounded.VisibilityOff },
             lucide = { LucideIcons.All.EyeOffDefinition },
+            phosphor = { PhosphorIcons.Regular.EyeSlash },
         )
     }
     val VisibilityOff: ImageVector get() = visibilityOffSlot.value.vector
@@ -1651,6 +1834,7 @@ object AppIcons {
             name = "VolumeDown",
             material = { Icons.Rounded.VolumeDown },
             lucide = { LucideIcons.All.Volume1Definition },
+            phosphor = { PhosphorIcons.Regular.SpeakerLow },
         )
     }
     val VolumeDown: ImageVector get() = volumeDownSlot.value.vector
@@ -1660,6 +1844,7 @@ object AppIcons {
             name = "VolumeMute",
             material = { Icons.Rounded.VolumeMute },
             lucide = { LucideIcons.All.VolumeXDefinition },
+            phosphor = { PhosphorIcons.Regular.SpeakerSlash },
         )
     }
     val VolumeMute: ImageVector get() = volumeMuteSlot.value.vector
@@ -1669,6 +1854,7 @@ object AppIcons {
             name = "VolumeOff",
             material = { Icons.AutoMirrored.Rounded.VolumeOff },
             lucide = { LucideIcons.All.VolumeXDefinition },
+            phosphor = { PhosphorIcons.Regular.SpeakerSlash },
         )
     }
     val VolumeOff: ImageVector get() = volumeOffSlot.value.vector
@@ -1678,6 +1864,7 @@ object AppIcons {
             name = "VolumeUp",
             material = { Icons.Rounded.VolumeUp },
             lucide = { LucideIcons.All.Volume2Definition },
+            phosphor = { PhosphorIcons.Regular.SpeakerHigh },
         )
     }
     val VolumeUp: ImageVector get() = volumeUpSlot.value.vector
@@ -1687,6 +1874,7 @@ object AppIcons {
             name = "Watch",
             material = { Icons.Rounded.Watch },
             lucide = { LucideIcons.All.WatchDefinition },
+            phosphor = { PhosphorIcons.Regular.Watch },
         )
     }
     val Watch: ImageVector get() = watchSlot.value.vector
@@ -1696,6 +1884,7 @@ object AppIcons {
             name = "Waves",
             material = { Icons.Rounded.Waves },
             lucide = { LucideIcons.All.WavesHorizontalDefinition },
+            phosphor = { PhosphorIcons.Regular.Waves },
         )
     }
     val Waves: ImageVector get() = wavesSlot.value.vector
@@ -1705,6 +1894,7 @@ object AppIcons {
             name = "WbSunny",
             material = { Icons.Rounded.WbSunny },
             lucide = { LucideIcons.All.SunDefinition },
+            phosphor = { PhosphorIcons.Regular.Sun },
         )
     }
     val WbSunny: ImageVector get() = wbSunnySlot.value.vector
@@ -1714,6 +1904,7 @@ object AppIcons {
             name = "Whatshot",
             material = { Icons.Rounded.Whatshot },
             lucide = { LucideIcons.All.FlameDefinition },
+            phosphor = { PhosphorIcons.Regular.Fire },
         )
     }
     val Whatshot: ImageVector get() = whatshotSlot.value.vector
@@ -1723,6 +1914,7 @@ object AppIcons {
             name = "Wifi",
             material = { Icons.Rounded.Wifi },
             lucide = { LucideIcons.All.WifiDefinition },
+            phosphor = { PhosphorIcons.Regular.WifiHigh },
         )
     }
     val Wifi: ImageVector get() = wifiSlot.value.vector

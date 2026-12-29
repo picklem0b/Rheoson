@@ -10,7 +10,8 @@ import androidx.compose.runtime.mutableStateOf
  */
 enum class IconProvider(val storageValue: String) {
     LUCIDE("lucide"),
-    MATERIAL("material");
+    MATERIAL("material"),
+    PHOSPHOR("phosphor");
 
     companion object {
         fun fromStorage(value: String?): IconProvider =

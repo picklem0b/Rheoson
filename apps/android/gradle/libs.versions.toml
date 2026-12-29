@@ -17,6 +17,7 @@ sentry = "8.67.0"
 sentry-gradle = "6.28.0"
 posthogAndroid = "4.7.0"
 lucideIcons = "1.96.0-1"
+phosphorIcons = "1.0.0"
 kotlinxSerialization = "1.6.3"
 retrofitSerialization = "1.0.0"
 room = "2.8.5"
@@ -52,6 +53,7 @@ fletchmckee-liquid = { module = "io.github.fletchmckee.liquid:liquid", version =
 androidx-material3 = { group = "androidx.compose.material3", name = "material3", version.ref = "material3" }
 androidx-material-icons-extended = { group = "androidx.compose.material", name = "material-icons-extended" }
 lucide-icons-compose = { module = "io.github.crazy-unicooorn:lucide-icons-compose", version.ref = "lucideIcons" }
+phosphor-icons-compose = { module = "com.adamglin:phosphor-icon", version.ref = "phosphorIcons" }
 androidx-navigation-compose = { group = "androidx.navigation", name = "navigation-compose", version.ref = "navigationCompose" }
 androidx-splashscreen = { group = "androidx.core", name = "core-splashscreen", version.ref = "splashscreen" }
 androidx-browser = { group = "androidx.browser", name = "browser", version.ref = "browser" }
