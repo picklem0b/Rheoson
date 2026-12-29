@@ -75,6 +75,12 @@ import kotlin.math.roundToInt
 internal data class LiquidNavigationItem(val label: String, val icon: ImageVector)
 internal enum class LiquidNavigationStyle { Tabs, Material3 }
 private val LensShape = CircleShape
+
+// Compact glass dock glyph metrics. Shared with the width calculation so a
+// selected caption (for example "Library") always fits beside its icon.
+internal val CompactNavGlyphPadding = 1.dp
+internal val CompactNavGlyphIconSize = 22.dp
+internal val CompactNavGlyphLabelGap = 2.dp
 private val LensAmbientShadow = Color.Black.copy(alpha = 0.08f)
 private val LensSpotShadow = Color.Black.copy(alpha = 0.16f)
 private val LensDarkTint = Color.White.copy(alpha = 0.012f)
@@ -160,27 +166,51 @@ private fun LiquidNavigationBarContent(
     val captionIndex = if (pressed) captionAtPress else selectedIndex
     val railMaxWidth = if (compact) {
         val textMeasurer = rememberTextMeasurer()
-        val labelStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold)
-        val maxCaptionPx = remember(items, labelStyle, textMeasurer) {
+        val captionStyle = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.SemiBold)
+        val dockLabelStyle = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.SemiBold)
+        val maxCaptionPx = remember(items, captionStyle, textMeasurer) {
             items.maxOf { item ->
                 textMeasurer.measure(
                     text = item.label,
-                    style = labelStyle,
+                    style = captionStyle,
                     softWrap = false,
                     maxLines = 1,
                 ).size.width
             }
         }
-        val captionSlotWidth = with(density) {
-            // Match glyph padding and reserve a pixel for equal-slot rounding.
-            (maxCaptionPx + 24.dp.roundToPx() + 6.dp.roundToPx() + 2 * 4.dp.roundToPx() + 1).toDp()
+        val maxDockLabelPx = remember(items, dockLabelStyle, textMeasurer) {
+            items.maxOf { item ->
+                textMeasurer.measure(
+                    text = item.label,
+                    style = dockLabelStyle,
+                    softWrap = false,
+                    maxLines = 1,
+                ).size.width
+            }
         }
-        maxOf(280.dp, captionSlotWidth * count + 8.dp)
+        with(density) {
+            // Match the normal floating dock's widest length: inner row padding,
+            // inter-pill gaps, unselected icon pills, and the selected icon+label pill.
+            val dockChromePx = 2 * 8.dp.toPx() +
+                6.dp.toPx() * (count - 1) +
+                (count - 1) * (2 * 12.dp.toPx() + 24.dp.toPx()) +
+                (2 * 18.dp.toPx() + 24.dp.toPx() + 8.dp.toPx())
+            val normalDockWidth = (dockChromePx + maxDockLabelPx).toDp()
+            // Equal slots must fit the selected caption beside its icon. Add a
+            // small rounding allowance so the label never ellipsizes.
+            val compactSlotChromePx = 2 * CompactNavGlyphPadding.toPx() +
+                CompactNavGlyphIconSize.toPx() + CompactNavGlyphLabelGap.toPx()
+            val compactDockWidth = (compactSlotChromePx + maxCaptionPx).toDp() * count + 8.dp + 4.dp
+            maxOf(normalDockWidth, compactDockWidth)
+        }
     } else 360.dp
 
     Box(
         modifier.windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Bottom + WindowInsetsSides.Horizontal))
-            .padding(horizontal = 16.dp, vertical = if (compact) 12.dp else 8.dp),
+            .padding(
+                horizontal = if (compact) 12.dp else 16.dp,
+                vertical = if (compact) 12.dp else 8.dp,
+            ),
         contentAlignment = Alignment.Center,
     ) {
         BoxWithConstraints(

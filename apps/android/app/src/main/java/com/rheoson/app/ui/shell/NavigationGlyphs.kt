@@ -68,7 +68,7 @@ internal fun NavigationGlyphs(
                     .weight(1f)
                     .fillMaxHeight()
                     .then(inputModifier)
-                    .padding(horizontal = 4.dp),
+                    .padding(horizontal = if (compact) CompactNavGlyphPadding else 4.dp),
                 contentAlignment = Alignment.Center,
             ) {
                 if (compact) {
@@ -77,11 +77,19 @@ internal fun NavigationGlyphs(
                         horizontalArrangement = Arrangement.Center,
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Icon(item.icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
+                        Icon(
+                            item.icon,
+                            contentDescription = null,
+                            tint = tint,
+                            modifier = Modifier.size(CompactNavGlyphIconSize),
+                        )
                         if (captionIndex == index) {
                             Text(
                                 text = item.label,
-                                modifier = Modifier.weight(1f, fill = false).padding(start = 6.dp).then(textSemantics),
+                                modifier = Modifier
+                                    .weight(1f, fill = false)
+                                    .padding(start = CompactNavGlyphLabelGap)
+                                    .then(textSemantics),
                                 color = tint,
                                 style = MaterialTheme.typography.labelMedium,
                                 fontWeight = FontWeight.SemiBold,
