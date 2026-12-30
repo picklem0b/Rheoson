@@ -351,7 +351,7 @@ internal fun MixHeader(sortMode: HomeSortMode, onSortModeChange: (HomeSortMode) 
                 expanded = menuOpen,
                 onDismissRequest = { menuOpen = false },
                 shape = RoundedCornerShape(24.dp),
-                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                 tonalElevation = 3.dp,
                 shadowElevation = 3.dp,
                 modifier = Modifier.widthIn(min = 220.dp),

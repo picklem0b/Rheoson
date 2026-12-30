@@ -186,7 +186,7 @@ fun ModulesScreen(
                     shape = RoundedCornerShape(20.dp),
                     modifier = Modifier.fillMaxWidth(),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)),
                     ),
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
@@ -287,7 +287,7 @@ fun ModulesScreen(
                 Card(
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(
-                        containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                        containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)),
                     ),
                     modifier = Modifier.fillMaxWidth(),
                 ) {
@@ -325,7 +325,7 @@ fun ModulesScreen(
                         shape = RoundedCornerShape(20.dp),
                         modifier = Modifier.fillMaxWidth(),
                         colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f),
+                            containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.6f)),
                         ),
                     ) {
                         Row(Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {

@@ -654,7 +654,7 @@ fun LocalMusicHub(
                                 expanded = showSortMenu,
                                 onDismissRequest = { showSortMenu = false },
                                 shape = RoundedCornerShape(20.dp),
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                             ) {
                                 val availableSorts = if (detailRoute == null && activeTab != LocalHubTab.SONGS) {
                                     listOf(LocalSortMode.TITLE, LocalSortMode.ARTIST)
@@ -694,7 +694,7 @@ fun LocalMusicHub(
                                     onClick = { showSourcesSheet = true },
                                     modifier = Modifier.size(44.dp),
                                     colors = androidx.compose.material3.IconButtonDefaults.filledTonalIconButtonColors(
-                                        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                        containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                                         contentColor = MaterialTheme.colorScheme.onSurface,
                                     ),
                                 ) {
@@ -712,7 +712,7 @@ fun LocalMusicHub(
                                 },
                                 modifier = Modifier.size(44.dp),
                                 colors = androidx.compose.material3.IconButtonDefaults.filledTonalIconButtonColors(
-                                    containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                    containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                                     contentColor = MaterialTheme.colorScheme.onSurface,
                                 ),
                             ) {

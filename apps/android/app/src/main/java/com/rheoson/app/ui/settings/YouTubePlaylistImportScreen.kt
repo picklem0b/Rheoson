@@ -259,7 +259,7 @@ fun YouTubePlaylistImportScreen(
                         state.libraryPlaylists.isEmpty() -> item {
                             Card(
                                 shape = RoundedCornerShape(22.dp),
-                                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                                colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                                 modifier = Modifier.fillMaxWidth(),
                             ) {
                                 Column(
@@ -448,7 +448,7 @@ fun YouTubePlaylistImportScreen(
                     item {
                         Card(
                             shape = RoundedCornerShape(22.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Column(
@@ -525,7 +525,7 @@ fun YouTubePlaylistImportScreen(
                     item {
                         Card(
                             shape = RoundedCornerShape(22.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                             modifier = Modifier.fillMaxWidth(),
                         ) {
                             Column(

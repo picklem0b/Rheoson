@@ -96,6 +96,9 @@ import com.rheoson.app.ui.common.TrackMenuTarget
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.shell.FloatingNavDefaults
 import com.rheoson.app.ui.theme.ExpressivePillShape
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -152,21 +155,26 @@ internal fun PlaylistCard(
         label = "cardPress",
     )
     val cardBackground by animateColorAsState(
-        targetValue = when {
-            isSelected -> MaterialTheme.colorScheme.primaryContainer
-            isThisPlaylistPlaying -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
-            else -> MaterialTheme.colorScheme.surfaceContainerHigh
-        },
+        targetValue = liquidGlassCardColor(
+            when {
+                isSelected -> MaterialTheme.colorScheme.primaryContainer
+                isThisPlaylistPlaying -> MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
+                else -> MaterialTheme.colorScheme.surfaceContainerHigh
+            },
+        ),
         animationSpec = tween(350),
         label = "cardBg",
     )
+    val cardShape = com.rheoson.app.ui.common.groupShape(position)
 
     Card(
-        shape = com.rheoson.app.ui.common.groupShape(position),
+        shape = cardShape,
+        border = liquidGlassCardBorder(),
         colors = CardDefaults.cardColors(containerColor = cardBackground),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(cardShape)
             .graphicsLayer {
                 scaleX = cardScale
                 scaleY = cardScale
@@ -215,7 +223,7 @@ internal fun PlaylistCard(
                             AppIcons.PushPin,
                             contentDescription = stringResource(R.string.pl_pinned_cd),
                             tint = MaterialTheme.colorScheme.primary,
-                            modifier = Modifier.size(16.dp),
+                            modifier = Modifier.size(16.dp).graphicsLayer { rotationZ = -32f },
                         )
                     }
                 }
@@ -280,7 +288,7 @@ internal fun PlaylistCard(
                 ) {
                     DropdownMenuItem(
                         text = { Text(if (playlist.isPinned) stringResource(R.string.pl_unpin) else stringResource(R.string.pl_pin)) },
-                        leadingIcon = { Icon(AppIcons.PushPin, contentDescription = null) },
+                        leadingIcon = { Icon(AppIcons.PushPin, contentDescription = null, modifier = Modifier.graphicsLayer { rotationZ = -32f }) },
                         onClick = { onTogglePin(); menuExpanded = false },
                     )
                     val isLocalSongs = playlist.mode == com.rheoson.app.data.playlist.LOCAL_SONGS_MODE
@@ -327,7 +335,7 @@ internal fun PlaylistCard(
     }
 }
 
-/** Shared hero card for Library's top shortcuts (Local songs & Downloads) using consistent theme accent colors. */
+/** Full-width Library card for Local songs and Downloads, styled like a Liked songs playlist card. */
 @Composable
 private fun LibraryHeroCard(
     title: String,
@@ -336,24 +344,36 @@ private fun LibraryHeroCard(
     shape: androidx.compose.ui.graphics.Shape,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
+    onPlay: (() -> Unit)? = null,
+    playContentDescription: String? = null,
     badgeOverlay: (@Composable BoxScope.() -> Unit)? = null,
 ) {
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     val interactionSource = remember { MutableInteractionSource() }
     val isPressed by interactionSource.collectIsPressedAsState()
     val cardScale by animateFloatAsState(
-        targetValue = if (isPressed) 0.98f else 1f,
-        animationSpec = ExpressiveMotion.spatialFast(),
+        targetValue = if (isPressed) 0.975f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
         label = "libraryHeroScale",
     )
-    val contentColor = MaterialTheme.colorScheme.onSurface
+    val playInteractionSource = remember { MutableInteractionSource() }
+    val isPlayPressed by playInteractionSource.collectIsPressedAsState()
+    val playScale by animateFloatAsState(
+        targetValue = if (isPlayPressed) 0.88f else 1f,
+        animationSpec = spring(dampingRatio = Spring.DampingRatioMediumBouncy, stiffness = Spring.StiffnessMedium),
+        label = "libraryHeroPlayScale",
+    )
 
     Card(
         shape = shape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = liquidGlassCardBorder(),
+        colors = CardDefaults.cardColors(
+            containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(shape)
             .graphicsLayer {
                 scaleX = cardScale
                 scaleY = cardScale
@@ -366,10 +386,10 @@ private fun LibraryHeroCard(
                     haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.ContextClick)
                     onClick()
                 }
-                .padding(horizontal = 12.dp, vertical = 10.dp),
+                .padding(14.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
-            Box(Modifier.size(48.dp)) {
+            Box(Modifier.size(60.dp)) {
                 Surface(
                     shape = RoundedCornerShape(14.dp),
                     color = MaterialTheme.colorScheme.primaryContainer,
@@ -380,21 +400,20 @@ private fun LibraryHeroCard(
                             imageVector = icon,
                             contentDescription = null,
                             tint = MaterialTheme.colorScheme.onPrimaryContainer,
-                            modifier = Modifier.size(24.dp),
+                            modifier = Modifier.size(28.dp),
                         )
                     }
                 }
                 badgeOverlay?.invoke(this)
             }
 
-            Spacer(Modifier.width(10.dp))
+            Spacer(Modifier.width(14.dp))
 
             Column(Modifier.weight(1f)) {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = contentColor,
+                    fontWeight = FontWeight.SemiBold,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -407,6 +426,31 @@ private fun LibraryHeroCard(
                     softWrap = true,
                     overflow = TextOverflow.Ellipsis,
                 )
+            }
+
+            if (onPlay != null) {
+                Spacer(Modifier.width(4.dp))
+                Surface(
+                    onClick = onPlay,
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer,
+                    interactionSource = playInteractionSource,
+                    modifier = Modifier
+                        .size(38.dp)
+                        .graphicsLayer {
+                            scaleX = playScale
+                            scaleY = playScale
+                        },
+                ) {
+                    Box(contentAlignment = Alignment.Center) {
+                        Icon(
+                            AppIcons.PlayArrow,
+                            contentDescription = playContentDescription,
+                            modifier = Modifier.size(20.dp),
+                        )
+                    }
+                }
             }
         }
     }
@@ -436,7 +480,7 @@ internal fun LocalSongsHeroCard(
     isPlaying: Boolean,
     playbackSource: String,
     onClick: () -> Unit,
-    @Suppress("UNUSED_PARAMETER") onPlay: () -> Unit = {},
+    onPlay: () -> Unit = {},
     shape: androidx.compose.ui.graphics.Shape = RoundedCornerShape(GroupOuterRadius),
     modifier: Modifier = Modifier,
 ) {
@@ -452,6 +496,8 @@ internal fun LocalSongsHeroCard(
         shape = shape,
         onClick = onClick,
         modifier = modifier,
+        onPlay = if (playlist.tracks.isNotEmpty()) onPlay else null,
+        playContentDescription = stringResource(R.string.pl_play_cd),
         badgeOverlay = if (isThisPlaylistPlaying) {
             {
                 com.rheoson.app.ui.player.PlayingWaveBars(
@@ -479,12 +525,17 @@ internal fun SpotifyPlaylistCard(
         label = "spCardScale",
     )
 
+    val cardShape = com.rheoson.app.ui.common.groupShape(position)
     Card(
-        shape = com.rheoson.app.ui.common.groupShape(position),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        shape = cardShape,
+        border = liquidGlassCardBorder(),
+        colors = CardDefaults.cardColors(
+            containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(cardShape)
             .graphicsLayer {
                 scaleX = cardScale
                 scaleY = cardScale
@@ -603,12 +654,17 @@ internal fun OfflinePlaylistCard(
     )
     var menuExpanded by remember { mutableStateOf(false) }
 
+    val cardShape = com.rheoson.app.ui.common.groupShape(position)
     Card(
-        shape = com.rheoson.app.ui.common.groupShape(position),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        shape = cardShape,
+        border = liquidGlassCardBorder(),
+        colors = CardDefaults.cardColors(
+            containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(cardShape)
             .graphicsLayer {
                 scaleX = cardScale
                 scaleY = cardScale

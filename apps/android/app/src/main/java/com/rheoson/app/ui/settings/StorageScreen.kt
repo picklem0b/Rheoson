@@ -221,7 +221,7 @@ fun StorageScreen(
         ) {
             Card(
                 shape = storageCardShape,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             ) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
@@ -332,7 +332,7 @@ fun StorageScreen(
 
             Card(
                 shape = storageCardShape,
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                 elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
             ) {
                 Column(Modifier.padding(18.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {

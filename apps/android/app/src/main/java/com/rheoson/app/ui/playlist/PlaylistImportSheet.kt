@@ -53,7 +53,7 @@ internal fun PlaylistImportSheet(
         onDismissRequest = onDismiss,
         sheetState = sheetState,
         shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp),
-        containerColor = MaterialTheme.colorScheme.surfaceContainerLow,
+        containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerLow),
         dragHandle = {
             Surface(
                 shape = RoundedCornerShape(50),
@@ -136,7 +136,8 @@ private fun PlaylistImportOption(
     val shape = RoundedCornerShape(20.dp)
     Surface(
         shape = shape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = com.rheoson.app.ui.theme.liquidGlassCardBorder(),
         tonalElevation = 1.dp,
         modifier = Modifier
             .fillMaxWidth()

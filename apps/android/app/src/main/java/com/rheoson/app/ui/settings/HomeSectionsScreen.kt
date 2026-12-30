@@ -572,7 +572,7 @@ fun HomeSectionsScreen(
                                     imageVector = if (isItemPinned) AppIcons.PushPin else AppIcons.PushPin,
                                     contentDescription = if (isItemPinned) "Unpin" else "Pin to top",
                                     tint = if (isItemPinned) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-                                    modifier = Modifier.size(18.dp),
+                                    modifier = Modifier.size(18.dp).graphicsLayer { rotationZ = -32f },
                                 )
                             }
 

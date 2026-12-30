@@ -175,7 +175,13 @@ fun SyncedVideoPlayerDialog(
     var showQualityDialog by remember { mutableStateOf(false) }
 
     LaunchedEffect(track) {
-        viewModel.loadVideo(track.title, track.artist, track.videoId, track.durationMs)
+        viewModel.loadVideo(
+            track.title,
+            track.artist,
+            track.videoId,
+            track.durationMs,
+            preferOwnVideo = track.mediaType == com.rheoson.app.playback.MediaType.PODCAST_EPISODE,
+        )
     }
 
     // Auto-hide controls in fullscreen after inactivity

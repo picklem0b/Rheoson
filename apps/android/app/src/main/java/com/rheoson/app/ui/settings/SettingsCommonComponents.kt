@@ -199,6 +199,9 @@ import com.rheoson.app.ui.common.safeDrawingBottomPadding
 import com.rheoson.app.ui.common.safeHorizontalContentPadding
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.theme.ExpressivePillShape
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 import kotlin.math.roundToInt
 import kotlin.math.roundToLong
 
@@ -362,13 +365,17 @@ internal fun SettingsToggleCard(
 
     Card(
         shape = shape,
+        border = liquidGlassCardBorder(),
         colors = CardDefaults.cardColors(
-            containerColor = if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = liquidGlassCardColor(
+                if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
+            ),
             disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(shape)
             .graphicsLayer {
                 val s = if (enabled) scale else 1f
                 scaleX = s
@@ -458,13 +465,17 @@ internal fun SettingsToggleCard(
 
     Card(
         shape = shape,
+        border = liquidGlassCardBorder(),
         colors = CardDefaults.cardColors(
-            containerColor = if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
+            containerColor = liquidGlassCardColor(
+                if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
+            ),
             disabledContainerColor = MaterialTheme.colorScheme.surfaceContainer.copy(alpha = 0.5f),
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(shape)
             .graphicsLayer {
                 val s = if (enabled) scale else 1f
                 scaleX = s
@@ -558,12 +569,16 @@ internal fun SettingsActionCard(
 
     Card(
         shape = shape,
+        border = liquidGlassCardBorder(),
         colors = CardDefaults.cardColors(
-            containerColor = if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer
+            containerColor = liquidGlassCardColor(
+                if (isHighlighted) MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f) else MaterialTheme.colorScheme.surfaceContainer,
+            ),
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(shape)
             .graphicsLayer {
                 scaleX = scale
                 scaleY = scale

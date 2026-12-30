@@ -68,6 +68,9 @@ import com.rheoson.app.ui.theme.ListContainerShape
 import com.rheoson.app.ui.theme.NowPlayingCardShape
 import com.rheoson.app.ui.theme.StatPillShape
 import com.rheoson.app.ui.theme.TrackRowShape
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Button
@@ -284,10 +287,11 @@ internal fun StatsCard(
     ) {
         Surface(
             shape = ExpressiveHeroShape,
-            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            color = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+            border = liquidGlassCardBorder(),
             tonalElevation = 2.dp,
             shadowElevation = 4.dp,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().liquidGlassCardChrome(ExpressiveHeroShape),
         ) {
             Column(Modifier.padding(horizontal = 20.dp, vertical = 18.dp)) {
                 Surface(
@@ -401,9 +405,10 @@ internal fun StatsCompactRow(
     Surface(
         onClick = onExpand,
         shape = ExpressiveHeroShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        color = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+        border = liquidGlassCardBorder(),
         tonalElevation = 2.dp,
-        modifier = modifier.fillMaxWidth().height(StatsCompactHeight),
+        modifier = modifier.fillMaxWidth().liquidGlassCardChrome(ExpressiveHeroShape).height(StatsCompactHeight),
     ) {
         Row(
             modifier = Modifier.padding(horizontal = 8.dp, vertical = 8.dp),

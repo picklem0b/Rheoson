@@ -241,7 +241,7 @@ private fun AccentShowcasePreview(color: Color) {
     val animatedColor by animateColorAsState(color, animationSpec = tween(180), label = "accentPreview")
     Card(
         shape = RoundedCornerShape(24.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainer)),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().padding(16.dp),
@@ -376,7 +376,7 @@ private fun SavedAccentPresetRow(
 ) {
     Card(
         shape = RoundedCornerShape(20.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainer)),
     ) {
         Row(
             modifier = Modifier.fillMaxWidth().clickable(onClick = onApply).padding(start = 12.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),

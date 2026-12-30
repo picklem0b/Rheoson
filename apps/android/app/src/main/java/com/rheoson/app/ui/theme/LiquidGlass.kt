@@ -466,6 +466,37 @@ fun liquidGlassContainerColor(
 fun isLiquidGlassEnabled(): Boolean = LocalLiquidGlass.current
 
 /**
+ * Lightweight shared glass material for list cards and content tiles.
+ * Keeps the app-wide look translucent without adding per-card backdrop
+ * capture or blur passes. Callers pair it with [liquidGlassCardColor],
+ * [liquidGlassCardChrome] and [liquidGlassCardBorder].
+ */
+@Composable
+fun liquidGlassCardColor(default: Color): Color =
+    if (!isLiquidGlassBackdropSupported()) default
+    else default.copy(alpha = if (LocalIsDarkTheme.current) 0.60f else 0.72f)
+
+@Composable
+fun liquidGlassCardBorder(): BorderStroke? =
+    if (!isLiquidGlassBackdropSupported()) null
+    else BorderStroke(1.dp, Color.White.copy(alpha = if (LocalIsDarkTheme.current) 0.14f else 0.45f))
+
+@Composable
+fun Modifier.liquidGlassCardChrome(shape: Shape): Modifier {
+    if (!isLiquidGlassBackdropSupported()) return this
+    val isDark = LocalIsDarkTheme.current
+    return this
+        .clip(shape)
+        .background(
+            Brush.verticalGradient(
+                0f to Color.White.copy(alpha = if (isDark) 0.09f else 0.28f),
+                0.55f to Color.White.copy(alpha = if (isDark) 0.02f else 0.05f),
+                1f to Color.Transparent,
+            ),
+        )
+}
+
+/**
  * Press/hold state holder for a single liquid-glass surface.
  * Responsive GlassInteraction: spring press 0→1,
  * observe-only drag so wrapped clicks keep working.
@@ -937,17 +968,7 @@ enum class LiquidGlassPreset {
     Card,
 }
 
-private fun LiquidGlassPreset.isGlassTarget(): Boolean = when (this) {
-    LiquidGlassPreset.BottomNavigation,
-    LiquidGlassPreset.MiniPlayer,
-    LiquidGlassPreset.PlayerControls,
-    LiquidGlassPreset.FloatingControls,
-    LiquidGlassPreset.Header -> true
-    LiquidGlassPreset.ModalSheet,
-    LiquidGlassPreset.ContextMenu,
-    LiquidGlassPreset.Overlay,
-    LiquidGlassPreset.Card -> false
-}
+private fun LiquidGlassPreset.isGlassTarget(): Boolean = true
 
 /**
  * Compat shim: old liquidGlassChrome now delegates to drawInteractiveGlass

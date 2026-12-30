@@ -175,7 +175,7 @@ fun ExpressiveHeader(
                             colors = IconButtonDefaults.filledTonalIconButtonColors(
                                 containerColor = if (useGlass) Color.White.copy(alpha = if (isDark) 0.12f else 0.20f)
                                 else MaterialTheme.colorScheme.surfaceContainerHighest,
-                                contentColor = if (useGlass) (if (isDark) Color.White else Color.Black)
+                                contentColor = if (useGlass) MaterialTheme.colorScheme.onSurface
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                             ),
                         ) {
@@ -192,7 +192,7 @@ fun ExpressiveHeader(
                                 title,
                                 style = MaterialTheme.typography.headlineSmall,
                                 fontWeight = FontWeight.Bold,
-                                color = if (useGlass) (if (isDark) Color.White else Color.Black)
+                                color = if (useGlass) MaterialTheme.colorScheme.onSurface
                                 else MaterialTheme.colorScheme.onSurface,
                                 maxLines = 2,
                                 softWrap = true,
@@ -203,7 +203,7 @@ fun ExpressiveHeader(
                             Text(
                                 it,
                                 style = MaterialTheme.typography.bodySmall,
-                                color = if (useGlass) (if (isDark) Color.White.copy(alpha = 0.7f) else Color.Black.copy(alpha = 0.7f))
+                                color = if (useGlass) MaterialTheme.colorScheme.onSurfaceVariant
                                 else MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 1,
                                 softWrap = false,
@@ -241,7 +241,7 @@ fun HeaderActionIcon(
         colors = IconButtonDefaults.filledTonalIconButtonColors(
             containerColor = if (isGlass) Color.White.copy(alpha = if (isDark) 0.12f else 0.20f)
             else MaterialTheme.colorScheme.surfaceContainerHighest,
-            contentColor = if (isGlass) (if (isDark) Color.White else Color.Black)
+            contentColor = if (isGlass) MaterialTheme.colorScheme.onSurface
             else MaterialTheme.colorScheme.onSurfaceVariant,
         ),
     ) {

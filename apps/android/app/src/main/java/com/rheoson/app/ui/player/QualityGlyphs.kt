@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.dp
  */
 internal object QualityGlyphs {
 
-    private val ink = SolidColor(Color.Black)
+    private val ink = SolidColor(Color.White)
 
     private fun PathBuilder.roundRect(l: Float, t: Float, r: Float, b: Float, rad: Float) {
         moveTo(l + rad, t)

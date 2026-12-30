@@ -395,7 +395,7 @@ internal fun MusicPlaybackService.buildNotification(state: MusicPlayerState, art
             @Suppress("DEPRECATION") Notification.Builder(this)
         }
 
-        val largeIcon = scaledBitmap(art, 384)
+        val largeIcon = scaledBitmap(art, 384) ?: placeholderArtwork(notificationPalette)
         // System-rendered MediaStyle path. Used on Android 13+ (SystemUI /
         // Samsung One UI host the player natively and reject custom
         // RemoteViews) and on Chinese-OEM skins (Vivo/OriginOS, OPPO/ColorOS,
@@ -524,9 +524,8 @@ internal fun MusicPlaybackService.notificationRemoteViews(
         setImageViewBitmap(R.id.notification_background, glassBackground(widthDp, heightDp, palette))
         // Expanded art is shown at 96dp (288px @3x); compact at 54dp where
         // 192px is already sharp. Two sizes keep the Binder parcel small.
-        val notificationArt = scaledBitmap(art, if (expanded) 288 else 192)
-        if (notificationArt != null) setImageViewBitmap(R.id.notification_artwork, notificationArt)
-        else setImageViewResource(R.id.notification_artwork, R.mipmap.ic_launcher)
+        val notificationArt = scaledBitmap(art, if (expanded) 288 else 192) ?: placeholderArtwork(palette)
+        setImageViewBitmap(R.id.notification_artwork, notificationArt)
         setTextViewText(R.id.notification_title, state.current?.title ?: "Rheoson")
         setTextViewText(R.id.notification_artist, state.current?.artist ?: "Music player")
         setTextColor(R.id.notification_title, palette.onSurface)
@@ -574,6 +573,45 @@ internal fun MusicPlaybackService.notificationRemoteViews(
                 R.id.notification_album,
                 if (state.current?.album.isNullOrBlank()) View.GONE else View.VISIBLE,
             )
+        }
+    }
+
+private val cachedPlaceholderArtwork = object : LinkedHashMap<String, Bitmap>(4, 0.75f, true) {
+    override fun removeEldestEntry(eldest: MutableMap.MutableEntry<String, Bitmap>?): Boolean = size > 4
+}
+
+/** Branded artwork fallback so notifications, lockscreen cards and widgets never show a black thumbnail. */
+internal fun placeholderArtwork(palette: NotificationPalette): Bitmap {
+        val key = "${palette.primary}:${palette.tertiary}:${palette.onPrimary}"
+        synchronized(cachedPlaceholderArtwork) {
+            cachedPlaceholderArtwork[key]?.takeUnless { it.isRecycled }?.let { return it }
+        }
+        val size = 288
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        val bounds = RectF(0f, 0f, size.toFloat(), size.toFloat())
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG)
+        paint.shader = LinearGradient(
+            0f, 0f, size.toFloat(), size.toFloat(),
+            intArrayOf(palette.primary, palette.tertiary), null, Shader.TileMode.CLAMP,
+        )
+        canvas.drawRect(bounds, paint)
+        paint.shader = null
+        paint.color = ColorUtils.setAlphaComponent(palette.surface, 64)
+        canvas.drawRect(bounds, paint)
+        val barWidth = 22f
+        val gap = 18f
+        val heights = floatArrayOf(82f, 150f, 118f, 60f)
+        val total = heights.size * barWidth + (heights.size - 1) * gap
+        var x = (size - total) / 2f
+        heights.forEach { height ->
+            val top = (size - height) / 2f
+            paint.color = ColorUtils.setAlphaComponent(palette.onPrimary, 240)
+            canvas.drawRoundRect(RectF(x, top, x + barWidth, top + height), barWidth / 2f, barWidth / 2f, paint)
+            x += barWidth + gap
+        }
+        return bitmap.also { rendered ->
+            synchronized(cachedPlaceholderArtwork) { cachedPlaceholderArtwork[key] = rendered }
         }
     }
 

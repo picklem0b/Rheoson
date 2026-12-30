@@ -114,6 +114,9 @@ import com.rheoson.app.ui.common.safeDrawingBottomPadding
 import com.rheoson.app.ui.common.safeHorizontalContentPadding
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.player.LocalMiniPlayerScrollClearance
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 
 import androidx.compose.foundation.background
 
@@ -200,9 +203,10 @@ fun SearchScreen(
         ) {
         Surface(
             shape = SearchHeaderShape,
-            color = MaterialTheme.colorScheme.surfaceContainer,
+            color = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainer),
+            border = liquidGlassCardBorder(),
             tonalElevation = 2.dp,
-            modifier = Modifier.fillMaxWidth(),
+            modifier = Modifier.fillMaxWidth().liquidGlassCardChrome(SearchHeaderShape),
         ) {
             Column(
                 modifier = Modifier
@@ -221,7 +225,7 @@ fun SearchScreen(
                     HeaderActionIcon(AppIcons.ArrowBack, textContext.getString(R.string.storage_back), onBack)
                     Spacer(Modifier.width(10.dp))
 
-                    val pillBg = MaterialTheme.colorScheme.surfaceContainerHighest
+                    val pillBg = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHighest)
 
 
                     BasicTextField(
@@ -719,7 +723,7 @@ private fun TopResultCard(
     val containerColor = if (isPlaying) {
         MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.45f)
     } else {
-        MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.65f)
+        liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.65f))
     }
     val cardContentColor = MaterialTheme.colorScheme.onSurface
     val haptics = androidx.compose.ui.platform.LocalHapticFeedback.current
@@ -1121,7 +1125,7 @@ private fun SearchFilterPills(
         SearchTab.PLAYLISTS to R.string.search_tab_playlists,
     )
     val colors = FilledTonalToggleButtonDefaults.filledTonalToggleButtonColors(
-        containerColor = MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f),
+        containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHighest.copy(alpha = 0.72f)),
         contentColor = MaterialTheme.colorScheme.onSurfaceVariant,
         checkedContainerColor = MaterialTheme.colorScheme.primaryContainer,
         checkedContentColor = MaterialTheme.colorScheme.onPrimaryContainer,

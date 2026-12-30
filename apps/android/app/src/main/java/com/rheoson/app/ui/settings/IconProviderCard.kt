@@ -53,6 +53,9 @@ import androidx.compose.ui.unit.dp
 import com.rheoson.app.R
 import com.rheoson.app.data.local.IconProvider
 import com.rheoson.app.ui.icons.AppIcons
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 
 private fun playIconSwapSound(context: Context) {
     runCatching {
@@ -97,16 +100,20 @@ internal fun IconProviderSelectorCard(
 
     Card(
         shape = shape,
+        border = liquidGlassCardBorder(),
         colors = CardDefaults.cardColors(
-            containerColor = if (isHighlighted) {
-                MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
-            } else {
-                MaterialTheme.colorScheme.surfaceContainer
-            },
+            containerColor = liquidGlassCardColor(
+                if (isHighlighted) {
+                    MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.25f)
+                } else {
+                    MaterialTheme.colorScheme.surfaceContainer
+                },
+            ),
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
         modifier = Modifier
             .fillMaxWidth()
+            .liquidGlassCardChrome(shape)
             .settingHighlightGlow(isHighlighted = isHighlighted, shape = shape),
     ) {
         Column(
@@ -185,7 +192,7 @@ internal fun IconProviderSelectorCard(
                                 color = if (selected) {
                                     MaterialTheme.colorScheme.secondaryContainer
                                 } else {
-                                    MaterialTheme.colorScheme.surfaceContainerHigh
+                                    liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)
                                 },
                                 contentColor = if (selected) {
                                     MaterialTheme.colorScheme.onSecondaryContainer

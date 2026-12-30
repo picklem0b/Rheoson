@@ -82,6 +82,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Outline
 import androidx.compose.ui.graphics.Path
@@ -1762,6 +1763,7 @@ fun FeedScreen(
                                 if (isPinned) AppIcons.PushPin else AppIcons.PushPin,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.graphicsLayer { rotationZ = -32f },
                             )
                             Text(
                                 if (isPinned) "Unpin from top" else "Pin at the top",

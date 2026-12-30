@@ -614,9 +614,8 @@ internal fun MiniPlayer(
                                 )
                             }
                         }
-                        val miniTitleColor = if (LocalIsDarkTheme.current) Color.White else Color.Black
-                        val miniArtistColor = if (LocalIsDarkTheme.current) Color.White.copy(alpha = 0.7f)
-                            else Color.Black.copy(alpha = 0.7f)
+                        val miniTitleColor = MaterialTheme.colorScheme.onSurface
+                        val miniArtistColor = MaterialTheme.colorScheme.onSurfaceVariant
                         Column(Modifier.weight(1f).padding(horizontal = 10.dp)) {
                             Text(
                                 track.title,

@@ -259,16 +259,17 @@ class SyncedVideoViewModel @Inject constructor(
         videoId: String?,
         durationMs: Long?,
         state: SyncedVideoUiState,
+        preferOwnVideo: Boolean = false,
     ): Boolean {
         // Runs on every FullPlayer recomposition; the key costs two Unicode
         // normalizations and a prefs read, so only build it when it can matter.
         if ((state as? SyncedVideoUiState.Error)?.noMatchingVideo != true) return false
         val selectedVideoId = savedVideoOverride(title, artist)
-        return currentKey == videoRequestKey(title, artist, videoId, durationMs, selectedVideoId)
+        return currentKey == videoRequestKey(title, artist, videoId, durationMs, selectedVideoId, preferOwnVideo)
     }
 
     /** Readies the video before the tap, only for people likely to want one. */
-    fun preloadVideo(title: String, artist: String, videoId: String?, durationMs: Long? = null) {
+    fun preloadVideo(title: String, artist: String, videoId: String?, durationMs: Long? = null, preferOwnVideo: Boolean = false) {
         preloadJob?.cancel()
         preloadJob = viewModelScope.launch(kotlinx.coroutines.Dispatchers.IO) {
             val lastUsedMs = videoPrefs.getLong(PREF_VIDEO_LAST_USED_MS, -1L).takeIf { it >= 0L }
@@ -278,7 +279,7 @@ class SyncedVideoViewModel @Inject constructor(
             if (preload) {
                 kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Main) {
                     if (kotlin.coroutines.coroutineContext[kotlinx.coroutines.Job]?.isActive == true) {
-                        loadVideo(title, artist, videoId, durationMs)
+                        loadVideo(title, artist, videoId, durationMs, preferOwnVideo = preferOwnVideo)
                     }
                 }
             }
@@ -305,10 +306,10 @@ class SyncedVideoViewModel @Inject constructor(
         }
     }
 
-    fun loadVideo(title: String, artist: String, videoId: String?, durationMs: Long? = null) {
+    fun loadVideo(title: String, artist: String, videoId: String?, durationMs: Long? = null, preferOwnVideo: Boolean = false) {
         preloadJob?.cancel()
         val selectedVideoId = savedVideoOverride(title, artist)
-        val key = videoRequestKey(title, artist, videoId, durationMs, selectedVideoId)
+        val key = videoRequestKey(title, artist, videoId, durationMs, selectedVideoId, preferOwnVideo)
         // The video view only calls this once shown, so opening it on a new song also
         // changes the key. Only a track change under an already open video should close it.
         val justOpened = openedAwaitingLoad
@@ -330,8 +331,8 @@ class SyncedVideoViewModel @Inject constructor(
         }
         currentKey = key
         linkRefreshesLeft = MAX_LINK_REFRESHES_PER_SONG
-        refreshLinks = { avoidClientName -> resolveStream(title, artist, videoId, durationMs, selectedVideoId, avoidClientName) }
-        resolveStream(title, artist, videoId, durationMs, selectedVideoId, avoidClientName = null)
+        refreshLinks = { avoidClientName -> resolveStream(title, artist, videoId, durationMs, selectedVideoId, avoidClientName, preferOwnVideo) }
+        resolveStream(title, artist, videoId, durationMs, selectedVideoId, avoidClientName = null, preferOwnVideo = preferOwnVideo)
     }
 
     private fun videoRequestKey(
@@ -340,7 +341,8 @@ class SyncedVideoViewModel @Inject constructor(
         videoId: String?,
         durationMs: Long?,
         selectedVideoId: String?,
-    ): String = "$title|$artist|$videoId|$durationMs|$selectedVideoId"
+        preferOwnVideo: Boolean,
+    ): String = "$title|$artist|$videoId|$durationMs|$selectedVideoId|$preferOwnVideo"
 
     private fun resolveStream(
         title: String,
@@ -349,6 +351,7 @@ class SyncedVideoViewModel @Inject constructor(
         durationMs: Long?,
         selectedVideoId: String?,
         avoidClientName: String?,
+        preferOwnVideo: Boolean,
     ) {
         loadJob = viewModelScope.launch {
             _uiState.value = SyncedVideoUiState.Loading
@@ -359,6 +362,7 @@ class SyncedVideoViewModel @Inject constructor(
                 expectedDurationMs = durationMs,
                 avoidClientName = avoidClientName,
                 selectedVideoId = selectedVideoId,
+                preferOwnVideo = preferOwnVideo,
             )
                 .onSuccess { resolved ->
                     // A saved offset applies before the video starts, so there is no jump.

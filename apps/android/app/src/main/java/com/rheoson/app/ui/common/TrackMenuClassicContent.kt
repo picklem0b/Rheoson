@@ -128,7 +128,7 @@ internal fun ColumnScope.ClassicTrackMenuContent(
                         )
                     }
                 }
-                if (isSong && canWatchVideo) {
+                if ((isSong || playable.mediaType == com.rheoson.app.playback.MediaType.PODCAST_EPISODE) && canWatchVideo) {
                     add { pos ->
                         ClassicMenuActionRow(
                             icon = AppIcons.SmartDisplay,

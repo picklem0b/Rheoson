@@ -96,6 +96,7 @@ import com.rheoson.app.ui.player.LocalMusicPlayer
 import com.rheoson.app.ui.player.PlayingWaveBars
 import com.rheoson.app.ui.shell.FloatingNavDefaults
 import com.rheoson.app.ui.theme.ArtworkShape
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -322,7 +323,7 @@ internal fun DownloadedArtistsList(
             ) { index, artist ->
                 Card(
                     shape = groupShape(groupPositionFor(index, artists.size)),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                    colors = CardDefaults.cardColors(containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onSelectArtist(artist) },
@@ -474,7 +475,7 @@ internal fun DownloadedAlbumsList(
             ) { index, album ->
                 Card(
                     shape = groupShape(groupPositionFor(index, albums.size)),
-                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                    colors = CardDefaults.cardColors(containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                     modifier = Modifier
                         .fillMaxWidth()
                         .clickable { onSelectAlbum(album) },
@@ -602,7 +603,7 @@ internal fun ArtistDetailView(
         item {
             Card(
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                colors = CardDefaults.cardColors(containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(
@@ -695,7 +696,7 @@ internal fun ArtistDetailView(
                     itemsIndexed(albums, key = { index, album -> "${album.artist}_${album.title}_$index" }, contentType = { _, _ -> "album" }) { _, album ->
                         Card(
                             shape = RoundedCornerShape(16.dp),
-                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            colors = CardDefaults.cardColors(containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                             modifier = Modifier
                                 .width(130.dp)
                                 .clickable { onSelectAlbum(album.title) },
@@ -808,7 +809,7 @@ internal fun AlbumDetailView(
         item {
             Card(
                 shape = RoundedCornerShape(24.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                colors = CardDefaults.cardColors(containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh)),
                 modifier = Modifier.fillMaxWidth(),
             ) {
                 Column(

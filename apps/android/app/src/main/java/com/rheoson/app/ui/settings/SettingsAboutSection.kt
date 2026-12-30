@@ -532,7 +532,7 @@ internal fun AboutCard(
     val context = LocalContext.current
     Card(
         shape = CardOuterShape,
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        colors = CardDefaults.cardColors(containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainer)),
         modifier = Modifier.fillMaxWidth(),
     ) {
         Column(

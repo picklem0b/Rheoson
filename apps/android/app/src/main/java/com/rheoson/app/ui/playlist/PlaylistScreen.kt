@@ -44,6 +44,8 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -55,7 +57,6 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -65,11 +66,11 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -90,8 +91,6 @@ import com.rheoson.app.data.playlist.isYouTubeOnly
 import com.rheoson.app.playback.toPlayableTrack
 import com.rheoson.app.ui.common.ArtworkImage
 import com.rheoson.app.ui.common.ExpressiveHeader
-import com.rheoson.app.ui.common.IosSegmentedChip
-import com.rheoson.app.ui.common.IosSegmentedChipRow
 import com.rheoson.app.ui.common.GroupPosition
 import com.rheoson.app.ui.common.PlaylistCover
 import com.rheoson.app.ui.common.TrackContextMenuSheet
@@ -100,6 +99,9 @@ import com.rheoson.app.ui.common.TrackMenuTarget
 import com.rheoson.app.ui.common.adaptiveContentWidth
 import com.rheoson.app.ui.shell.FloatingNavDefaults
 import com.rheoson.app.ui.theme.ExpressivePillShape
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -111,44 +113,6 @@ import java.util.Locale
  * menu (§1.7) with Copy + Delete Scrobble enabled (this screen's full
  * capability set, matching the original's playlist.js menu exactly).
  */
-
-private enum class PlaylistFilter(@androidx.annotation.StringRes val labelRes: Int) {
-    ALL(R.string.pl_filter_all),
-    LIKED(R.string.wave_widget_playlist_liked),
-    GENERATED(R.string.pl_filter_generated),
-    YTMUSIC(R.string.pl_filter_ytmusic),
-    SPOTIFY(R.string.pl_filter_spotify),
-    IMPORTED(R.string.pl_filter_imported),
-    PINNED(R.string.pl_filter_pinned),
-}
-
-private val GENERATED_MODES = setOf(
-    "discover", "generate", "recommendations", "mix", "top", "recent",
-    "similar-tracks", "similar-artists", "tag", "never-heard", "library", "radio"
-)
-
-private fun heroPillShape(
-    index: Int,
-    count: Int,
-    hasItemsBelow: Boolean,
-): RoundedCornerShape {
-    val outer = 20.dp
-    val inner = 4.dp
-    if (count == 1) {
-        return RoundedCornerShape(
-            topStart = outer,
-            topEnd = outer,
-            bottomStart = if (hasItemsBelow) inner else outer,
-            bottomEnd = if (hasItemsBelow) inner else outer,
-        )
-    }
-    return RoundedCornerShape(
-        topStart = if (index == 0) outer else inner,
-        topEnd = if (index == count - 1) outer else inner,
-        bottomStart = if (index == 0 && !hasItemsBelow) outer else inner,
-        bottomEnd = if (index == count - 1 && !hasItemsBelow) outer else inner,
-    )
-}
 
 private fun connectedShape(index: Int, count: Int): RoundedCornerShape {
     val outer = 20.dp
@@ -180,7 +144,6 @@ fun PlaylistScreen(
     val addToPlaylist = com.rheoson.app.ui.player.LocalAddToPlaylist.current
     val haptic = androidx.compose.ui.platform.LocalHapticFeedback.current
     var searchQuery by remember { mutableStateOf("") }
-    var selectedFilter by rememberSaveable { mutableStateOf(PlaylistFilter.ALL) }
     var coverEditorPlaylistId by remember { mutableStateOf<Long?>(null) }
     var coverPickerPlaylistId by remember { mutableStateOf<Long?>(null) }
     var showImportSheet by remember { mutableStateOf(false) }
@@ -270,7 +233,7 @@ fun PlaylistScreen(
                                 expanded = sortMenuExpanded,
                                 onDismissRequest = { sortMenuExpanded = false },
                                 shape = RoundedCornerShape(22.dp),
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                                 tonalElevation = 4.dp,
                                 shadowElevation = 10.dp,
                                 modifier = Modifier.padding(vertical = 4.dp),
@@ -339,101 +302,88 @@ fun PlaylistScreen(
                 },
             )
 
-            // iOS-style segmented filter track: soft background, raised selected pill.
-            val filterEntries = PlaylistFilter.entries
-            IosSegmentedChipRow(
-                modifier = Modifier.padding(top = 4.dp),
-            ) {
-                filterEntries.forEach { filter ->
-                    val isSelected = selectedFilter == filter
-                    IosSegmentedChip(
-                        label = stringResource(filter.labelRes),
-                        selected = isSelected,
-                        onClick = {
-                            haptic.performHapticFeedback(androidx.compose.ui.hapticfeedback.HapticFeedbackType.TextHandleMove)
-                            selectedFilter = filter
-                        },
-                    )
-                }
-            }
-
-            // iOS-style search field: 48 dp tall, 12 dp corners, subtle focus ring.
+            // Glass search field: no fixed 48 dp height so the text and icons never clip.
             Row(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(start = 16.dp, end = 16.dp, top = 4.dp, bottom = 8.dp),
+                    .padding(start = 16.dp, end = 16.dp, top = 6.dp, bottom = 8.dp),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
-                OutlinedTextField(
-                    value = searchQuery,
-                    onValueChange = { searchQuery = it },
-                    placeholder = {
-                        Text(
-                            textContext.getString(R.string.pl_search_playlists),
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            maxLines = 1,
-                            softWrap = false,
-                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                val searchShape = RoundedCornerShape(16.dp)
+                Surface(
+                    shape = searchShape,
+                    color = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+                    border = liquidGlassCardBorder(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .liquidGlassCardChrome(searchShape),
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .heightIn(min = 50.dp)
+                            .padding(start = 14.dp, end = 6.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        Icon(
+                            AppIcons.Search,
+                            contentDescription = textContext.getString(R.string.wave_widget_search),
+                            modifier = Modifier.size(20.dp),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
-                    },
-                    leadingIcon = {
-                        Icon(AppIcons.Search, contentDescription = textContext.getString(R.string.wave_widget_search), modifier = Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
-                    },
-                    trailingIcon = {
+                        Spacer(Modifier.width(10.dp))
+                        BasicTextField(
+                            value = searchQuery,
+                            onValueChange = { searchQuery = it },
+                            singleLine = true,
+                            textStyle = MaterialTheme.typography.bodyMedium.copy(
+                                color = MaterialTheme.colorScheme.onSurface,
+                            ),
+                            cursorBrush = SolidColor(MaterialTheme.colorScheme.primary),
+                            modifier = Modifier.weight(1f).padding(vertical = 13.dp),
+                            decorationBox = { innerTextField ->
+                                Box(contentAlignment = Alignment.CenterStart) {
+                                    if (searchQuery.isEmpty()) {
+                                        Text(
+                                            text = textContext.getString(R.string.pl_search_playlists),
+                                            style = MaterialTheme.typography.bodyMedium,
+                                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                            maxLines = 1,
+                                            overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                                        )
+                                    }
+                                    innerTextField()
+                                }
+                            },
+                        )
                         if (searchQuery.isNotEmpty()) {
-                            IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(40.dp)) {
-                                Icon(AppIcons.Clear, contentDescription = textContext.getString(R.string.search_clear_cd), modifier = Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            IconButton(onClick = { searchQuery = "" }, modifier = Modifier.size(38.dp)) {
+                                Icon(
+                                    AppIcons.Clear,
+                                    contentDescription = textContext.getString(R.string.search_clear_cd),
+                                    modifier = Modifier.size(18.dp),
+                                    tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
                             }
                         }
-                    },
-                    singleLine = true,
-                    textStyle = MaterialTheme.typography.bodyMedium,
-                    shape = RoundedCornerShape(12.dp),
-                    colors = OutlinedTextFieldDefaults.colors(
-                        focusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        unfocusedContainerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
-                        focusedBorderColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.55f),
-                        unfocusedBorderColor = androidx.compose.ui.graphics.Color.Transparent,
-                        cursorColor = MaterialTheme.colorScheme.primary,
-                    ),
-                    modifier = Modifier
-                        .weight(1f)
-                        .height(48.dp),
-                )
-            }
-
-            val localSongsPlaylist = remember(state.playlists, searchQuery, selectedFilter) {
-                if (selectedFilter == PlaylistFilter.ALL || selectedFilter == PlaylistFilter.IMPORTED) {
-                    state.playlists.firstOrNull {
-                        it.mode == LOCAL_SONGS_MODE && it.matchesPlaylistSearch(searchQuery)
                     }
-                } else null
+                }
             }
 
-            val filteredPlaylists = remember(state.playlists, searchQuery, selectedFilter) {
+            val localSongsPlaylist = remember(state.playlists, searchQuery) {
+                state.playlists.firstOrNull {
+                    it.mode == LOCAL_SONGS_MODE && it.matchesPlaylistSearch(searchQuery)
+                }
+            }
+
+            val filteredPlaylists = remember(state.playlists, searchQuery) {
                 state.playlists
                     .filter { it.mode != LOCAL_SONGS_MODE }
-                    .filter { pl ->
-                        when (selectedFilter) {
-                            PlaylistFilter.ALL -> true
-                            PlaylistFilter.LIKED -> pl.mode == LIKED_SONGS_MODE || pl.title.equals(textContext.getString(R.string.spotify_liked_songs_title), ignoreCase = true) || pl.remotePlaylistId?.let(PlaylistImportManager::isYtLikedId) == true || pl.remotePlaylistId == "LM"
-                            PlaylistFilter.GENERATED -> pl.mode in GENERATED_MODES || pl.discoverSignature != null
-                            PlaylistFilter.YTMUSIC -> pl.isYouTubeOnly || pl.remotePlaylistId != null
-                            PlaylistFilter.SPOTIFY -> false
-                            PlaylistFilter.IMPORTED -> pl.mode == "imported" || pl.mode == "custom"
-                            PlaylistFilter.PINNED -> pl.isPinned
-                        }
-                    }
                     .filter { it.matchesPlaylistSearch(searchQuery) }
             }
 
-            val filteredSpotifyPlaylists = remember(state.spotifyPlaylists, searchQuery, selectedFilter) {
-                if (selectedFilter != PlaylistFilter.ALL && selectedFilter != PlaylistFilter.SPOTIFY && selectedFilter != PlaylistFilter.LIKED) {
-                    emptyList()
-                } else if (selectedFilter == PlaylistFilter.LIKED) {
-                    state.spotifyPlaylists.filter { it.id == "liked" && (searchQuery.isBlank() || it.name.contains(searchQuery, ignoreCase = true)) }
-                } else if (searchQuery.isBlank()) {
+            val filteredSpotifyPlaylists = remember(state.spotifyPlaylists, searchQuery) {
+                if (searchQuery.isBlank()) {
                     state.spotifyPlaylists
                 } else {
                     state.spotifyPlaylists.filter {
@@ -450,26 +400,21 @@ fun PlaylistScreen(
                     ?.associateBy { LocalOfflineRepository.normalizeUrl(it.url) }
                     .orEmpty()
             }
-            val filteredOfflinePlaylists = remember(offlinePlaylists, searchQuery, selectedFilter) {
-                if (selectedFilter == PlaylistFilter.ALL || selectedFilter == PlaylistFilter.IMPORTED) {
-                    offlinePlaylists.filter { pl ->
-                        searchQuery.isBlank() || pl.name.contains(searchQuery, ignoreCase = true)
-                    }
-                } else emptyList()
+            val filteredOfflinePlaylists = remember(offlinePlaylists, searchQuery) {
+                offlinePlaylists.filter { pl ->
+                    pl.name.contains(searchQuery, ignoreCase = true)
+                }
             }
 
             val effectiveSpotify = if (state.isSpotifySyncEnabled) filteredSpotifyPlaylists else emptyList()
             val downloadedCount by viewModel.downloadedCount.collectAsStateWithLifecycle()
             // Downloads lives here now (it left the Home/Stats headers): always
             // shown, except while a search for something else is typed.
-            val showDownloadsCard = (searchQuery.isBlank() ||
-                "downloads".contains(searchQuery.trim(), ignoreCase = true)) &&
-                (selectedFilter == PlaylistFilter.ALL || selectedFilter == PlaylistFilter.IMPORTED)
+            val showDownloadsCard = searchQuery.isBlank() ||
+                "downloads".contains(searchQuery.trim(), ignoreCase = true)
 
             val hasHeroRow = localSongsPlaylist != null || showDownloadsCard
-            val heroCardCount = (if (localSongsPlaylist != null) 1 else 0) + (if (showDownloadsCard) 1 else 0)
             val totalPlaylistCount = effectiveSpotify.size + filteredPlaylists.size + filteredOfflinePlaylists.size
-            val hasItemsBelow = totalPlaylistCount > 0
 
             Box(
                 modifier = Modifier
@@ -490,51 +435,33 @@ fun PlaylistScreen(
                             // A rounded rect, not a path: Skia GL masks every row in software under a path clip.
                             .clip(RoundedCornerShape(topStart = 22.dp, topEnd = 22.dp)),
                     ) {
-                        if (hasHeroRow) {
-                            item(key = "heroes_side_by_side", contentType = "heroes_side_by_side") {
+                        if (localSongsPlaylist != null) {
+                            item(key = "local_songs_hero", contentType = "local_songs_hero") {
                                 Box(modifier = Modifier.animateItem()) {
-                                    Row(
-                                        modifier = Modifier.fillMaxWidth(),
-                                        horizontalArrangement = Arrangement.spacedBy(4.dp),
-                                        verticalAlignment = Alignment.CenterVertically,
-                                    ) {
-                                        if (localSongsPlaylist != null) {
-                                            Box(Modifier.weight(1f)) {
-                                                LocalSongsHeroCard(
-                                                    playlist = localSongsPlaylist,
-                                                    isPlaying = playbackState.isPlaying,
-                                                    playbackSource = playbackState.sourceLabel,
-                                                    shape = heroPillShape(
-                                                        index = 0,
-                                                        count = heroCardCount,
-                                                        hasItemsBelow = hasItemsBelow,
-                                                    ),
-                                                    onClick = { onOpenPlaylist(localSongsPlaylist.id) },
-                                                    onPlay = {
-                                                        musicPlayer.playQueue(
-                                                            localSongsPlaylist.tracks.map(GeneratedTrack::toPlayableTrack),
-                                                            startIndex = 0,
-                                                            sourceLabel = localSongsPlaylist.title,
-                                                            enableRadioContinuation = false,
-                                                        )
-                                                    },
-                                                )
-                                            }
-                                        }
-                                        if (showDownloadsCard) {
-                                            Box(Modifier.weight(1f)) {
-                                                DownloadsHeroCard(
-                                                    downloadedCount = downloadedCount,
-                                                    shape = heroPillShape(
-                                                        index = if (localSongsPlaylist != null) 1 else 0,
-                                                        count = heroCardCount,
-                                                        hasItemsBelow = hasItemsBelow,
-                                                    ),
-                                                    onClick = viewModel::openDownloads,
-                                                )
-                                            }
-                                        }
-                                    }
+                                    LocalSongsHeroCard(
+                                        playlist = localSongsPlaylist,
+                                        isPlaying = playbackState.isPlaying,
+                                        playbackSource = playbackState.sourceLabel,
+                                        onClick = { onOpenPlaylist(localSongsPlaylist.id) },
+                                        onPlay = {
+                                            musicPlayer.playQueue(
+                                                localSongsPlaylist.tracks.map(GeneratedTrack::toPlayableTrack),
+                                                startIndex = 0,
+                                                sourceLabel = localSongsPlaylist.title,
+                                                enableRadioContinuation = false,
+                                            )
+                                        },
+                                    )
+                                }
+                            }
+                        }
+                        if (showDownloadsCard) {
+                            item(key = "downloads_hero", contentType = "downloads_hero") {
+                                Box(modifier = Modifier.animateItem()) {
+                                    DownloadsHeroCard(
+                                        downloadedCount = downloadedCount,
+                                        onClick = viewModel::openDownloads,
+                                    )
                                 }
                             }
                         }
@@ -560,10 +487,8 @@ fun PlaylistScreen(
                             }
                         }
 
-                        fun playlistGroupPosition(index: Int): GroupPosition = when {
-                            hasHeroRow -> if (index == totalPlaylistCount - 1) GroupPosition.BOTTOM else GroupPosition.MIDDLE
-                            else -> com.rheoson.app.ui.common.groupPositionFor(index, totalPlaylistCount)
-                        }
+                        fun playlistGroupPosition(index: Int): GroupPosition =
+                            com.rheoson.app.ui.common.groupPositionFor(index, totalPlaylistCount)
 
                         if (effectiveSpotify.isNotEmpty()) {
                             itemsIndexed(

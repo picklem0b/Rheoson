@@ -594,7 +594,7 @@ fun PlaylistDetailScreen(
                                 expanded = sortMenuOpen,
                                 onDismissRequest = { sortMenuOpen = false },
                                 shape = RoundedCornerShape(20.dp),
-                                containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                                containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                                 tonalElevation = 6.dp,
                                 shadowElevation = 10.dp,
                                 modifier = Modifier.widthIn(min = 210.dp),
@@ -1068,7 +1068,7 @@ fun PlaylistDetailScreen(
                             expanded = overflowMenuOpen,
                             onDismissRequest = { overflowMenuOpen = false },
                             shape = RoundedCornerShape(24.dp),
-                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                            containerColor = com.rheoson.app.ui.theme.liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
                             tonalElevation = 6.dp,
                             shadowElevation = 12.dp,
                         ) {
@@ -1099,7 +1099,7 @@ fun PlaylistDetailScreen(
                             )
                             DropdownMenuItem(
                                 text = { Text(if (playlist.isPinned) stringResource(R.string.pd_unpin) else stringResource(R.string.pd_pin_top)) },
-                                leadingIcon = { Icon(AppIcons.PushPin, contentDescription = null) },
+                                leadingIcon = { Icon(AppIcons.PushPin, contentDescription = null, modifier = Modifier.graphicsLayer { rotationZ = -32f }) },
                                 onClick = {
                                     viewModel.togglePinned(playlistId)
                                     overflowMenuOpen = false

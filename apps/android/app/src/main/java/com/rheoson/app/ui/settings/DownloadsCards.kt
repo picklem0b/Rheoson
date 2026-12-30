@@ -97,6 +97,9 @@ import com.rheoson.app.ui.player.LocalMusicPlayer
 import com.rheoson.app.ui.player.PlayingWaveBars
 import com.rheoson.app.ui.shell.FloatingNavDefaults
 import com.rheoson.app.ui.theme.ArtworkShape
+import com.rheoson.app.ui.theme.liquidGlassCardBorder
+import com.rheoson.app.ui.theme.liquidGlassCardChrome
+import com.rheoson.app.ui.theme.liquidGlassCardColor
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -129,10 +132,14 @@ internal fun ActiveDownloadCard(
         label = "downloadProgress",
     )
 
+    val activeShape = RoundedCornerShape(18.dp)
     Card(
-        shape = RoundedCornerShape(18.dp),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)),
-        modifier = Modifier.fillMaxWidth(),
+        shape = activeShape,
+        border = liquidGlassCardBorder(),
+        colors = CardDefaults.cardColors(
+            containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.4f)),
+        ),
+        modifier = Modifier.fillMaxWidth().liquidGlassCardChrome(activeShape),
     ) {
         Column(Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Row(
@@ -200,11 +207,15 @@ internal fun DownloadedTrackCard(
 ) {
     var menuExpanded by remember { mutableStateOf(false) }
 
+    val cardShape = groupShape(position)
     Card(
-        shape = groupShape(position),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+        shape = cardShape,
+        border = liquidGlassCardBorder(),
+        colors = CardDefaults.cardColors(
+            containerColor = liquidGlassCardColor(MaterialTheme.colorScheme.surfaceContainerHigh),
+        ),
         elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
-        modifier = Modifier.swipeToQueue { track.toPlayableTrack() }.fillMaxWidth(),
+        modifier = Modifier.liquidGlassCardChrome(cardShape).swipeToQueue { track.toPlayableTrack() }.fillMaxWidth(),
     ) {
         Row(
             modifier = Modifier

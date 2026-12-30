@@ -547,7 +547,8 @@ internal fun MusicPlaybackService.publishSessionQueue(session: MediaSessionCompa
 
 
 internal fun MusicPlaybackService.sessionArtwork(): Bitmap? {
-    val source = artworkBitmap?.takeUnless { it.isRecycled } ?: return null
+    val source = artworkBitmap?.takeUnless { it.isRecycled }
+        ?: return placeholderArtwork(notificationPalette).copy(Bitmap.Config.ARGB_8888, false)
     return runCatching {
         val master = sessionArtScaled?.takeIf { sessionArtSource === source && !it.isRecycled }
             ?: run {

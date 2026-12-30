@@ -448,12 +448,14 @@ internal fun FullPlayer(
     val syncedVideoVm: SyncedVideoViewModel = hiltViewModel()
     val showSyncedVideo by syncedVideoVm.isVideoActive.collectAsStateWithLifecycle()
     val syncedVideoState by syncedVideoVm.uiState.collectAsStateWithLifecycle()
+    val preferPodcastVideo = track.mediaType == com.rheoson.app.playback.MediaType.PODCAST_EPISODE
     val canWatchVideo = !syncedVideoVm.isVideoUnavailableFor(
         title = track.title,
         artist = track.artist,
         videoId = track.videoId,
         durationMs = track.durationMs,
         state = syncedVideoState,
+        preferOwnVideo = preferPodcastVideo,
     )
     var videoFullBleedOverride by remember(musicVideoFullBleed) { mutableStateOf<Boolean?>(null) }
     val effectiveVideoFullBleed = videoFullBleedOverride ?: musicVideoFullBleed
@@ -465,7 +467,7 @@ internal fun FullPlayer(
         if (track.artworkUrl?.startsWith("file://") == true) return@LaunchedEffect
         // Waits out rapid skips, so only a song the user stays on spends the lookup.
         delay(VIDEO_PRELOAD_DELAY_MS)
-        syncedVideoVm.preloadVideo(track.title, track.artist, track.videoId, track.durationMs)
+        syncedVideoVm.preloadVideo(track.title, track.artist, track.videoId, track.durationMs, preferOwnVideo = preferPodcastVideo)
     }
     // This full bleed is the single-column (portrait) hero. The two-column
     // landscape layout draws its own full-bleed art pane on the left

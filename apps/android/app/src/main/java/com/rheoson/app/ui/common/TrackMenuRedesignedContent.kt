@@ -250,7 +250,7 @@ internal fun ColumnScope.RedesignedTrackMenuContent(
                         }
                     }
 
-                    if (isSong && canWatchVideo) {
+                    if ((isSong || playable.mediaType == com.rheoson.app.playback.MediaType.PODCAST_EPISODE) && canWatchVideo) {
                         add {
                             MenuActionRow(
                                 icon = AppIcons.SmartDisplay,

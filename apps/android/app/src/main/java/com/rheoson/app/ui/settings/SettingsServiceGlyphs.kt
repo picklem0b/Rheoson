@@ -13,7 +13,7 @@ internal object SettingsServiceGlyphs {
     val StudioClarity: ImageVector by lazy {
         ImageVector.Builder("StudioClarity", 24.dp, 24.dp, 24f, 24f).apply {
             path(
-                stroke = SolidColor(Color.Black),
+                stroke = SolidColor(Color.White),
                 strokeLineWidth = 1.8f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -26,7 +26,7 @@ internal object SettingsServiceGlyphs {
                 lineTo(16f, 14f)
                 lineTo(21f, 14f)
             }
-            path(fill = SolidColor(Color.Black)) {
+            path(fill = SolidColor(Color.White)) {
                 moveTo(18f, 2f)
                 lineTo(19.2f, 5.2f)
                 lineTo(22.4f, 6.4f)
@@ -43,7 +43,7 @@ internal object SettingsServiceGlyphs {
     // Source: https://github.com/simple-icons/simple-icons/blob/13.21.0/icons/youtube.svg
     val YouTube: ImageVector by lazy {
         ImageVector.Builder("YouTube", 24.dp, 24.dp, 24f, 24f).apply {
-            path(fill = SolidColor(Color.Black), pathFillType = PathFillType.EvenOdd) {
+            path(fill = SolidColor(Color.White), pathFillType = PathFillType.EvenOdd) {
                 moveTo(23.498f, 6.186f)
                 arcTo(3.016f, 3.016f, 0f, false, false, 21.376f, 4.05f)
                 curveTo(19.505f, 3.545f, 12f, 3.545f, 12f, 3.545f)
@@ -71,7 +71,7 @@ internal object SettingsServiceGlyphs {
     val Discord: ImageVector by lazy {
         ImageVector.Builder("Discord", 24.dp, 24.dp, 24f, 24f).apply {
             path(
-                fill = SolidColor(Color.Black),
+                fill = SolidColor(Color.White),
                 pathFillType = PathFillType.EvenOdd,
             ) {
                 moveTo(20.3170f, 4.3698f)
@@ -123,10 +123,10 @@ internal object SettingsServiceGlyphs {
     }
     val ListenBrainz: ImageVector by lazy {
         ImageVector.Builder("ListenBrainz", 24.dp, 24.dp, 24f, 24f).apply {
-            path(fill = SolidColor(Color.Black.copy(alpha = 0.65f))) {
+            path(fill = SolidColor(Color.White.copy(alpha = 0.65f))) {
                 moveTo(11.5f, 2f); lineTo(2.5f, 7.2f); lineTo(2.5f, 16.8f); lineTo(11.5f, 22f); close()
             }
-            path(fill = SolidColor(Color.Black)) {
+            path(fill = SolidColor(Color.White)) {
                 moveTo(12.5f, 2f); lineTo(21.5f, 7.2f); lineTo(21.5f, 16.8f); lineTo(12.5f, 22f); close()
             }
         }.build()
@@ -137,7 +137,7 @@ internal object SettingsServiceGlyphs {
         ImageVector.Builder("Scrobblers", 24.dp, 24.dp, 24f, 24f).apply {
             // Smooth rounded activity wave matching Rheoson scrobble tracking
             path(
-                stroke = SolidColor(Color.Black),
+                stroke = SolidColor(Color.White),
                 strokeLineWidth = 2.3f,
                 strokeLineCap = StrokeCap.Round,
                 strokeLineJoin = StrokeJoin.Round,
@@ -151,7 +151,7 @@ internal object SettingsServiceGlyphs {
                 lineTo(21.2f, 13.5f)
             }
             // Subtle accent pulse dot at the peak of the activity wave
-            path(fill = SolidColor(Color.Black.copy(alpha = 0.68f))) {
+            path(fill = SolidColor(Color.White.copy(alpha = 0.68f))) {
                 moveTo(19.2f, 5.2f)
                 arcTo(1.7f, 1.7f, 0f, true, false, 19.2f, 8.6f)
                 arcTo(1.7f, 1.7f, 0f, true, false, 19.2f, 5.2f)
