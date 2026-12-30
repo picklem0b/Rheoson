@@ -42,7 +42,9 @@ object AnalyticsReporting {
         ).apply {
             captureApplicationLifecycleEvents = true
             captureDeepLinks = true
-            captureScreenViews = true
+            // NavGraph/MainShell send named Compose screens; SDK Activity screen
+            // events would add a second, generic screen view for the same page.
+            captureScreenViews = false
             capturePushNotificationSubscriptions = false
             capturePushNotificationOpened = true
             captureElementInteractions = true
@@ -134,6 +136,7 @@ object AnalyticsReporting {
         if (!started) return
         runCatching {
             val props = buildMap<String, Any> {
+                put("app_version", BuildConfig.VERSION_NAME)
                 put("app_build", BuildConfig.VERSION_CODE)
                 currentScreen?.let { put("current_screen", it) }
             }

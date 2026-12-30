@@ -132,6 +132,7 @@ class RheosonApplication : Application(), ImageLoaderFactory {
                         put("lyrics_provider", misc.lyricsProvider.id)
                         put("recommendation_source", misc.recommendationSource.id)
                         put("podcasts_enabled", misc.podcastsEnabled)
+                        put("home_chip_strip_visible", misc.homeChipStripVisible)
                         put("canvas_enabled", misc.canvasEnabled)
                         put("autoplay_similar", misc.autoplaySimilarEnabled)
                         put("crossfade_enabled", misc.crossfadeEnabled)

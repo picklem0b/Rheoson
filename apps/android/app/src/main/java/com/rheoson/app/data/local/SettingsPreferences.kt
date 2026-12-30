@@ -373,6 +373,8 @@ data class MiscSettings(
     val homeSectionsOrder: List<String> = emptyList(),
     /** Pinned Home screen section IDs. */
     val pinnedHomeSections: Set<String> = emptySet(),
+    /** When true, the Home header shows the All, Podcasts, Music and other chips strip. */
+    val homeChipStripVisible: Boolean = true,
     /** When true, Animated Album Canvas motion video loops are displayed. */
     val canvasEnabled: Boolean = true,
     /** When true, portrait motion artwork is displayed edge-to-edge behind player controls. */
@@ -623,6 +625,7 @@ class SettingsPreferences @Inject constructor(
         val YT_MUSIC_SECTIONS_ORDER = stringPreferencesKey("lw_yt_music_sections_order")
         val HOME_SECTIONS_ORDER = stringPreferencesKey("lw_home_sections_order")
         val PINNED_HOME_SECTIONS = stringSetPreferencesKey("lw_pinned_home_sections")
+        val HOME_CHIP_STRIP_VISIBLE = booleanPreferencesKey("lw_home_chip_strip_visible")
         val ADDON_URL = stringPreferencesKey("lw_addon_url")
         val ADDON_NAME = stringPreferencesKey("lw_addon_name")
         val ADDON_ENABLED = booleanPreferencesKey("lw_addon_enabled")
@@ -768,6 +771,7 @@ class SettingsPreferences @Inject constructor(
                 ytMusicSectionsOrder = p.readSafely(Keys.YT_MUSIC_SECTIONS_ORDER)?.split("|||")?.filter { it.isNotBlank() } ?: emptyList(),
                 homeSectionsOrder = p.readSafely(Keys.HOME_SECTIONS_ORDER)?.split("|||")?.filter { it.isNotBlank() } ?: emptyList(),
                 pinnedHomeSections = p.readSafely(Keys.PINNED_HOME_SECTIONS) ?: emptySet(),
+                homeChipStripVisible = p.readSafely(Keys.HOME_CHIP_STRIP_VISIBLE) ?: true,
                 addonUrl = primaryAddon?.url ?: legacyUrl,
                 addonName = primaryAddon?.name ?: legacyName,
                 addonEnabled = primaryAddon?.enabled ?: legacyEnabled,
@@ -1407,6 +1411,10 @@ class SettingsPreferences @Inject constructor(
         dataStore.edit { it[Keys.PRIMARY_ARTIST_ONLY] = enabled }
     }
 
+    suspend fun setHomeChipStripVisible(visible: Boolean) {
+        dataStore.edit { it[Keys.HOME_CHIP_STRIP_VISIBLE] = visible }
+    }
+
     suspend fun setHomeSectionVisible(id: String, visible: Boolean) {
         if (HomeSection.entries.none { it.id == id }) return
         dataStore.edit { prefs ->
@@ -1481,6 +1489,7 @@ class SettingsPreferences @Inject constructor(
             prefs.remove(Keys.HIDDEN_HOME_SECTIONS)
             prefs.remove(Keys.YT_MUSIC_HIDDEN_SECTIONS)
             prefs.remove(Keys.YT_MUSIC_SECTIONS_ORDER)
+            prefs.remove(Keys.HOME_CHIP_STRIP_VISIBLE)
         }
     }
 

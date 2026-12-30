@@ -64,6 +64,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewModelScope
 import com.rheoson.app.R
 import com.rheoson.app.data.local.SettingsPreferences
+import com.rheoson.app.diagnostics.AnalyticsReporting
 import com.rheoson.app.ui.common.ExpressiveHeader
 import com.rheoson.app.ui.common.GlassHeaderLayout
 import com.rheoson.app.ui.common.adaptiveContentWidth
@@ -194,6 +195,7 @@ class HomeSectionsViewModel @Inject constructor(
         val sections: List<UniversalSectionItem> = ALL_DEFAULT_UNIVERSAL_SECTIONS,
         val hiddenSections: Set<String> = emptySet(),
         val pinnedSections: Set<String> = emptySet(),
+        val homeChipStripVisible: Boolean = true,
         val isLoaded: Boolean = false,
     )
 
@@ -230,6 +232,7 @@ class HomeSectionsViewModel @Inject constructor(
                 sections = orderedList,
                 hiddenSections = allHidden,
                 pinnedSections = pinned,
+                homeChipStripVisible = settings.homeChipStripVisible,
                 isLoaded = true,
             )
         }
@@ -268,6 +271,17 @@ class HomeSectionsViewModel @Inject constructor(
         val newHidden = if (visible) current.hiddenSections - id else current.hiddenSections + id
         _uiState.update { it.copy(hiddenSections = newHidden) }
         saveState(current.sections, newHidden, current.pinnedSections)
+    }
+
+    fun setHomeChipStripVisible(visible: Boolean) {
+        val current = _uiState.value
+        if (!current.isLoaded) return
+        _uiState.update { it.copy(homeChipStripVisible = visible) }
+        viewModelScope.launch { settingsPreferences.setHomeChipStripVisible(visible) }
+        AnalyticsReporting.capture(
+            "setting_changed",
+            mapOf("action" to if (visible) "show_home_chip_strip" else "hide_home_chip_strip"),
+        )
     }
 
     fun togglePin(id: String) {
@@ -309,6 +323,7 @@ class HomeSectionsViewModel @Inject constructor(
             sections = defaultList,
             hiddenSections = emptySet(),
             pinnedSections = emptySet(),
+            homeChipStripVisible = true,
             isLoaded = true,
         )
         viewModelScope.launch {
@@ -413,6 +428,56 @@ fun HomeSectionsScreen(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
                 modifier = Modifier.fillMaxSize().safeHorizontalContentPadding(),
             ) {
+                item(key = "home_chip_strip_toggle") {
+                    Card(
+                        shape = RoundedCornerShape(20.dp),
+                        colors = CardDefaults.cardColors(
+                            containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+                        ),
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 12.dp, vertical = 10.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Surface(
+                                shape = CircleShape,
+                                color = MaterialTheme.colorScheme.secondaryContainer,
+                                modifier = Modifier.size(36.dp),
+                            ) {
+                                Box(contentAlignment = Alignment.Center) {
+                                    Icon(
+                                        imageVector = AppIcons.Dashboard,
+                                        contentDescription = null,
+                                        tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                        modifier = Modifier.size(18.dp),
+                                    )
+                                }
+                            }
+                            Spacer(Modifier.width(10.dp))
+                            Column(Modifier.weight(1f)) {
+                                Text(
+                                    text = "Home chip strip",
+                                    style = MaterialTheme.typography.titleSmall,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurface,
+                                )
+                                Text(
+                                    text = "Show the All, Podcasts, Music and other chips under the Home header",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Spacer(Modifier.width(8.dp))
+                            Switch(
+                                checked = uiState.homeChipStripVisible,
+                                onCheckedChange = { viewModel.setHomeChipStripVisible(it) },
+                            )
+                        }
+                    }
+                }
                 itemsIndexed(uiState.sections, key = { _, item -> item.id }) { index, item ->
                     val isVisible = item.id !in uiState.hiddenSections
                     val isItemPinned = item.id in uiState.pinnedSections

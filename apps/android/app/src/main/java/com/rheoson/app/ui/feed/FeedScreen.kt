@@ -234,6 +234,10 @@ fun FeedScreen(
     val ytOrder by viewModel.ytMusicSectionsOrder.collectAsStateWithLifecycle()
     val homeSectionsOrder by viewModel.homeSectionsOrder.collectAsStateWithLifecycle()
     val pinnedHomeSections by viewModel.pinnedHomeSections.collectAsStateWithLifecycle()
+    val homeChipStripVisible by viewModel.homeChipStripVisible.collectAsStateWithLifecycle()
+    LaunchedEffect(homeChipStripVisible) {
+        if (!homeChipStripVisible && state.selectedChip != null) viewModel.selectChip(null)
+    }
     var sectionMenuTarget by remember { mutableStateOf<Pair<String, String>?>(null) }
     val podcastsEnabled by viewModel.podcastsEnabled.collectAsStateWithLifecycle()
     val topGenres by viewModel.topGenres.collectAsStateWithLifecycle()
@@ -1680,7 +1684,7 @@ fun FeedScreen(
                     }
                 },
             )
-            if (state.homeChips.isNotEmpty()) {
+            if (homeChipStripVisible && state.homeChips.isNotEmpty()) {
                 // Page-coloured strip so the feed scrolling under the glass
                 // never shows through around the chips (looks as before).
                 Box(

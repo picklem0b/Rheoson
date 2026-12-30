@@ -112,7 +112,11 @@ import android.view.HapticFeedbackConstants
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.platform.LocalView
 import android.graphics.Bitmap
+import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.layer.GraphicsLayer
@@ -248,15 +252,25 @@ fun MainShell(
     // the pager is still moving and clips the dock. Updating immediately on tap and syncing from
     // settledPage on swipe keeps one clean transition.
     var selectedTabIndex by remember { mutableIntStateOf(pagerState.currentPage) }
-    LaunchedEffect(selectedTabIndex) {
+    fun trackTab(index: Int) {
         com.rheoson.app.diagnostics.AnalyticsReporting.screen(
-            when (pagerTabs[selectedTabIndex]) {
+            when (pagerTabs[index]) {
                 MainTab.FEED -> "home_feed"
                 MainTab.STATS -> "home_stats"
                 MainTab.PLAYLISTS -> "playlists"
                 MainTab.SETTINGS -> "settings"
             },
         )
+    }
+    LaunchedEffect(selectedTabIndex) { trackTab(selectedTabIndex) }
+    // Re-report the active tab when a pushed screen closes and the shell resumes.
+    val shellLifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(shellLifecycleOwner, selectedTabIndex) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) trackTab(selectedTabIndex)
+        }
+        shellLifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { shellLifecycleOwner.lifecycle.removeObserver(observer) }
     }
     var liquidNavigationJob by remember { mutableStateOf<Job?>(null) }
     var liquidNavigationRequest by remember { mutableIntStateOf(0) }

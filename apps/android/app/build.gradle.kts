@@ -249,9 +249,10 @@ android {
     val posthogHost = resolveSecret("POSTHOG_HOST")
         .ifBlank { sanitizeEnvValue(moduleEnv.getProperty("POSTHOG_HOST", "")) }
         .ifBlank { "https://us.i.posthog.com" }
-    // PostHog project tokens are public client keys. Release builds ship this
+    // PostHog project tokens are public client keys. Every build ships this
     // fallback so analytics still runs when no local .env or CI secret exists.
-    val posthogReleaseFallbackToken = "phc_wzyuKrbYCsW3FUWCcJL9zrcBAS5Z9hzP8M9sCjvFaFTc"
+    val posthogFallbackToken = "phc_wzyuKrbYCsW3FUWCcJL9zrcBAS5Z9hzP8M9sCjvFaFTc"
+    val posthogEffectiveToken = posthogToken.ifBlank { posthogFallbackToken }
 
     defaultConfig {
         applicationId = "com.lethabo.rheoson"
@@ -259,12 +260,12 @@ android {
         // Crash reporting stays off unless the build environment supplies a DSN.
         val sentryDsn = System.getenv("SENTRY_DSN")?.takeIf { it.isNotBlank() } ?: ""
         buildConfigField("String", "SENTRY_DSN", "\"$sentryDsn\"")
-        buildConfigField("String", "POSTHOG_PROJECT_TOKEN", "\"$posthogToken\"")
+        buildConfigField("String", "POSTHOG_PROJECT_TOKEN", "\"$posthogEffectiveToken\"")
         buildConfigField("String", "POSTHOG_HOST", "\"$posthogHost\"")
         minSdk = (project.findProperty("minSdk") as? String)?.toIntOrNull() ?: if (androidTv) 28 else 29
         targetSdk = 35
-        versionCode = 71
-        versionName = "3.5.47"
+        versionCode = 72
+        versionName = "3.5.48"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
         (project.findProperty("targetAbis") as? String)?.let { prop ->
@@ -421,9 +422,6 @@ android {
             isShrinkResources = true
             signingConfig = signingConfigs.getByName("release_config")
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
-            if (posthogToken.isBlank()) {
-                buildConfigField("String", "POSTHOG_PROJECT_TOKEN", "\"$posthogReleaseFallbackToken\"")
-            }
         }
         create("rawRelease") {
             initWith(getByName("release"))

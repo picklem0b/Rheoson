@@ -186,6 +186,11 @@ class FeedViewModel @Inject constructor(
         .distinctUntilChanged()
         .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), emptySet())
 
+    val homeChipStripVisible: StateFlow<Boolean> = settingsPreferences.settings
+        .map { it.homeChipStripVisible }
+        .distinctUntilChanged()
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000), true)
+
     fun togglePinHomeSection(sectionKey: String) {
         viewModelScope.launch {
             settingsPreferences.togglePinHomeSection(sectionKey)
