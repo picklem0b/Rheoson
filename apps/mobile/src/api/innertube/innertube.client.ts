@@ -694,9 +694,17 @@ export class InnerTubeClient {
     }
     const score = (track: YouTubeMusicTrack): number => {
       const url = track.artworkUrl ?? '';
+      let host = '';
+      try {
+        host = new URL(url).hostname.toLowerCase();
+      } catch {
+        host = '';
+      }
+      const hostMatches = (domain: string): boolean =>
+        host === domain || host.endsWith(`.${domain}`);
       const isMusicThumb =
-        (url.includes('googleusercontent.com') || url.includes('ggpht.com')) &&
-        !url.includes('ytimg.com');
+        (hostMatches('googleusercontent.com') || hostMatches('ggpht.com')) &&
+        !hostMatches('ytimg.com');
       return (isMusicThumb ? 2 : 0) + (track.album?.trim() ? 1 : 0);
     };
     return unique.sort((left, right) => score(right) - score(left)).slice(0, limit);
