@@ -13,7 +13,7 @@
 set -u
 
 PORT=8000
-API_DIR="$HOME/Rheoson/api"
+API_DIR="$HOME/Rheoson/apps/api"
 LOG="$HOME/rheoson-api.log"
 PIDFILE="$HOME/.rheoson-api.pid"
 

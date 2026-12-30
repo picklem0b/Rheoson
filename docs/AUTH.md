@@ -79,7 +79,7 @@ Only after all four does the event reach handlers; handlers are best-effort and 
 - File-backed stores use per-user filenames (`.<kind>-<sub>.json` under the music dir).
 - MongoDB queries always filter by `user_id`.
 - Cross-user access attempts yield `404` (existence hidden), not `403`; playlist deletion by a non-owner is idempotent and deletes nothing.
-- The test suite (`api/tests/test_auth_guard.py`) pins all of this: anonymous 401 sweep across every router + explicit isolation tests for likes, playlists, and history.
+- The test suite (`apps/api/tests/test_auth_guard.py`) pins all of this: anonymous 401 sweep across every router + explicit isolation tests for likes, playlists, and history.
 
 ## SSRF defense (netguard)
 

@@ -105,7 +105,7 @@ git tag -a v2.17.12 -m "v2.17.12 — streaming cold-start fix
 git push origin main dev --follow-tags     # branches AND their tags
 ```
 
-The project's versioning is `v2.MILESTONE.PHASE`: milestone is the product era, phase is one completed, tested batch of work — each phase ships as its own annotated tag with a subject naming the theme and a bullet body naming the changes (`GIT_WORKFLOW.md` is the contract). Version numbers live in five files that must move together (`api/pyproject.toml`, `web/package.json`, `web/src/lib/constants.ts`, `api/app/main.py`, plus the lockfile refresh); Chapter 17.9 sequences the whole release. Tags exist only locally until pushed — `--follow-tags` on every push is a project rule, not a suggestion, because an unpushed tag is an unshipped release.
+The project's versioning is `v2.MILESTONE.PHASE`: milestone is the product era, phase is one completed, tested batch of work — each phase ships as its own annotated tag with a subject naming the theme and a bullet body naming the changes (`GIT_WORKFLOW.md` is the contract). Version numbers live in five files that must move together (`apps/api/pyproject.toml`, `apps/web/package.json`, `apps/web/src/lib/constants.ts`, `apps/api/app/main.py`, plus the lockfile refresh); Chapter 17.9 sequences the whole release. Tags exist only locally until pushed — `--follow-tags` on every push is a project rule, not a suggestion, because an unpushed tag is an unshipped release.
 
 ## 14.9 Pull requests
 

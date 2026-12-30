@@ -39,7 +39,7 @@ The Termux row explains the product: the phone runs its own backend at loopback,
                      ▼                   ▼
           ┌──────────────────┐   ┌───────────────┐
           │  VPS (docker)    │   │ MongoDB Atlas │
-          │  Caddy → api/web │   │ (accounts,    │
+          │  Caddy → apps/api + apps/web │   │ (accounts,    │
           │  ./data/ (music, │   │  signals)     │
           │  playlists, db)  │   └───────────────┘
           └──────────────────┘
@@ -57,7 +57,7 @@ Every arrow is a chapter's subject: the APK-to-backend arrow is Chapter 12's ori
 
 **Termux (the flagship).** From the repo: `uv sync` → `uv run uvicorn app.main:socket_app` — the process listens on loopback, the APK points at it. Music lands in `MUSIC_DIR` on device storage; nothing leaves the phone except YouTube traffic. Keeping the process alive is `termux-wake-lock` (13.7's note).
 
-**VPS.** `cp api/.env.vps.example api/.env`, fill it, `bash scripts/vps-deploy.sh`. Compose brings up backend, proxy, and static web; Caddy terminates TLS and renews certificates itself. Everything durable — music, sidecars, the identity DB, MongoDB data if self-hosted — lives under `./data/` as bind mounts, so redeploys, upgrades, and even server moves preserve it (the property Render cannot offer, and the reason the VPS target exists).
+**VPS.** `cp apps/api/.env.vps.example apps/api/.env`, fill it, `bash scripts/vps-deploy.sh`. Compose brings up backend, proxy, and static web; Caddy terminates TLS and renews certificates itself. Everything durable — music, sidecars, the identity DB, MongoDB data if self-hosted — lives under `./data/` as bind mounts, so redeploys, upgrades, and even server moves preserve it (the property Render cannot offer, and the reason the VPS target exists).
 
 **Render (free tier).** `render.yaml` declares the services; pushes to `main` auto-deploy. The constraint is architectural and stated rather than hidden: the disk is ephemeral, so `MUSIC_DIR=/tmp/Rheoson/music` means downloads and sidecars vanish on every redeploy. Render is therefore streaming-first; anything that must survive belongs on Termux or the VPS.
 
@@ -71,11 +71,11 @@ The Chapter 3.7 contract, made operational per environment:
 
 | Variable group | Local dev | VPS | Render |
 |---|---|---|---|
-| Backend (`MUSIC_DIR`, `ENV`, `SECRET_KEY`, Clerk keys, MongoDB URL) | `api/.env` (gitignored) | `api/.env` on the host (compose reads it) | Render dashboard |
+| Backend (`MUSIC_DIR`, `ENV`, `SECRET_KEY`, Clerk keys, MongoDB URL) | `apps/api/.env` (gitignored) | `apps/api/.env` on the host (compose reads it) | Render dashboard |
 | Frontend (`VITE_API_URL`, `VITE_CLERK_PUBLISHABLE_KEY`) | usually unset — proxy covers it | build args via compose | dashboard or baked defaults |
 | Origins (`CORS_ORIGINS`) | defaults cover `localhost` | every host Caddy serves | every Render domain + `capacitor://localhost` |
 
-Templates (`api/.env.vps.example`, both `.env.example` files) document every key; one key per line is correctness, not style (the run-together paste that broke auth is Chapter 3.7's cautionary tale). **Secrets never enter Git** — a leaked credential is rotated, not deleted, because history preserves it. Production refuses to start without its required keys (Chapter 9's config layer enforces this), which turns a silent misconfiguration into a loud boot failure.
+Templates (`apps/api/.env.vps.example`, both `.env.example` files) document every key; one key per line is correctness, not style (the run-together paste that broke auth is Chapter 3.7's cautionary tale). **Secrets never enter Git** — a leaked credential is rotated, not deleted, because history preserves it. Production refuses to start without its required keys (Chapter 9's config layer enforces this), which turns a silent misconfiguration into a loud boot failure.
 
 ## 18.6 Production versus development, the real differences
 

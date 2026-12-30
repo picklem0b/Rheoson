@@ -8,7 +8,7 @@
 git clone https://github.com/picklem0b/Rheoson && cd Rheoson
 
 # Backend (Python 3.13+, ffmpeg on PATH)
-cd api
+cd apps/api
 python -m venv .venv && source .venv/bin/activate
 pip install -e ".[dev]"            # or: uv venv && uv pip install -e ".[dev]"
 cp .env.example .env               # defaults work for local dev, no Clerk needed
@@ -22,13 +22,13 @@ Run the stack:
 
 ```bash
 # Terminal 1 — API (note: socket_app, not app)
-cd api && uvicorn app.main:socket_app --host 0.0.0.0 --port 8000 --reload
+cd apps/api && uvicorn app.main:socket_app --host 0.0.0.0 --port 8000 --reload
 
 # Terminal 2 — Web (proxies /api → :8000)
-cd web && npm run dev
+cd apps/web && npm run dev
 ```
 
-Dev mode with no Clerk configured issues a synthetic local identity — you can develop everything without accounts. Setting `CLERK_SECRET_KEY` in `api/.env` and `VITE_CLERK_PUBLISHABLE_KEY` in `web/.env` switches both sides to real Clerk.
+Dev mode with no Clerk configured issues a synthetic local identity — you can develop everything without accounts. Setting `CLERK_SECRET_KEY` in `apps/api/.env` and `VITE_CLERK_PUBLISHABLE_KEY` in `apps/web/.env` switches both sides to real Clerk.
 
 ## Quality gates
 
@@ -36,13 +36,13 @@ All four must pass before pushing — CI checks the first three per PR (see `.gi
 
 ```bash
 # Backend
-cd api
+cd apps/api
 pytest -q                                   # hermetic suite — no network, no real DB/Clerk
 pyflakes app/                               # zero findings
 mypy app/ --ignore-missing-imports          # informational baseline; do not add new errors
 
 # Frontend
-cd web
+cd apps/web
 npm run typecheck                           # tsc --noEmit
 npm run lint                                # eslint, zero warnings
 npm test                                    # vitest
@@ -51,7 +51,7 @@ npm run build                               # production build must succeed
 
 ## Test suite conventions
 
-The backend suite is **hermetic**. `api/tests/conftest.py` patches exactly four seams — `get_db`, `connect_db`, `close_db`, `verify_clerk_token` — and injects a mock DB + fake token registry. Tests never touch the network, MongoDB, Clerk, or your real music library (`MUSIC_DIR` is forced to a temp dir; per-user state files are cleaned between tests).
+The backend suite is **hermetic**. `apps/api/tests/conftest.py` patches exactly four seams — `get_db`, `connect_db`, `close_db`, `verify_clerk_token` — and injects a mock DB + fake token registry. Tests never touch the network, MongoDB, Clerk, or your real music library (`MUSIC_DIR` is forced to a temp dir; per-user state files are cleaned between tests).
 
 When you add an endpoint:
 
@@ -60,7 +60,7 @@ When you add an endpoint:
 3. Validation edge (bad ID, path escape, oversized input) → assert the 400/422.
 4. New public-by-design route → document the justification in the router and in [Auth & Security](AUTH.md#public-surface-deliberate).
 
-Frontend tests live in `web/src/__tests__/` (vitest + jsdom). Router/auth regressions pin the route table directly — see `authRoutes.test.ts` for the pattern.
+Frontend tests live in `apps/web/src/__tests__/` (vitest + jsdom). Router/auth regressions pin the route table directly — see `authRoutes.test.ts` for the pattern.
 
 ## Project conventions
 
@@ -73,10 +73,10 @@ Frontend tests live in `web/src/__tests__/` (vitest + jsdom). Router/auth regres
 
 Version lives in four synced files — bump them together:
 
-1. `api/pyproject.toml` → `version`
-2. `api/app/main.py` → `VERSION`
-3. `web/package.json` → `version`
-4. `web/src/lib/constants.ts` → `APP_VERSION`
+1. `apps/api/pyproject.toml` → `version`
+2. `apps/api/app/main.py` → `VERSION`
+3. `apps/web/package.json` → `version`
+4. `apps/web/src/lib/constants.ts` → `APP_VERSION`
 
 Release flow (full details: [GIT_WORKFLOW.md](../GIT_WORKFLOW.md#tagging-releases)):
 

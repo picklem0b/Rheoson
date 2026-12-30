@@ -1,0 +1,178 @@
+{
+  "contents": {
+    "sectionListRenderer": {
+      "contents": [
+        {
+          "musicShelfRenderer": {
+            "contents": [
+              {
+                "musicResponsiveListItemRenderer": {
+                  "playlistItemData": {
+                    "videoId": "dQw4w9WgXcQ"
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Never Gonna Give You Up"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Rick Astley",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCuAXFkgsw1L7xaCfnd5JJOw"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "Whenever You Need Somebody",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "MPREb_12345678901"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "3:33"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/abc=WIDTH",
+                            "width": "544",
+                            "height": "544"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "playlistItemData": {
+                    "videoId": "suggestion1"
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Suggested Track"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Suggested Artist",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCsuggest"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "playlistEditEndpoint": {
+                    "actions": [
+                      {
+                        "action": "ACTION_ADD_VIDEO"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "playlistItemData": {
+                    "videoId": "aaaaaaaaaaa"
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Second Song"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Artist Two",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCartisttwo"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "4:05"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://i.ytimg.com/vi/aaaaaaaaaaa/hqdefault.jpg",
+                            "width": "544",
+                            "height": "544"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

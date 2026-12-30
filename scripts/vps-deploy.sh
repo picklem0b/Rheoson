@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # ── Rheoson VPS deploy / update ──────────────────────────────────────
 #
-# First run:  cp api/.env.vps.example api/.env && $EDITOR api/.env
+# First run:  cp apps/api/.env.vps.example apps/api/.env && $EDITOR apps/api/.env
 #             edit Caddyfile → your domain
 #             bash scripts/vps-deploy.sh
 #
@@ -17,17 +17,17 @@ if ! command -v docker >/dev/null 2>&1; then
   exit 1
 fi
 
-if [ ! -f api/.env ]; then
-  echo "✗ api/.env is missing."
-  echo "  cp api/.env.vps.example api/.env  — then fill in Clerk keys, SECRET_KEY, MONGODB_URL."
+if [ ! -f apps/api/.env ]; then
+  echo "✗ apps/api/.env is missing."
+  echo "  cp apps/api/.env.vps.example apps/api/.env  — then fill in Clerk keys, SECRET_KEY, MONGODB_URL."
   exit 1
 fi
 
-if grep -q "^CLERK_SECRET_KEY=$" api/.env || grep -q "^SECRET_KEY=$" api/.env; then
-  echo "✗ api/.env still has empty REQUIRED values (CLERK_SECRET_KEY / SECRET_KEY)."
+if grep -q "^CLERK_SECRET_KEY=$" apps/api/.env || grep -q "^SECRET_KEY=$" apps/api/.env; then
+  echo "✗ apps/api/.env still has empty REQUIRED values (CLERK_SECRET_KEY / SECRET_KEY)."
   exit 1
 fi
-if grep -q "^CLERK_PUBLISHABLE_KEY=.\+" api/.env && [ -z "$VITE_CLERK_PUBLISHABLE_KEY" ]; then
+if grep -q "^CLERK_PUBLISHABLE_KEY=.\+" apps/api/.env && [ -z "$VITE_CLERK_PUBLISHABLE_KEY" ]; then
   echo "⚠ VITE_CLERK_PUBLISHABLE_KEY is not set in the shell. The SPA will be"
   echo "  built WITHOUT Clerk sign-in. Export it before deploying:"
   echo "    export VITE_CLERK_PUBLISHABLE_KEY=pk_live_…"

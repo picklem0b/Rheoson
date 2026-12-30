@@ -10,7 +10,7 @@ Reviewing code is a skill with its own ladder: spotting what the compiler catche
 
 **Goal**: trust the tools, understand what they say, fix what they name.
 
-**Exercise 1.1.** `cd web && npx tsc --noEmit` on a clean tree. Then introduce this into any scratch file and re-run:
+**Exercise 1.1.** `cd apps/web && npx tsc --noEmit` on a clean tree. Then introduce this into any scratch file and re-run:
 
 ```ts
 const track: Track = { id: "x", title: 4 };
@@ -26,11 +26,11 @@ Write down the error verbatim and identify: the *expected* type, the *received* 
 
 **Goal**: read a function and state its contract — inputs, outputs, one surprising fact.
 
-**Exercise 2.1.** `formatDuration` (`web/src/lib/formatters.ts`). Write its contract as a comment: parameters, return, and the one input class it treats specially. Verify against `web/src/__tests__/formatters.test.ts`.
+**Exercise 2.1.** `formatDuration` (`apps/web/src/lib/formatters.ts`). Write its contract as a comment: parameters, return, and the one input class it treats specially. Verify against `apps/web/src/__tests__/formatters.test.ts`.
 
-**Exercise 2.2.** `cn()` (`web/src/lib/utils.ts`). Explain in two sentences why it exists when template strings could join classes. (Chapter 11.3 has the ingredients; the answer involves class *conflicts*.)
+**Exercise 2.2.** `cn()` (`apps/web/src/lib/utils.ts`). Explain in two sentences why it exists when template strings could join classes. (Chapter 11.3 has the ingredients; the answer involves class *conflicts*.)
 
-**Exercise 2.3.** `_file_id()` (`api/app/services/metadata_service.py`). State what it takes, what it returns, and — the point of the exercise — write the one-sentence warning that belongs above it in the file.
+**Exercise 2.3.** `_file_id()` (`apps/api/app/services/metadata_service.py`). State what it takes, what it returns, and — the point of the exercise — write the one-sentence warning that belongs above it in the file.
 
 ## Level 3 — Finding obvious bugs
 
@@ -147,7 +147,7 @@ Before any verdict, the list this chapter's levels compile:
 
 **3.3** It works, but the `sleep(0)` inside a CPU-only loop is cargo cult: this function does no I/O, so yielding adds overhead and protects nothing. The hazard the pattern exists for (blocking the loop during *real* I/O) is absent here. The reviewer's question is always "what does this await *protect*?"
 
-**4.1** `Math.random() - 0.5` is not a shuffle — it is biased and sorter-dependent. Use Fisher–Yates (`shuffle()` in `web/src/lib/utils.ts` exists and is tested). The copy-before-sort part is *correct* (19.1's check) — the review comment should say so, not paint the whole snippet red.
+**4.1** `Math.random() - 0.5` is not a shuffle — it is biased and sorter-dependent. Use Fisher–Yates (`shuffle()` in `apps/web/src/lib/utils.ts` exists and is tested). The copy-before-sort part is *correct* (19.1's check) — the review comment should say so, not paint the whole snippet red.
 
 **4.2** Missing `encoding="utf-8"` on platforms where the default differs, no error handling for a missing/corrupt file (first run, before the file exists), and the dict returned unvalidated (19.6's validate-at-the-door). Fix: encoding, a `FileNotFoundError → {}` guard, and parse-through-Pydantic if the shape matters.
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="web/public/assets/logo.png" width="96" height="96" style="border-radius:24px" alt="Rheoson" />
+<img src="apps/web/public/assets/logo.png" width="96" height="96" style="border-radius:24px" alt="Rheoson" />
 
 # Rheoson
 
@@ -29,6 +29,22 @@ Spotify's API is used **only** for metadata (titles, artwork, durations) when yo
 **Offline playback is a first-class feature.** Once a track is downloaded, it plays from disk at full quality with no network activity whatsoever — no buffering, no rate limits, no YouTube.
 
 **Accounts & sync.** Rheoson authenticates through [Clerk](https://clerk.com) (email, Google, and other providers). Likes, playlists, play history, recommendations, analytics, and cross-device playback sync are keyed to your account; the library itself (audio files) stays on your server. A local no-Clerk mode exists for fully offline single-user setups.
+
+---
+
+## Repository map
+
+| Path | What it is |
+|------|------------|
+| `apps/android/` | Native Android app (Kotlin + Compose) |
+| `apps/web/` | Current website (React + Vite) |
+| `apps/api/` | Current backend (FastAPI + Socket.IO) |
+| `docs/` | Long-form docs, architecture notes and handbook |
+| `music/` | Local music library for development |
+| `scripts/` | Helper scripts for running and deploying |
+| `.github/workflows/` | Active CI workflows |
+
+Root files (`render.yaml`, `docker-compose*.yml`, `Caddyfile`, `Makefile`) are deployment and build entry points. The next rewrite will add a Next.js website and a new backend, and move the app to React Native.
 
 ---
 
@@ -94,16 +110,25 @@ npm run dev
 
 App: `http://localhost:3000` — the Vite dev server proxies `/api` → `localhost:8000` automatically.
 
-### 4 · Android app (optional)
+### 4 · Android apps (optional)
 
-Rheoson ships as a Capacitor Android app:
+The native app (Kotlin + Compose) lives in `apps/android/`:
 
 ```bash
-cd web
-npm run build:apk          # debug APK → web/android/app/build/outputs/apk/debug/
+cd apps/android
+./gradlew :app:assembleDebug   # debug APK → apps/android/app/build/outputs/apk/debug/
 ```
 
-Set `VITE_API_URL` in `web/.env.production` first so the APK talks to your server. CI builds a debug APK on every push to `main` (`.github/workflows/build-apk.yml`).
+CI builds a debug APK when you push to `rheoson-v3` (`.github/workflows/android-debug.yml`).
+
+The old website also has a Capacitor Android wrapper:
+
+```bash
+cd apps/web
+npm run build:apk          # debug APK → apps/web/android/app/build/outputs/apk/debug/
+```
+
+Set `VITE_API_URL` in `apps/web/.env.production` first so that APK talks to your server. CI builds it on every push to `main` (`.github/workflows/build-apk.yml`).
 
 ### 5 · Spotify (optional)
 
@@ -117,7 +142,7 @@ Spotify credentials unlock pasting Spotify links and higher-quality artwork. Wit
 
 ## Configuration
 
-All backend configuration lives in `api/.env` (see `api/.env.example`). Highlights:
+All backend configuration lives in `apps/api/.env` (see `apps/api/.env.example`). Highlights:
 
 | Variable | Default | Purpose |
 |----------|---------|---------|
@@ -354,7 +379,7 @@ POST /api/settings/rescan    GET  /api/settings/spotify/status
 
 ```
 ┌──────────────────────────────────────────────────────┐
-│                  FRONTEND  (web/)                    │
+│                 FRONTEND  (apps/web/)                │
 │                                                      │
 │  React 18 · TypeScript · Vite · Tailwind CSS        │
 │  Zustand · Howler.js · Framer Motion                │
@@ -364,7 +389,7 @@ POST /api/settings/rescan    GET  /api/settings/spotify/status
                     │  HTTP + WebSocket
                     ▼
 ┌──────────────────────────────────────────────────────┐
-│                  BACKEND  (api/)                     │
+│                 BACKEND  (apps/api/)                 │
 │                                                      │
 │  FastAPI · Python 3.13 · uvicorn · Socket.IO        │
 │  Clerk JWT auth · MongoDB (Motor) · yt-dlp · ffmpeg │
@@ -480,6 +505,8 @@ Start at **[docs/README.md](docs/README.md)** — the progressive index with the
 - [x] v2.18 — Full frontend redesign: token architecture, two-shell layout, iOS-style minimal language
 - [x] v2.19 — Playback/download reliability, auth and API trust boundary, instant library state, browse and creator surfaces
 - [ ] v3.0 — Multi-server federation, full offline PWA, Android release signing
+- [x] v3.3 — Monorepo layout under `apps/`, repo cleanup
+- [ ] v3.4+ — Next.js website, new backend, React Native app (EAS)
 
 ---
 

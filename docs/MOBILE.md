@@ -1,6 +1,6 @@
 # Deep Dive — Mobile / Android
 
-> Companion pages: [Frontend Internals](FRONTEND.md) (the WebView runs the same app), [Deployment](DEPLOYMENT.md#android-apk-builds) (build commands). Source: `web/capacitor.config.ts`, `web/android/`.
+> Companion pages: [Frontend Internals](FRONTEND.md) (the WebView runs the same app), [Deployment](DEPLOYMENT.md#android-apk-builds) (build commands). Source: `apps/web/capacitor.config.ts`, `apps/web/android/`.
 
 ## Model
 
@@ -10,7 +10,7 @@ The Android app is a **Capacitor 8 shell** around the production web build:
 ┌────────────────────────────────────┐
 │  Android APK                       │
 │  ┌──────────────────────────────┐  │
-│  │  WebView (bundled web/dist)  │  │
+│  │  WebView (bundled apps/web/dist)  │  │
 │  │  React app + service worker  │  │
 │  └──────────────┬───────────────┘  │
 │                 │ CapacitorHttp /  │
@@ -28,17 +28,17 @@ The Android app is a **Capacitor 8 shell** around the production web build:
 |-------|-----------|-----|
 | Dev server (`npm run dev`) | `/api` → Vite proxy → localhost:8000 | Dev only |
 | Dev WebView (`RHEOSON_DEV_URL=… cap run android`) | Vite dev server over LAN (cleartext allowed) | Dev only |
-| APK (`npm run build:apk`) | `VITE_API_URL` from `web/.env.production` | Baked in |
+| APK (`npm run build:apk`) | `VITE_API_URL` from `apps/web/.env.production` | Baked in |
 
 Remote debugging (`webContentsDebuggingEnabled`) is enabled for non-production builds and disabled in production builds. Mixed content is allowed deliberately (LAN HTTP backends over cleartext).
 
 ## Build pipeline
 
-Local: `npm run build:apk` (Vite build → `cap sync android` → `gradlew assembleDebug`) → `web/android/app/build/outputs/apk/debug/app-debug.apk`.
+Local: `npm run build:apk` (Vite build → `cap sync android` → `gradlew assembleDebug`) → `apps/web/android/app/build/outputs/apk/debug/app-debug.apk`.
 
 CI (`.github/workflows/build-apk.yml`), on every push to `main`: Node 24 + `npm ci` → Vite build with `NODE_ENV=production` → `cap sync android` → Java 21 (Temurin) + Android SDK 35 → `assembleDebug` → artifact upload (30-day retention). The JS inside is production-optimized even though the APK variant is debug (no keystore needed).
 
-Release signing: supply your own keystore and add `assembleRelease` + signing config under `web/android/app/` (planned as a first-class channel — see [status](STATUS.md)).
+Release signing: supply your own keystore and add `assembleRelease` + signing config under `apps/web/android/app/` (planned as a first-class channel — see [status](STATUS.md)).
 
 ## On-device behavior
 

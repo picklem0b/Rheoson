@@ -13,13 +13,13 @@ graphify-out/
 .env
 .env.local
 /.env.production
-# web/.env.production is tracked on purpose: it carries only non-secret
+# apps/web/.env.production is tracked on purpose: it carries only non-secret
 # build defaults (public API origin + publishable key) so native/CI builds
 # can never ship a relative /api again. Real secrets stay in untracked
 # .env / .env.local files.
-!web/.env.production
+!apps/web/.env.production
 # VPS bind-mount payload — the whole library + user state lives here
-data/
+/data/
 
 # Python
 __pycache__/
@@ -28,7 +28,7 @@ __pycache__/
 dump.rdb
 
 # Signed release artifacts and signing material — build output, never source
-builds/
+/builds/
 *.jks
 *.keystore
 
@@ -38,7 +38,7 @@ builds/
 # Rotated application logs (rheoson.log.1 and friends) don't match *.log
 rheoson.log*
 music/*.json
-# Anchored: an unanchored `downloads/` also matches web/src/pages/downloads/,
+# Anchored: an unanchored `downloads/` also matches apps/web/src/pages/downloads/,
 # which is the app's Downloads page source, not a build artefact.
 /downloads/
 
@@ -56,7 +56,7 @@ api.logs
 Thumbs.db
 
 # Vite
-web/.vite/
+apps/web/.vite/
 
 # TypeScript
 tsconfig.tsbuildinfo

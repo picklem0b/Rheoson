@@ -1,0 +1,285 @@
+{
+  "contents": {
+    "sectionListRenderer": {
+      "contents": [
+        {
+          "musicShelfRenderer": {
+            "contents": [
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "UCartist001"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Daft Punk"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Artist"
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "2M monthly listeners"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/entity=w120"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "MPREb_album001"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Discovery"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Daft Punk",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCartist001"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "Album"
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "2001"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/entity=w120"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "VLPLsomething"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Playlist Mix"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Artist",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCartist001"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "Playlist"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/entity=w120"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "VLPLalbumplaylist"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Album Playlist"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Artist",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCartist001"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "Playlist"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/entity=w120"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "VLPLnotartist"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Not An Artist"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Artist"
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "2M monthly listeners"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/entity=w120"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

@@ -4,14 +4,14 @@
 
 ---
 
-Every external library is a trade: capability gained, control and audit surface surrendered. This chapter covers the dependencies that matter, in three tiers — architectural (the app's shape would change without them), functional (replaceable with effort), and utility (small and boring, on purpose). For each: what it does, why this project chose it, where it lives in the code, and where its official documentation begins. Declarations live in `web/package.json` and `api/pyproject.toml`, with exact versions pinned by `web/package-lock.json` and `api/uv.lock`.
+Every external library is a trade: capability gained, control and audit surface surrendered. This chapter covers the dependencies that matter, in three tiers — architectural (the app's shape would change without them), functional (replaceable with effort), and utility (small and boring, on purpose). For each: what it does, why this project chose it, where it lives in the code, and where its official documentation begins. Declarations live in `apps/web/package.json` and `apps/api/pyproject.toml`, with exact versions pinned by `apps/web/package-lock.json` and `apps/api/uv.lock`.
 
 ## 11.1 Architectural — the shape of the app
 
 **React** (`react`, `react-dom`) renders the interface as components — Chapter 7 is the deep dive. Chosen over framework alternatives for its component model and ecosystem; nearly every frontend file is a component or a hook.
 Docs: https://react.dev/learn
 
-**React Router** (`react-router-dom`) maps URLs to pages — the route table in `web/src/router.tsx`, nested layouts, the fullscreen route outside the shell. The declarative table is deliberately centralized so route structure is reviewable in one screen.
+**React Router** (`react-router-dom`) maps URLs to pages — the route table in `apps/web/src/router.tsx`, nested layouts, the fullscreen route outside the shell. The declarative table is deliberately centralized so route structure is reviewable in one screen.
 Docs: https://reactrouter.com/
 
 **Zustand** (`zustand`) is the state layer — Chapter 7.13's stores. Chosen over Redux-class tools for its size and its selector model: components subscribe to one field and re-render only on that field's change, which matters when a progress timer updates four times a second.
@@ -26,7 +26,7 @@ Docs: https://fastapi.tiangolo.com/
 **Socket.IO** (`python-socketio` server, `socket.io-client` frontend) is the push channel — download progress, done/error events, health pings — over the persistent connection managed by Chapter 9.7's two singletons. Plain WebSockets would have required rebuilding reconnection, acknowledgment, and fallback behavior the library provides.
 Docs: https://socket.io/docs/v4/
 
-**Motor + Pydantic** (`motor`, `pydantic`) are the data tier's two halves — async MongoDB access (Chapter 10.2) and validated models at every boundary (6.6). Pydantic ships inside FastAPI's contract but earns its own entry: schemas in `api/app/schemas/` are the API's public type system.
+**Motor + Pydantic** (`motor`, `pydantic`) are the data tier's two halves — async MongoDB access (Chapter 10.2) and validated models at every boundary (6.6). Pydantic ships inside FastAPI's contract but earns its own entry: schemas in `apps/api/app/schemas/` are the API's public type system.
 Docs: https://www.mongodb.com/docs/languages/python/pymongo-driver/current/ · https://docs.pydantic.dev/
 
 ## 11.2 Functional — capability, swappable with effort
@@ -49,7 +49,7 @@ Docs: https://capacitorjs.com/docs
 **Vite** (`vite`, `@vitejs/plugin-react`) builds and serves the frontend: dev server with proxy and instant reload (3.8), production bundling with chunk splitting, and the PWA plugin that compiles the service worker. The build is also where environment truth is baked in (12.4).
 Docs: https://vite.dev/guide/
 
-**Tailwind CSS** (`tailwindcss`) styles via utility classes in JSX — the reason UI review happens in class strings rather than stylesheets, and the theme system (CSS variables per theme in `web/src/themes/`) integrates through it.
+**Tailwind CSS** (`tailwindcss`) styles via utility classes in JSX — the reason UI review happens in class strings rather than stylesheets, and the theme system (CSS variables per theme in `apps/web/src/themes/`) integrates through it.
 Docs: https://tailwindcss.com/docs
 
 **mutagen** (`mutagen`) reads and writes audio metadata — tags, embedded artwork, durations — behind `metadata_service.py`. Its format-specific backends are why MP3/FLAC/M4A/OGG all tag correctly from one code path.
@@ -70,7 +70,7 @@ Docs: https://developer.chrome.com/docs/workbox/
 The recipes, since dependency changes are the most common first contribution (the full versions are Chapter 17):
 
 1. Justify it against 11.1–11.3 — does a capability this size already exist here?
-2. Add to the right manifest (`web/package.json` / `api/pyproject.toml`); let the lockfile pin (`npm install` / `uv lock`).
+2. Add to the right manifest (`apps/web/package.json` / `apps/api/pyproject.toml`); let the lockfile pin (`npm install` / `uv lock`).
 3. Wire it behind the existing boundary: a UI library enters via `components/ui/`, an API wrapper via its own module — never sprinkled.
 4. Note it in this chapter if it is architectural or functional; the chapter is the dependency review's checklist.
 5. Removing: delete usages first, then the declaration, then re-lock. A dependency in the manifest with no import is dead weight with a supply-chain surface.

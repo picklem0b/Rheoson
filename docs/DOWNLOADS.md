@@ -1,6 +1,6 @@
 # Deep Dive — Download Pipeline
 
-> Companion pages: [Streaming](STREAMING.md) (playback path), [Data](DATA.md) (where files land). Option defaults live in `api/app/core/config.py` and the download schemas.
+> Companion pages: [Streaming](STREAMING.md) (playback path), [Data](DATA.md) (where files land). Option defaults live in `apps/api/app/core/config.py` and the download schemas.
 
 ## Lifecycle
 

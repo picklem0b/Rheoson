@@ -36,7 +36,7 @@ Pre-configured in `render.yaml`: `ENV=production`, `MUSIC_DIR=/tmp/Rheoson/music
 | Setting | Value |
 |---------|-------|
 | Build | `npm install && npx vite build` |
-| Publish dir | `web/dist` |
+| Publish dir | `apps/web/dist` |
 | Env | `VITE_API_URL=https://<your-api>.onrender.com` |
 
 **Free-tier behavior:** the instance sleeps after ~15 idle minutes (≈30–50 s cold start). The API's built-in keep-alive pinger (`RENDER_API_URL` env or the default canonical host) hits `/api/health` every 14 minutes to mitigate this. `/tmp` storage does **not** persist across deploys/restarts — library files vanish on redeploys. Use disk-backed deployments (Docker/Termux) for a durable library.
@@ -75,18 +75,18 @@ pkg install ffmpeg python nodejs mongodb
 git clone https://github.com/picklem0b/Rheoson && cd Rheoson
 
 # Backend
-cd api && python -m venv .venv && source .venv/bin/activate
+cd apps/api && python -m venv .venv && source .venv/bin/activate
 pip install -e .            # add --break-system-packages if pip refuses
 cp .env.example .env        # MUSIC_DIR defaults to ~/Rheoson/music
 uvicorn app.main:socket_app --host 0.0.0.0 --port 8000
 
 # Frontend (second session)
-cd web && npm install && npm run dev     # serves on :3000, proxies /api
+cd apps/web && npm install && npm run dev     # serves on :3000, proxies /api
 ```
 
 The APK talks to the phone's local backend directly: `CapacitorHttp` bypasses WebView CORS, and dev builds can target the Vite dev server via `RHEOSON_DEV_URL=http://<lan-ip>:3000 npx cap run android`.
 
-`api/app/cli.py` provides a `rheoson` entry point (`rheoson run`, doctor/scan helpers) for the same environment.
+`apps/api/app/cli.py` provides a `rheoson` entry point (`rheoson run`, doctor/scan helpers) for the same environment.
 
 ---
 
@@ -101,15 +101,15 @@ The APK talks to the phone's local backend directly: `CapacitorHttp` bypasses We
 Local:
 
 ```bash
-cd web
-# set VITE_API_URL in web/.env.production first
+cd apps/web
+# set VITE_API_URL in apps/web/.env.production first
 npm run build:apk
-# → web/android/app/build/outputs/apk/debug/app-debug.apk
+# → apps/web/android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
 CI (`.github/workflows/build-apk.yml`): on every push to `main` — Node 24 + `npm ci`, Vite build with `NODE_ENV=production`, `cap sync android`, Java 21 + Android SDK 35, `gradlew assembleDebug`, artifact upload (30-day retention). The JS inside is production-optimized even though the APK variant is debug (no keystore required).
 
-Release/signed builds: supply your own keystore and add `assembleRelease` + signing config under `web/android/app/`.
+Release/signed builds: supply your own keystore and add `assembleRelease` + signing config under `apps/web/android/app/`.
 
 Environment separation recap:
 
@@ -117,7 +117,7 @@ Environment separation recap:
 |---------|----------------|--------------------|
 | `npm run dev` | unset | `/api` via Vite proxy → `127.0.0.1:8000` |
 | Web prod (Render) | set in dashboard | `<origin>/api` |
-| APK | set in `web/.env.production` | `<origin>/api` baked into the bundle |
+| APK | set in `apps/web/.env.production` | `<origin>/api` baked into the bundle |
 
 `VITE_CLERK_PUBLISHABLE_KEY` must be present at build time for auth to be enabled; without it the app runs in local no-Clerk mode (and the backend, in production, would 401 everything — so set both).
 

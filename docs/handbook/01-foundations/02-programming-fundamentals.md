@@ -30,7 +30,7 @@ Numbers deserve one caution. A track duration of `213` seconds is exact; a volum
 A **variable** is a name bound to a value. Binding is not gluing: the name can later be re-bound to a different value. A **constant** is a name intended never to be re-bound.
 
 ```ts
-// web/src/lib/constants.ts
+// apps/web/src/lib/constants.ts
 export const APP_VERSION = "2.17.11";
 export const STORAGE_KEYS = { volume: "rheoson-volume" } as const;
 ```
@@ -52,7 +52,7 @@ job = { id: "j2" };         // TypeError — the binding may not
 A **function** packages instructions under a name. It takes **parameters**, does work, and hands back a **return value**. Functions are the primary unit of organization in this codebase — there are almost no classes on the frontend, and backend logic concentrates in service modules of plain functions.
 
 ```ts
-// web/src/lib/formatters.ts
+// apps/web/src/lib/formatters.ts
 export function formatDuration(seconds: number): string {
   if (!Number.isFinite(seconds) || seconds < 0) return "0:00";
   const h = Math.floor(seconds / 3600);
@@ -70,7 +70,7 @@ Three things are visible even in ten lines:
 
 **Guard clause.** The first line handles impossible input (`NaN`, negative) and exits early. Early exit keeps the main path flat; this shape appears throughout the codebase.
 
-**Composition.** `formatDuration` is used by every track row and the player bar. It is one of the most-called functions in the frontend — small, pure, and therefore trivially testable (`web/src/__tests__/formatters.test.ts`).
+**Composition.** `formatDuration` is used by every track row and the player bar. It is one of the most-called functions in the frontend — small, pure, and therefore trivially testable (`apps/web/src/__tests__/formatters.test.ts`).
 
 **Pure and impure functions.** A *pure* function's output depends only on its inputs, and it changes nothing outside itself. `formatDuration` is pure: same seconds in, same string out, nothing else touched. An *impure* function touches the world — writes a file, mutates a store, makes a network call. The codebase concentrates impure actions at the edges (API modules, stores, services) and keeps the middle pure where it can, because pure code is easy to test and reason about. This division is the single most useful structural idea to carry into code review.
 
@@ -79,7 +79,7 @@ Three things are visible even in ten lines:
 An **object** (Python: dict) groups related fields under names. An **array** (Python: list) is an ordered sequence. Nearly every shape in the app is one or a combination:
 
 ```ts
-// the shared Track shape — web/src/types/track.ts, api/app/schemas/track_schema.py
+// the shared Track shape — apps/web/src/types/track.ts, apps/api/app/schemas/track_schema.py
 interface Track {
   id: string;              // YouTube videoId OR a local file hash
   title: string;
@@ -141,13 +141,13 @@ Anything expressible as "do this to every element" is usually clearer as `map`/`
 Code is organized into **modules** — files that declare what they provide (**exports**) and what they use from others (**imports**). The import graph is the codebase's skeleton:
 
 ```ts
-// web/src/pages/downloads/Downloads.tsx
+// apps/web/src/pages/downloads/Downloads.tsx
 import { usePlayerStore } from "@/store/playerStore";
 import { tracksApi } from "@/api/tracks";
 import { formatDuration } from "@/lib/formatters";
 ```
 
-`@/` is an alias for `web/src`, configured in Vite and `tsconfig`, so imports never depend on how deep the file sits. Python has the same concept with different spelling (`from app.services.download_service import enqueue_download`) and one structural difference worth knowing: Python packages are directories with `__init__.py` (or namespace packages), and the backend's import graph is strictly layered — routers import services, services import core, never the reverse. Chapter 9 draws the layering.
+`@/` is an alias for `apps/web/src`, configured in Vite and `tsconfig`, so imports never depend on how deep the file sits. Python has the same concept with different spelling (`from app.services.download_service import enqueue_download`) and one structural difference worth knowing: Python packages are directories with `__init__.py` (or namespace packages), and the backend's import graph is strictly layered — routers import services, services import core, never the reverse. Chapter 9 draws the layering.
 
 Cycles — A imports B imports A — are possible in both languages and are almost always a design smell. The codebase avoids them by routing shared types through dedicated modules (`types/`, `schemas/`).
 
@@ -158,7 +158,7 @@ Some operations take time: a network round trip, a disk read, a three-minute dow
 Both languages here express this with the same syntax and a matching mental model:
 
 ```ts
-// TypeScript — web/src/api/tracks.ts (abridged)
+// TypeScript — apps/web/src/api/tracks.ts (abridged)
 export async function getTrack(id: string): Promise<Track> {
   const res = await http.get(`/tracks/${id}`);
   return res.data;
@@ -166,7 +166,7 @@ export async function getTrack(id: string): Promise<Track> {
 ```
 
 ```python
-# Python — api/app/routers/track_router.py (abridged)
+# Python — apps/api/app/routers/track_router.py (abridged)
 @router.get("/{track_id}")
 async def get_track(track_id: str) -> TrackSchema:
     return await track_service.get(track_id)
@@ -181,13 +181,13 @@ Two rules prevent most async bugs and are treated as law in this codebase: never
 Chapter 1 named the three failure classes; here is the mechanism for the second. When something goes wrong, the code *throws* (raises) an **exception** — an object describing the failure — and execution unwinds until a handler catches it or the process dies.
 
 ```python
-# api/app/services/ytmusic_service.py (abridged)
+# apps/api/app/services/ytmusic_service.py (abridged)
 if _ytm_error:
     raise SearchError("YouTube Music is unavailable — retrying shortly")
 ```
 
 ```python
-# api/app/core/exceptions.py — one handler, many known types
+# apps/api/app/core/exceptions.py — one handler, many known types
 @app.exception_handler(RheosonException)
 async def rheoson_handler(request, exc):
     return JSONResponse(status_code=exc.status_code,
@@ -211,8 +211,8 @@ Nothing in that paragraph is new after this chapter — which is the point. The 
 
 ## Exercises
 
-1. Classify each as pure or impure: `formatDuration`; `saveProgress()` in the player store; `cn()` in `web/src/lib/utils.ts`; the download service's tagging step.
-2. Predict and verify: what does `formatDuration(3671)` return? Check against `web/src/__tests__/formatters.test.ts`.
+1. Classify each as pure or impure: `formatDuration`; `saveProgress()` in the player store; `cn()` in `apps/web/src/lib/utils.ts`; the download service's tagging step.
+2. Predict and verify: what does `formatDuration(3671)` return? Check against `apps/web/src/__tests__/formatters.test.ts`.
 3. In `queueStore.ts`, find where `next()` removes an element from `queue`. Which array method is it, and does it mutate?
 4. Write a one-sentence explanation of `await` suitable for Chapter 1's reader, then a one-sentence correction of the common misconception "`await` makes the program wait."
-5. Find one guard clause and one ternary in `web/src/lib/utils.ts` or `formatters.ts`. State each in plain English.
+5. Find one guard clause and one ternary in `apps/web/src/lib/utils.ts` or `formatters.ts`. State each in plain English.

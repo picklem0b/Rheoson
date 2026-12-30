@@ -1,0 +1,96 @@
+{
+  "continuationContents": {
+    "sectionListContinuation": {
+      "contents": [
+        {
+          "musicCarouselShelfRenderer": {
+            "header": {
+              "musicCarouselShelfBasicHeaderRenderer": {
+                "title": {
+                  "runs": [
+                    {
+                      "text": "More picks"
+                    }
+                  ]
+                }
+              }
+            },
+            "contents": [
+              {
+                "musicTwoRowItemRenderer": {
+                  "title": {
+                    "runs": [
+                      {
+                        "text": "Late Song"
+                      }
+                    ]
+                  },
+                  "navigationEndpoint": {
+                    "watchEndpoint": {
+                      "videoId": "fffffffffff"
+                    }
+                  },
+                  "subtitle": {
+                    "runs": [
+                      {
+                        "text": "Late Artist",
+                        "navigationEndpoint": {
+                          "browseEndpoint": {
+                            "browseId": "UClate"
+                          }
+                        }
+                      },
+                      {
+                        "text": " \u2022 "
+                      },
+                      {
+                        "text": "Late Album",
+                        "navigationEndpoint": {
+                          "browseEndpoint": {
+                            "browseId": "MPREb_late"
+                          }
+                        }
+                      },
+                      {
+                        "text": " \u2022 "
+                      },
+                      {
+                        "text": "3:10"
+                      }
+                    ]
+                  },
+                  "thumbnailRenderer": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/late=w60-h60",
+                            "width": "60",
+                            "height": "60"
+                          },
+                          {
+                            "url": "https://lh3.googleusercontent.com/late=w544-h544",
+                            "width": "544",
+                            "height": "544"
+                          }
+                        ]
+                      }
+                    }
+                  },
+                  "aspectRatio": "MUSIC_TWO_ROW_ITEM_THUMBNAIL_ASPECT_RATIO_SQUARE"
+                }
+              }
+            ]
+          }
+        }
+      ],
+      "continuations": [
+        {
+          "nextContinuationData": {
+            "continuation": "HOME_CONT_2"
+          }
+        }
+      ]
+    }
+  }
+}

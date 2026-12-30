@@ -1,0 +1,215 @@
+{
+  "contents": {
+    "sectionListRenderer": {
+      "contents": [
+        {
+          "musicShelfRenderer": {
+            "contents": [
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "VLPLmix001"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Chill Mix"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Author A",
+                              "navigationEndpoint": {
+                                "browseEndpoint": {
+                                  "browseId": "UCauthorA"
+                                }
+                              }
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "Playlist"
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "25 songs"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "thumbnails": [
+                      {
+                        "url": "https://lh3.googleusercontent.com/mix=w120"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "VLRDCLAK5uy_mix"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Radio Mix"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "YouTube Music"
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "Playlist"
+                            },
+                            {
+                              "text": " \u2022 "
+                            },
+                            {
+                              "text": "50 tracks"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "thumbnails": [
+                      {
+                        "url": "https://lh3.googleusercontent.com/radio=w120"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "musicResponsiveListItemRenderer": {
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "MPREb_album"
+                    }
+                  },
+                  "flexColumns": [
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Album Not Playlist"
+                            }
+                          ]
+                        }
+                      }
+                    },
+                    {
+                      "musicResponsiveListItemFlexColumnRenderer": {
+                        "text": {
+                          "runs": [
+                            {
+                              "text": "Artist"
+                            }
+                          ]
+                        }
+                      }
+                    }
+                  ],
+                  "thumbnail": {
+                    "thumbnails": [
+                      {
+                        "url": "https://lh3.googleusercontent.com/album=w120"
+                      }
+                    ]
+                  }
+                }
+              },
+              {
+                "musicTwoRowItemRenderer": {
+                  "title": {
+                    "runs": [
+                      {
+                        "text": "Two Row Playlist"
+                      }
+                    ]
+                  },
+                  "navigationEndpoint": {
+                    "browseEndpoint": {
+                      "browseId": "VLPLtworow"
+                    }
+                  },
+                  "subtitle": {
+                    "runs": [
+                      {
+                        "text": "Creator",
+                        "navigationEndpoint": {
+                          "browseEndpoint": {
+                            "browseId": "UCcreator"
+                          }
+                        }
+                      },
+                      {
+                        "text": " \u2022 "
+                      },
+                      {
+                        "text": "10 songs"
+                      }
+                    ]
+                  },
+                  "thumbnailRenderer": {
+                    "musicThumbnailRenderer": {
+                      "thumbnail": {
+                        "thumbnails": [
+                          {
+                            "url": "https://lh3.googleusercontent.com/tworow=w60-h60",
+                            "width": "60",
+                            "height": "60"
+                          },
+                          {
+                            "url": "https://lh3.googleusercontent.com/tworow=w544-h544",
+                            "width": "544",
+                            "height": "544"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  }
+}

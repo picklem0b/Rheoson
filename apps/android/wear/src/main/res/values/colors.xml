@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Matches the phone app's dark base background so the watch splash never flashes a different color. -->
+    <color name="splash_background">#FF080809</color>
+    <!-- Rheoson pink: adaptive launcher icon background, paired with the white mark. -->
+    <color name="ic_launcher_background">#FFFF1477</color>
+</resources>

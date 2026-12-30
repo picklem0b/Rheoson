@@ -24,8 +24,8 @@ curl -fsSL https://get.docker.com | sh
 git clone <your-repo-url> Rheoson && cd Rheoson
 
 # 3. Configure
-cp api/.env.vps.example api/.env
-$EDITOR api/.env        # Clerk keys, SECRET_KEY, MONGODB_URL (Atlas M0 is fine)
+cp apps/api/.env.vps.example apps/api/.env
+$EDITOR apps/api/.env        # Clerk keys, SECRET_KEY, MONGODB_URL (Atlas M0 is fine)
 
 # The SPA's Clerk publishable key is baked in at BUILD time (compose
 # interpolates it from the shell). Export it before deploying, or the web
@@ -56,7 +56,7 @@ the old host, Restore on the new one. Or copy `./data/` (VPS) /
 
 The APK keeps working against whichever origin it was built with. To point
 new APK builds at the VPS, set `VITE_API_URL=https://your-domain` in
-`web/.env.production` before `npm run build && npx cap sync`. The web UI
+`apps/web/.env.production` before `npm run build && npx cap sync`. The web UI
 on the VPS is same-origin — no env var needed (that's the point of
 `VITE_API_URL=""`).
 

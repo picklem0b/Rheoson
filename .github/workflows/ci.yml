@@ -25,17 +25,17 @@ jobs:
               python-version: "3.13"
 
          - name: Install API dependencies
-           working-directory: api
+           working-directory: apps/api
            run: |
               pip install uv
               uv sync --extra dev
 
          - name: Backend lint (pyflakes)
-           working-directory: api
+           working-directory: apps/api
            run: uv run python -m pyflakes app
 
          - name: Backend test suite (hermetic)
-           working-directory: api
+           working-directory: apps/api
            # tests/conftest.py pins Clerk config, so this runs anywhere with no
            # secrets, no MongoDB, and no network.
            run: uv run python -m pytest -q
@@ -52,28 +52,28 @@ jobs:
            with:
               node-version: 22
               cache: npm
-              cache-dependency-path: web/package-lock.json
+              cache-dependency-path: apps/web/package-lock.json
 
          - name: install uv
            uses: astral-sh/setup-uv@v6
          
 
          - name: Install web dependencies
-           working-directory: web
+           working-directory: apps/web
            run: npm ci
 
          - name: Lint
-           working-directory: web
+           working-directory: apps/web
            run: npm run lint
 
          - name: Typecheck
-           working-directory: web
+           working-directory: apps/web
            run: npm run typecheck
 
          - name: Unit tests
-           working-directory: web
+           working-directory: apps/web
            run: npm test
 
          - name: Build (includes OpenAPI type contract regeneration)
-           working-directory: web
+           working-directory: apps/web
            run: npm run build

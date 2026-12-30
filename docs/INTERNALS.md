@@ -130,7 +130,7 @@ track durations when you paste a Spotify link.
 Rheoson is split into two separate services:
 
   ┌─────────────────────────────────────────────────────────┐
-  │                    FRONTEND (web/)                      │
+  │                    FRONTEND (apps/web/)                      │
   │                                                         │
   │  React 18 + TypeScript + Vite                          │
   │  Runs on port 3000 in dev, built to static files       │
@@ -147,7 +147,7 @@ Rheoson is split into two separate services:
                            │  HTTP + WebSocket
                            ▼
   ┌─────────────────────────────────────────────────────────┐
-  │                    BACKEND (api/)                       │
+  │                    BACKEND (apps/api/)                       │
   │                                                         │
   │  FastAPI + Python 3.13 + uvicorn                       │
   │  Runs on port 8000                                     │
@@ -181,7 +181,7 @@ Rheoson/
 │   ├── SECURITY.md             Security policy and vulnerability reporting
 │   └── CONTRIBUTING.md         How to contribute
 │
-├── api/                        ← FastAPI backend
+├── apps/api/                   ← FastAPI backend
 │   ├── pyproject.toml          Dependencies and project metadata
 │   ├── .env                    Your local environment variables (not in git)
 │   ├── .env.example            Template for environment setup
@@ -219,7 +219,7 @@ Rheoson/
 │           ├── manager.py      Socket.IO wrapper singleton
 │           └── events.py       connect/disconnect handlers
 │
-└── web/                        ← React frontend
+└── apps/web/                   ← React frontend
     ├── index.html              Entry HTML (favicon, fonts, meta tags)
     ├── vite.config.ts          Vite config + dev proxy to API
     ├── tailwind.config.ts      Design tokens, colours, animations

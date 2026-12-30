@@ -12,7 +12,7 @@ A **client** is a program that sends requests; a **server** is a program that li
 
 The split of labor is the field's most durable division:
 
-| | Frontend (`web/`) | Backend (`api/`) |
+| | Frontend (`apps/web/`) | Backend (`apps/api/`) |
 |---|---|---|
 | Runs in | browser / WebView | a Python process |
 | Written in | TypeScript, React | Python, FastAPI |
@@ -121,7 +121,7 @@ Not everything belongs in a database, and knowing where each kind of state lives
 
 Programs differ per environment not in code but in **configuration**: where the database is, which origins may call in, what the secrets are. The convention is **environment variables** — named values provided by the shell or a file, read at startup, never committed to Git.
 
-The backend reads a file `api/.env` at startup (pydantic-settings turns each line into typed settings in `api/app/core/config.py`):
+The backend reads a file `apps/api/.env` at startup (pydantic-settings turns each line into typed settings in `apps/api/app/core/config.py`):
 
 ```bash
 MUSIC_DIR=/home/lethabo/Rheoson/music
@@ -133,7 +133,7 @@ CORS_ORIGINS=["https://rheoson.onrender.com","capacitor://localhost"]
 Three rules carry real weight here, each learned from a real incident in this project's history:
 
 1. **One key per line.** A paste that ran two keys together (`…JACLERK_SECRET_KEY=…`) silently produced garbage credentials, and auth "mysteriously" failed. Formatting is correctness.
-2. **Backend keys never go in frontend files.** Anything without a `VITE_` prefix is invisible to Vite — pasting `CORS_ORIGINS` into `web/.env` does nothing except mislead.
+2. **Backend keys never go in frontend files.** Anything without a `VITE_` prefix is invisible to Vite — pasting `CORS_ORIGINS` into `apps/web/.env` does nothing except mislead.
 3. **Secrets are gitignored.** The repository tracks `.env.example` templates (documented, no real values) and ignores `.env` itself. A secret that reaches a commit must be rotated, not deleted — history remembers.
 
 The frontend's equivalent is build-time rather than runtime: `VITE_API_URL` and `VITE_CLERK_PUBLISHABLE_KEY` are baked into the bundle when `npm run build` runs, which is why changing the API host means rebuilding — and why the build verifies the value is present (Chapter 12).
@@ -144,7 +144,7 @@ Source code is not deployable by itself; a toolchain assembles it.
 
 **Package managers** install libraries. The frontend uses **npm**: `package.json` declares direct dependencies, `package-lock.json` pins exact versions so every install is reproducible, `npm install` materializes them into `node_modules/` (gitignored — rebuilt from the lockfile). The backend uses **uv**: `pyproject.toml` declares dependencies, `uv.lock` pins them, `uv sync` creates a virtual environment. Declared-versus-locked is the same idea in both worlds: *what we use* versus *exactly which bytes, this commit*.
 
-**Build tools** compile and bundle. Vite takes `web/src`, type-checks, tree-shakes, bundles into hashed files under `dist/`, and injects the PWA service worker. The output is static: any file server can host it, which is precisely what the Android WebView and the web hosts do. Python needs no build for development, but Docker packages it into an image — a filesystem snapshot plus a start command — which is how production runs it (Chapter 18).
+**Build tools** compile and bundle. Vite takes `apps/web/src`, type-checks, tree-shakes, bundles into hashed files under `dist/`, and injects the PWA service worker. The output is static: any file server can host it, which is precisely what the Android WebView and the web hosts do. Python needs no build for development, but Docker packages it into an image — a filesystem snapshot plus a start command — which is how production runs it (Chapter 18).
 
 **Why a dev server at all?** Vite's dev mode serves the source directly with instant reloads and one more job of lasting importance here: a **proxy**. The dev frontend calls `/api` on its own origin, and Vite forwards it to `127.0.0.1:8000`, sidestepping the browser's cross-origin rules during development. Production has no proxy — which is why the API base URL is absolute there. That one difference explains most "works in dev, not in prod" reports this codebase has ever had.
 
@@ -165,6 +165,6 @@ Each sentence is load-bearing, and each names a chapter that turns it into pract
 
 1. For each, state the method and status the API should return: renaming a playlist that exists; renaming one that does not; requesting the liked list with no token; deleting another person's playlist when playlists are user-scoped.
 2. Decode this URL into its four parts and say what each does: `https://api.example.com/api/downloads/batch?limit=20`.
-3. In `web/src/lib/constants.ts`, find how `API_BASE` differs between dev and prod, and explain the mechanism Vite uses to make that possible.
-4. The chapter claims "the frontend never talks to MongoDB directly." Find the code that proves it: which layer in `api/` is the only one to import the database client?
+3. In `apps/web/src/lib/constants.ts`, find how `API_BASE` differs between dev and prod, and explain the mechanism Vite uses to make that possible.
+4. The chapter claims "the frontend never talks to MongoDB directly." Find the code that proves it: which layer in `apps/api/` is the only one to import the database client?
 5. A teammate reports "search returns HTML instead of JSON." Using Section 3.3's fixed order, list the three things to check, in order, before opening any code.

@@ -4,14 +4,14 @@
 
 ---
 
-The backend (`api/`) is Python 3.13, written in a modern idiom: full type hints, `async`/`await` throughout, Pydantic models at the HTTP boundary, and almost no classes. A reader with Chapters 2–5 in hand will find every concept re-expressed here under different spelling. This chapter is that translation, plus the pieces that exist only on this side.
+The backend (`apps/api/`) is Python 3.13, written in a modern idiom: full type hints, `async`/`await` throughout, Pydantic models at the HTTP boundary, and almost no classes. A reader with Chapters 2–5 in hand will find every concept re-expressed here under different spelling. This chapter is that translation, plus the pieces that exist only on this side.
 
 ## 6.1 Syntax and structure
 
 Python delimits blocks by indentation rather than braces, names bind without declaration keywords, and the style — four-space indents, `snake_case` names, two blank lines between top-level definitions — is standardized (PEP 8) and enforced by the linter, so style is never a review topic.
 
 ```python
-# api/app/services/metadata_service.py (abridged)
+# apps/api/app/services/metadata_service.py (abridged)
 def _file_id(path: Path) -> str:
     """The identity contract for local files."""
     return hashlib.md5(str(path).encode()).hexdigest()[:16]
@@ -87,7 +87,7 @@ Every `@router.get/post/...` in the codebase registers the function below it as 
 **Pydantic** models are typed data containers that *validate* on construction — the backend's boundary enforcement:
 
 ```python
-# api/app/schemas/track_schema.py (abridged)
+# apps/api/app/schemas/track_schema.py (abridged)
 class TrackSchema(BaseModel):
     id: str
     title: str
@@ -100,7 +100,7 @@ Constructing `TrackSchema(**some_dict)` checks every field, coerces compatible t
 
 ## 6.7 Modules and project layout
 
-Python modules are files; packages are directories importable by dotted path (`app.services.download_service` is the file `api/app/services/download_service.py`, found because `api/` is on the import path). Imports come at the top, grouped standard-library / third-party / first-party, and the layering is strict:
+Python modules are files; packages are directories importable by dotted path (`app.services.download_service` is the file `apps/api/app/services/download_service.py`, found because `apps/api/` is on the import path). Imports come at the top, grouped standard-library / third-party / first-party, and the layering is strict:
 
 ```
 core/ (config, logging, exceptions, deps)   ← imported by everything, imports nothing app-level
@@ -127,7 +127,7 @@ with open(p, "r", encoding="utf-8") as f: ...          # context manager: file c
 
 ## 6.9 Exceptions
 
-Chapter 2.9's discipline, Python spelling. The hierarchy in `api/app/core/exceptions.py` roots at `RheosonException` and subclasses per domain (`SearchError`, `DownloadError`), each carrying an HTTP status; one exception handler translates any of them to a JSON response. Services raise; routers never try/except what the handler already covers. The anti-patterns with teeth in this codebase: bare `except:` (catches `KeyboardInterrupt`, hides bugs), and `except Exception: pass` (the swallowed error that becomes a mystery days later). The sanctioned exceptions to both are narrow — cleanup paths that must run regardless, logged loudly when they do.
+Chapter 2.9's discipline, Python spelling. The hierarchy in `apps/api/app/core/exceptions.py` roots at `RheosonException` and subclasses per domain (`SearchError`, `DownloadError`), each carrying an HTTP status; one exception handler translates any of them to a JSON response. Services raise; routers never try/except what the handler already covers. The anti-patterns with teeth in this codebase: bare `except:` (catches `KeyboardInterrupt`, hides bugs), and `except Exception: pass` (the swallowed error that becomes a mystery days later). The sanctioned exceptions to both are narrow — cleanup paths that must run regardless, logged loudly when they do.
 
 ## 6.10 Reading a service, end to end
 

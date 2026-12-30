@@ -1,6 +1,6 @@
 # Deep Dive — Frontend Internals
 
-> Companion pages: [Architecture](ARCHITECTURE.md), [Mobile / Android](MOBILE.md). Source: `web/src/`.
+> Companion pages: [Architecture](ARCHITECTURE.md), [Mobile / Android](MOBILE.md). Source: `apps/web/src/`.
 
 ## Stack
 
@@ -54,7 +54,7 @@ sequenceDiagram
     end
 ```
 
-Key invariants (regression-tested in `web/src/__tests__/authRoutes.test.ts`):
+Key invariants (regression-tested in `apps/web/src/__tests__/authRoutes.test.ts`):
 
 - The Clerk auth components are mounted with path routing at `/auth` **and `/auth/*`** — Clerk's multi-step flows (verification, MFA, SSO callback) navigate sub-paths. The missing wildcard historically bounced mid-auth users back to the landing page.
 - Post-auth navigation belongs to Clerk alone (`afterSignInUrl`/`afterSignUpUrl`); no component adds its own redirect on top.
